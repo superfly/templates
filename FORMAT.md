@@ -3,15 +3,15 @@
 A template is a folder with two files:
 
 - `fly.toml`: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
-- `fly.template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
+- `fly-template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
 
-This page is the spec for `fly.template.toml`, `format = 1`.
+This page is the spec for `fly-template.toml`, `format = 1`.
 
-Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+Nothing reads `fly-template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
 ## An example
 
-n8n's `fly.template.toml`:
+n8n's `fly-template.toml`:
 
 ```toml
 format = 1
@@ -248,4 +248,4 @@ The setup script gets each input as an environment variable, and `PUBLIC_URL`, t
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
-8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.

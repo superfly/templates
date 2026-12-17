@@ -3,7 +3,7 @@
 Each folder here is a template: an open-source app, set up to run on Fly.io with its database, secrets and storage. A template is two files:
 
 - `fly.toml`, the app's ordinary configuration: image, size, ports, health check.
-- `fly.template.toml`, what happens once, at the first launch: the services to create, the values to generate, what to ask the user, and what to tell the user at the end. [FORMAT.md](FORMAT.md) is its spec.
+- `fly-template.toml`, what happens once, at the first launch: the services to create, the values to generate, what to ask the user, and what to tell the user at the end. [FORMAT.md](FORMAT.md) is its spec.
 
 Each folder also has a `README.md` with what the template creates, its cost, the first sign-in, its limits and its last test.
 
@@ -26,12 +26,12 @@ Prices are for Ashburn (`iad`), always on, without outbound data or the AI provi
 
 ## Deploy one today
 
-Nothing reads `fly.template.toml` yet, so a template is deployed by hand: [CONTRIBUTING.md](CONTRIBUTING.md#test-it-by-hand) maps each field to the flyctl commands that do the same.
+Nothing reads `fly-template.toml` yet, so a template is deployed by hand: [CONTRIBUTING.md](CONTRIBUTING.md#test-it-by-hand) maps each field to the flyctl commands that do the same.
 
 ## Where this is going
 
 - A deploy page on the Fly.io dashboard for each template, at `/templates/<name>`.
-- CI that deploys every template on each change and on a schedule, and checks each `fly.template.toml` against this spec.
+- CI that deploys every template on each change and on a schedule, and checks each `fly-template.toml` against this spec.
 
 ## Add a template
 

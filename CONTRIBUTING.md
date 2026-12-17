@@ -1,6 +1,6 @@
 # Contributing a template
 
-One pull request adds one template: a folder, tested by hand until CI exists. This page covers how to choose an app, how to write its folder, how to test it, and what the pull request must include. The format itself is in [FORMAT.md](FORMAT.md).
+One pull request adds one template: a folder, tested by you or your coding agent until CI exists. This page covers how to choose an app, how to write its folder, how to test it, how to hand the work to a coding agent, and what the pull request must include. The format itself is in [FORMAT.md](FORMAT.md).
 
 ## Choose an app
 
@@ -62,7 +62,7 @@ Take it from the app's own repo or website. Use SVG where one exists, else a PNG
 
 ## Test it by hand
 
-Until CI exists, you do each launch step yourself, with flyctl. Test in your own organization, never a shared or production one, and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.
+Until CI exists, you or your coding agent do each launch step with flyctl. Test in your own organization and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.
 
 ### What each field means in commands
 
@@ -106,6 +106,26 @@ On a Sprite, healthy is the setup script's ready line; the address is private, s
 ### A new version of a template
 
 Do the same test, and also upgrade a running copy of the old version to the new one. Take a snapshot or a backup first, because upgrades change the database. Check that the data is kept and that the size still holds: Hermes Agent v1.0.4 needed twice the memory of v0.23.3.
+
+## With a coding agent
+
+A coding agent can write the folder, run the test and draft the pull request. Give it a clone of this repo and a prompt like this one, then read the diff and the test report before the pull request goes ready:
+
+```text
+Add a template for <app> to this repo. First read CONTRIBUTING.md, FORMAT.md
+and two template folders that are already here.
+
+Write the folder by CONTRIBUTING.md, then test it by "Test it by hand" on every
+target the template has, in the organization <org>, with only what this repo
+says. When the guide is not enough, do the smallest thing that works and write
+down what you added or guessed. Keep the spend under $<limit>.
+
+Open the pull request as a draft, with the test report that CONTRIBUTING.md
+asks for. Then tell me every place where the guide was wrong, unclear or
+missing a step, with the smallest text fix.
+```
+
+Send those guide fixes as their own pull request.
 
 ## The pull request
 

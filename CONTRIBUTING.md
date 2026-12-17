@@ -62,7 +62,7 @@ Take it from the app's own repo or website. Use SVG where one exists, else a PNG
 
 ## Test it by hand
 
-Until CI exists, you do each launch step with flyctl, yourself or through a coding agent ([With a coding agent](#with-a-coding-agent) says how). Test in your own organization, never a shared or production one, and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.
+Until CI exists, you or your coding agent do each launch step with flyctl. Test in your own organization and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.
 
 ### What each field means in commands
 
@@ -109,33 +109,23 @@ Do the same test, and also upgrade a running copy of the old version to the new 
 
 ## With a coding agent
 
-A coding agent can do every step on this page: choose the app, write the folder, run the test and draft the pull request. Give it a clone of this repo and a prompt like the one below. Three things stay with you:
-
-1. **Your organization and your bill.** Point it at a test organization of your own, never a shared or production one, and give it a spending limit.
-2. **Secrets.** Generated passwords and keys stay in shell variables. They never go in a file, a log, its report or the pull request.
-3. **The review.** Read the diff and the test report as a reviewer would before you mark the pull request ready. Check that each result in the report comes with the command that produced it.
+A coding agent can write the folder, run the test and draft the pull request. Give it a clone of this repo and a prompt like this one, then read the diff and the test report before the pull request goes ready:
 
 ```text
 Add a template for <app> to this repo. First read CONTRIBUTING.md, FORMAT.md
 and two template folders that are already here.
 
-Write the folder by CONTRIBUTING.md. Then test it by "Test it by hand", on every
+Write the folder by CONTRIBUTING.md, then test it by "Test it by hand" on every
 target the template has, in the organization <org>, with only what this repo
 says. When the guide is not enough, do the smallest thing that works and write
-down what you added or guessed.
+down what you added or guessed. Keep the spend under $<limit>.
 
-Name every app and Sprite <id>-test-<4 random letters>. Keep the spend under
-$<limit>. Destroy everything within an hour, and prove it with the list commands
-in checklist item 8. Keep passwords and keys in shell variables, never in files
-or in output you show me. Use a made-up admin email, such as admin@example.com.
-
-Report each checklist item with its result, the time to healthy, the size and
-the monthly cost. Then list every place where the guide was wrong, unclear or
-missing a step, with the smallest text fix. Open the pull request as a draft,
-with the test report that CONTRIBUTING.md asks for.
+Open the pull request as a draft, with the test report that CONTRIBUTING.md
+asks for. Then tell me every place where the guide was wrong, unclear or
+missing a step, with the smallest text fix.
 ```
 
-That last list is how this page gets better while templates are still tested by hand. Send those fixes as their own pull request.
+Send those guide fixes as their own pull request.
 
 ## The pull request
 

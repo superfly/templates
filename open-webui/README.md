@@ -52,7 +52,8 @@ The AI provider bills its own usage.
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
 | Machine | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 49 s |
-| Sprite | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 1 s to create, then 99 s and 170 s (two runs) |
+| Sprite (Sprites 1) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 1 s to create, then 99 s and 170 s (two runs) |
+| Sprite (Sprites 2) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 5 s to create, then 73 s |
 
 On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. On the Sprite, the first page after sleep took 0.35 s.
 

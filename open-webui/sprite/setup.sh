@@ -24,11 +24,11 @@ if [ ! -f "$DATA/settings.env" ]; then
   } > "$DATA/settings.env")
 fi
 
-sprite-env services create http --http-port "$PORT" --dir "$DATA" -- \
-  /bin/bash -c "set -a; . '$DATA/settings.env'; exec '$HOME/.local/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
+sprite-env services create http --http-port "$PORT" --dir "$DATA" --cmd /bin/bash \
+  --args "-c,set -a; . '$DATA/settings.env'; exec '$HOME/.local/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
 sprite-env services restart http
 
-for _ in $(seq 180); do
+for _ in $(seq 300); do
   sleep 1
   if curl -fs -o /dev/null "http://127.0.0.1:$PORT/ready"; then
     echo "Open WebUI $VERSION is ready."

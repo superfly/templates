@@ -101,6 +101,8 @@ Run the steps in the table's order, all in one region, and time them from the fi
 7. **Monthly cost,** from [Fly.io's prices](https://docs.fly.io/about/pricing) for the Machines, volumes and services, always on, in `iad`.
 8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 
+On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
+
 ### A new version of a template
 
 Do the same test, and also upgrade a running copy of the old version to the new one. Take a snapshot or a backup first, because upgrades change the database. Check that the data is kept and that the size still holds: Hermes Agent v1.0.4 needed twice the memory of v0.23.3.

@@ -7,7 +7,7 @@ A template is a folder with two files:
 
 This page is the spec for `fly.template.toml`, `format = 1`.
 
-Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it. flyctl, the dashboard and the MCP server send only the template's name and the user's answers. Fly.io creates the app and its services, makes the generated values, sets the secrets and deploys. So a new field never needs a flyctl release. Until then, a person does each step by hand, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
 ## An example
 
@@ -67,7 +67,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
 | `[targets]` | table | yes | Where the template runs. See [Targets](#targets). | |
 
-The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>` and the flag `--template <id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
+The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
 
 An unknown field, an unknown value or a newer `format` stops the launch with an error, before anything is created.
 
@@ -195,15 +195,13 @@ default = "https://api.openai.com/v1"
 
 | Key | Type | Required | What it does |
 |---|---|---|---|
-| `label` | string | yes | What the form or the prompt shows. |
+| `label` | string | yes | What the form shows. |
 | `type` | string | yes | `text`, `email`, `password` or `select`. |
 | `required` | boolean | no | Default `false`. The launch stops, before it creates anything, when a required input has no value. |
 | `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. A generated default is shown once at the end. For `select`, one of the option values. |
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
-
-How a tool asks: the dashboard shows a form. In a terminal, `fly launch` asks for each input that has no value. Scripts and agents pass `--secret NAME=value`. With `--yes`, or with no terminal, nothing is asked.
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
 

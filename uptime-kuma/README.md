@@ -30,7 +30,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 - **The first page asks which database to use.** `UPTIME_KUMA_DB_TYPE = "sqlite"` is missing from `[env]` in `fly.toml`.
 - **The monitors are gone after a deploy.** The volume isn't mounted at `/app/data`. Check `[[mounts]]` and `fly volumes list`.
-- **The health check fails while you add monitors.** The Machine needs more memory.
+- **The Machine stops answering after a password reset.** At 256 MB, Uptime Kuma's reset tool freezes it. Keep 512 MB.
 
 ## Last tested
 

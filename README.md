@@ -1,2 +1,39 @@
-# templates
-App templates for Fly.io: a fly.toml and a fly.template.toml for each app
+# Fly.io app templates
+
+Each folder here is a template: an open-source app, set up to run on Fly.io with its database, secrets and storage. A template is two files:
+
+- `fly.toml`, the app's ordinary configuration: image, size, ports, health check.
+- `fly.template.toml`, what happens once, at the first launch: the services to create, the values to generate, what to ask the user, and what to tell the user at the end. [FORMAT.md](FORMAT.md) is its spec.
+
+Each folder also has a `README.md` with what the template creates, its cost, the first sign-in, its limits and its last test.
+
+## The templates
+
+| Template | What it is | Target | Per month | Last tested |
+|---|---|---|---|---|
+| [Uptime Kuma](uptime-kuma) | Watches websites and services, and alerts when one goes down | Machine | $3.84 | Dec 17, 2026 |
+| [Hermes Agent](hermes-agent) | An AI agent with memory that answers in chat apps, with a private dashboard | Machine | $6.85 | Dec 17, 2026 |
+| [Open WebUI](open-webui) | A chat site for any AI model | Machine (recommended) or Sprite | $6.85 | Dec 15, 2026 |
+| [n8n](n8n) | Workflow automation between apps, with a visual editor | Machine | $10.70 | Dec 17, 2026 |
+| [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 17, 2026 |
+| [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 17, 2026 |
+| [Umami](umami) | Web analytics without cookies | Machine | $7.69 | Dec 17, 2026 |
+| [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 17, 2026 |
+| [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 17, 2026 |
+| [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
+
+Prices are for Ashburn (`iad`), always on, without outbound data or the AI provider's own bill. "Last tested" is the last real deploy. A template that changed after it says so in its README.
+
+## Deploy one today
+
+Nothing reads `fly.template.toml` yet, so a template is deployed by hand: [CONTRIBUTING.md](CONTRIBUTING.md#test-it-by-hand) maps each field to the flyctl commands that do the same.
+
+## Where this is going
+
+- A deploy page on the Fly.io dashboard for each template, at `/templates/<name>`.
+- `fly launch --template <name>`, which asks for the inputs and leaves the rest to Fly.io.
+- CI that deploys every template on each change and on a schedule, and checks each `fly.template.toml` against this spec.
+
+## Add a template
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md): how to choose an app, write its folder, test it and open the pull request.

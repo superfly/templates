@@ -1,0 +1,23 @@
+format = 1
+
+name = "Umami"
+summary = "See who visits your website, without cookies"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://umami.is"
+source = "https://github.com/umami-software/umami"
+
+postgres = "dev-256"
+
+notes = "Sign in now at ${app.url}/login with admin / umami and change the password. Until you do, anyone who knows Umami's default login can sign in."
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+APP_SECRET = "${hex:32}"
+TWO_FACTOR_ENCRYPTION_KEY = "${hex:32}"    # must be exactly 64 hex characters
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A stopped app delays or loses page views."

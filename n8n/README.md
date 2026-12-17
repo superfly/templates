@@ -1,0 +1,48 @@
+# n8n
+
+[n8n](https://n8n.io) is a workflow automation tool: it connects your apps, and runs on schedules and webhooks. This template runs the official image, version 3.6.4.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 1 GB, always on. It has no volume: files from workflows go to Postgres.
+- **One Managed Postgres cluster** on the Developer plan.
+- **One generated secret:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n.
+
+Destroying the app leaves the Postgres cluster, which keeps costing money until you destroy it too.
+
+## Monthly cost
+
+About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outbound data is extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev` right after the deploy and create the owner account. Until you do, anyone who opens the URL can.
+2. Save a copy of the encryption key: `fly ssh console -a <app> -C "printenv N8N_ENCRYPTION_KEY"`
+3. Build a workflow. Its webhook URL already uses the app's address.
+
+## Known limits
+
+- **Never change `N8N_ENCRYPTION_KEY`.** n8n can't read its saved credentials without it.
+- **One Machine only.** A second n8n needs an Enterprise license. Queue mode, with separate workers, isn't in this template.
+- **1 GB is the smallest size.** With 512 MB, n8n runs out of memory and restarts in a loop.
+- **Postgres can fill up.** The Developer plan holds up to 5 GB, and files from workflows count. A full disk takes the database down.
+- **Code nodes run JavaScript only.** Python needs a separate runner.
+- **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
+- Not tested: an upgrade, and a custom domain.
+
+## Troubleshooting
+
+- **`JavaScript heap out of memory` in the logs.** The Machine has less than 1 GB.
+- **Webhook URLs show the wrong address.** `N8N_EDITOR_BASE_URL` and `N8N_WEBHOOK_URL` in `fly.toml` must hold the app's public URL. For a custom domain, run `fly certs add <domain>`, change both, and deploy.
+- **Saved credentials don't decrypt.** `N8N_ENCRYPTION_KEY` changed or was never set.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 2 min 44 s |
+| Dec 15, 2026 | v0.5.34 | `sjc` | 3 min 14 s |
+
+A webhook workflow ran. The workflow, its history and a saved credential survived a redeploy.
+
+The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

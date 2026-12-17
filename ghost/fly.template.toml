@@ -1,0 +1,24 @@
+format = 1
+
+name = "Ghost"
+summary = "Publish a blog or a newsletter, with paid memberships"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://ghost.org"
+source = "https://github.com/TryGhost/Ghost"
+
+notes = """
+Create your owner account now at ${app.url}/ghost/. Until you do, anyone who opens that page can.
+Then set up mail, before you invite staff or send a newsletter."""
+
+[secrets]
+MYSQL_PASSWORD = "${hex:24}"    # MySQL reads it on its first start only
+
+[env]
+url = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A public site must answer at any time, and its database runs next to it."

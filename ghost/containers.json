@@ -1,0 +1,30 @@
+{
+  "containers": [
+    {
+      "name": "ghost",
+      "image": ".",
+      "cmd": ["sh", "-c", "export GHOST_CONTENT=$paths__contentPath && mkdir -p $GHOST_CONTENT && exec docker-entrypoint.sh node current/index.js"],
+      "secrets": [{ "env_var": "database__connection__password", "name": "MYSQL_PASSWORD" }],
+      "depends_on": [{ "name": "mysql", "condition": "healthy" }]
+    },
+    {
+      "name": "mysql",
+      "image": "docker.io/library/mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+      "cmd": ["mysqld", "--datadir=/data/mysql", "--bind-address=127.0.0.1", "--mysqlx=OFF", "--performance-schema=OFF", "--disable-log-bin"],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MYSQL_PASSWORD", "name": "MYSQL_PASSWORD" },
+        { "env_var": "MYSQL_ROOT_PASSWORD", "name": "MYSQL_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

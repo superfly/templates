@@ -7,7 +7,7 @@ A template is a folder with two files:
 
 This page is the spec for `fly.template.toml`, `format = 1`.
 
-Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it. flyctl, the dashboard and the MCP server send only the template's name and the user's answers. Fly.io creates the app and its services, makes the generated values, sets the secrets and deploys. So a new field never needs a flyctl release. Until then, a person does each step by hand, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
 ## An example
 
@@ -67,7 +67,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
 | `[targets]` | table | yes | Where the template runs. See [Targets](#targets). | |
 
-The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>` and the flag `--template <id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
+The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
 
 An unknown field, an unknown value or a newer `format` stops the launch with an error, before anything is created.
 
@@ -110,6 +110,40 @@ Pick the plan by measuring. Pay-as-you-go costs $0.20 per 100,000 commands. An a
 ### `storage`
 
 `storage = "tigris"` creates a private Tigris bucket. Use it when more than one Machine needs the same files, or when the app has no volume.
+
+## Several images
+
+Most apps need one image, plus Postgres, Redis or a bucket from [Services](#services). When an app also needs an image of its own, such as a worker or a database that Fly.io doesn't run, it goes in the same Machine as a container. The containers are listed in `containers.json`, which `fly.toml` names. Ghost runs MySQL this way.
+
+In `fly.toml`:
+
+```toml
+container = "web"                     # the container that runs the image from [build]
+machine_config = "containers.json"
+```
+
+In `containers.json`:
+
+```json
+{
+  "containers": [
+    { "name": "web", "image": ".",
+      "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] },
+    { "name": "worker", "image": "docker.io/example/worker:1.2.3@sha256:…",
+      "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] }
+  ]
+}
+```
+
+- **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
+- **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
+- **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
+- **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.
+- **Image names are written in full,** such as `docker.io/library/mysql:8.4.13@sha256:…`. flyctl refuses a short name with a digest.
+- **An image's own `ENV` wins over the container's `env`.** Docker does the opposite.
+- **No Compose.** `[build.compose]` drops named volumes and never sets a container's secrets.
+
+An app that needs more than one Machine and a database that Fly.io doesn't run needs a second app. This format doesn't describe one yet.
 
 ## Values
 
@@ -161,15 +195,13 @@ default = "https://api.openai.com/v1"
 
 | Key | Type | Required | What it does |
 |---|---|---|---|
-| `label` | string | yes | What the form or the prompt shows. |
+| `label` | string | yes | What the form shows. |
 | `type` | string | yes | `text`, `email`, `password` or `select`. |
 | `required` | boolean | no | Default `false`. The launch stops, before it creates anything, when a required input has no value. |
 | `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. A generated default is shown once at the end. For `select`, one of the option values. |
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
-
-How a tool asks: the dashboard shows a form. In a terminal, `fly launch` asks for each input that has no value. Scripts and agents pass `--secret NAME=value`. With `--yes`, or with no terminal, nothing is asked.
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
 
@@ -209,11 +241,11 @@ The setup script gets each input as an environment variable, and `PUBLIC_URL`, t
 
 ## Rules for a template
 
-1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `machine_config`.
+1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `containers.json`.
 2. **`fly.toml` has no `app` and no `primary_region`.** The launch adds both.
 3. **One Machine for each process,** unless the template sets `ha = true`.
 4. **The first admin is made only through a setting that the app supports,** such as Open WebUI's `WEBUI_ADMIN_EMAIL`. Never with a script: a script depends on the app's internals, and a new version can break it. If the app has no such setting, `notes` tells the user to create the admin, or change the default login, right away.
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
-8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.

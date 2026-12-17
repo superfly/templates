@@ -17,7 +17,7 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 1. Open `https://<app>.fly.dev/ghost/` right after the deploy and create the owner account. Until you do, anyone who opens that page can.
 2. Set up mail before you invite staff, send a newsletter or need a password reset:
    - In `fly.toml`, add `mail__transport = "SMTP"`, `mail__from`, `mail__options__host`, `mail__options__port` and `mail__options__auth__user` to `[env]`.
-   - Add `{ "env_var": "mail__options__auth__pass", "name": "MAIL_PASSWORD" }` to the `secrets` of the `ghost` container.
+   - Add `{ "env_var": "mail__options__auth__pass", "name": "MAIL_PASSWORD" }` to the `secrets` of the `ghost` container in `containers.json`.
    - Run `fly secrets set --stage MAIL_PASSWORD=<password>`, then `fly deploy`.
 3. When mail works, remove `security__staffDeviceVerification` from `[env]` and deploy. Ghost then emails a code at each sign-in from a new device.
 

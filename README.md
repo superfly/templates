@@ -31,7 +31,6 @@ Nothing reads `fly.template.toml` yet, so a template is deployed by hand: [CONTR
 ## Where this is going
 
 - A deploy page on the Fly.io dashboard for each template, at `/templates/<name>`.
-- `fly launch --template <name>`, which asks for the inputs and leaves the rest to Fly.io.
 - CI that deploys every template on each change and on a schedule, and checks each `fly.template.toml` against this spec.
 
 ## Add a template

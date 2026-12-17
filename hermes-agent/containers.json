@@ -1,0 +1,11 @@
+{
+  "containers": [{
+    "name": "hermes",
+    "cmd": ["gateway", "run"],
+    "secrets": [
+      { "env_var": "OPENROUTER_API_KEY" },
+      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD" },
+      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_SECRET" }
+    ]
+  }]
+}

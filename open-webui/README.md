@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | A group, or scheduled automations | One person |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only signed-in members of the organization can open it |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users` |
 
 ## What it creates
 
@@ -53,5 +53,7 @@ The AI provider bills its own usage.
 |---|---|---|---|---|
 | Machine | Dec 15, 2026 | v0.5.34 | `iad` | 1 min 52 s and 1 min 58 s (two runs) |
 | Sprite | Dec 15, 2026 | v0.5.34 | chosen by Sprites | 5 s to create, then 73 s |
+
+On the Machine, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. On the Sprite, the first page after sleep took 3.1 s.
 
 The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

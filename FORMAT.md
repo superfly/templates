@@ -57,7 +57,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `logo` | string | yes | A file in the folder: SVG, or PNG of at least 256 px. | `"logo.svg"` |
 | `website` | string | yes | The app's own website. | `"https://n8n.io"` |
 | `source` | string | yes | The app's source code. | `"https://github.com/n8n-io/n8n"` |
-| `notes` | string | no | Shown when the launch ends, and on the app's page after that. What the user must do next. See [Values](#values) for what it can contain. | `"Create your admin account now at ${app.url}."` |
+| `notes` | string | no | Shown when the launch ends, and on the app's page after that. What the user must do next. See [Values](#values) for what it can contain. On the app's page later, each `${secrets.NAME}` shows only the secret's name. | `"Create your admin account now at ${app.url}."` |
 | `ha` | boolean | no | `true` gives two Machines for each process. Default `false`: one Machine for each process. | `true` |
 | `postgres` | string or table | no | A Managed Postgres cluster. See [Services](#services). | `"dev-256"` |
 | `redis` | string or table | no | An Upstash Redis database. See [Services](#services). | `"fixed-250mb"` |
@@ -74,6 +74,8 @@ An unknown field, an unknown value or a newer `format` stops the launch with an 
 ## Services
 
 Each service is created at the launch, in the app's region, before the first deploy.
+
+A service sets no secret on the app by itself. Name every value the app reads, such as `DATABASE_URL = "${postgres.url}"`.
 
 ### `postgres`
 
@@ -129,9 +131,10 @@ A value in `[secrets]`, `[env]` or `notes` can hold text and these placeholders.
 | `${secrets.NAME}` | The value of a secret or an input called NAME. In `notes` only | yes |
 
 - **A secret value goes only in `[secrets]`.** A value marked "Secret: yes" is an error in `[env]`. `[env]` ends up in `fly.toml`, and the deployment's record keeps that text.
+- **On a Sprite,** `${app.url}` and `${app.host}` give the Sprite's address, the same as `PUBLIC_URL`.
 - **Text around a placeholder is allowed.** Libredesk's admin password must hold an uppercase letter, a lowercase letter, a digit and a symbol, so it is `"Ld1-${random:24}"`.
 - **Postgres means the direct address,** never a connection pooler. Some apps hold a session lock or prepare their queries, which a pooler breaks.
-- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so `notes` is the one place where the user sees a generated password. Name a secret that the user needs to sign in, and nothing else.
+- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so `notes` and an input's generated default are the only places where the user sees a generated value, once, when the launch ends. Name a secret that the user needs to sign in, and nothing else.
 
 ## Inputs
 
@@ -168,7 +171,7 @@ default = "https://api.openai.com/v1"
 
 How a tool asks: the dashboard shows a form. In a terminal, `fly launch` asks for each input that has no value. Scripts and agents pass `--secret NAME=value`. With `--yes`, or with no terminal, nothing is asked.
 
-Not covered yet: inputs that go together, such as the two or three values of one sign-in provider.
+Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
 
 ## Targets
 

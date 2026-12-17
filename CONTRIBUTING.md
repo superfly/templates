@@ -32,6 +32,7 @@ The folder's name is the template's ID: lowercase letters, digits and hyphens. N
 Start from the app's own Docker docs, then follow the [rules in FORMAT.md](FORMAT.md#rules-for-a-template). In short:
 
 - Pin the image by digest. `docker buildx imagetools inspect <image>:<tag>` prints it on the `Digest:` line.
+- For a Docker official image, write the full name, such as `docker.io/library/mysql:8.4.13@sha256:…`.
 - Leave out `app` and `primary_region`.
 - Add a health check that passes only when the app really works, if the app has one.
 - Set `auto_stop_machines = "off"` for anything that must stay up: schedules, webhooks, monitors, chat bots, live chat.
@@ -44,7 +45,7 @@ Write it by [FORMAT.md](FORMAT.md). Copy a template close to yours: `uptime-kuma
 
 ### `README.md`
 
-Use these sections, in this order. Keep each one short, and write for someone who has never used the app.
+Use these sections, in this order. Add a section only when the app needs one. Keep each one short, and write for someone who has never used the app.
 
 1. **A title and one paragraph:** what the app is, with a link, and the image's version.
 2. **What it creates:** Machines and their size, volumes, services, generated secrets, and what destroying the app leaves behind.
@@ -52,7 +53,7 @@ Use these sections, in this order. Keep each one short, and write for someone wh
 4. **First sign-in:** what the user does right after the deploy.
 5. **Known limits:** what you found in the test, and what you didn't test.
 6. **Troubleshooting:** each problem you hit, as the symptom first, then the cause and the fix.
-7. **Last tested:** a table with the date, the flyctl version, the region and the time to healthy, then one line on what you checked.
+7. **Last tested:** a table with the date, the flyctl version, the region and the time to healthy, then one line on what you checked. If the template changed after the test, one line on what changed.
 8. **The logo's source,** as a link to the file at a fixed commit.
 
 ### The logo
@@ -67,22 +68,24 @@ Until CI exists, you do each launch step yourself, with flyctl. Test in your own
 
 | In `fly.template.toml` | By hand |
 |---|---|
-| The app | `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to a copy of `fly.toml`. |
+| The app | Copy the folder outside the repo, such as `cp -R <id> /tmp/<app>`, and run every command below in the copy. `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to the copy's `fly.toml`. |
 | `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. Pick a region from `fly platform regions` that has Managed Postgres. |
 | `postgres.extensions` | Before the first deploy, for each one: `fly mpg databases extensions enable <name> --cluster <cluster id> --database <database>` |
+| `${postgres.url}` | The URL that attach printed. On a plan above Developer, if its host starts with `pgbouncer.`, use the cluster's `direct.` host. |
 | `${postgres.host}`, `.port`, `.user`, `.password`, `.database` | The parts of the URL that attach printed. The port is `5432`. |
-| `redis = "<plan>"` | `fly redis create --name <app>-redis --org <org> --region <region> --plan "<plan>" --disable-eviction --no-replicas`, with the plan's name from `fly redis plans`, such as `"Fixed 250MB"` or `"Pay-as-you-go"`. Leave out `--disable-eviction` when the template sets `eviction = true`. |
+| `redis = "<plan>"` | `fly redis create --name <app>-redis --org <org> --region <region> --plan "<plan>" --disable-eviction --enable-prodpack=false --no-replicas`, with the plan's name from `fly redis plans`, such as `"Fixed 250MB"` or `"Pay-as-you-go"`. On a fixed plan, add `--enable-auto-upgrade=false`. With `eviction = true`, use `--enable-eviction` in its place. |
 | `${redis.url}` | The `redis://` URL that create printed. |
 | `storage = "tigris"` | `fly storage create --name <app>-files -a <app> --yes`. It sets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_ENDPOINT_URL_S3` and `BUCKET_NAME` on the app. |
+| Names the template doesn't use | Attach and storage create also set names of their own. Unset each one that the template doesn't name (`fly secrets unset --stage -a <app> NAME`). |
 | `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | The values that create printed. Set them again under the names the template uses. |
 | `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
 | `${hex:N}` | `openssl rand -hex N` |
 | `${app.url}`, `${app.host}`, `${app.name}` | `https://<app>.fly.dev`, `<app>.fly.dev`, `<app>` |
-| `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. |
+| `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. Use a placeholder API key unless the test needs a real answer. For a real one, use `fly secrets import` from a file only you can read, and revoke the key after. |
 | `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
 | `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |
 | `notes` | Do what it says, with the values filled in. |
-| `[targets.sprite]` | `fly sprites create <name> --org <org> --skip-console`, then `fly sprites url <name>` for its address, then `fly sprites exec -s <name> --file sprite/setup.sh:/home/sprite/setup.sh -e PUBLIC_URL=<address> -e NAME=value … -- bash /home/sprite/setup.sh` |
+| `[targets.sprite]` | `fly sprites create <name> -o <org> --skip-console`, then `fly sprites url <name> -o <org>` for its address, then `fly sprites exec -o <org> -s <name> --file sprite/setup.sh:/home/sprite/setup.sh -e PUBLIC_URL=<address> -e NAME=value … -- bash /home/sprite/setup.sh` |
 
 Run the steps in the table's order, all in one region, and time them from the first command. Then check `fly.toml` with `fly config validate --strict -c fly.toml` in the copy.
 
@@ -95,7 +98,7 @@ Run the steps in the table's order, all in one region, and time them from the fi
 5. **Time to healthy,** from the first command to the first passing check.
 6. **The smallest size that holds:** put a light load on the app, such as 10 clients for 60 seconds, then try the next smaller memory size. Use the smallest one that passes with room to spare.
 7. **Monthly cost,** from [Fly.io's prices](https://docs.fly.io/about/pricing) for the Machines, volumes and services, always on, in `iad`.
-8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> --yes`. Then check that `fly apps list`, `fly mpg list`, `fly redis list`, `fly storage list` and `fly sprites list` show none of them. Destroying the app alone leaves the services on your bill.
+8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 
 ### A new version of a template
 
@@ -110,4 +113,4 @@ Add the folder, and a line for it in the table in [README.md](README.md). In the
 - each item of the checklist, with its result
 - what you didn't test, and anything you changed after the test
 
-Leave out passwords, keys, app names and organization names.
+Leave out passwords, keys, email addresses, app and organization names, IDs, hostnames and IP addresses.

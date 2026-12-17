@@ -51,9 +51,9 @@ The AI provider bills its own usage.
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
-| Machine | Dec 15, 2026 | v0.5.34 | `iad` | 1 min 52 s and 1 min 58 s (two runs) |
-| Sprite | Dec 15, 2026 | v0.5.34 | chosen by Sprites | 5 s to create, then 73 s |
+| Machine | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 49 s |
+| Sprite | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 1 s to create, then 99 s and 170 s (two runs) |
 
-On the Machine, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. On the Sprite, the first page after sleep took 3.1 s.
+On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. On the Sprite, the first page after sleep took 0.35 s.
 
 The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

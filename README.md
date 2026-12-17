@@ -36,4 +36,4 @@ Nothing reads `fly.template.toml` yet, so a template is deployed by hand: [CONTR
 
 ## Add a template
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md): how to choose an app, write its folder, test it and open the pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md): how to choose an app, write its folder, test it (yourself or with a coding agent) and open the pull request.

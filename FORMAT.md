@@ -111,6 +111,40 @@ Pick the plan by measuring. Pay-as-you-go costs $0.20 per 100,000 commands. An a
 
 `storage = "tigris"` creates a private Tigris bucket. Use it when more than one Machine needs the same files, or when the app has no volume.
 
+## Several images
+
+Most apps need one image, plus Postgres, Redis or a bucket from [Services](#services). When an app also needs an image of its own, such as a worker or a database that Fly.io doesn't run, it goes in the same Machine as a container. The containers are listed in `containers.json`, which `fly.toml` names. Ghost runs MySQL this way.
+
+In `fly.toml`:
+
+```toml
+container = "web"                     # the container that runs the image from [build]
+machine_config = "containers.json"
+```
+
+In `containers.json`:
+
+```json
+{
+  "containers": [
+    { "name": "web", "image": ".",
+      "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] },
+    { "name": "worker", "image": "docker.io/example/worker:1.2.3@sha256:…",
+      "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] }
+  ]
+}
+```
+
+- **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
+- **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
+- **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
+- **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.
+- **Image names are written in full,** such as `docker.io/library/mysql:8.4.13@sha256:…`. flyctl refuses a short name with a digest.
+- **An image's own `ENV` wins over the container's `env`.** Docker does the opposite.
+- **No Compose.** `[build.compose]` drops named volumes and never sets a container's secrets.
+
+An app that needs more than one Machine and a database that Fly.io doesn't run needs a second app. This format doesn't describe one yet.
+
 ## Values
 
 A value in `[secrets]`, `[env]` or `notes` can hold text and these placeholders. The list is closed: anything else is an error.
@@ -209,11 +243,11 @@ The setup script gets each input as an environment variable, and `PUBLIC_URL`, t
 
 ## Rules for a template
 
-1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `machine_config`.
+1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `containers.json`.
 2. **`fly.toml` has no `app` and no `primary_region`.** The launch adds both.
 3. **One Machine for each process,** unless the template sets `ha = true`.
 4. **The first admin is made only through a setting that the app supports,** such as Open WebUI's `WEBUI_ADMIN_EMAIL`. Never with a script: a script depends on the app's internals, and a new version can break it. If the app has no such setting, `notes` tells the user to create the admin, or change the default login, right away.
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
-8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.

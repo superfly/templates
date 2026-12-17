@@ -35,10 +35,10 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 
 ## Troubleshooting
 
-- **The Machine never starts, and the logs are empty.** A secret listed in `machine_config` doesn't exist. Compare the list with `fly secrets list -a <app>`.
+- **The Machine never starts, and the logs are empty.** A secret listed in `containers.json` doesn't exist. Compare the list with `fly secrets list -a <app>`.
 - **`localhost:9119` doesn't answer.** Wait two minutes after the deploy, and check that `fly proxy` still runs.
 - **You can sign in, but Hermes doesn't answer.** The API key is wrong or has no credit.
-- **The dashboard never starts after you change `machine_config`.** The image's first program must be process 1, so Hermes must stay a container.
+- **The dashboard never starts after you change `containers.json`.** The image's first program must be process 1, so Hermes must stay a container.
 
 ## Last tested
 

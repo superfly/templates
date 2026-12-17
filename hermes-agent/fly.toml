@@ -1,16 +1,6 @@
 # The image's s6-overlay must be PID 1, so it runs as a container.
-# A container gets only the secrets listed here.
-machine_config = '''{
-  "containers": [{
-    "name": "hermes",
-    "cmd": ["gateway", "run"],
-    "secrets": [
-      { "env_var": "OPENROUTER_API_KEY" },
-      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD" },
-      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_SECRET" }
-    ]
-  }]
-}'''
+# A container gets only the secrets listed in containers.json.
+machine_config = "containers.json"
 
 [build]
   image = "nousresearch/hermes-agent:v0.23.3@sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355"

@@ -1,0 +1,37 @@
+format = 1
+
+name = "Chatwoot"
+summary = "Answer customers from one inbox, with live chat for your website"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.chatwoot.com"
+source = "https://github.com/chatwoot/chatwoot"
+
+# Chatwoot's own database user can't turn these two extensions on.
+postgres = { plan = "dev-256", extensions = ["vector", "pg_stat_statements"] }
+redis = "fixed-250mb"
+storage = "tigris"
+
+notes = "Create your admin account now at ${app.url}. Until you do, anyone who opens the URL can."
+
+[secrets]
+SECRET_KEY_BASE = "${random:64}"
+ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY = "${random:32}"
+ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY = "${random:32}"
+ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT = "${random:32}"
+DATABASE_URL = "${postgres.url}"
+REDIS_URL = "${redis.url}"
+AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+AWS_REGION = "${storage.region}"
+AWS_ENDPOINT_URL_S3 = "${storage.endpoint}"
+
+[env]
+FRONTEND_URL = "${app.url}"
+S3_BUCKET_NAME = "${storage.bucket}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Live chat keeps connections open, and a worker runs jobs all the time."

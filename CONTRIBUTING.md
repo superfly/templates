@@ -1,0 +1,119 @@
+# Contributing a template
+
+One pull request adds one template: a folder, tested by hand until CI exists. This page covers how to choose an app, how to write its folder, how to test it, and what the pull request must include. The format itself is in [FORMAT.md](FORMAT.md).
+
+## Choose an app
+
+Choosing is your call. Look for an app that meets most of these:
+
+1. **People want it.** Use numbers where they exist, such as GitHub stars or Docker Hub pulls. A popular app with no template on Fly.io is the best case.
+2. **It has an official public image,** from the app's makers, with version tags. An image that someone else builds can disappear or fall behind.
+3. **It runs on one Machine,** or one Machine for each process, with its data in Postgres, Redis, a bucket or one volume. An app that needs a cluster of its own, or several services that talk to each other, is a poor fit.
+4. **Its license lets anyone run it themselves.** Read the license, and check that the image holds no paid-only code. Chatwoot, for example, has a `-ce` image without its enterprise folder.
+5. **The first admin is safe.** Best: the app takes the admin from a setting, such as Open WebUI's `WEBUI_ADMIN_EMAIL` and `WEBUI_ADMIN_PASSWORD`. Next best: the first visitor creates the admin, and the template's `notes` say "do it now". A fixed default login, such as Umami's, needs a note to change it at once.
+6. **It reads its settings from environment variables,** so the template needs no config file.
+7. **It is small and cheap,** a few dollars a month on the smallest Machine that holds it.
+
+## Write the folder
+
+```
+<id>/
+  fly.toml
+  fly.template.toml
+  README.md
+  logo.svg            or logo.png
+  sprite/setup.sh     only with a Sprite target
+```
+
+The folder's name is the template's ID: lowercase letters, digits and hyphens. Nothing else goes in the folder: no Dockerfile, no start script and no notes from your research. If the app truly can't run from its public image without a file, explain why in the pull request.
+
+### `fly.toml`
+
+Start from the app's own Docker docs, then follow the [rules in FORMAT.md](FORMAT.md#rules-for-a-template). In short:
+
+- Pin the image by digest. `docker buildx imagetools inspect <image>:<tag>` prints it on the `Digest:` line.
+- For a Docker official image, write the full name, such as `docker.io/library/mysql:8.4.13@sha256:…`.
+- Leave out `app` and `primary_region`.
+- Add a health check that passes only when the app really works, if the app has one.
+- Set `auto_stop_machines = "off"` for anything that must stay up: schedules, webhooks, monitors, chat bots, live chat.
+- Use the smallest `[[vm]]` that holds a light load (see the checklist below).
+- A comment in `fly.toml` explains a setting that a reader would otherwise remove, such as `UPTIME_KUMA_DB_TYPE = "sqlite"`. Leave out comments that repeat the setting.
+
+### `fly.template.toml`
+
+Write it by [FORMAT.md](FORMAT.md). Copy a template close to yours: `uptime-kuma` (nothing but a volume), `n8n` (Postgres), `open-webui` (inputs and a Sprite), `outline` (Postgres, Redis and a bucket).
+
+### `README.md`
+
+Use these sections, in this order. Add a section only when the app needs one. Keep each one short, and write for someone who has never used the app.
+
+1. **A title and one paragraph:** what the app is, with a link, and the image's version.
+2. **What it creates:** Machines and their size, volumes, services, generated secrets, and what destroying the app leaves behind.
+3. **Monthly cost,** in Ashburn (`iad`), with the parts.
+4. **First sign-in:** what the user does right after the deploy.
+5. **Known limits:** what you found in the test, and what you didn't test.
+6. **Troubleshooting:** each problem you hit, as the symptom first, then the cause and the fix.
+7. **Last tested:** a table with the date, the flyctl version, the region and the time to healthy, then one line on what you checked. If the template changed after the test, one line on what changed.
+8. **The logo's source,** as a link to the file at a fixed commit.
+
+### The logo
+
+Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href` or `url(…)`. Check that it shows on a white page.
+
+## Test it by hand
+
+Until CI exists, you do each launch step yourself, with flyctl. Test in your own organization, never a shared or production one, and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.
+
+### What each field means in commands
+
+| In `fly.template.toml` | By hand |
+|---|---|
+| The app | Copy the folder outside the repo, such as `cp -R <id> /tmp/<app>`, and run every command below in the copy. `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to the copy's `fly.toml`. |
+| `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. In a terminal, attach asks for a user and a database: take the defaults. Pick a region from `fly platform regions` that has Managed Postgres. |
+| `postgres.extensions` | Before the first deploy, for each one: `fly mpg databases extensions enable <name> --cluster <cluster id> --database <database>` |
+| `${postgres.url}` | The URL that attach printed. On a plan above Developer, if its host starts with `pgbouncer.`, use the cluster's `direct.` host. |
+| `${postgres.host}`, `.port`, `.user`, `.password`, `.database` | The parts of the URL that attach printed. The port is `5432`. |
+| `redis = "<plan>"` | `fly redis create --name <app>-redis --org <org> --region <region> --plan "<plan>" --disable-eviction --enable-prodpack=false --no-replicas`, with the plan's name from `fly redis plans`, such as `"Fixed 250MB"` or `"Pay-as-you-go"`. On a fixed plan, add `--enable-auto-upgrade=false`. With `eviction = true`, use `--enable-eviction` in its place. |
+| `${redis.url}` | The `redis://` URL that create printed. |
+| `storage = "tigris"` | `fly storage create --name <app>-files -a <app> --yes`. It sets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_ENDPOINT_URL_S3` and `BUCKET_NAME` on the app. |
+| Names the template doesn't use | Attach and storage create also set names of their own. Unset each one that the template doesn't name (`fly secrets unset --stage -a <app> NAME`). |
+| `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | `${storage.bucket}` is `BUCKET_NAME`, `.endpoint` is `AWS_ENDPOINT_URL_S3`, `.region` is `AWS_REGION`, and the key is `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, as create printed them. Set them again under the names the template uses. A name that create already set needs nothing more. |
+| `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
+| `${hex:N}` | `openssl rand -hex N` |
+| `${app.url}`, `${app.host}`, `${app.name}` | `https://<app>.fly.dev`, `<app>.fly.dev`, `<app>` |
+| `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. Use a placeholder API key unless the test needs a real answer. For a real one, use `fly secrets import` from a file only you can read, and revoke the key after. |
+| `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
+| `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |
+| `notes` | Do what it says, with the values filled in. |
+| `${secrets.NAME}` in `notes` | Read it with `fly ssh console -a <app> -C "printenv NAME"`. |
+| `[targets.sprite]` | `fly sprites create <name> -o <org> --skip-console`, then `fly sprites url <name> -o <org>` for its address, then `fly sprites exec -o <org> -s <name> --file sprite/setup.sh:/home/sprite/setup.sh -e PUBLIC_URL=<address> -e NAME=value … -- bash /home/sprite/setup.sh` |
+
+Run the steps in the table's order, all in one region, and time them from the first command. Then check `fly.toml` with `fly config validate --strict -c fly.toml` in the copy.
+
+### The checklist
+
+1. **Healthy:** `fly checks list -a <app>` shows every check passing.
+2. **First sign-in works,** by the steps in `notes`.
+3. **A restart keeps the data:** make something in the app, run `fly machine restart <machine id> -a <app>`, and check that it is still there.
+4. **A redeploy keeps the data:** run `fly deploy` again and check the same.
+5. **Time to healthy,** from the first command to the first passing check. With no health check, time it to the first answer, through `fly proxy` when the app has no public address.
+6. **The smallest size that holds:** put a load on a page or webhook that does the app's real work, such as `ab -c 10 -t 60 https://<app>.fly.dev/<path>`. For a monitor or a bot, add its real work, such as 30 monitors. Try the next smaller size with `fly scale memory <MB> -a <app>`; the next `fly deploy` sets the size from `fly.toml` again. A size passes when no request fails with a 5xx or a timeout (an app's own 429 is fine) and every check stays passing. Read the free memory with `fly ssh console -a <app> -C "grep MemAvailable /proc/meminfo"`. A size that fails makes `fly scale memory` wait about 5 minutes and end with an error, and that error is the result. Use the smallest one that passes with room to spare.
+7. **Monthly cost,** from [Fly.io's prices](https://docs.fly.io/about/pricing) for the Machines, volumes and services, always on, in `iad`.
+8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
+
+On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
+
+### A new version of a template
+
+Do the same test, and also upgrade a running copy of the old version to the new one. Take a snapshot or a backup first, because upgrades change the database. Check that the data is kept and that the size still holds: Hermes Agent v1.0.4 needed twice the memory of v0.23.3.
+
+## The pull request
+
+Add the folder, and a line for it in the table in [README.md](README.md). In the description, give a short test report:
+
+- the date, `fly version`, and the region
+- the time to healthy and the monthly cost
+- each item of the checklist, with its result
+- what you didn't test, and anything you changed after the test
+
+Leave out passwords, keys, email addresses, app and organization names, IDs, hostnames and IP addresses.

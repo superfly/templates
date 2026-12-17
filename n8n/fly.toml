@@ -1,0 +1,27 @@
+[build]
+  image = "n8nio/n8n:3.6.4@sha256:c2539249dee5873adad75a8e4ffb9fbe58e1de9a1ddb92991e50e7fd405c47a0"
+
+[env]
+  DB_TYPE = "postgresdb"
+  N8N_DEFAULT_BINARY_DATA_MODE = "database"
+  # Community nodes live on the Machine's disk, which a deploy resets.
+  N8N_REINSTALL_MISSING_PACKAGES = "true"
+  # Fly Proxy is the one proxy in front of n8n.
+  N8N_PROXY_HOPS = "1"
+
+[http_service]
+  internal_port = 5678
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/healthz/readiness"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

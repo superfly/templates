@@ -1,0 +1,59 @@
+format = 1
+
+name = "Open WebUI"
+summary = "Chat with any AI model from your own site"
+category = "ai"
+logo = "logo.png"
+website = "https://openwebui.com"
+source = "https://github.com/open-webui/open-webui"
+
+notes = """
+Sign in at ${app.url} with the admin email and password.
+If you gave no API key, add one in the admin settings before you start a chat."""
+
+[secrets]
+WEBUI_SECRET_KEY = "${random:32}"
+
+[env]
+WEBUI_URL = "${app.url}"
+CORS_ALLOW_ORIGIN = "${app.url}"
+
+[inputs.WEBUI_ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. Nothing is sent to it."
+
+[inputs.WEBUI_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72    # with a longer one, the app starts with no admin
+help = "Anyone with it can read your chats and use your API key."
+
+[inputs.OPENAI_API_BASE_URL]
+label = "AI provider"
+type = "select"
+options = [
+  { label = "OpenAI", value = "https://api.openai.com/v1" },
+  { label = "OpenRouter", value = "https://openrouter.ai/api/v1" },
+]
+default = "https://api.openai.com/v1"
+
+[inputs.OPENAI_API_KEY]
+label = "API key"
+type = "password"
+max_bytes = 512
+help = "From the provider above. You can add it later, in Open WebUI's settings."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so a group can use it at any time and scheduled automations run."
+
+[targets.sprite]
+why = "For one person: it sleeps when nobody uses it, and wakes in about 3 seconds."
+setup = "sprite/setup.sh"
+auto_idle = true

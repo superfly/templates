@@ -1,0 +1,38 @@
+# The image has its own config.toml. Every LIBREDESK_* variable overrides one of its keys.
+
+[build]
+  image = "libredesk/libredesk:v2.10.0@sha256:84a1640e169a0aa67c985b3530a8c7790171480ad6ddc6b8d53efb4467b478d2"
+
+[deploy]
+  release_command = "sh -c './libredesk --install --idempotent-install --yes && ./libredesk --upgrade --yes'"
+
+[env]
+  LIBREDESK_APP__ENV = "prod"
+  LIBREDESK_APP__LOG_LEVEL = "info"
+  # Fly Proxy sets this header. The default, X-Client-IP, comes from the visitor.
+  LIBREDESK_APP__SERVER__CLIENT_IP_HEADER = "Fly-Client-IP"
+  LIBREDESK_DB__PORT = "5432"
+  LIBREDESK_DB__SSL_MODE = "disable"
+  # The Developer plan allows 20 connections. Libredesk's default is 30.
+  LIBREDESK_DB__MAX_OPEN = "15"
+  LIBREDESK_DB__MAX_IDLE = "5"
+  LIBREDESK_UPLOAD__PROVIDER = "s3"
+  LIBREDESK_UPLOAD__S3__URL = "https://fly.storage.tigris.dev"
+  LIBREDESK_UPLOAD__S3__REGION = "auto"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

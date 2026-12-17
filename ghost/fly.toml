@@ -1,0 +1,76 @@
+container = "ghost"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# "." is the image from [build]. Both containers see the volume at /data. A container gets only the
+# secrets it lists. Without "stop", MySQL is cut off before it shuts down.
+machine_config = '''
+{
+  "containers": [
+    {
+      "name": "ghost",
+      "image": ".",
+      "cmd": ["sh", "-c", "export GHOST_CONTENT=$paths__contentPath && mkdir -p $GHOST_CONTENT && exec docker-entrypoint.sh node current/index.js"],
+      "secrets": [{ "env_var": "database__connection__password", "name": "MYSQL_PASSWORD" }],
+      "depends_on": [{ "name": "mysql", "condition": "healthy" }]
+    },
+    {
+      "name": "mysql",
+      "image": "docker.io/library/mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+      "cmd": ["mysqld", "--datadir=/data/mysql", "--bind-address=127.0.0.1", "--mysqlx=OFF", "--performance-schema=OFF", "--disable-log-bin"],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MYSQL_PASSWORD", "name": "MYSQL_PASSWORD" },
+        { "env_var": "MYSQL_ROOT_PASSWORD", "name": "MYSQL_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}
+'''
+
+[build]
+  image = "docker.io/library/ghost:6.84.0@sha256:a77cc5fe7135a456b3b2392da535bf4ab64c6ad6ffb6d9b7992a213376ab578a"
+
+[env]
+  MYSQL_DATABASE = "ghost"
+  MYSQL_USER = "ghost"
+  database__client = "mysql"
+  database__connection__host = "127.0.0.1"
+  database__connection__user = "ghost"
+  database__connection__database = "ghost"
+  paths__contentPath = "/data/ghost"
+  # Ghost emails a code at each login from a new device. Without mail, that locks the owner out.
+  security__staffDeviceVerification = "false"
+
+[[mounts]]
+  source = "ghost_data"
+  destination = "/data"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 2368
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/ghost/api/admin/site/"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+    headers = { X-Forwarded-Proto = "https" }
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

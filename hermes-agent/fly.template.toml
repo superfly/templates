@@ -1,0 +1,29 @@
+format = 1
+
+name = "Hermes Agent"
+summary = "An AI agent that keeps its skills and memory, and answers in your chat apps"
+category = "agents"
+logo = "logo.svg"
+website = "https://hermesagent.com"
+source = "https://github.com/NousResearch/hermes-agent"
+
+notes = """
+Hermes has no public address. To open its dashboard, run this on your computer: fly proxy 9119 -a ${app.name}
+Then open http://localhost:9119 and sign in as admin with the password ${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}. Hermes takes about two minutes to start."""
+
+[secrets]
+HERMES_DASHBOARD_BASIC_AUTH_PASSWORD = "${hex:16}"
+HERMES_DASHBOARD_BASIC_AUTH_SECRET = "${hex:16}"
+
+[inputs.OPENROUTER_API_KEY]
+label = "OpenRouter API key"
+type = "password"
+required = true
+max_bytes = 512
+help = "From openrouter.ai. Hermes can't answer without a model. You can add other providers later, in the dashboard."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Hermes must stay awake to answer in chat apps and run its scheduled jobs."

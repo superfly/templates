@@ -1,0 +1,37 @@
+format = 1
+
+name = "Libredesk"
+summary = "A help desk for customer email and live chat"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://libredesk.io"
+source = "https://github.com/abhinavxd/libredesk"
+
+postgres = "dev-256"
+redis = "pay-as-you-go"
+storage = "tigris"
+
+notes = """
+Sign in at ${app.url} with the email System and the password ${secrets.LIBREDESK_SYSTEM_USER_PASSWORD}.
+Then set Root URL to ${app.url} at ${app.url}/admin/general. Until you do, links in emails, the help center and sign-in providers point to localhost."""
+
+[secrets]
+LIBREDESK_APP__ENCRYPTION_KEY = "${random:32}"    # must be exactly 32 characters
+# The install stops on a password without an uppercase letter, a lowercase letter, a digit and a symbol.
+LIBREDESK_SYSTEM_USER_PASSWORD = "Ld1-${random:24}"
+LIBREDESK_DB__PASSWORD = "${postgres.password}"
+LIBREDESK_REDIS__URL = "${redis.url}"
+LIBREDESK_UPLOAD__S3__ACCESS_KEY = "${storage.access_key_id}"
+LIBREDESK_UPLOAD__S3__SECRET_KEY = "${storage.secret_access_key}"
+
+[env]
+LIBREDESK_DB__HOST = "${postgres.host}"
+LIBREDESK_DB__USER = "${postgres.user}"
+LIBREDESK_DB__DATABASE = "${postgres.database}"
+LIBREDESK_UPLOAD__S3__BUCKET = "${storage.bucket}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Email inboxes and reply deadlines run on timers inside the app."

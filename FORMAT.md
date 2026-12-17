@@ -1,0 +1,219 @@
+# The template format
+
+A template is a folder with two files:
+
+- `fly.toml`: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
+- `fly.template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
+
+This page is the spec for `fly.template.toml`, `format = 1`.
+
+Nothing reads `fly.template.toml` yet. The plan is that Fly.io's side reads it. flyctl, the dashboard and the MCP server send only the template's name and the user's answers. Fly.io creates the app and its services, makes the generated values, sets the secrets and deploys. So a new field never needs a flyctl release. Until then, a person does each step by hand, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+
+## An example
+
+n8n's `fly.template.toml`:
+
+```toml
+format = 1
+
+name = "n8n"
+summary = "Automate work between your apps with a visual editor"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://n8n.io"
+source = "https://github.com/n8n-io/n8n"
+
+postgres = "dev-256"
+
+notes = "Create your owner account now at ${app.url}. Until you do, anyone who opens the URL can."
+
+[secrets]
+N8N_ENCRYPTION_KEY = "${random:32}"
+DB_POSTGRESDB_PASSWORD = "${postgres.password}"
+
+[env]
+DB_POSTGRESDB_HOST = "${postgres.host}"
+DB_POSTGRESDB_PORT = "${postgres.port}"
+DB_POSTGRESDB_DATABASE = "${postgres.database}"
+DB_POSTGRESDB_USER = "${postgres.user}"
+N8N_EDITOR_BASE_URL = "${app.url}"
+N8N_WEBHOOK_URL = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Schedules and webhooks need n8n to keep running."
+```
+
+## Fields
+
+| Field | Type | Required | What it does | Example |
+|---|---|---|---|---|
+| `format` | integer | yes | The version of this spec. A tool stops on a version newer than it knows. | `1` |
+| `name` | string | yes | The app's name as people know it, for the gallery. | `"Uptime Kuma"` |
+| `summary` | string | yes | One line for the gallery card, at most 80 characters. | `"A wiki where your team writes together"` |
+| `category` | string | yes | One of `agents`, `ai`, `self-hosted`, `data`. | `"self-hosted"` |
+| `logo` | string | yes | A file in the folder: SVG, or PNG of at least 256 px. | `"logo.svg"` |
+| `website` | string | yes | The app's own website. | `"https://n8n.io"` |
+| `source` | string | yes | The app's source code. | `"https://github.com/n8n-io/n8n"` |
+| `notes` | string | no | Shown when the launch ends, and on the app's page after that. What the user must do next. See [Values](#values) for what it can contain. On the app's page later, each `${secrets.NAME}` shows only the secret's name. | `"Create your admin account now at ${app.url}."` |
+| `ha` | boolean | no | `true` gives two Machines for each process. Default `false`: one Machine for each process. | `true` |
+| `postgres` | string or table | no | A Managed Postgres cluster. See [Services](#services). | `"dev-256"` |
+| `redis` | string or table | no | An Upstash Redis database. See [Services](#services). | `"fixed-250mb"` |
+| `storage` | string | no | A private bucket. The one value is `"tigris"`. | `"tigris"` |
+| `[secrets]` | table of strings | no | App secrets, set before the first deploy. Never written to a file. | `KEY = "${random:32}"` |
+| `[env]` | table of strings | no | Settings added to `[env]` in the app's `fly.toml` at launch, once their values are filled in. The user can see and change them. | `URL = "${app.url}"` |
+| `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
+| `[targets]` | table | yes | Where the template runs. See [Targets](#targets). | |
+
+The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>` and the flag `--template <id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
+
+An unknown field, an unknown value or a newer `format` stops the launch with an error, before anything is created.
+
+## Services
+
+Each service is created at the launch, in the app's region, before the first deploy.
+
+A service sets no secret on the app by itself. Name every value the app reads, such as `DATABASE_URL = "${postgres.url}"`.
+
+### `postgres`
+
+The short form names a plan. The table form adds extensions.
+
+```toml
+postgres = "dev-256"
+postgres = { plan = "dev-256", extensions = ["vector", "pg_stat_statements"] }
+```
+
+| Key | Type | Required | What it does |
+|---|---|---|---|
+| `plan` | string | yes | A plan key from `fly mpg plans`: `dev-256` (Developer, $4 a month), `basic`, `starter`, `launch`, `scale` and so on. |
+| `extensions` | list of strings | no | Extensions turned on before the first deploy. Use it when the app's own database user can't turn one on. |
+
+### `redis`
+
+The short form names a plan. The table form also sets eviction.
+
+```toml
+redis = "fixed-250mb"
+redis = { plan = "pay-as-you-go", eviction = false }
+```
+
+| Key | Type | Required | What it does |
+|---|---|---|---|
+| `plan` | string | no | A plan from `fly redis plans`, in lowercase with hyphens: `fixed-250mb`, `fixed-1gb`, `pay-as-you-go` and so on. Default `fixed-250mb`. |
+| `eviction` | boolean | no | Whether Redis may drop keys when it is full. Default `false`, because a dropped key can be a lost job. |
+
+Pick the plan by measuring. Pay-as-you-go costs $0.20 per 100,000 commands. An app that polls Redis while idle costs more on it than on the $10 fixed plan: Outline sent about 11 commands a second, about $60 a month. An app that sends almost none costs less: Libredesk sent none while idle.
+
+### `storage`
+
+`storage = "tigris"` creates a private Tigris bucket. Use it when more than one Machine needs the same files, or when the app has no volume.
+
+## Values
+
+A value in `[secrets]`, `[env]` or `notes` can hold text and these placeholders. The list is closed: anything else is an error.
+
+| Placeholder | Gives | Secret |
+|---|---|---|
+| `${random:N}` | N random letters and digits | yes |
+| `${hex:N}` | N random bytes, as 2N hex characters | yes |
+| `${app.name}` | The app's name | no |
+| `${app.host}` | `<name>.fly.dev` | no |
+| `${app.url}` | `https://<name>.fly.dev` | no |
+| `${postgres.url}` | The full connection URL, with the password | yes |
+| `${postgres.host}`, `${postgres.port}`, `${postgres.user}`, `${postgres.database}` | One part of it | no |
+| `${postgres.password}` | The password | yes |
+| `${redis.url}` | The full Redis URL, with the password | yes |
+| `${storage.bucket}`, `${storage.endpoint}`, `${storage.region}` | The bucket's name, its S3 endpoint and its region | no |
+| `${storage.access_key_id}`, `${storage.secret_access_key}` | The bucket's key | yes |
+| `${secrets.NAME}` | The value of a secret or an input called NAME. In `notes` only | yes |
+
+- **A secret value goes only in `[secrets]`.** A value marked "Secret: yes" is an error in `[env]`. `[env]` ends up in `fly.toml`, and the deployment's record keeps that text.
+- **On a Sprite,** `${app.url}` and `${app.host}` give the Sprite's address, the same as `PUBLIC_URL`.
+- **Text around a placeholder is allowed.** Libredesk's admin password must hold an uppercase letter, a lowercase letter, a digit and a symbol, so it is `"Ld1-${random:24}"`.
+- **Postgres means the direct address,** never a connection pooler. Some apps hold a session lock or prepare their queries, which a pooler breaks.
+- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so `notes` and an input's generated default are the only places where the user sees a generated value, once, when the launch ends. Name a secret that the user needs to sign in, and nothing else.
+
+## Inputs
+
+An input is a value that only the user has, such as an API key or the admin's email. Each one becomes an app secret with the input's name, so what the user types never lands in `fly.toml`.
+
+```toml
+[inputs.WEBUI_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "Anyone with it can read your chats and use your API key."
+
+[inputs.OPENAI_API_BASE_URL]
+label = "AI provider"
+type = "select"
+options = [
+  { label = "OpenAI", value = "https://api.openai.com/v1" },
+  { label = "OpenRouter", value = "https://openrouter.ai/api/v1" },
+]
+default = "https://api.openai.com/v1"
+```
+
+| Key | Type | Required | What it does |
+|---|---|---|---|
+| `label` | string | yes | What the form or the prompt shows. |
+| `type` | string | yes | `text`, `email`, `password` or `select`. |
+| `required` | boolean | no | Default `false`. The launch stops, before it creates anything, when a required input has no value. |
+| `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. A generated default is shown once at the end. For `select`, one of the option values. |
+| `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
+| `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
+| `help` | string | no | One or two lines under the input. |
+
+How a tool asks: the dashboard shows a form. In a terminal, `fly launch` asks for each input that has no value. Scripts and agents pass `--secret NAME=value`. With `--yes`, or with no terminal, nothing is asked.
+
+Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
+
+## Targets
+
+A template runs on a Machine, on a Sprite, or on either. List only the targets that were tested, and recommend one.
+
+```toml
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so a group can use it at any time and scheduled automations run."
+
+[targets.sprite]
+why = "For one person: it sleeps when nobody uses it, and wakes in about 3 seconds."
+setup = "sprite/setup.sh"
+auto_idle = true
+```
+
+| Key | Type | Required | What it does |
+|---|---|---|---|
+| `recommended` | string | yes | `machine` or `sprite`. It must be one of the listed targets. |
+| `machine.why` | string | yes, with a Machine | One line for the gallery: why a Machine fits. `fly.toml` holds the rest. |
+| `sprite.why` | string | yes, with a Sprite | One line: why a Sprite fits. |
+| `sprite.setup` | string | yes, with a Sprite | A script in the folder that installs the app on a plain Sprite and starts it as a service. |
+| `sprite.auto_idle` | boolean | no | Default `true`: the Sprite sleeps when nobody uses it. |
+
+Which target fits:
+
+| Target | For | Examples |
+|---|---|---|
+| Machine | Anything that must stay up or serve the public | Monitors, chat bots, webhook receivers, sites, analytics, apps with Postgres or a second process |
+| Sprite | A tool for one person, who opens it, uses it and leaves | A personal chat site or agent used from a browser |
+
+The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
+
+## Rules for a template
+
+1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `machine_config`.
+2. **`fly.toml` has no `app` and no `primary_region`.** The launch adds both.
+3. **One Machine for each process,** unless the template sets `ha = true`.
+4. **The first admin is made only through a setting that the app supports,** such as Open WebUI's `WEBUI_ADMIN_EMAIL`. Never with a script: a script depends on the app's internals, and a new version can break it. If the app has no such setting, `notes` tells the user to create the admin, or change the default login, right away.
+5. **Every `password` input has `max_bytes`.**
+6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
+7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly.template.toml`, `README.md`, the logo, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.

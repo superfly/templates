@@ -9,7 +9,7 @@ source = "https://github.com/NousResearch/hermes-agent"
 
 notes = """
 Hermes has no public address. To open its dashboard, run this on your computer: fly proxy 9119 -a ${app.name}
-Then open http://localhost:9119 and sign in as admin with the password ${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}. Hermes takes about a minute to start."""
+Then open http://localhost:9119 and sign in as admin with the password ${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}. Hermes takes about two minutes to start."""
 
 [secrets]
 HERMES_DASHBOARD_BASIC_AUTH_PASSWORD = "${hex:16}"

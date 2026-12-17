@@ -11,16 +11,16 @@ Each folder also has a `README.md` with what the template creates, its cost, the
 
 | Template | What it is | Target | Per month | Last tested |
 |---|---|---|---|---|
-| [Uptime Kuma](uptime-kuma) | Watches websites and services, and alerts when one goes down | Machine | $3.84 | Dec 15, 2026 |
-| [Hermes Agent](hermes-agent) | An AI agent with memory that answers in chat apps, with a private dashboard | Machine | $6.85 | Dec 15, 2026 |
+| [Uptime Kuma](uptime-kuma) | Watches websites and services, and alerts when one goes down | Machine | $3.84 | Dec 17, 2026 |
+| [Hermes Agent](hermes-agent) | An AI agent with memory that answers in chat apps, with a private dashboard | Machine | $6.85 | Dec 17, 2026 |
 | [Open WebUI](open-webui) | A chat site for any AI model | Machine (recommended) or Sprite | $6.85 | Dec 15, 2026 |
-| [n8n](n8n) | Workflow automation between apps, with a visual editor | Machine | $10.70 | Dec 15, 2026 |
-| [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 15, 2026 |
-| [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 15, 2026 |
-| [Umami](umami) | Web analytics without cookies | Machine | $7.69 | Dec 15, 2026 |
-| [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 15, 2026 |
-| [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 15, 2026 |
-| [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 16, 2026 |
+| [n8n](n8n) | Workflow automation between apps, with a visual editor | Machine | $10.70 | Dec 17, 2026 |
+| [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 17, 2026 |
+| [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 17, 2026 |
+| [Umami](umami) | Web analytics without cookies | Machine | $7.69 | Dec 17, 2026 |
+| [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 17, 2026 |
+| [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 17, 2026 |
+| [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
 
 Prices are for Ashburn (`iad`), always on, without outbound data or the AI provider's own bill. "Last tested" is the last real deploy. A template that changed after it says so in its README.
 

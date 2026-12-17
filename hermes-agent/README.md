@@ -21,7 +21,7 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 
 1. Open the tunnel: `fly proxy 9119 -a <app>`
 2. Read the password: `fly ssh console -a <app> -C "printenv HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"`
-3. Open `http://localhost:9119` and sign in as `admin`. Hermes takes about a minute to start.
+3. Open `http://localhost:9119` and sign in as `admin`. Hermes takes about two minutes to start.
 4. To talk to Hermes from a chat app, connect one under **Channels**.
 
 ## Known limits
@@ -36,15 +36,16 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 ## Troubleshooting
 
 - **The Machine never starts, and the logs are empty.** A secret listed in `machine_config` doesn't exist. Compare the list with `fly secrets list -a <app>`.
-- **`localhost:9119` doesn't answer.** Wait a minute after the deploy, and check that `fly proxy` still runs.
+- **`localhost:9119` doesn't answer.** Wait two minutes after the deploy, and check that `fly proxy` still runs.
 - **You can sign in, but Hermes doesn't answer.** The API key is wrong or has no credit.
 - **The dashboard never starts after you change `machine_config`.** The image's first program must be process 1, so Hermes must stay a container.
 
 ## Last tested
 
-| Date | flyctl | Region | Time to deployed |
+| Date | flyctl | Region | Time |
 |---|---|---|---|
-| Dec 15, 2026 | none: deployed through the deployments API | not recorded | 92 s and 81 s (two runs) |
+| Dec 17, 2026 | v0.5.36, `fly deploy` | `iad` | at most 1 min 45 s to the first answer |
+| Dec 15, 2026 | none: deployed through the deployments API | not recorded | 92 s and 81 s to deployed (two runs) |
 
 A wrong password was refused, the generated one worked, and the app had no public IP address.
 

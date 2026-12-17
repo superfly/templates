@@ -40,10 +40,9 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 2 min 44 s |
 | Dec 15, 2026 | v0.5.34 | `sjc` | 3 min 14 s |
 
 A webhook workflow ran. The workflow, its history and a saved credential survived a redeploy.
-
-**Changed since that test:** the test used a start script that set the database settings and the two URLs. `fly.template.toml` now sets them, and n8n starts with the image's own command.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

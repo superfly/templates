@@ -40,10 +40,9 @@ About $6.19 in Ashburn (`iad`): $2.19 for the Machine and $4 for Postgres, plus 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 1 min 51 s |
 | Dec 16, 2026 | v0.5.36 | `iad` | 2 min 14 s |
 
 Sign-in, an upload to the bucket and back, a restart and two redeploys worked, with the data kept.
-
-**Changed since that test:** the generated admin password starts with `Ld1-` in place of `Ld1!`. Both pass Libredesk's rule, and `-` needs no quoting in a shell.
 
 The logo is [`android-chrome-512x512-v2.png`](https://libredesk.io/android-chrome-512x512-v2.png) from the Libredesk website.

@@ -42,10 +42,9 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 2 min 24 s |
 | Dec 15, 2026 | v0.5.34 | `sjc` | 2 min 21 s |
 
 A post and a photo survived a restart and a redeploy.
-
-**Changed since that test:** Ghost's `url` now comes from `fly.template.toml`. In the test, the start command made it from the app's name.
 
 The logo is [`ghost-orb.svg`](https://github.com/TryGhost/Ghost/blob/cebf02eee815a83e4a8ce93d28122a56e029f14b/clients/shade/src/assets/images/ghost-orb.svg) from the Ghost repo.

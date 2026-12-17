@@ -20,7 +20,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Known limits
 
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Uptime Kuma.
-- **512 MB is the smallest size.** It held 30 monitors that each check every 20 seconds, with 194 MB in use. With 256 MB, the health check failed while monitors were added.
+- **512 MB is the size.** It held 30 monitors that each check every 20 seconds, with 194 MB in use. At 256 MB the same load ran with only 15% of the memory free, and Uptime Kuma's own password reset tool froze the Machine.
 - **A deploy stops the checks for a few seconds.**
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - **Not on a Sprite.** A Sprite sleeps when nobody visits it, and a monitor must keep checking. Kept awake, a Sprite costs about $13.63 a month.
@@ -36,6 +36,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 58 s |
 | Dec 15, 2026 | v0.5.34 | `sjc` | 49 s |
 
 The admin account, a monitor and its history survived a restart.

@@ -39,10 +39,9 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Outbo
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 2 min 5 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 2 min 53 s and 2 min 8 s (two runs) |
 
 Sign-in, a page view and its stats worked. The data survived two redeploys. A page view with a faked address was recorded with the real one.
-
-**Changed since that test:** the test deployed with a launch manifest and a one-line Dockerfile, and its last run changed the default password with a script before the app was public. This template deploys the image as it is, with no script, and `notes` tells the user to change the password.
 
 The logo is [`src/assets/logo.svg`](https://github.com/umami-software/umami/blob/49bcbfd7f9149eddf7ccb4384aa874ac2cd343a1/src/assets/logo.svg) from the Umami repo.

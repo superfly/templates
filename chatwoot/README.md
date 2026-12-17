@@ -19,7 +19,7 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 ## First sign-in
 
 1. Open `https://<app>.fly.dev` right after the deploy and create your admin account. Until you do, anyone who opens the URL can. Chatwoot has no setting that creates it.
-2. Keep a copy of the three `ACTIVE_RECORD_ENCRYPTION_*` values. Chatwoot can't read what it encrypted without them.
+2. Keep a copy of the three `ACTIVE_RECORD_ENCRYPTION_*` values. Chatwoot can't read what it encrypted without them. Read each one with `fly ssh console -a <app> -C "printenv ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"`, and the same for the other two.
 3. For email, set the `SMTP_*` settings from Chatwoot's docs.
 
 ## Known limits
@@ -29,7 +29,7 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 - **A worker can fail while the deploy is green.** The worker has no port, so it has no health check. Check `fly logs` after a deploy.
 - **One web and one worker.** The Developer plan allows 20 Postgres connections, and the two Machines can open 15. A second worker would reach 25.
 - **Keep the app, Postgres and Redis in one region.** Apart, the deploy took twice as long.
-- Not tested: the Fixed 250MB Redis plan (the test used pay-as-you-go), email, a custom domain, an upgrade, and the chat widget in a browser.
+- Not tested: email, a custom domain, an upgrade, and the chat widget in a browser.
 
 ## Troubleshooting
 
@@ -41,10 +41,9 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 3 min 43 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 3 min 41 s |
 
 An incoming message with an image ran 14 jobs on the worker, and none failed. The admin's sign-in, the message and the image survived a restart of both Machines.
-
-**Changed since that test:** the test made the admin with a script in the release command, from a typed email and a generated password. This template has no script and no input: `notes` tells the user to create the admin. The release command is otherwise the same.
 
 The logo is [`public/brand-assets/logo_thumbnail.svg`](https://github.com/chatwoot/chatwoot/blob/098a6263a9702337dd344823908f41842f82aa8c/public/brand-assets/logo_thumbnail.svg) from the Chatwoot repo.

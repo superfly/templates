@@ -38,11 +38,11 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 
 - **Pay-as-you-go Redis costs more here.** Idle, Outline sent about 11 Redis commands a second: about $60 a month at $0.20 per 100,000. The fixed plan is $10.
 - **Never change `SECRET_KEY`.** Outline encrypts data with it.
-- **512 MB is the smallest size tested.** About 200 MB stays free. Outline's processes use about 275 MB at rest, so 256 MB wasn't tried.
+- **512 MB is the smallest size.** About 200 MB stays free. With 256 MB, Outline wasn't healthy in 4 minutes.
 - **One Machine only** in this template.
 - **For a custom domain,** run `fly certs add <domain>`, change `URL` in `fly.toml`, deploy, and change the redirect URL at the provider. A passkey belongs to one domain, so add a new one.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
-- Not tested: the Fixed 250MB Redis plan (the test used pay-as-you-go), a real sign-in through a provider, email, an upgrade, and more than one user at a time.
+- Not tested: a real sign-in through a provider, email, an upgrade, and more than one user at a time.
 
 ## Troubleshooting
 
@@ -54,6 +54,7 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 17, 2026 | v0.5.36 | `iad` | 1 min 40 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 2 min 28 s |
 
 An image uploaded in a browser went to the bucket and loaded again. A document and its image survived a restart. A passkey worked after a sign-out.

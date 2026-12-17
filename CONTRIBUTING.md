@@ -69,7 +69,7 @@ Until CI exists, you do each launch step yourself, with flyctl. Test in your own
 | In `fly.template.toml` | By hand |
 |---|---|
 | The app | Copy the folder outside the repo, such as `cp -R <id> /tmp/<app>`, and run every command below in the copy. `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to the copy's `fly.toml`. |
-| `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. Pick a region from `fly platform regions` that has Managed Postgres. |
+| `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. In a terminal, attach asks for a user and a database: take the defaults. Pick a region from `fly platform regions` that has Managed Postgres. |
 | `postgres.extensions` | Before the first deploy, for each one: `fly mpg databases extensions enable <name> --cluster <cluster id> --database <database>` |
 | `${postgres.url}` | The URL that attach printed. On a plan above Developer, if its host starts with `pgbouncer.`, use the cluster's `direct.` host. |
 | `${postgres.host}`, `.port`, `.user`, `.password`, `.database` | The parts of the URL that attach printed. The port is `5432`. |
@@ -77,7 +77,7 @@ Until CI exists, you do each launch step yourself, with flyctl. Test in your own
 | `${redis.url}` | The `redis://` URL that create printed. |
 | `storage = "tigris"` | `fly storage create --name <app>-files -a <app> --yes`. It sets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_ENDPOINT_URL_S3` and `BUCKET_NAME` on the app. |
 | Names the template doesn't use | Attach and storage create also set names of their own. Unset each one that the template doesn't name (`fly secrets unset --stage -a <app> NAME`). |
-| `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | The values that create printed. Set them again under the names the template uses. |
+| `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | `${storage.bucket}` is `BUCKET_NAME`, `.endpoint` is `AWS_ENDPOINT_URL_S3`, `.region` is `AWS_REGION`, and the key is `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, as create printed them. Set them again under the names the template uses. A name that create already set needs nothing more. |
 | `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
 | `${hex:N}` | `openssl rand -hex N` |
 | `${app.url}`, `${app.host}`, `${app.name}` | `https://<app>.fly.dev`, `<app>.fly.dev`, `<app>` |
@@ -85,6 +85,7 @@ Until CI exists, you do each launch step yourself, with flyctl. Test in your own
 | `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
 | `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |
 | `notes` | Do what it says, with the values filled in. |
+| `${secrets.NAME}` in `notes` | Read it with `fly ssh console -a <app> -C "printenv NAME"`. |
 | `[targets.sprite]` | `fly sprites create <name> -o <org> --skip-console`, then `fly sprites url <name> -o <org>` for its address, then `fly sprites exec -o <org> -s <name> --file sprite/setup.sh:/home/sprite/setup.sh -e PUBLIC_URL=<address> -e NAME=value … -- bash /home/sprite/setup.sh` |
 
 Run the steps in the table's order, all in one region, and time them from the first command. Then check `fly.toml` with `fly config validate --strict -c fly.toml` in the copy.
@@ -95,10 +96,10 @@ Run the steps in the table's order, all in one region, and time them from the fi
 2. **First sign-in works,** by the steps in `notes`.
 3. **A restart keeps the data:** make something in the app, run `fly machine restart <machine id> -a <app>`, and check that it is still there.
 4. **A redeploy keeps the data:** run `fly deploy` again and check the same.
-5. **Time to healthy,** from the first command to the first passing check.
-6. **The smallest size that holds:** put a light load on the app, such as 10 clients for 60 seconds, then try the next smaller memory size. Use the smallest one that passes with room to spare.
+5. **Time to healthy,** from the first command to the first passing check. With no health check, time it to the first answer, through `fly proxy` when the app has no public address.
+6. **The smallest size that holds:** put a load on a page or webhook that does the app's real work, such as `ab -c 10 -t 60 https://<app>.fly.dev/<path>`. For a monitor or a bot, add its real work, such as 30 monitors. Try the next smaller size with `fly scale memory <MB> -a <app>`; the next `fly deploy` sets the size from `fly.toml` again. A size passes when no request fails with a 5xx or a timeout (an app's own 429 is fine) and every check stays passing. Read the free memory with `fly ssh console -a <app> -C "grep MemAvailable /proc/meminfo"`. A size that fails makes `fly scale memory` wait about 5 minutes and end with an error, and that error is the result. Use the smallest one that passes with room to spare.
 7. **Monthly cost,** from [Fly.io's prices](https://docs.fly.io/about/pricing) for the Machines, volumes and services, always on, in `iad`.
-8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
+8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 
 ### A new version of a template
 

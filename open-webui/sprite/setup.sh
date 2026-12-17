@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Runs inside a Sprites 2 Sprite: installs Open WebUI, or moves it to VERSION, and serves it at the Sprite's URL.
 set -euo pipefail
 
 VERSION="${VERSION:-0.14.0}"

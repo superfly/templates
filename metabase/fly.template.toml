@@ -13,7 +13,7 @@ notes = "Create your admin account now at ${app.url}. Until you do, anyone who o
 
 [secrets]
 MB_DB_CONNECTION_URI = "${postgres.url}"
-MB_ENCRYPTION_SECRET_KEY = "${random:32}"    # encrypts the database passwords saved in Metabase
+MB_ENCRYPTION_SECRET_KEY = "${random:32}"
 MB_SESSION_SECRET_KEY = "${random:32}"
 
 [targets]

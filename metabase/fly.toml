@@ -7,7 +7,6 @@
 [deploy]
   wait_timeout = "10m"
 
-# Metabase runs scheduled jobs and alerts, so it stays on.
 [http_service]
   internal_port = 3000
   force_https = true
@@ -22,7 +21,6 @@
     timeout = "5s"
     grace_period = "1m"
 
-# The first start needs about 90 seconds of CPU time: one shared vCPU takes over 10 minutes.
 [[vm]]
   size = "shared-cpu-2x"
   memory = "2gb"

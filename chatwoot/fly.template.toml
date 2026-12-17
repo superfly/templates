@@ -9,7 +9,7 @@ source = "https://github.com/chatwoot/chatwoot"
 
 # Chatwoot's own database user can't turn these two extensions on.
 postgres = { plan = "dev-256", extensions = ["vector", "pg_stat_statements"] }
-redis = "fixed-250mb"    # the worker polls Redis all the time
+redis = "fixed-250mb"
 storage = "tigris"
 
 notes = "Create your admin account now at ${app.url}. Until you do, anyone who opens the URL can."

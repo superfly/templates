@@ -12,7 +12,7 @@ postgres = "dev-256"
 notes = "Create your owner account now at ${app.url}. Until you do, anyone who opens the URL can."
 
 [secrets]
-N8N_ENCRYPTION_KEY = "${random:32}"    # encrypts the credentials saved in n8n
+N8N_ENCRYPTION_KEY = "${random:32}"
 DB_POSTGRESDB_PASSWORD = "${postgres.password}"
 
 [env]

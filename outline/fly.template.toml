@@ -8,7 +8,7 @@ website = "https://www.getoutline.com"
 source = "https://github.com/outline/outline"
 
 postgres = "dev-256"
-redis = "fixed-250mb"    # idle, Outline sends about 11 commands a second
+redis = "fixed-250mb"
 storage = "tigris"
 
 notes = """
@@ -16,7 +16,7 @@ Open ${app.url} now and create your workspace. The first visitor becomes the adm
 Then add a passkey at ${app.url}/settings/passkeys. Without one, you can't get back in after you sign out."""
 
 [secrets]
-SECRET_KEY = "${hex:32}"    # must be exactly 64 hex characters. Outline encrypts data with it
+SECRET_KEY = "${hex:32}"    # must be exactly 64 hex characters
 UTILS_SECRET = "${hex:32}"
 DATABASE_URL = "${postgres.url}"
 REDIS_URL = "${redis.url}"

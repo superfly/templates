@@ -4,7 +4,6 @@
   image = "libredesk/libredesk:v2.10.0@sha256:84a1640e169a0aa67c985b3530a8c7790171480ad6ddc6b8d53efb4467b478d2"
 
 [deploy]
-  # Creates the tables and the System user on the first deploy, and runs migrations on later ones.
   release_command = "sh -c './libredesk --install --idempotent-install --yes && ./libredesk --upgrade --yes'"
 
 [env]
@@ -24,13 +23,11 @@
 [http_service]
   internal_port = 9000
   force_https = true
-  # Email inboxes, SLAs and auto-assignment run on timers inside the app.
   auto_stop_machines = "off"
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    # Answers OK while the database answers.
     path = "/health"
     interval = "15s"
     timeout = "5s"

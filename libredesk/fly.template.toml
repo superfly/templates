@@ -8,7 +8,7 @@ website = "https://libredesk.io"
 source = "https://github.com/abhinavxd/libredesk"
 
 postgres = "dev-256"
-redis = "pay-as-you-go"    # idle, Libredesk sends no commands
+redis = "pay-as-you-go"
 storage = "tigris"
 
 notes = """

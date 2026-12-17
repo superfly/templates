@@ -1,0 +1,36 @@
+# The image's s6-overlay must be PID 1, so it runs as a container.
+# A container gets only the secrets listed here.
+machine_config = '''{
+  "containers": [{
+    "name": "hermes",
+    "cmd": ["gateway", "run"],
+    "secrets": [
+      { "env_var": "OPENROUTER_API_KEY" },
+      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD" },
+      { "env_var": "HERMES_DASHBOARD_BASIC_AUTH_SECRET" }
+    ]
+  }]
+}'''
+
+[build]
+  image = "nousresearch/hermes-agent:v0.23.3@sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355"
+
+[env]
+  HERMES_DASHBOARD = "1"
+  # `fly proxy` reaches the dashboard over IPv6. Health checks use IPv4, so there is none.
+  HERMES_DASHBOARD_HOST = "::"
+  HERMES_DASHBOARD_PORT = "9119"
+  HERMES_DASHBOARD_BASIC_AUTH_USERNAME = "admin"
+  HERMES_GATEWAY_BOOTSTRAP_STATE = "running"
+
+[[mounts]]
+  source = "data"
+  destination = "/opt/data"
+  initial_size = "1gb"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

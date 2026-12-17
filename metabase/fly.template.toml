@@ -1,0 +1,23 @@
+format = 1
+
+name = "Metabase"
+summary = "Ask questions about your data and share the answers as dashboards"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.metabase.com"
+source = "https://github.com/metabase/metabase"
+
+postgres = "dev-256"
+
+notes = "Create your admin account now at ${app.url}. Until you do, anyone who opens the URL can."
+
+[secrets]
+MB_DB_CONNECTION_URI = "${postgres.url}"
+MB_ENCRYPTION_SECRET_KEY = "${random:32}"    # encrypts the database passwords saved in Metabase
+MB_SESSION_SECRET_KEY = "${random:32}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Scheduled alerts and syncs need Metabase to keep running."

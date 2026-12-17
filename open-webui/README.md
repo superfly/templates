@@ -1,0 +1,57 @@
+# Open WebUI
+
+[Open WebUI](https://openwebui.com) is a chat site for AI models that you run yourself. It works with any provider that has an OpenAI-style API. This template runs v0.14.0, on a Machine or on a Sprite.
+
+## Which target
+
+| | Machine (recommended) | Sprite |
+|---|---|---|
+| Good for | A group, or scheduled automations | One person |
+| When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
+| Address | Public, behind the sign-in page | Private: only signed-in members of the organization can open it |
+
+## What it creates
+
+- **Machine:** one `shared-cpu-1x` with 1 GB, always on, from the official image. A 1 GB volume at `/data` holds the accounts, chats and uploads.
+- **Sprite:** one Sprite at the default size. `sprite/setup.sh` installs the same version and starts it as a service.
+- **One generated secret:** `WEBUI_SECRET_KEY`, which keeps people signed in after a deploy.
+
+It asks for the admin's email and password, the AI provider and its API key.
+
+## Monthly cost
+
+- **Machine:** about $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume.
+- **Sprite:** about 3 cents for each hour awake, and less than a cent a month asleep. It is cheaper than the Machine below about 7 hours awake a day. Always awake, it is about $24.
+
+The AI provider bills its own usage.
+
+## First sign-in
+
+1. Open the app's URL and sign in with the admin email and password from the deploy.
+2. Pick a model and say hello. If you gave no API key, add one in the admin settings first.
+3. Sign-up is off. To let other people in, turn it on in the admin settings.
+
+## Known limits
+
+- **The launch settings count on the first start only.** After that, change the password, the API key and the provider in Open WebUI's own settings. `fly secrets set` has no effect on them.
+- **The password has a limit of 72 bytes.** With a longer one, the app starts with no admin, and the first person to sign up becomes the admin.
+- **Large documents are slow.** A 1.5 MB text file took more than 5 minutes on the Machine. A `shared-cpu-2x` with 2 GB costs $13.54 a month with the volume, and restarts faster after a large file.
+- **One Machine only.** The data is in SQLite on one volume.
+- **The `slim` image doesn't fit.** Its document search needs a separate vector database.
+- Not tested: a real answer from a model, and an upgrade. The tests used a placeholder key.
+
+## Troubleshooting
+
+- **The deploy is green, but the admin can't sign in.** The app refused the email or the password on its first start. Destroy the app and deploy again at once, because anyone can sign up as the admin.
+- **The first start never ends.** `RAG_EMBEDDING_MODEL_AUTO_UPDATE = "false"` is missing from `[env]`. Without it, the app downloads its search model at each start.
+- **A document stays at "processing".** A restart interrupted it. Upload it again.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+
+## Last tested
+
+| Target | Date | flyctl | Region | Time to healthy |
+|---|---|---|---|---|
+| Machine | Dec 15, 2026 | v0.5.34 | `iad` | 1 min 52 s and 1 min 58 s (two runs) |
+| Sprite | Dec 15, 2026 | v0.5.34 | chosen by Sprites | 5 s to create, then 73 s |
+
+The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

@@ -1,0 +1,31 @@
+format = 1
+
+name = "AstrBot"
+summary = "An AI chat bot for Telegram, Discord, Slack and more, run from a web dashboard"
+category = "agents"
+logo = "logo.svg"
+website = "https://astrbot.app"
+source = "https://github.com/AstrBotDevs/AstrBot"
+
+[inputs.ASTRBOT_DASHBOARD_INITIAL_PASSWORD]
+label = "Dashboard password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "At least 8 characters. The dashboard asks you to change it at the first sign-in."
+
+[[steps]]
+title = "Save your first password"
+copy = "${secrets.ASTRBOT_DASHBOARD_INITIAL_PASSWORD}"
+
+[[steps]]
+title = "Sign in as astrbot and set a new password"
+link = "${app.url}"
+link_text = "Open the dashboard"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Bots must stay connected to their chat platforms, so the Machine stays on."

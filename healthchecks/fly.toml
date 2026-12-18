@@ -1,0 +1,32 @@
+[build]
+  image = "docker.io/healthchecks/healthchecks:v5.1@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b"
+
+[env]
+  DEBUG = "False"
+  DB = "sqlite"
+  DB_NAME = "/data/hc.sqlite"
+  REGISTRATION_OPEN = "False"
+  GUNICORN_WORKERS = "2"
+
+[[mounts]]
+  source = "healthchecks_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

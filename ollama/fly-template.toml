@@ -1,0 +1,26 @@
+format = 1
+
+name = "Ollama"
+summary = "Run open AI models on your own Sprite, with an OpenAI-style API"
+category = "ai"
+logo = "logo.svg"
+website = "https://ollama.com"
+source = "https://github.com/ollama/ollama"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. Ollama has no sign-in, so it stays private to your organization."
+copy = "fly sprites proxy -s ${app.name} 11434"
+
+[[steps]]
+title = "Ask the model a question"
+text = "In a second terminal. Any Ollama client works on http://localhost:11434."
+copy = "curl http://localhost:11434/api/generate -d '{\"model\": \"gemma3:1b\", \"prompt\": \"Why is the sky blue?\", \"stream\": false}'"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "Ollama has no sign-in, and a Sprite's address is private to your organization."
+setup = "sprite/setup.sh"
+auto_idle = true

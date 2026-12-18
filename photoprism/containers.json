@@ -1,0 +1,8 @@
+{
+  "containers": [{
+    "name": "photoprism",
+    "secrets": [
+      { "env_var": "PHOTOPRISM_ADMIN_PASSWORD" }
+    ]
+  }]
+}

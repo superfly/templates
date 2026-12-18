@@ -1,0 +1,31 @@
+format = 1
+
+name = "PhotoPrism"
+summary = "Your own photo library, with AI that tags faces, places and things"
+category = "ai"
+logo = "logo.svg"
+website = "https://www.photoprism.app"
+source = "https://github.com/photoprism/photoprism"
+
+[secrets]
+PHOTOPRISM_ADMIN_PASSWORD = "${random:24}"
+
+[env]
+PHOTOPRISM_SITE_URL = "${app.url}/"
+
+[[steps]]
+title = "Save your admin password"
+text = "The user name is admin."
+copy = "${secrets.PHOTOPRISM_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in and upload photos"
+text = "PhotoPrism takes about a minute to start."
+link = "${app.url}"
+link_text = "Open PhotoPrism"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Indexing and face recognition run in the background and need to stay on."

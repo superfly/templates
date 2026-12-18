@@ -1,0 +1,43 @@
+format = 1
+
+name = "Minecraft server"
+summary = "Your own Minecraft Java world, open only to the players you add"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://docker-minecraft-server.readthedocs.io"
+source = "https://github.com/itzg/docker-minecraft-server"
+
+ipv4 = "dedicated"
+
+[inputs.EULA]
+label = "Minecraft EULA"
+type = "select"
+required = true
+options = [
+  { label = "I agree to the Minecraft EULA", value = "TRUE" },
+]
+link = "https://www.minecraft.net/eula"
+link_text = "Read the EULA"
+help = "The server doesn't start without it."
+
+[inputs.OPS]
+label = "Your Minecraft player name"
+type = "text"
+required = true
+help = "Your player becomes the server's operator. The name must exist, or the server stops at start."
+
+[[steps]]
+title = "Join the server"
+text = "In Minecraft Java Edition, select Multiplayer, then Add Server, and enter this address."
+copy = "${app.host}"
+
+[[steps]]
+title = "Add your friends"
+text = "Only you can join at first. Run this with a friend's player name in place of NAME."
+copy = "fly ssh console -a ${app.name} -C \"rcon-cli whitelist add NAME\""
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your friends can play at any time."

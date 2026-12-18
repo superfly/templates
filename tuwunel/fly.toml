@@ -1,8 +1,8 @@
-[build]
-  image = "ghcr.io/matrix-construct/tuwunel:v2.1.1@sha256:9f6c4e472b63fb0be4c81ad346c32cd596adc9a4370e7b455a7d4c481d869c42"
-
 # Lets a database migration after an upgrade finish before the Machine is killed.
 kill_timeout = 300
+
+[build]
+  image = "ghcr.io/matrix-construct/tuwunel:v2.1.1@sha256:9f6c4e472b63fb0be4c81ad346c32cd596adc9a4370e7b455a7d4c481d869c42"
 
 [env]
   TUWUNEL_DATABASE_PATH = "/var/lib/tuwunel"

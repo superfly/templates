@@ -1,0 +1,37 @@
+format = 1
+
+name = "JupyterLab"
+summary = "Python notebooks in the browser, with NumPy, pandas and Matplotlib"
+category = "data"
+logo = "logo.svg"
+website = "https://jupyter.org"
+source = "https://github.com/jupyterlab/jupyterlab"
+
+[inputs.JUPYTER_TOKEN]
+label = "Token"
+type = "password"
+required = true
+default = "${random:32}"
+max_bytes = 256
+help = "The password for JupyterLab. Anyone with it can run code on the server."
+
+[[steps]]
+title = "Save your token"
+copy = "${secrets.JUPYTER_TOKEN}"
+
+[[steps]]
+title = "Open JupyterLab and enter the token"
+text = "Keep your notebooks and data in the work folder. On a Machine, files anywhere else are lost at the next deploy."
+link = "${app.url}/lab"
+link_text = "Open JupyterLab"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "For one person: it sleeps when you close the notebook, and wakes with your files and installed packages."
+setup = "sprite/setup.sh"
+auto_idle = true
+
+[targets.machine]
+why = "A public address, for sharing a notebook server with a small group."

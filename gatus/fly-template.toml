@@ -1,0 +1,30 @@
+format = 1
+
+name = "Gatus"
+summary = "A status page that checks your sites and alerts you when one fails"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://gatus.io"
+source = "https://github.com/TwiN/gatus"
+
+[inputs.WATCH_URL]
+label = "Website to watch"
+type = "text"
+required = true
+help = "A full URL, such as https://example.com. Add more in config.yaml."
+
+[[steps]]
+title = "Open your status page"
+text = "Anyone with the URL can see it. The README says how to add a password."
+link = "${app.url}"
+link_text = "Open Gatus"
+
+[[steps]]
+title = "Add sites and alerts"
+text = "Edit config.yaml in the app's folder, then run fly deploy."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A monitor must stay awake to check your sites."

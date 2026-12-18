@@ -25,7 +25,7 @@ Choosing is your call. Look for an app that meets most of these:
   sprite/setup.sh     only with a Sprite target
 ```
 
-The folder's name is the template's ID: lowercase letters, digits and hyphens. Nothing else goes in the folder: no Dockerfile, no start script and no notes from your research. If the app truly can't run from its public image without a file, explain why in the pull request.
+The folder's name is the template's ID: lowercase letters, digits and hyphens. Nothing else goes in the folder: no Dockerfile, no start script and no notes from your research. If the app truly can't run from its public image without a file, explain why in the pull request. One exception to "no start script": when the app writes to a fixed path outside its data folder that no setting moves, `fly.toml` may set an `[experimental] entrypoint` that links that path onto the volume and then runs the image's own entrypoint, as [FORMAT.md rule 10](FORMAT.md#rules-for-a-template) says.
 
 ### `fly.toml`
 

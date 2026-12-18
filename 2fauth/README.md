@@ -1,0 +1,42 @@
+# 2FAuth
+
+[2FAuth](https://docs.2fauth.app) keeps your two-factor accounts in a site of your own and shows their codes, like an authenticator app you can open from any device. This template runs the official image, version 9.1.0.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 256 MB, always on.
+- **One volume:** 1 GB at `/2fauth`, for the SQLite database, the sessions and the icons. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One generated secret:** `APP_KEY`, which encrypts the saved secrets of your accounts. Lose it and the accounts can't be read.
+
+## Monthly cost
+
+About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. Outbound data is extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev/register` right after the deploy and create your account. The first account is the admin. Until you make it, anyone who opens the URL can.
+2. Open **Admin**, then **Authentication**, and turn on **Disable registration**. Until you do, anyone can make an account.
+3. Add an account: scan its QR code, or paste its `otpauth://` link.
+
+## Known limits
+
+- **It is slow under a crowd.** A page takes about 0.5 s. Ten people who each loaded pages without a pause used up the Machine's share of CPU in a minute, and pages then took about 15 s until the load stopped. More memory doesn't help, because the limit is CPU. One person, or a family, is fine.
+- **256 MB is the size.** Under that load 32 MB stayed free, and PHP never runs more than 5 workers.
+- **2FAuth limits each account to 60 API requests a minute,** and answers 429 after that.
+- **One Machine only.** The data is in SQLite on one volume.
+- **Keep a backup of `APP_KEY`:** `fly ssh console -a <app> -C "printenv APP_KEY"`. A new key makes the saved accounts unreadable.
+- Not tested: an upgrade, email, passkeys and SSO.
+
+## Troubleshooting
+
+- **The health check fails for a minute under load.** The Machine used up its CPU share. It comes back when the load stops.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 17, 2026 | v0.5.37 | `iad` | 33 s |
+
+The first account was the admin. An account and its code survived a restart and a redeploy, and so did the sign-in. With registration turned off, a stranger's sign-up got a 403.
+
+The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo.

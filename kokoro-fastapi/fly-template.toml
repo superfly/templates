@@ -1,0 +1,27 @@
+format = 1
+
+name = "Kokoro-FastAPI"
+summary = "Turn text into natural speech with an OpenAI-style API and a web player"
+category = "ai"
+logo = "logo.svg"
+website = "https://github.com/remsky/Kokoro-FastAPI"
+source = "https://github.com/remsky/Kokoro-FastAPI"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. The web player has no sign-in, so it stays private to your organization."
+copy = "fly sprites proxy -s ${app.name} 8880"
+
+[[steps]]
+title = "Hear it speak"
+text = "Type text and press Generate. Any OpenAI text-to-speech client works on http://localhost:8880/v1."
+link = "http://localhost:8880/web"
+link_text = "Open the Kokoro web player"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "The web player has no sign-in, and a Sprite's address is private to your organization."
+setup = "sprite/setup.sh"
+auto_idle = true

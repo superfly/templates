@@ -1,0 +1,33 @@
+format = 1
+
+name = "LocalAI"
+summary = "Run open AI models on CPU behind an OpenAI-compatible API"
+category = "ai"
+logo = "logo.svg"
+website = "https://localai.io"
+source = "https://github.com/mudler/LocalAI"
+
+[secrets]
+LOCALAI_API_KEY = "${random:32}"
+
+[[steps]]
+title = "Save your API key"
+text = "The web UI and the API both ask for it."
+copy = "${secrets.LOCALAI_API_KEY}"
+
+[[steps]]
+title = "Install a model"
+text = "Sign in with the key, open Models, and install a small one, such as a 1B chat model."
+link = "${app.url}"
+link_text = "Open LocalAI"
+
+[[steps]]
+title = "Point your OpenAI client at LocalAI"
+text = "Use the API key as the key, and the model's name as the model."
+copy = "${app.url}/v1"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts when a request comes in and stops when idle, with models kept on a volume."

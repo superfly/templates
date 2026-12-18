@@ -1,0 +1,43 @@
+format = 1
+
+name = "Etherpad"
+summary = "Write documents together in real time"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://etherpad.org"
+source = "https://github.com/ether/etherpad"
+
+[secrets]
+ADMIN_SECRET = "${random:32}"
+USER_SECRET = "${random:32}"
+OIDC_COOKIE_KEY = "${random:32}"
+
+[env]
+PUBLIC_URL = "${app.url}"
+SSO_ISSUER = "${app.url}"
+ADMIN_REDIRECT = "${app.url}/admin/"
+USER_REDIRECT = "${app.url}/"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "For the admin pages, with the username admin. Pads don't need it."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Start a pad"
+text = "Anyone with a pad's link can read and edit it. Share links only with people you trust."
+link = "${app.url}"
+link_text = "Open Etherpad"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody writes and starts on the next visit, so it costs little."

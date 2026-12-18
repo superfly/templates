@@ -1,0 +1,30 @@
+[build]
+  image = "docker.io/etherpad/etherpad:3.3.27@sha256:e064a600727b6849c126bb4c21ec2f4881d0dce41f835fe80ae9e8eec04d67ee"
+
+[env]
+  DB_TYPE = "sqlite"
+  DB_FILENAME = "var/etherpad.sq3"
+  TRUST_PROXY = "true"
+
+[[mounts]]
+  source = "etherpad_data"
+  destination = "/opt/etherpad-lite/var"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 9001
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "1m"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

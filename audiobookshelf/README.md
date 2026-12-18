@@ -23,6 +23,7 @@ About $5.19 in Ashburn (`iad`): $3.69 for the Machine and $1.50 for the 10 GB vo
 - **Libraries must be under `/data`.** Anything elsewhere is lost on the next deploy.
 - **512 MB is the size.** It served 10 clients downloading a 4.8 MB book for a minute, 589 downloads and none failed, with 354 MB free. 256 MB passed the same test with 100 MB free, but the test library held two books, and a scan of a big library needs more.
 - **One Machine only.** The data is in SQLite on one volume.
+- **40 wrong passwords in 10 minutes block every sign-in for 10 minutes.** The count is shared by all users, not kept per person or address, so one person guessing can lock everyone out for a while.
 - **The volume holds the books.** To store more, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`. Big libraries upload faster with `fly ssh sftp shell -a <app>` than through the browser.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: the phone apps, podcast downloads, and an upgrade.
@@ -30,6 +31,7 @@ About $5.19 in Ashburn (`iad`): $3.69 for the Machine and $1.50 for the 10 GB vo
 ## Troubleshooting
 
 - **A library shows no books.** The folder isn't under `/data`, or the files are still being scanned. Open the library's menu and choose **Scan**.
+- **Sign-in fails for everyone, even with the right password.** There were 40 wrong passwords in the last 10 minutes, from anyone. Wait 10 minutes and sign in again.
 - **Books are gone after a deploy.** They were in a folder outside the volume. Keep every library under `/data`.
 
 ## Last tested

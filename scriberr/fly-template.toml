@@ -1,0 +1,21 @@
+format = 1
+
+name = "Scriberr"
+summary = "Transcribe audio and video on your own server, with speakers and summaries"
+category = "ai"
+logo = "logo.png"
+website = "https://scriberr.app"
+source = "https://github.com/rishikanthc/Scriberr"
+
+[[steps]]
+title = "Create your account: the first one is the only one"
+link = "${app.url}"
+link_text = "Open Scriberr"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "Transcription keeps the CPU busy for minutes, then nothing: a Sprite sleeps between jobs and has disk for the 21 GB of speech models."
+setup = "sprite/setup.sh"
+auto_idle = true

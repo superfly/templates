@@ -1,0 +1,42 @@
+# Scriberr
+
+[Scriberr](https://scriberr.app) transcribes audio and video on your own server, with speaker labels, summaries and chat about a transcript. It runs Whisper and other speech models on the CPU, so no audio leaves the server. This template runs release 1.2.0.
+
+## What it creates
+
+One Sprite at the default size. `sprite/setup.sh` installs ffmpeg and uv, downloads the Scriberr release binary and starts it as the `http` service on port 8080. The app and its data are in `/home/sprite/scriberr`: the SQLite database, uploads, transcripts and the speech models in `data`.
+
+It asks for nothing at launch. Summaries and chat need an OpenAI or Ollama connection, which you add in the app's settings.
+
+## Why a Sprite only
+
+Transcription keeps the CPU busy for minutes, then the app waits for the next recording. A Sprite sleeps between jobs and has the disk for the 21 GB of speech models. A Machine would need a large always-on size and a 25 GB volume for the same work.
+
+## Monthly cost
+
+About 3 cents for each hour awake. The speech models take about 21 GB of the Sprite's disk.
+
+## First sign-in
+
+1. Wait for the setup to finish. **The first start takes about 15 minutes**, because Scriberr downloads and installs its speech models before it opens.
+2. Open the Sprite's URL and create your account. Scriberr lets only one account register: after the first one, the register page refuses everyone.
+3. Upload a recording, pick a model (start with Whisper `small` on the CPU) and start the transcription.
+
+The Sprite's URL is private, so only people you let into the Sprite can open it.
+
+## Known limits
+
+- **Long first start.** The first start downloads about 20 GB. A later start of the setup took 2 min 26 s.
+- **CPU only.** Sprites have no GPU. A 9-second clip took 2 min 35 s with Whisper `tiny`, most of it the first model download.
+- **The NVIDIA Canary model download failed** in the test (5.9 GB, stopped at 51%). The other models installed, and Scriberr still opened.
+- Not tested: the web page through the Sprite's URL in a browser (the test used the API inside the Sprite), speaker labels, summaries, and an upgrade to a later release.
+
+## Last tested
+
+| Date | flyctl | Target | Time to ready |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.38 | Sprite | about 15 min (first start) |
+
+The first account registered and signed in. A second registration got "Registration is not allowed. Admin user already exists", a wrong password got "Invalid credentials", and the API refused requests without a token (401). A 9-second spoken clip uploaded and transcribed with Whisper `tiny`: "Hello from Fly! This is a short test of script or transcription…". A second setup run kept the account and the transcript. A visitor who wasn't signed in to Sprites was sent to the Sprites sign-in page.
+
+The logo is [`web/frontend/public/icon512_rounded.png`](https://github.com/rishikanthc/Scriberr/blob/becfd0ad0f6cc4fdcf373a026653fd7df4a5642f/web/frontend/public/icon512_rounded.png) from the Scriberr repo.

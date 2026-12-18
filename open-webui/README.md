@@ -45,7 +45,7 @@ The AI provider bills its own usage.
 - **The deploy is green, but the admin can't sign in.** The app refused the email or the password on its first start. Destroy the app and deploy again at once, because anyone can sign up as the admin.
 - **The first start never ends.** `RAG_EMBEDDING_MODEL_AUTO_UPDATE = "false"` is missing from `[env]`. Without it, the app downloads its search model at each start.
 - **A document stays at "processing".** A restart interrupted it. Upload it again.
-- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

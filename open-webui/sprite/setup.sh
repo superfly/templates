@@ -36,5 +36,5 @@ for _ in $(seq 300); do
     exit 0
   fi
 done
-echo "Open WebUI did not start on port $PORT. Read: sprite-env services logs http --no-tail" >&2
+echo "Open WebUI did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

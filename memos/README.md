@@ -42,7 +42,7 @@
 - **Sign-in fails for everyone, even with the right password.** There were 30 wrong passwords in the last 15 minutes, from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
 - **The switch doesn't stick.** Select **Save** at the bottom of the section after you change it.
 - **The memos are gone after a deploy.** The volume isn't mounted at `/var/opt/memos`. Check `[[mounts]]` and `fly volumes list`.
-- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

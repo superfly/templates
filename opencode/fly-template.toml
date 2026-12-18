@@ -40,6 +40,3 @@ recommended = "sprite"
 why = "A full Linux computer for the agent: it sleeps when you close the tab."
 setup = "sprite/setup.sh"
 auto_idle = true
-
-[targets.machine]
-why = "Starts from the official image, and stops when nobody uses it."

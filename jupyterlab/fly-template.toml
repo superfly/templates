@@ -2,7 +2,7 @@ format = 1
 
 name = "JupyterLab"
 summary = "Python notebooks in the browser, with NumPy, pandas and Matplotlib"
-category = "data"
+category = "ai"
 logo = "logo.svg"
 website = "https://jupyter.org"
 source = "https://github.com/jupyterlab/jupyterlab"

@@ -2,7 +2,7 @@ format = 1
 
 name = "Grafana"
 summary = "Dashboards and alerts for your metrics, logs and databases"
-category = "data"
+category = "self-hosted"
 logo = "logo.svg"
 website = "https://grafana.com/oss/grafana/"
 source = "https://github.com/grafana/grafana"

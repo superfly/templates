@@ -1,0 +1,25 @@
+[build]
+  image = "docker.io/nocodb/nocodb:2026.11.0@sha256:f843d5aa8daa3bf6556a2e5ef210658af1b3c2103fba59010fb000cbdb770759"
+
+[[mounts]]
+  source = "nocodb_data"
+  destination = "/usr/app/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v1/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

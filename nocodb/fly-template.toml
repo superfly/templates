@@ -1,0 +1,44 @@
+format = 1
+
+name = "NocoDB"
+summary = "Spreadsheet-style tables, forms and views on your own database"
+category = "data"
+logo = "logo.svg"
+website = "https://nocodb.com"
+source = "https://github.com/nocodb/nocodb"
+
+[secrets]
+NC_AUTH_JWT_SECRET = "${random:32}"
+
+[env]
+NC_PUBLIC_URL = "${app.url}"
+
+[inputs.NC_ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. Nothing is sent to it."
+
+[inputs.NC_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "At least 8 characters. Anyone with it can read and change every table."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.NC_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in and turn off open sign-up"
+text = "Do this now. Until you do, anyone who opens the URL can make an account. Turn on \"Allow signup only using invite url\"."
+link = "${app.url}/#/account/users/settings"
+link_text = "Open sign-up settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Forms, shared views and the API answer at any time."

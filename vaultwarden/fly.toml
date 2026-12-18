@@ -1,0 +1,30 @@
+[build]
+  image = "docker.io/vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f"
+
+[env]
+  # Fly.io's proxy sends the visitor's address in this header. Without it, every visitor shares one rate limit.
+  IP_HEADER = "Fly-Client-IP"
+  SIGNUPS_ALLOWED = "false"
+
+[[mounts]]
+  source = "vaultwarden_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/alive"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

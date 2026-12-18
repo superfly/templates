@@ -1,0 +1,35 @@
+[build]
+  image = "libretranslate/libretranslate:v1.11.0@sha256:b8a2fac922e257660b16d23900b8e73c6dd596c007474c4163590e9d3cfe1555"
+
+[env]
+  LT_LOAD_ONLY = "en,es,fr,de,pt,it,zh,ja"
+  LT_API_KEYS = "true"
+  LT_API_KEYS_DB_PATH = "/home/libretranslate/.local/db/api_keys.db"
+  # Every request needs an API key, the web page included.
+  LT_UNDER_ATTACK = "true"
+
+[[mounts]]
+  source = "libretranslate_data"
+  destination = "/home/libretranslate/.local"
+  initial_size = "3gb"
+
+[deploy]
+  wait_timeout = "15m"
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/languages"
+    grace_period = "10m"
+    interval = "30s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

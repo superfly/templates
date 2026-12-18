@@ -1,0 +1,41 @@
+format = 1
+
+name = "NextChat"
+summary = "A fast chat site for OpenAI models, behind an access code"
+category = "ai"
+logo = "logo.svg"
+website = "https://nextchat.club"
+source = "https://github.com/ChatGPTNextWeb/NextChat"
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+required = true
+max_bytes = 512
+help = "Every chat with the access code uses this key and its bill."
+link = "https://platform.openai.com/api-keys"
+link_text = "Get a key"
+
+[inputs.CODE]
+label = "Access code"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "Anyone with it can chat on your API key."
+
+[[steps]]
+title = "Save your access code"
+copy = "${secrets.CODE}"
+
+[[steps]]
+title = "Open NextChat and enter the access code"
+text = "It asks for the code at the first message. Give it only to people you trust with your API key."
+link = "${app.url}"
+link_text = "Open NextChat"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Chats stay in each browser, so the server only needs to answer requests."

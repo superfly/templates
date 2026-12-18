@@ -1,0 +1,23 @@
+format = 1
+
+name = "ConvertX"
+summary = "Convert files between more than 1,000 formats in your browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://github.com/C4illin/ConvertX"
+source = "https://github.com/C4illin/ConvertX"
+
+[secrets]
+JWT_SECRET = "${random:48}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. Until you do, anyone who opens the URL can. Sign-up closes after the first account."
+link = "${app.url}/setup"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Converts files for you and your group. It stops when idle and starts on the next visit."

@@ -12,8 +12,6 @@ postgres = { plan = "dev-256", extensions = ["vector", "pg_stat_statements"] }
 redis = "fixed-250mb"
 storage = "tigris"
 
-notes = "Create your admin account now at ${app.url}. Until you do, anyone who opens the URL can."
-
 [secrets]
 SECRET_KEY_BASE = "${random:64}"
 ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY = "${random:32}"
@@ -29,6 +27,12 @@ AWS_ENDPOINT_URL_S3 = "${storage.endpoint}"
 [env]
 FRONTEND_URL = "${app.url}"
 S3_BUCKET_NAME = "${storage.bucket}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
 
 [targets]
 recommended = "machine"

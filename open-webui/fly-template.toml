@@ -7,10 +7,6 @@ logo = "logo.png"
 website = "https://openwebui.com"
 source = "https://github.com/open-webui/open-webui"
 
-notes = """
-Sign in at ${app.url} with the admin email and password.
-If you gave no API key, add one in the admin settings before you start a chat."""
-
 [secrets]
 WEBUI_SECRET_KEY = "${random:32}"
 
@@ -46,6 +42,16 @@ label = "API key"
 type = "password"
 max_bytes = 512
 help = "From the provider above. You can add it later, in Open WebUI's settings."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.WEBUI_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin email"
+text = "If you gave no API key, add one in the admin settings before you start a chat."
+link = "${app.url}"
+link_text = "Open Open WebUI"
 
 [targets]
 recommended = "machine"

@@ -7,7 +7,11 @@ logo = "logo.svg"
 website = "https://uptime.kuma.pet"
 source = "https://github.com/louislam/uptime-kuma"
 
-notes = "Create your admin account now at ${app.url}/setup. Until you do, anyone who opens the URL can."
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/setup"
+link_text = "Create account"
 
 [targets]
 recommended = "machine"

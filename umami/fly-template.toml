@@ -9,12 +9,16 @@ source = "https://github.com/umami-software/umami"
 
 postgres = "dev-256"
 
-notes = "Sign in now at ${app.url}/login with admin / umami and change the password. Until you do, anyone who knows Umami's default login can sign in."
-
 [secrets]
 DATABASE_URL = "${postgres.url}"
 APP_SECRET = "${hex:32}"
 TWO_FACTOR_ENCRYPTION_KEY = "${hex:32}"    # must be exactly 64 hex characters
+
+[[steps]]
+title = "Change the default password"
+text = "Sign in as admin with the password umami, and change it now. Until you do, anyone who knows Umami's default login can sign in."
+link = "${app.url}/login"
+link_text = "Sign in"
 
 [targets]
 recommended = "machine"

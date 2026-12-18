@@ -7,15 +7,21 @@ logo = "logo.svg"
 website = "https://ghost.org"
 source = "https://github.com/TryGhost/Ghost"
 
-notes = """
-Create your owner account now at ${app.url}/ghost/. Until you do, anyone who opens that page can.
-Then set up mail, before you invite staff or send a newsletter."""
-
 [secrets]
 MYSQL_PASSWORD = "${hex:24}"    # MySQL reads it on its first start only
 
 [env]
 url = "${app.url}"
+
+[[steps]]
+title = "Create your owner account"
+text = "Do this now. Until you do, anyone who opens that page can."
+link = "${app.url}/ghost/"
+link_text = "Create account"
+
+[[steps]]
+title = "Set up mail"
+text = "Before you invite staff or send a newsletter. The template's README says how."
 
 [targets]
 recommended = "machine"

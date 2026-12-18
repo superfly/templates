@@ -7,10 +7,6 @@ logo = "logo.svg"
 website = "https://hermesagent.com"
 source = "https://github.com/NousResearch/hermes-agent"
 
-notes = """
-Hermes has no public address. To open its dashboard, run this on your computer: fly proxy 9119 -a ${app.name}
-Then open http://localhost:9119 and sign in as admin with the password ${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}. Hermes takes about two minutes to start."""
-
 [secrets]
 HERMES_DASHBOARD_BASIC_AUTH_PASSWORD = "${hex:16}"
 HERMES_DASHBOARD_BASIC_AUTH_SECRET = "${hex:16}"
@@ -20,7 +16,24 @@ label = "OpenRouter API key"
 type = "password"
 required = true
 max_bytes = 512
-help = "From openrouter.ai. Hermes can't answer without a model. You can add other providers later, in the dashboard."
+help = "Hermes can't answer without a model. You can add other providers later, in the dashboard."
+link = "https://openrouter.ai/keys"
+link_text = "Get a key"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running."
+copy = "fly proxy 9119 -a ${app.name}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Hermes takes about two minutes to start."
+link = "http://localhost:9119"
+link_text = "Open Hermes Agent"
 
 [targets]
 recommended = "machine"

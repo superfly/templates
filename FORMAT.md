@@ -57,7 +57,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `format` | integer | yes | The version of this spec. A tool stops on a version newer than it knows. | `1` |
 | `name` | string | yes | The app's name as people know it, for the gallery. | `"Uptime Kuma"` |
 | `summary` | string | yes | One line for the gallery card, at most 80 characters. | `"A wiki where your team writes together"` |
-| `category` | string | yes | One of `agents`, `ai`, `self-hosted`, `data`. | `"self-hosted"` |
+| `category` | string | yes | One of `agents` (an AI agent that acts for you: it runs tasks and uses tools on its own), `ai` (any other app built around AI models: chat, models, MCP servers, notebooks, labeling, tracing), `data` (a database, or an app to query, browse or edit databases), `self-hosted` (every other app). | `"self-hosted"` |
 | `logo` | string | yes | A file in the folder: SVG, or PNG of at least 256 px. | `"logo.svg"` |
 | `website` | string | yes | The app's own website. | `"https://n8n.io"` |
 | `source` | string | yes | The app's source code. | `"https://github.com/n8n-io/n8n"` |

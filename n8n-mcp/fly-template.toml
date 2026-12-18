@@ -2,7 +2,7 @@ format = 1
 
 name = "n8n-MCP"
 summary = "Let Claude, Cursor and other AI assistants build and fix n8n workflows"
-category = "agents"
+category = "ai"
 logo = "logo.png"
 website = "https://www.n8n-mcp.com"
 source = "https://github.com/czlonkowski/n8n-mcp"

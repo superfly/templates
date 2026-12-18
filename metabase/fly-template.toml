@@ -2,7 +2,7 @@ format = 1
 
 name = "Metabase"
 summary = "Ask questions about your data and share the answers as dashboards"
-category = "self-hosted"
+category = "data"
 logo = "logo.svg"
 website = "https://www.metabase.com"
 source = "https://github.com/metabase/metabase"

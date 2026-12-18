@@ -1,0 +1,39 @@
+format = 1
+
+name = "Grafana"
+summary = "Dashboards and alerts for your metrics, logs and databases"
+category = "data"
+logo = "logo.svg"
+website = "https://grafana.com/oss/grafana/"
+source = "https://github.com/grafana/grafana"
+
+[secrets]
+GF_SECURITY_SECRET_KEY = "${random:32}"
+
+[env]
+GF_SERVER_ROOT_URL = "${app.url}"
+GF_SECURITY_ADMIN_USER = "admin"
+
+[inputs.GF_SECURITY_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "For the user admin. Anyone with it can change every dashboard and data source."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.GF_SECURITY_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Then add a data source, such as Prometheus or Postgres."
+link = "${app.url}/login"
+link_text = "Open Grafana"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Alerts need Grafana to keep running."

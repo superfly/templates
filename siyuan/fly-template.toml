@@ -1,0 +1,31 @@
+format = 1
+
+name = "SiYuan"
+summary = "Write notes in blocks that you can link, embed and query"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://b3log.org/siyuan/en/"
+source = "https://github.com/siyuan-note/siyuan"
+
+[inputs.SIYUAN_ACCESS_AUTH_CODE]
+label = "Access code"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "The password that opens your notes. Anyone with it can read and change them."
+
+[[steps]]
+title = "Save your access code"
+copy = "${secrets.SIYUAN_ACCESS_AUTH_CODE}"
+
+[[steps]]
+title = "Open SiYuan and enter the code"
+link = "${app.url}"
+link_text = "Open SiYuan"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so you can write from any device at any time."

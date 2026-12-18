@@ -19,6 +19,7 @@ About $3.84 in Ashburn (`iad`) when it runs all the time: $3.69 for the Machine 
 
 ## Known limits
 
+- **Per-address limits need the right address.** CTFd limits sign-in attempts and records addresses by visitor. `REVERSE_PROXY = "2,1,1,1,0"` makes it read the visitor's address. With `true`, every visitor looks like Fly Proxy, and they share one sign-in limit.
 - **A deploy signs everyone out.** Without Redis, CTFd keeps sessions in a cache inside the Machine, and a deploy replaces it. A restart keeps them. The data stays.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate contest.
 - **512 MB is the size.** With 10 clients on the scoreboard for 60 seconds, 256 MB also held, with no failed requests, but only 55 MB of memory stayed free. A contest's first minutes bring the most players at once.
@@ -32,6 +33,6 @@ About $3.84 in Ashburn (`iad`) when it runs all the time: $3.69 for the Machine 
 |---|---|---|---|
 | Dec 17, 2026 | v0.5.37 | `iad` | 29 s |
 
-The setup page made the admin and then closed to other visitors. A challenge and an uploaded file survived a restart and a redeploy.
+The setup page made the admin and then closed to other visitors. A challenge and an uploaded file survived a restart and a redeploy. A second launch, after `REVERSE_PROXY` changed to `2,1,1,1,0`, showed the visitor's own address in the admin pages, where `true` had shown Fly Proxy's.
 
 The logo is [`CTFd/themes/core/assets/img/ctfd.svg`](https://github.com/CTFd/CTFd/blob/5f345fbaa424e6a22b51addf7f27430927879ae2/CTFd/themes/core/assets/img/ctfd.svg) from the CTFd repo.

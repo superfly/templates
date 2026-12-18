@@ -5,8 +5,8 @@
   # Without these, the database and uploads stay inside the image and are lost on each deploy.
   DATABASE_URL = "sqlite:////var/data/ctfd.db"
   UPLOAD_FOLDER = "/var/data/uploads"
-  # Reads the visitor's address and https from Fly Proxy's headers.
-  REVERSE_PROXY = "true"
+  # Fly Proxy adds two X-Forwarded-For entries, so the visitor's address is the second from the end.
+  REVERSE_PROXY = "2,1,1,1,0"
 
 [[mounts]]
   source = "ctfd_data"

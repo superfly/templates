@@ -1,0 +1,37 @@
+format = 1
+
+name = "AnythingLLM"
+summary = "Chat with your documents using any AI model"
+category = "ai"
+logo = "logo.png"
+website = "https://anythingllm.com"
+source = "https://github.com/Mintplex-Labs/anything-llm"
+
+[secrets]
+JWT_SECRET = "${random:32}"
+SIG_KEY = "${random:40}"
+SIG_SALT = "${random:40}"
+
+[inputs.AUTH_TOKEN]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "The one password for the site. Anyone with it can read your documents and use your API key."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.AUTH_TOKEN}"
+
+[[steps]]
+title = "Sign in and pick your AI provider"
+text = "AnythingLLM takes about a minute to start. Then it asks for the model and its API key."
+link = "${app.url}"
+link_text = "Open AnythingLLM"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit, with your documents on a volume."

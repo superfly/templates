@@ -1,0 +1,43 @@
+format = 1
+
+name = "n8n-MCP"
+summary = "Let Claude, Cursor and other AI assistants build and fix n8n workflows"
+category = "agents"
+logo = "logo.png"
+website = "https://www.n8n-mcp.com"
+source = "https://github.com/czlonkowski/n8n-mcp"
+
+[secrets]
+AUTH_TOKEN = "${random:48}"
+
+[env]
+BASE_URL = "${app.url}"
+
+[inputs.N8N_API_URL]
+label = "n8n address"
+type = "text"
+help = "Your n8n's own URL, such as https://my-n8n.fly.dev. Leave it empty for node documentation and validation only."
+
+[inputs.N8N_API_KEY]
+label = "n8n API key"
+type = "password"
+max_bytes = 1024
+help = "Lets the assistant create, change and run workflows in that n8n."
+link = "https://docs.n8n.io/api/authentication/"
+link_text = "Create a key"
+
+[[steps]]
+title = "Save your access token"
+text = "AI assistants send it as a bearer token. Anyone with it can use your n8n through this server."
+copy = "${secrets.AUTH_TOKEN}"
+
+[[steps]]
+title = "Add the server to Claude Code"
+text = "Put the token in place of TOKEN. Other clients take the same URL and header."
+copy = "claude mcp add --transport http n8n-mcp ${app.url}/mcp --header \"Authorization: Bearer TOKEN\""
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "AI assistants reach it at a public address. It stops when idle and starts on the next request."

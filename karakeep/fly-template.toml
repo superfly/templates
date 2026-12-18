@@ -1,0 +1,30 @@
+format = 1
+
+name = "Karakeep"
+summary = "Save links, notes and images, with full-page archives of what you bookmark"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://karakeep.app"
+source = "https://github.com/karakeep-app/karakeep"
+
+[secrets]
+NEXTAUTH_SECRET = "${random:32}"
+
+[env]
+NEXTAUTH_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account now"
+text = "The first account is the admin. Until you turn sign-ups off, anyone who opens the URL can make one."
+link = "${app.url}/signup"
+link_text = "Sign up"
+
+[[steps]]
+title = "Turn off sign-ups"
+text = "In the app's folder, add DISABLE_SIGNUPS = \"true\" under [env] in fly.toml, then run fly deploy."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "It must stay awake to archive pages after you save them."

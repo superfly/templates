@@ -31,7 +31,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Troubleshooting
 
-- **The page doesn't load.** Read the logs in the Sprite: `sprite-env services logs http --no-tail` and `sprite-env services logs searxng --no-tail`.
+- **The page doesn't load.** Read the logs in the Sprite: `/.sprite/logs/services/http.log` and `/.sprite/logs/services/searxng.log`.
 - **Answers have no sources.** SearXNG isn't running, or its engines refused the search. Check its log.
 
 ## Last tested

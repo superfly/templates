@@ -36,7 +36,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **"Could not connect."** The password is wrong, or the server address isn't the app's URL.
 - **The page asks to update the browser.** The web app needs one of the versions in First sign-in.
-- **The page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

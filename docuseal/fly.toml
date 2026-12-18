@@ -1,0 +1,29 @@
+[build]
+  image = "docker.io/docuseal/docuseal:3.4.3@sha256:c6c0c3de772b43d11399316b67cfe64c240ac4ca48a84f1e2caf50a833f1beb3"
+
+[env]
+  # Fly Proxy ends TLS. Without this, links and cookies use http.
+  FORCE_SSL = "true"
+
+[[mounts]]
+  source = "docuseal_data"
+  destination = "/data/docuseal"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/up"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

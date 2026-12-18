@@ -1,0 +1,21 @@
+format = 1
+
+name = "InvoiceShelf"
+summary = "Invoices, estimates, payments and expenses for a small business"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://invoiceshelf.com"
+source = "https://github.com/InvoiceShelf/InvoiceShelf"
+
+[[steps]]
+title = "Finish the setup wizard and create your admin account"
+link = "${app.url}"
+link_text = "Open InvoiceShelf"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "Keeps its whole disk, so the mail and PDF settings InvoiceShelf saves to its own files last. It sleeps when nobody uses it."
+setup = "sprite/setup.sh"
+auto_idle = true

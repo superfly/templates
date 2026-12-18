@@ -1,0 +1,23 @@
+format = 1
+
+name = "CTFd"
+summary = "Run a capture the flag contest, with challenges and a live scoreboard"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://ctfd.io"
+source = "https://github.com/CTFd/CTFd"
+
+[secrets]
+SECRET_KEY = "${random:64}"
+
+[[steps]]
+title = "Run the setup and create your admin"
+text = "Do this now. Until you do, anyone who opens the URL can set up the contest and become its admin."
+link = "${app.url}/setup"
+link_text = "Set up CTFd"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Players from anywhere reach the contest at one public address."

@@ -1,0 +1,32 @@
+[build]
+  image = "docker.io/ctfd/ctfd:3.8.9@sha256:84aff1e50b6a6f931b5da90c6f5b7c623ba4583217a9b00e9d4c1b7c53b9739f"
+
+[env]
+  # Without these, the database and uploads stay inside the image and are lost on each deploy.
+  DATABASE_URL = "sqlite:////var/data/ctfd.db"
+  UPLOAD_FOLDER = "/var/data/uploads"
+  # Reads the visitor's address and https from Fly Proxy's headers.
+  REVERSE_PROXY = "true"
+
+[[mounts]]
+  source = "ctfd_data"
+  destination = "/var/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthcheck"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

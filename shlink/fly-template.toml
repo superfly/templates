@@ -1,0 +1,35 @@
+format = 1
+
+name = "Shlink"
+summary = "Short links on your own domain, with visit stats and a REST API"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://shlink.io"
+source = "https://github.com/shlinkio/shlink"
+
+[secrets]
+INITIAL_API_KEY = "${hex:32}"
+
+[env]
+DEFAULT_DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Save your API key"
+text = "The web client and the REST API need it."
+copy = "${secrets.INITIAL_API_KEY}"
+
+[[steps]]
+title = "Add your server to the web client"
+text = "Choose Add a server, and enter this address and your API key. The client runs in your browser and talks to your server directly."
+copy = "${app.url}"
+
+[[steps]]
+title = "Open the web client"
+link = "https://app.shlink.io"
+link_text = "Open app.shlink.io"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so short links redirect at any time."

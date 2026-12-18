@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-About $14.35 in Ashburn (`iad`): $12.85 for the Machine and $1.50 for the 10 GB volume. Each extra GB is $0.15. Outbound data is extra.
+About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB volume. Each extra GB is $0.15. Outbound data is extra.
 
 ## First sign-in
 

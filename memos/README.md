@@ -31,6 +31,7 @@
 
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Memos.
 - **256 MB is enough.** Under 10 requests at a time for a minute, 143 MB stayed free and the health check kept passing. Memos answers some requests with its own 429 when one address sends too many.
+- **Visitors share one address.** Behind Fly.io's proxy, Memos sees the address of Fly.io's edge in place of each visitor's, and it counts its limits per address, so visitors share them: 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. After 30 wrong passwords from anyone, nobody can sign in for up to 15 minutes. Memos can't read the visitor's address from Fly.io's `Fly-Client-IP` header.
 - **Public memos are public.** Anyone can read a memo that you mark public. To hide them all, turn off **Allow public access** in the same settings.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: an upgrade, email, and sign-in through an identity provider.
@@ -38,6 +39,7 @@
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you turn on **Disallow user registration**. Turn it on, then delete their accounts in **Settings**, **Member**.
+- **Sign-in fails for everyone, even with the right password.** There were 30 wrong passwords in the last 15 minutes, from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
 - **The switch doesn't stick.** Select **Save** at the bottom of the section after you change it.
 - **The memos are gone after a deploy.** The volume isn't mounted at `/var/opt/memos`. Check `[[mounts]]` and `fly volumes list`.
 - **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.

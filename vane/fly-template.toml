@@ -1,0 +1,22 @@
+format = 1
+
+name = "Vane"
+summary = "AI answers from a web search, with sources, on your own Sprite"
+category = "ai"
+logo = "logo.png"
+website = "https://github.com/ItzCrazyKns/Vane"
+source = "https://github.com/ItzCrazyKns/Vane"
+
+[[steps]]
+title = "Add your AI provider"
+text = "Vane asks for a provider and its API key on the first visit."
+link = "${app.url}"
+link_text = "Open Vane"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "Vane has no sign-in, and a Sprite's address is private to your organization."
+setup = "sprite/setup.sh"
+auto_idle = true

@@ -1,0 +1,52 @@
+# ntfy
+
+[ntfy](https://ntfy.sh) sends push notifications to your phone or browser. A script, a cron job or a server sends one HTTP request to a topic, such as `curl -d "Backup done" https://<app>.fly.dev/backups`, and every phone and browser subscribed to that topic shows it. This template runs the official image, version 2.38.4.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 256 MB. It stays on, so it delivers a notification as soon as it arrives.
+- **One volume:** 1 GB at `/var/lib/ntfy`, for the users, the tokens, the message cache and attachments. Fly.io takes a snapshot each day and keeps it for 5 days.
+
+Nobody can send or read anything until you create a user (`NTFY_AUTH_DEFAULT_ACCESS = "deny-all"`). `NTFY_PROXY_FORWARDED_HEADER = "Fly-Client-IP"` makes ntfy's rate limits count each visitor's own address.
+
+## Monthly cost
+
+$2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. Outbound data is extra.
+
+## First sign-in
+
+ntfy has no setting that makes a user from a plain password, so you make the admin in a shell on the Machine:
+
+1. Open a shell: `fly ssh console -a <app>`.
+2. Run `ntfy user add --role=admin admin`. It asks for a password.
+3. Run `ntfy token add admin` and save the token for your scripts.
+4. Open `https://<app>.fly.dev/login` and sign in. Subscribe to a topic there, or in the ntfy phone app with this server's address.
+
+Send a message from a script:
+
+```sh
+curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/backups
+```
+
+## Known limits
+
+- **ntfy limits each visitor.** A visitor gets 60 requests at once, then one more every 5 seconds. In the test, 10 senders from one address got 70 messages through in 60 s, and the rest got 429. To exempt a server that sends a lot, set `NTFY_VISITOR_REQUEST_LIMIT_EXEMPT_HOSTS` to its address.
+- **Phone notifications on iOS go through ntfy.sh.** Apple's push service needs ntfy.sh to relay them. Set `NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh"` in `fly.toml` for iOS. Android and browsers connect to your server directly.
+- **Messages are kept for 12 hours,** ntfy's default cache time.
+- **One Machine only.** The data is on one volume.
+- Not tested: the phone apps, iOS delivery, attachments, email notifications and an upgrade.
+
+## Troubleshooting
+
+- **A message gets 403.** The user or token has no access to the topic. An admin has access to every topic. For other users, run `ntfy access <user> <topic> rw` in a shell on the Machine.
+- **A message gets 429.** That address hit ntfy's limit. See Known limits.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.37 | `iad` | 21 s |
+
+Before the admin existed, an anonymous message got 403. The admin was made with `ntfy user add` over `fly ssh console -C`, with the password in `NTFY_PASSWORD`, and a token with `ntfy token add`. Then a message with the password and one with the token got 200 and could be read back, a wrong password got 401, and an anonymous message still got 403. The messages, the user and the token survived a restart and a redeploy. At 256 MB, with the test's own address exempt from the limit, 10 senders sent 1,678 messages in 60 s with no failures, a subscriber received them all, and about 140 MB stayed free. The exemption worked only because ntfy saw the real address from `Fly-Client-IP`.
+
+The logo is [`.github/images/logo.png`](https://github.com/binwiederhier/ntfy/blob/69eb1dca47729c30849bb688e521f7c95dd2aba9/.github/images/logo.png) from the ntfy repo, made smaller.

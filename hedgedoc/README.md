@@ -27,6 +27,7 @@ About $3.84 in Ashburn (`iad`) when it runs all the time: $3.69 for the Machine 
 ## Known limits
 
 - **The database is in the uploads folder,** as `.hedgedoc.sqlite`. HedgeDoc has no setting that moves the uploads folder, and a Machine has one volume. The web server never serves a file whose name starts with a dot, so `/uploads/.hedgedoc.sqlite` gives a 404.
+- **All visitors share one sign-in limit.** HedgeDoc allows 10 sign-in attempts per 5 minutes per address, and reads one proxy hop, so behind Fly Proxy every visitor has the same address. After 10 failed sign-ins from anyone, the sign-in page refuses everyone for up to 5 minutes. HedgeDoc 1.12 has no setting for the hop count.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate HedgeDoc.
 - **512 MB is the size.** It held 10 clients reading a note for 60 seconds, then 10 downloading it for 30 seconds, with 290 MB of 470 MB free. At 256 MB the same load passed with only 39 MB free.
 - **HedgeDoc has no admin.** Each account owns its own notes, and accounts are managed with `bin/manage_users`.

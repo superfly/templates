@@ -1,0 +1,23 @@
+format = 1
+
+name = "draw.io"
+summary = "Draw flowcharts, network diagrams and wireframes in your browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.drawio.com"
+source = "https://github.com/jgraph/drawio"
+
+[env]
+DRAWIO_SERVER_URL = "${app.url}/"
+
+[[steps]]
+title = "Open draw.io"
+text = "It has no accounts. Save diagrams to your device or to your own cloud drive."
+link = "${app.url}"
+link_text = "Open draw.io"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts again on the next visit."

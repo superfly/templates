@@ -21,6 +21,7 @@ Each folder also has a `README.md` with what the template creates, its cost, the
 | [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 17, 2026 |
 | [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 17, 2026 |
 | [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
+| [pg_pinecone](pg-pinecone) | Postgres with Pinecone's vector search, reached through a tunnel | Machine | $4.14 | Dec 17, 2026 |
 
 Prices are for Ashburn (`iad`), always on, without outbound data or the AI provider's own bill. "Last tested" is the last real deploy. A template that changed after it says so in its README.
 

@@ -1,0 +1,36 @@
+format = 1
+
+name = "pg_pinecone"
+summary = "Postgres 18 with Pinecone's vector search, in the same SQL as pgvector"
+category = "data"
+logo = "logo.svg"
+website = "https://docs.pinecone.io/guides/pg-pinecone/overview"
+source = "https://github.com/pinecone-io/pg_pinecone"
+
+[secrets]
+POSTGRES_PASSWORD = "${random:32}"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. If port 5432 is in use, run fly proxy 15432:5432 and use port 15432."
+copy = "fly proxy 5432 -a ${app.name}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.POSTGRES_PASSWORD}"
+
+[[steps]]
+title = "Open the database"
+text = "Paste the password when psql asks for it."
+copy = "psql postgres://postgres@localhost:5432/postgres"
+
+[[steps]]
+title = "Add a Pinecone API key, if you need one"
+text = "Search inside Postgres needs no key. The remote engine, embed(), rerank() and keyword search do. Run this in psql, with a key from app.pinecone.io."
+copy = "SELECT pinecone.set_api_key('YOUR_API_KEY');"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on, with its data on one volume."

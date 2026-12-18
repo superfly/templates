@@ -1,0 +1,34 @@
+kill_timeout = "30s"
+
+[build]
+  image = "pineconeteam/pg_pinecone:0.15.0-pg18@sha256:826dafa8b7b7d1218f4570901c3babbceab7be222e266a78dfd727dbab03aa4f"
+
+[processes]
+  # The remote engine, keyword search and semantic search need pg_pinecone preloaded.
+  app = "postgres -c shared_preload_libraries=pg_pinecone"
+
+# Postgres runs this file once, on the first boot, in the postgres database.
+[[files]]
+  guest_path = "/docker-entrypoint-initdb.d/pg-pinecone.sql"
+  raw_value = """
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pg_pinecone;
+"""
+
+# Postgres 18 keeps its data in /var/lib/postgresql/18/docker, not /var/lib/postgresql/data.
+# Postgres keeps up to 1 GB of WAL (max_wal_size) beside the data.
+[[mounts]]
+  source = "pg_data"
+  destination = "/var/lib/postgresql"
+  initial_size = "3gb"
+
+[checks.postgres]
+  type = "tcp"
+  port = 5432
+  grace_period = "30s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

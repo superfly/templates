@@ -23,7 +23,7 @@
 
 - **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > Advanced**.
 - **Bank sync isn't set up.** Actual can pull transactions through GoCardless or SimpleFIN, each with its own account and keys. Without one, you enter or import transactions yourself.
-- **The server limits each address to 500 requests a minute.** A load test from one computer got Actual's own 429 answers past that.
+- **On a Machine, visitors share one address.** Behind Fly Proxy, Actual sees the app's own IP address in place of each visitor's: one for everyone on IPv4, another for everyone on IPv6. Its limits are per address, so visitors share them: 500 requests a minute, and 5 wrong passwords in 15 minutes. After 5 wrong passwords from anyone, nobody on the same IP version can sign in for 15 minutes.
 - **One Machine only.** The files are on one volume, so a second Machine would be a separate server.
 - **An upgrade changes the server's files.** Take a snapshot first: `fly volumes snapshots create <volume id>`. On a Sprite, run the setup script again with `VERSION` set to the new version.
 - Not tested: bank sync, end-to-end encryption, OpenID, an upgrade, and a custom domain.
@@ -31,7 +31,8 @@
 ## Troubleshooting
 
 - **The budget list is empty after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
-- **"Too many requests" when you open the app.** One address sent more than 500 requests in a minute. Wait a minute.
+- **"Too many requests" when you open the app.** All visitors together sent more than 500 requests in a minute. Wait a minute.
+- **Sign-in fails with `too-many-requests` and the right password.** Someone entered 5 wrong passwords in the last 15 minutes. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
 - **On a Sprite, the service starts and stops at once.** `actual-server` isn't on the Sprite's `PATH`. The setup script runs it by its full path in `npm prefix --global`; run the script again.
 
 ## Last tested

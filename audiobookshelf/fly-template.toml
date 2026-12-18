@@ -1,0 +1,26 @@
+format = 1
+
+name = "Audiobookshelf"
+summary = "Your own server for audiobooks and podcasts, with apps for your phone"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.audiobookshelf.org"
+source = "https://github.com/advplyr/audiobookshelf"
+
+[[steps]]
+title = "Create your root account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
+
+[[steps]]
+title = "Add a library"
+text = "Use a folder under /data, such as /data/audiobooks or /data/podcasts."
+link = "${app.url}/config/libraries"
+link_text = "Open libraries"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your phone can stream at any time and podcasts download on schedule."

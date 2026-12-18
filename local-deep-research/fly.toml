@@ -1,0 +1,25 @@
+[build]
+  image = "docker.io/localdeepresearch/local-deep-research:2.0.8@sha256:66e45c8b2a30157f7df11a41506550acac3c27f3d385a0e4aca53dd315966eda"
+
+[[mounts]]
+  source = "ldr_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v1/health"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "8s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

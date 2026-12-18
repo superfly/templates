@@ -1,0 +1,55 @@
+server:
+  proxied: true
+
+auth:
+  secret-key: ${GLANCE_SECRET_KEY}
+  users:
+    admin:
+      password: ${GLANCE_ADMIN_PASSWORD}
+
+pages:
+  - name: Home
+    columns:
+      - size: small
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+
+          - type: rss
+            limit: 10
+            collapse-after: 3
+            cache: 12h
+            feeds:
+              - url: https://selfh.st/rss/
+                title: selfh.st
+                limit: 4
+              - url: https://ciechanow.ski/atom.xml
+              - url: https://www.joshwcomeau.com/rss.xml
+                title: Josh Comeau
+              - url: https://samwho.dev/rss.xml
+
+      - size: full
+        widgets:
+          - type: group
+            widgets:
+              - type: hacker-news
+              - type: lobsters
+
+          - type: videos
+            channels:
+              - UCsBjURrPoezykLs9EqgamOA
+              - UCR-DXc1voovS8nhAvccRZhg
+              - UCHnyfMqiRRG1u-2MsSQLbXA
+
+      - size: small
+        widgets:
+          - type: weather
+            location: ${GLANCE_WEATHER_LOCATION}
+            units: metric
+            hour-format: 24h
+
+          - type: releases
+            cache: 1d
+            repositories:
+              - glanceapp/glance
+              - superfly/flyctl

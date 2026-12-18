@@ -1,0 +1,32 @@
+[build]
+  image = "factoriotools/factorio:2.1.26@sha256:ddf3b123a191210be3a4c5a998c9462ec901de7c180ed5689af2e64f4e1cc77f"
+
+# Fly.io delivers UDP only to a process bound to the fly-global-services address.
+[env]
+  BIND = "fly-global-services"
+
+[[mounts]]
+  source = "factorio_data"
+  destination = "/factorio"
+  initial_size = "2gb"
+
+[[services]]
+  protocol = "udp"
+  internal_port = 34197
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 34197
+
+[checks.rcon]
+  type = "tcp"
+  port = 27015
+  grace_period = "120s"
+  interval = "30s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

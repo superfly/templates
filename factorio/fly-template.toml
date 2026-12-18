@@ -1,0 +1,25 @@
+format = 1
+
+name = "Factorio server"
+summary = "A dedicated Factorio server for you and your friends"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://factorio.com"
+source = "https://github.com/factoriotools/factorio-docker"
+ipv4 = "dedicated"
+
+[[steps]]
+title = "Close the server to strangers"
+text = "Put your Factorio username in place of NAME and run it. After it, only players on the whitelist can join. Run it again for each friend."
+copy = "fly ssh console -a ${app.name} -C \"rcon '/whitelist add NAME'\""
+
+[[steps]]
+title = "Join the server"
+text = "In Factorio, choose Multiplayer, Connect to address."
+copy = "${app.host}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on with a dedicated IPv4, so friends can join over UDP at any time."

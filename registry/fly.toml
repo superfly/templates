@@ -1,0 +1,36 @@
+[build]
+  image = "docker.io/library/registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a"
+
+[env]
+  REGISTRY_AUTH = "htpasswd"
+  REGISTRY_AUTH_HTPASSWD_REALM = "Registry"
+  # The registry writes this file on its first start, with the user docker and a password it logs once.
+  REGISTRY_AUTH_HTPASSWD_PATH = "/var/lib/registry/auth/htpasswd"
+  REGISTRY_HTTP_DEBUG_ADDR = ":5001"
+
+[[mounts]]
+  source = "registry_data"
+  destination = "/var/lib/registry"
+  initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[checks.health]
+  type = "http"
+  port = 5001
+  path = "/debug/health"
+  grace_period = "10s"
+  interval = "30s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

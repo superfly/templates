@@ -1,0 +1,36 @@
+[build]
+  image = "ghcr.io/basecamp/once-campfire:1.10.0@sha256:d65352b8571f0ee8a02b15e9e9ff74417f2c0ffc0adc8a36c9912a94de02e660"
+
+[env]
+  # Fly Proxy ends TLS. Without this, Campfire asks Let's Encrypt for a certificate itself.
+  DISABLE_SSL = "true"
+  # The image runs as a user that can't bind port 80 on a Fly Machine.
+  HTTP_PORT = "8080"
+
+# Fly Proxy puts the app's own address last in X-Forwarded-For; this makes Rails use Fly-Client-IP.
+[[files]]
+  guest_path = "/rails/config/initializers/fly_client_ip.rb"
+  local_path = "fly_client_ip.rb"
+
+[[mounts]]
+  source = "campfire_data"
+  destination = "/rails/storage"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/up"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

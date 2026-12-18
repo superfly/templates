@@ -1,19 +1,17 @@
 [build]
   image = "docker.io/searxng/searxng:2026.12.16-8394d4f5b@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2"
 
-[http_service]
-  internal_port = 8080
-  force_https = true
-  auto_stop_machines = "stop"
-  auto_start_machines = true
-  min_machines_running = 0
+[[restart]]
+  policy = "always"
 
-  [[http_service.checks]]
-    method = "GET"
-    path = "/healthz"
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "15s"
+[checks.web]
+  type = "http"
+  port = 8080
+  method = "GET"
+  path = "/healthz"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "15s"
 
 [[vm]]
   size = "shared-cpu-1x"

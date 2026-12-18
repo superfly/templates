@@ -10,17 +10,19 @@ source = "https://github.com/searxng/searxng"
 [secrets]
 SEARXNG_SECRET = "${random:32}"
 
-[env]
-SEARXNG_BASE_URL = "${app.url}/"
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. SearXNG has no public address."
+copy = "fly proxy 8080 -a ${app.name}"
 
 [[steps]]
 title = "Search"
-text = "It has no accounts. Anyone with the URL can search too."
-link = "${app.url}"
+text = "It has no accounts. Anyone in your Fly.io organization can open it the same way."
+link = "http://localhost:8080"
 link_text = "Open SearXNG"
 
 [targets]
 recommended = "machine"
 
 [targets.machine]
-why = "Stops when nobody uses it and starts again on the next visit."
+why = "Private to your organization: you reach it through fly proxy."

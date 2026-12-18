@@ -4,37 +4,40 @@
 
 ## What it creates
 
-- **One Machine:** `shared-cpu-1x` with 512 MB. It stops when nobody uses it and starts on the next search.
+- **One Machine:** `shared-cpu-1x` with 512 MB, always on, with **no public address**. You open it through `fly proxy` from your computer.
 - **One secret,** `SEARXNG_SECRET`, generated at launch. SearXNG signs its image proxy links with it.
 - **No volume.** SearXNG keeps nothing between restarts, and each visitor's preferences stay in a cookie.
 
 ## Monthly cost
 
-At most $3.69 in Ashburn (`iad`), if the Machine never stops. A stopped Machine costs nothing.
+About $3.69 in Ashburn (`iad`) for the Machine.
 
 ## First sign-in
 
-SearXNG has no accounts. Open `https://<app>.fly.dev` and search. Anyone with the URL can search too.
+1. Run `fly proxy 8080 -a <app>` and leave it running. If port 8080 is busy on your computer, use another, such as `fly proxy 18080:8080 -a <app>`, and open that port.
+2. Open `http://localhost:8080` and search.
+
+SearXNG has no accounts. Anyone in your Fly.io organization can open it the same way.
 
 ## Known limits
 
-- **Search engines block heavy use.** SearXNG asks Google and DuckDuckGo from the Machine's address. After about 300 searches in 30 seconds, both refused it ("unusual traffic", HTTP 403) and searches showed no results for at least 15 minutes. A new launch got results again. A few people searching by hand is fine; a public instance that bots find is not.
-- **The bot limiter is off.** It needs Valkey, which this template doesn't set up.
+- **No public address, on purpose.** SearXNG has no login, and its bot limiter needs Valkey, which this template doesn't set up. On a public address, anyone could search through it, and bots would get its address blocked by the search engines.
+- **Search engines block heavy use.** SearXNG asks Google and DuckDuckGo from the Machine's address. After about 300 searches in 30 seconds, both refused it ("unusual traffic", HTTP 403) and searches showed no results for at least 15 minutes. A new launch got results again. Searching by hand is fine.
 - **Wikipedia, Wikidata and OpenStreetMap are off until you give a contact address.** Wikimedia and OpenStreetMap ask every client for one. Run `fly secrets set SEARXNG_CONTACT_URL=mailto:you@example.com -a <app>`. The address shows on the instance's About page. The test turned them on this way, and Wikipedia answered while Google and DuckDuckGo still refused.
-- **The first search after a quiet time waits.** The Machine stops after a few minutes with no visitors, and the first page took about 5.5 seconds while it started.
-- **512 MB is the size.** At 256 MB, 10 clients at once left 60 MB free. At 512 MB, 300 MB stayed free.
+- **512 MB is the size.** 10 clients at once for 30 seconds had no errors and left 310 MB free. At 256 MB the same load left 60 MB free.
 - Not tested: an upgrade.
 
 ## Troubleshooting
 
+- **`fly proxy` says the port is in use.** Another program has port 8080. Use `fly proxy 18080:8080 -a <app>` and open `http://localhost:18080`.
 - **Searches show no results.** Run `fly logs -a <app>` and look for `suspended_time` or `unusual traffic`: an engine refused the Machine's address. Wait, or add the contact address above so Wikipedia answers too.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 20 s |
+| Dec 18, 2026 | v0.5.38 | `iad` | 18 s |
 
-Three searches returned 20 results each, the OpenSearch links used the app's URL, and the health check passed after a restart, a redeploy and a stop and start.
+Searches through `fly proxy` returned 20 results each, and still did after a restart and a redeploy. The app's `.fly.dev` name had no address.
 
 The logo is [`client/simple/src/brand/searxng.svg`](https://github.com/searxng/searxng/blob/2396f9f9c5cc870e03c83d8c7f9c668c08f6458b/client/simple/src/brand/searxng.svg) from the SearXNG repo.

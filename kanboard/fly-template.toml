@@ -1,0 +1,20 @@
+format = 1
+
+name = "Kanboard"
+summary = "A simple kanban board for projects and tasks"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://kanboard.org"
+source = "https://github.com/kanboard/kanboard"
+
+[[steps]]
+title = "Sign in as admin and change the password"
+text = "Do this now. The first account is admin with the password admin, and anyone who opens the URL can sign in with it until you change it. In Kanboard, open the admin's menu, then My profile, then Change password."
+link = "${app.url}"
+link_text = "Open Kanboard"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A board for a team, at one public address. It stops when nobody uses it."

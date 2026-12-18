@@ -1,0 +1,29 @@
+[build]
+  image = "ghcr.io/muety/wakapi:2.19.1@sha256:4f2a2d0a3cc299e73a9ec2298f43e2beb7a3ff99892c04983d505a98cb6ae7df"
+
+[env]
+  # The image turns on insecure cookies for plain HTTP; Fly.io serves HTTPS.
+  WAKAPI_INSECURE_COOKIES = "false"
+
+[[mounts]]
+  source = "wakapi_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,32 @@
+format = 1
+
+name = "Wakapi"
+summary = "Track your coding time from your editor, with WakaTime's plugins"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://wakapi.dev"
+source = "https://github.com/muety/wakapi"
+
+[secrets]
+WAKAPI_PASSWORD_SALT = "${random:32}"
+WAKAPI_COOKIE_KEY = "${random:64}"
+
+[env]
+WAKAPI_PUBLIC_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. The first account is the admin, and until you make it, anyone who opens the URL can."
+link = "${app.url}/signup"
+link_text = "Create account"
+
+[[steps]]
+title = "Turn off sign-up"
+text = "Then only you can sign in. You can still invite people with invite codes."
+copy = "fly secrets set WAKAPI_ALLOW_SIGNUP=false -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your editors can send their stats at any time."

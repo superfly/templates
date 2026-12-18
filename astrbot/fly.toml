@@ -1,0 +1,25 @@
+[build]
+  image = "docker.io/soulter/astrbot:v4.30.5@sha256:488156b7ed38f1af053598fe20fa42f3a02861db5ad5f3c2745b56403f13e6a6"
+
+[[mounts]]
+  source = "astrbot_data"
+  destination = "/AstrBot/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 6185
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

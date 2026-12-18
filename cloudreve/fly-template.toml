@@ -1,0 +1,26 @@
+format = 1
+
+name = "Cloudreve"
+summary = "Your own cloud drive: upload, share and preview files in a browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://cloudreve.org"
+source = "https://github.com/cloudreve/cloudreve"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account to sign up becomes the admin."
+link = "${app.url}/session/signup"
+link_text = "Create account"
+
+[[steps]]
+title = "Turn off sign-ups"
+text = "Unless strangers should store files on your drive: Dashboard, Settings, User session, Accept new signups."
+link = "${app.url}/admin/settings"
+link_text = "Open settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A drive that a group shares, with links that must open at any time."

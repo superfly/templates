@@ -1,0 +1,25 @@
+[build]
+  image = "cloudreve/cloudreve:4.20.0@sha256:a71c51548f8c6795cd4d9a7a069768a3ffccf7494003bd05594f683a25232deb"
+
+[[mounts]]
+  source = "cloudreve_data"
+  destination = "/cloudreve/data"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 5212
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v4/site/ping"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

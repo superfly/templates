@@ -1,0 +1,19 @@
+# No public service: Big-AGI's server fetches any provider URL a visitor gives, private addresses included.
+[build]
+  image = "ghcr.io/enricoros/big-agi:v2.1.4@sha256:028159926790e870404260597512446e4560edb62b17bcc9aed69cb6dc34236e"
+
+[[restart]]
+  policy = "always"
+
+[checks.web]
+  type = "http"
+  port = 3000
+  method = "GET"
+  path = "/"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

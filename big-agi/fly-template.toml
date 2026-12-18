@@ -1,0 +1,25 @@
+format = 1
+
+name = "Big-AGI"
+summary = "Chat with many AI models side by side, with your own API keys"
+category = "ai"
+logo = "logo.png"
+website = "https://big-agi.com"
+source = "https://github.com/enricoros/big-AGI"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. Big-AGI has no public address."
+copy = "fly proxy 3000 -a ${app.name}"
+
+[[steps]]
+title = "Add your AI provider's key"
+text = "Open Models, add a provider and paste its key. Keys and chats stay in your browser."
+link = "http://localhost:3000"
+link_text = "Open Big-AGI"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Private to your organization: you reach it through fly proxy."

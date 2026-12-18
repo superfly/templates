@@ -1,0 +1,39 @@
+# Homarr
+
+[Homarr](https://homarr.dev) is a start page for the apps and services you use: boards of links and widgets, such as calendars, weather, media and system status, with search across them. This template runs the official image, version 2.16.0.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 512 MB, always on.
+- **One volume:** 1 GB at `/appdata`, for the SQLite database and Homarr's Redis data. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One generated secret:** `SECRET_ENCRYPTION_KEY`, which encrypts the passwords and API keys you save for integrations. If it changes, Homarr can't read them and you enter them again.
+
+## Monthly cost
+
+About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. Outbound data is extra.
+
+## First sign-in
+
+Open `https://<app>.fly.dev` right after the deploy, select **Get started** and create the administrator. Until you do, anyone who opens the URL can make that account. After it exists, there is no sign-up page: you add other people in **Manage**, **Users**, or send them an invite.
+
+## Known limits
+
+- **512 MB.** Under 10 board loads at a time for a minute, about 100 MB stayed free, with no failures. 256 MB is too small: Homarr used about 400 MB under that load.
+- **Integrations must be reachable from the internet.** Homarr runs on Fly.io, so it can't reach services on your home network unless they have a public address.
+- **One Machine only.** The data is in SQLite on one volume.
+- Not tested: integrations, sign-in through an identity provider, and an upgrade.
+
+## Troubleshooting
+
+- **Integrations stop working after a change of secrets.** `SECRET_ENCRYPTION_KEY` changed. Set the old value back, or enter the integrations' passwords and keys again.
+- **The boards are gone after a deploy.** The volume isn't mounted at `/appdata`. Check `[[mounts]]` and `fly volumes list`.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.38 | `iad` | 33 s |
+
+The administrator was created in the onboarding, and the board and the signed-in session survived a restart and a redeploy. A stranger who opens the URL afterward gets the sign-in page, and `/auth/register` returns 404.
+
+The logo is [`apps/docs/public/img/logo.svg`](https://github.com/homarr-labs/homarr/blob/16fd7e4614ccca72c86b0110d35a2008b9da57ff/apps/docs/public/img/logo.svg) from the Homarr repo.

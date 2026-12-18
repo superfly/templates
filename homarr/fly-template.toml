@@ -1,0 +1,23 @@
+format = 1
+
+name = "Homarr"
+summary = "A dashboard of links and widgets for the apps and services you use"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://homarr.dev"
+source = "https://github.com/homarr-labs/homarr"
+
+[secrets]
+SECRET_ENCRYPTION_KEY = "${hex:32}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can make the admin account."
+link = "${app.url}"
+link_text = "Open Homarr"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so widgets refresh in the background."

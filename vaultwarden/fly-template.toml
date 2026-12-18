@@ -1,0 +1,37 @@
+format = 1
+
+name = "Vaultwarden"
+summary = "A password manager server that works with the Bitwarden apps"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://github.com/dani-garcia/vaultwarden"
+source = "https://github.com/dani-garcia/vaultwarden"
+
+[secrets]
+ADMIN_TOKEN = "${random:48}"
+
+[env]
+DOMAIN = "${app.url}"
+
+[[steps]]
+title = "Save your admin token"
+text = "It opens the admin page. Keep it as safe as your passwords."
+copy = "${secrets.ADMIN_TOKEN}"
+
+[[steps]]
+title = "Invite yourself"
+text = "Sign-up is off. On the admin page, select Users, then Invite User, and enter your email."
+link = "${app.url}/admin"
+link_text = "Open the admin page"
+
+[[steps]]
+title = "Create your account"
+text = "Use the email you invited. Then sign in from the Bitwarden apps with this server's URL."
+link = "${app.url}/#/register"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your Bitwarden apps sync with it at any time."

@@ -1,0 +1,33 @@
+[build]
+  image = "docker.io/semaphoreui/semaphore:v2.20.26@sha256:354676eb4ccf7e0cf136a68bbe59d1bce1dce63d286af84cb212177eecb6e33e"
+
+[env]
+  SEMAPHORE_DB_DIALECT = "sqlite"
+  SEMAPHORE_DB_PATH = "/var/lib/semaphore"
+  # config.json holds the key that encrypts saved SSH keys: it must be on the volume.
+  SEMAPHORE_CONFIG_PATH = "/var/lib/semaphore/config"
+  SEMAPHORE_ADMIN = "admin"
+  SEMAPHORE_ADMIN_NAME = "Admin"
+
+[[mounts]]
+  source = "semaphore_data"
+  destination = "/var/lib/semaphore"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/ping"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

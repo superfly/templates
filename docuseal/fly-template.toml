@@ -1,0 +1,26 @@
+format = 1
+
+name = "DocuSeal"
+summary = "Send documents for signature and fill PDF forms online"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.docuseal.com"
+source = "https://github.com/docusealco/docuseal"
+
+[secrets]
+SECRET_KEY_BASE = "${hex:64}"
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/setup"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Signers open their links at any time, and emails and reminders go out on schedule."

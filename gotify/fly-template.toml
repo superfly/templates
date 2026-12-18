@@ -1,0 +1,27 @@
+format = 1
+
+name = "Gotify"
+summary = "Send push notifications to your phone and browser with a simple REST call"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://gotify.net"
+source = "https://github.com/gotify/server"
+
+[secrets]
+GOTIFY_DEFAULTUSER_PASS = "${random:24}"
+
+[[steps]]
+title = "Save the admin password"
+copy = "${secrets.GOTIFY_DEFAULTUSER_PASS}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Then create an app to get a token for sending messages, and a client for each phone or browser that receives them."
+link = "${app.url}"
+link_text = "Open Gotify"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A public address that your scripts and phones reach. It stops when idle and starts on the next message or app connection."

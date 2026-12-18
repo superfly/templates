@@ -1,0 +1,37 @@
+format = 1
+
+name = "ntfy"
+summary = "Push notifications to your phone or browser from any script"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://ntfy.sh"
+source = "https://github.com/binwiederhier/ntfy"
+
+[env]
+NTFY_BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Open a shell on the Machine"
+copy = "fly ssh console -a ${app.name}"
+
+[[steps]]
+title = "Create your admin user"
+text = "In that shell. It asks for a password. Until you do, nobody can send or read anything."
+copy = "ntfy user add --role=admin admin"
+
+[[steps]]
+title = "Make a token for your scripts"
+text = "In the same shell. Scripts send it as Authorization: Bearer <token>."
+copy = "ntfy token add admin"
+
+[[steps]]
+title = "Sign in with your admin user"
+text = "Subscribe to a topic here or in the ntfy phone app, with this server's address."
+link = "${app.url}/login"
+link_text = "Open ntfy"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so it delivers a notification the moment a script sends it."

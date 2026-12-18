@@ -1,0 +1,45 @@
+format = 1
+
+name = "Langflow"
+summary = "Build AI agents and workflows with a visual editor"
+category = "ai"
+logo = "logo.svg"
+website = "https://www.langflow.org"
+source = "https://github.com/langflow-ai/langflow"
+
+[secrets]
+LANGFLOW_SECRET_KEY = "${random:43}"
+
+[env]
+LANGFLOW_CORS_ORIGINS = "${app.url}"
+
+[inputs.LANGFLOW_SUPERUSER]
+label = "Admin username"
+type = "text"
+required = true
+default = "admin"
+help = "You sign in with it."
+
+[inputs.LANGFLOW_SUPERUSER_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "Anyone with it can run your flows and use the API keys saved in them."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.LANGFLOW_SUPERUSER_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin username"
+text = "Langflow takes about a minute to start. Add your model's API key under Settings, Global Variables."
+link = "${app.url}"
+link_text = "Open Langflow"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit or API call."

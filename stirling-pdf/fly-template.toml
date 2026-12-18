@@ -1,0 +1,25 @@
+format = 1
+
+name = "Stirling PDF"
+summary = "Merge, split, compress, sign and edit PDFs in your browser, privately"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.stirlingpdf.com"
+source = "https://github.com/Stirling-Tools/Stirling-PDF"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. Stirling PDF has no public address and no login."
+copy = "fly proxy 8080 -a ${app.name}"
+
+[[steps]]
+title = "Open Stirling PDF"
+text = "It takes about a minute to start."
+link = "http://localhost:8080"
+link_text = "Open Stirling PDF"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A private PDF toolbox that only people with access to your Fly.io organization can open."

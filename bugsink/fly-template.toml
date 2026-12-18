@@ -1,0 +1,32 @@
+format = 1
+
+name = "Bugsink"
+summary = "Catch your apps' errors with any Sentry SDK, on your own server"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.bugsink.com"
+source = "https://github.com/bugsink/bugsink"
+
+[secrets]
+SECRET_KEY = "${random:64}"
+CREATE_SUPERUSER = "admin@${app.host}:${random:24}"
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Save your sign-in"
+text = "The email is before the colon, and the password is after it."
+copy = "${secrets.CREATE_SUPERUSER}"
+
+[[steps]]
+title = "Sign in and create a project"
+text = "Bugsink shows the DSN to put in your app's Sentry SDK."
+link = "${app.url}"
+link_text = "Open Bugsink"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps send errors at any time, so Bugsink must stay up."

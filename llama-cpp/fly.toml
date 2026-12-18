@@ -1,0 +1,33 @@
+[build]
+  image = "ghcr.io/ggml-org/llama.cpp:server-v1.2.0@sha256:e3f7294ef852457f7eaebcd34bf021e26a5d3433d5f8f01183787debd3e109ca"
+
+[env]
+  LLAMA_CACHE = "/models"
+  LLAMA_ARG_CTX_SIZE = "8192"
+  LLAMA_ARG_N_PARALLEL = "2"
+
+[[mounts]]
+  source = "llama_models"
+  destination = "/models"
+  initial_size = "10gb"
+
+[deploy]
+  wait_timeout = "15m"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "10m"
+    interval = "30s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "4gb"

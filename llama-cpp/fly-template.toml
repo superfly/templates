@@ -1,0 +1,47 @@
+format = 1
+
+name = "llama.cpp"
+summary = "Run an open model on CPU, with a chat page and an OpenAI-style API"
+category = "ai"
+logo = "logo.svg"
+website = "https://github.com/ggml-org/llama.cpp"
+source = "https://github.com/ggml-org/llama.cpp"
+
+[inputs.LLAMA_ARG_HF_REPO]
+label = "Model"
+type = "select"
+options = [
+  { label = "Qwen3 1.7B (1.3 GB, better answers)", value = "ggml-org/Qwen3-1.7B-GGUF:Q4_K_M" },
+  { label = "Qwen3.5 0.8B (0.6 GB, faster, reads images)", value = "ggml-org/Qwen3.5-0.8B-GGUF:Q4_0" },
+]
+default = "ggml-org/Qwen3-1.7B-GGUF:Q4_K_M"
+help = "Downloaded from Hugging Face on the first start. Both are Apache-2.0."
+
+[inputs.LLAMA_API_KEY]
+label = "API key"
+type = "password"
+required = true
+default = "${random:32}"
+max_bytes = 128
+help = "Every request needs it, the chat page included."
+
+[[steps]]
+title = "Save your API key"
+copy = "${secrets.LLAMA_API_KEY}"
+
+[[steps]]
+title = "Open the chat page"
+text = "The first start downloads the model, about a minute. Then the page asks for the API key."
+link = "${app.url}"
+link_text = "Open llama.cpp"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps call the API at any time. It stops when idle and starts on the next request."
+
+[targets.sprite]
+why = "For one person: it sleeps when nobody uses it, and keeps the model on its disk."
+setup = "sprite/setup.sh"
+auto_idle = true

@@ -10,7 +10,7 @@ Choosing is your call. Look for an app that meets most of these:
 2. **It has an official public image,** from the app's makers, with version tags. An image that someone else builds can disappear or fall behind.
 3. **It runs on one Machine,** or one Machine for each process, with its data in Postgres, Redis, a bucket or one volume. An app that needs a cluster of its own, or several services that talk to each other, is a poor fit.
 4. **Its license lets anyone run it themselves.** Read the license, and check that the image holds no paid-only code. Chatwoot, for example, has a `-ce` image without its enterprise folder.
-5. **The first admin is safe.** Best: the app takes the admin from a setting, such as Open WebUI's `WEBUI_ADMIN_EMAIL` and `WEBUI_ADMIN_PASSWORD`. Next best: the first visitor creates the admin, and the template's `notes` say "do it now". A fixed default login, such as Umami's, needs a note to change it at once.
+5. **The first admin is safe.** Best: the app takes the admin from a setting, such as Open WebUI's `WEBUI_ADMIN_EMAIL` and `WEBUI_ADMIN_PASSWORD`. Next best: the first visitor creates the admin, and the template's first step says "do it now". A fixed default login, such as Umami's, needs a step to change it at once.
 6. **It reads its settings from environment variables,** so the template needs no config file.
 7. **It is small and cheap,** a few dollars a month on the smallest Machine that holds it.
 
@@ -84,8 +84,8 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 | `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. Use a placeholder API key unless the test needs a real answer. For a real one, use `fly secrets import` from a file only you can read, and revoke the key after. |
 | `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
 | `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |
-| `notes` | Do what it says, with the values filled in. |
-| `${secrets.NAME}` in `notes` | Read it with `fly ssh console -a <app> -C "printenv NAME"`. |
+| `[[steps]]` | Do each one, with the values filled in. |
+| `${secrets.NAME}` in a step | Read it with `fly ssh console -a <app> -C "printenv NAME"`. |
 | `[targets.sprite]` | `fly sprites create <name> -o <org> --skip-console`, then `fly sprites url <name> -o <org>` for its address, then `fly sprites exec -o <org> -s <name> --file sprite/setup.sh:/home/sprite/setup.sh -e PUBLIC_URL=<address> -e NAME=value … -- bash /home/sprite/setup.sh` |
 
 Run the steps in the table's order, all in one region, and time them from the first command. Then check `fly.toml` with `fly config validate --strict -c fly.toml` in the copy.
@@ -93,7 +93,7 @@ Run the steps in the table's order, all in one region, and time them from the fi
 ### The checklist
 
 1. **Healthy:** `fly checks list -a <app>` shows every check passing.
-2. **First sign-in works,** by the steps in `notes`.
+2. **First sign-in works,** by the template's steps.
 3. **A restart keeps the data:** make something in the app, run `fly machine restart <machine id> -a <app>`, and check that it is still there.
 4. **A redeploy keeps the data:** run `fly deploy` again and check the same.
 5. **Time to healthy,** from the first command to the first passing check. With no health check, time it to the first answer, through `fly proxy` when the app has no public address.

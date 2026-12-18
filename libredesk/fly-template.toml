@@ -11,10 +11,6 @@ postgres = "dev-256"
 redis = "pay-as-you-go"
 storage = "tigris"
 
-notes = """
-Sign in at ${app.url} with the email System and the password ${secrets.LIBREDESK_SYSTEM_USER_PASSWORD}.
-Then set Root URL to ${app.url} at ${app.url}/admin/general. Until you do, links in emails, the help center and sign-in providers point to localhost."""
-
 [secrets]
 LIBREDESK_APP__ENCRYPTION_KEY = "${random:32}"    # must be exactly 32 characters
 # The install stops on a password without an uppercase letter, a lowercase letter, a digit and a symbol.
@@ -29,6 +25,22 @@ LIBREDESK_DB__HOST = "${postgres.host}"
 LIBREDESK_DB__USER = "${postgres.user}"
 LIBREDESK_DB__DATABASE = "${postgres.database}"
 LIBREDESK_UPLOAD__S3__BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Save the System password"
+copy = "${secrets.LIBREDESK_SYSTEM_USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in as System"
+text = "With the email System and this password."
+link = "${app.url}"
+link_text = "Open Libredesk"
+
+[[steps]]
+title = "Set the Root URL"
+text = "Set it to your app's URL. Until you do, links in emails, the help center and sign-in providers point to localhost."
+link = "${app.url}/admin/general"
+link_text = "Open settings"
 
 [targets]
 recommended = "machine"

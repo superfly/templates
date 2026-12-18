@@ -25,7 +25,11 @@ source = "https://github.com/n8n-io/n8n"
 
 postgres = "dev-256"
 
-notes = "Create your owner account now at ${app.url}. Until you do, anyone who opens the URL can."
+[[steps]]
+title = "Create your owner account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
 
 [secrets]
 N8N_ENCRYPTION_KEY = "${random:32}"
@@ -57,7 +61,6 @@ why = "Schedules and webhooks need n8n to keep running."
 | `logo` | string | yes | A file in the folder: SVG, or PNG of at least 256 px. | `"logo.svg"` |
 | `website` | string | yes | The app's own website. | `"https://n8n.io"` |
 | `source` | string | yes | The app's source code. | `"https://github.com/n8n-io/n8n"` |
-| `notes` | string | no | Shown when the launch ends, and on the app's page after that. What the user must do next. See [Values](#values) for what it can contain. On the app's page later, each `${secrets.NAME}` shows only the secret's name. | `"Create your admin account now at ${app.url}."` |
 | `ha` | boolean | no | `true` gives two Machines for each process. Default `false`: one Machine for each process. | `true` |
 | `postgres` | string or table | no | A Managed Postgres cluster. See [Services](#services). | `"dev-256"` |
 | `redis` | string or table | no | An Upstash Redis database. See [Services](#services). | `"fixed-250mb"` |
@@ -65,6 +68,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `[secrets]` | table of strings | no | App secrets, set before the first deploy. Never written to a file. | `KEY = "${random:32}"` |
 | `[env]` | table of strings | no | Settings added to `[env]` in the app's `fly.toml` at launch, once their values are filled in. The user can see and change them. | `URL = "${app.url}"` |
 | `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
+| `[[steps]]` | list of tables | no | What the user does when the launch ends, in order. See [Steps](#steps). | |
 | `[targets]` | table | yes | Where the template runs. See [Targets](#targets). | |
 
 The folder's name is the template's ID: lowercase letters, digits and hyphens, such as `uptime-kuma`. It becomes the page `/templates/<id>`. `deploy` is reserved, because `/templates/<id>/deploy` is the deploy page.
@@ -147,7 +151,7 @@ An app that needs more than one Machine and a database that Fly.io doesn't run n
 
 ## Values
 
-A value in `[secrets]`, `[env]` or `notes` can hold text and these placeholders. The list is closed: anything else is an error.
+A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. The list is closed: anything else is an error.
 
 | Placeholder | Gives | Secret |
 |---|---|---|
@@ -162,13 +166,13 @@ A value in `[secrets]`, `[env]` or `notes` can hold text and these placeholders.
 | `${redis.url}` | The full Redis URL, with the password | yes |
 | `${storage.bucket}`, `${storage.endpoint}`, `${storage.region}` | The bucket's name, its S3 endpoint and its region | no |
 | `${storage.access_key_id}`, `${storage.secret_access_key}` | The bucket's key | yes |
-| `${secrets.NAME}` | The value of a secret or an input called NAME. In `notes` only | yes |
+| `${secrets.NAME}` | The value of a secret or an input called NAME. In a step's `copy` only | yes |
 
 - **A secret value goes only in `[secrets]`.** A value marked "Secret: yes" is an error in `[env]`. `[env]` ends up in `fly.toml`, and the deployment's record keeps that text.
 - **On a Sprite,** `${app.url}` and `${app.host}` give the Sprite's address, the same as `PUBLIC_URL`.
 - **Text around a placeholder is allowed.** Libredesk's admin password must hold an uppercase letter, a lowercase letter, a digit and a symbol, so it is `"Ld1-${random:24}"`.
 - **Postgres means the direct address,** never a connection pooler. Some apps hold a session lock or prepare their queries, which a pooler breaks.
-- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so `notes` and an input's generated default are the only places where the user sees a generated value, once, when the launch ends. Name a secret that the user needs to sign in, and nothing else.
+- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so a step's `copy` is the only place where the user sees a generated value, once, when the launch ends. After that, the step shows the command that reads it: `fly ssh console -a <app> -C "printenv NAME"`. Name a secret that the user needs to sign in, and nothing else.
 
 ## Inputs
 
@@ -198,10 +202,12 @@ default = "https://api.openai.com/v1"
 | `label` | string | yes | What the form shows. |
 | `type` | string | yes | `text`, `email`, `password` or `select`. |
 | `required` | boolean | no | Default `false`. The launch stops, before it creates anything, when a required input has no value. |
-| `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. A generated default is shown once at the end. For `select`, one of the option values. |
+| `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. To show a generated one to the user, name it in a step's `copy`. For `select`, one of the option values. |
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
+| `link` | string | no | The page where the user gets the value, such as the provider's API keys page. The form shows it beside the label. |
+| `link_text` | string | with `link` | The link's text, such as `"Get a key"` or `"Create a token"`. |
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
 
@@ -239,12 +245,43 @@ Which target fits:
 
 The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
 
+## Steps
+
+Steps tell the user what to do when the launch ends: create the admin, save a password, open the app. The deployment's page shows them in order, numbered when there are two or more. Hermes Agent's:
+
+```toml
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running."
+copy = "fly proxy 9119 -a ${app.name}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Hermes takes about two minutes to start."
+link = "http://localhost:9119"
+link_text = "Open Hermes Agent"
+```
+
+| Key | Type | Required | What it does |
+|---|---|---|---|
+| `title` | string | yes | What to do, in a few words. |
+| `text` | string | no | One line under the title. |
+| `copy` | string | no | A command or a value, in a box with a copy button. |
+| `link` | string | no | The URL that the step's button opens. |
+| `link_text` | string | with `link` | The button's text, such as `"Create account"`. |
+
+A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.
+
 ## Rules for a template
 
 1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `containers.json`.
 2. **`fly.toml` has no `app` and no `primary_region`.** The launch adds both.
 3. **One Machine for each process,** unless the template sets `ha = true`.
-4. **The first admin is made only through a setting that the app supports,** such as Open WebUI's `WEBUI_ADMIN_EMAIL`. Never with a script: a script depends on the app's internals, and a new version can break it. If the app has no such setting, `notes` tells the user to create the admin, or change the default login, right away.
+4. **The first admin is made only through a setting that the app supports,** such as Open WebUI's `WEBUI_ADMIN_EMAIL`. Never with a script: a script depends on the app's internals, and a new version can break it. If the app has no such setting, a step tells the user to create the admin, or change the default login, right away.
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.

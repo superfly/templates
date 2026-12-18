@@ -9,8 +9,6 @@ source = "https://github.com/n8n-io/n8n"
 
 postgres = "dev-256"
 
-notes = "Create your owner account now at ${app.url}. Until you do, anyone who opens the URL can."
-
 [secrets]
 N8N_ENCRYPTION_KEY = "${random:32}"
 DB_POSTGRESDB_PASSWORD = "${postgres.password}"
@@ -22,6 +20,12 @@ DB_POSTGRESDB_DATABASE = "${postgres.database}"
 DB_POSTGRESDB_USER = "${postgres.user}"
 N8N_EDITOR_BASE_URL = "${app.url}"
 N8N_WEBHOOK_URL = "${app.url}"
+
+[[steps]]
+title = "Create your owner account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
 
 [targets]
 recommended = "machine"

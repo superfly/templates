@@ -9,12 +9,16 @@ source = "https://github.com/metabase/metabase"
 
 postgres = "dev-256"
 
-notes = "Create your admin account now at ${app.url}. Until you do, anyone who opens the URL can."
-
 [secrets]
 MB_DB_CONNECTION_URI = "${postgres.url}"
 MB_ENCRYPTION_SECRET_KEY = "${random:32}"
 MB_SESSION_SECRET_KEY = "${random:32}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
 
 [targets]
 recommended = "machine"

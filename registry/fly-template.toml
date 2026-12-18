@@ -1,0 +1,31 @@
+format = 1
+
+name = "Docker Registry"
+summary = "A private registry for your container images"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://distribution.github.io/distribution/"
+source = "https://github.com/distribution/distribution"
+
+[secrets]
+REGISTRY_HTTP_SECRET = "${random:32}"
+
+[[steps]]
+title = "Save your password"
+text = "Do this now: the registry prints it once, at its first start, and fly logs soon stops showing it. The user is docker."
+copy = "fly logs -a ${app.name} --no-tail | grep 'default user'"
+
+[[steps]]
+title = "Sign in from Docker"
+copy = "docker login ${app.host} -u docker"
+
+[[steps]]
+title = "Push an image"
+text = "Tag it with the registry's address first."
+copy = "docker tag myimage ${app.host}/myimage && docker push ${app.host}/myimage"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next push or pull."

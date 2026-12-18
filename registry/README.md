@@ -1,0 +1,61 @@
+# Docker Registry
+
+[Docker Registry](https://github.com/distribution/distribution) stores your container images, so you can push and pull them like on Docker Hub, but private. A password keeps strangers out. This template runs the official `registry` image, version 3.1.4.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 256 MB. It stops when nobody uses it and starts again on the next push or pull.
+- **A 5 GB volume** at `/var/lib/registry` for the images and the password file. It grows by 5 GB when it is 80% full, up to 50 GB.
+- **One secret:** `REGISTRY_HTTP_SECRET`, generated, which signs uploads in progress.
+
+## Monthly cost
+
+At most $2.94 in Ashburn (`iad`): $2.19 for the Machine if it never stops, and $0.75 for the volume. Each extra GB of volume is $0.15. A stopped Machine costs nothing for its CPU and memory. Outbound data is extra.
+
+## First sign-in
+
+1. **Do this now:** read the password. The registry makes the user `docker` with a random password at its first start, and prints the password once in its log. `fly logs` soon stops showing it.
+
+   ```sh
+   fly logs -a <app> --no-tail | grep 'default user'
+   ```
+
+2. Sign in, and paste the password when Docker asks:
+
+   ```sh
+   docker login <app>.fly.dev -u docker
+   ```
+
+3. Tag an image with the registry's address and push it:
+
+   ```sh
+   docker tag myimage <app>.fly.dev/myimage
+   docker push <app>.fly.dev/myimage
+   ```
+
+**Lost the password?** Delete the password file and restart. The registry makes a new password and prints it, and the images stay:
+
+```sh
+fly ssh console -a <app> -C "rm /var/lib/registry/auth/htpasswd"
+fly apps restart <app>
+fly logs -a <app> --no-tail | grep 'default user'
+```
+
+## Known limits
+
+- **One user.** To add more, write your own `htpasswd` file with bcrypt passwords on the volume.
+- **Deleting images is off.** The registry keeps every layer pushed to it, so the volume only grows.
+- **After a stop, the first request waits about 3 s.**
+- **Each request checks the password with bcrypt.** With 10 clients at once, a manifest took about 0.7 s.
+- **256 MB is the size,** the smallest there is. With 10 clients pulling a 31 MB layer for 30 seconds (87 pulls, 2.7 GB) and then 10 clients reading a manifest for 20 seconds (268 requests), no request failed, and 142 MB stayed free.
+- Not tested: an upgrade, a full volume and its growth, and images for other platforms.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.38 | `iad` | 20 s |
+
+With no password and with a wrong one, the registry answered 401. With the logged password, `docker login` worked, and an image was pushed and pulled back. The images and the password survived a restart and a redeploy. The lost-password steps above gave a new password, the old one stopped working, and the images stayed.
+
+The logo is [`distribution-logo.svg`](https://github.com/distribution/distribution/blob/fc2200e74c2adf7378c96147770e1c13f1fb286f/distribution-logo.svg) from the distribution repo.

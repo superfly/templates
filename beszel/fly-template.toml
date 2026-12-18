@@ -1,0 +1,41 @@
+format = 1
+
+name = "Beszel"
+summary = "Watch the CPU, memory, disk and containers of your servers"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://beszel.dev"
+source = "https://github.com/henrygd/beszel"
+
+[inputs.USER_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in to Beszel with it."
+
+[inputs.USER_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 71
+help = "At least 8 characters. Anyone with it can see your servers and add agents."
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "Then select Add System to get the agent's install command for your server."
+link = "${app.url}"
+link_text = "Open Beszel"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The hub must stay awake to collect metrics and send alerts."

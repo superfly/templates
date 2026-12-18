@@ -34,7 +34,6 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 - **A system stays "pending".** The agent can't reach the hub. Check that the agent's `HUB_URL` is `https://<app>.fly.dev` and that its `TOKEN` and `KEY` match the hub's **Add System** dialog.
 - **The sign-in page asks to create an account.** The `USER_EMAIL` and `USER_PASSWORD` secrets were not set before the first start. Create the account now, before anyone else does, then set the secrets for the next launch.
-
 - **Everyone gets "Too Many Requests" at sign-in.** The trusted proxy header isn't set. Set it as First sign-in says.
 
 ## Last tested

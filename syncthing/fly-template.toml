@@ -1,0 +1,32 @@
+format = 1
+
+name = "Syncthing"
+summary = "An always-on copy of your folders that your devices sync with"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://syncthing.net"
+source = "https://github.com/syncthing/syncthing"
+
+ipv4 = "dedicated"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "The Syncthing page is private to your organization. Leave this running."
+copy = "fly proxy 8384 -a ${app.name}"
+
+[[steps]]
+title = "Copy this server's device ID"
+text = "Select Actions, then Show ID."
+link = "http://localhost:8384"
+link_text = "Open Syncthing"
+
+[[steps]]
+title = "Add this server on your own computer"
+text = "In Syncthing on your computer, select Add Remote Device and paste the ID. Under Advanced, set Addresses to this, then accept the device on the server."
+copy = "tcp://${app.host}:22000"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your devices can sync through it at any time."

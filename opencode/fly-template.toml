@@ -1,0 +1,42 @@
+format = 1
+
+name = "OpenCode"
+summary = "An AI coding agent you use from your browser"
+category = "agents"
+logo = "logo.svg"
+website = "https://opencode.ai"
+source = "https://github.com/anomalyco/opencode"
+
+[inputs.OPENCODE_SERVER_PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "Anyone with it can run commands on the server and spend your API key."
+
+[inputs.ANTHROPIC_API_KEY]
+label = "Anthropic API key"
+type = "password"
+max_bytes = 512
+link = "https://console.anthropic.com/settings/keys"
+link_text = "Get a key"
+help = "Without a model provider's key, the agent can't answer."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.OPENCODE_SERVER_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "Choose Use password, and type it. It needs Chrome or Edge 137, Firefox 153, Safari 27 or newer."
+link = "${app.url}"
+link_text = "Open OpenCode"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A full Linux computer for the agent: it sleeps when you close the tab."
+setup = "sprite/setup.sh"
+auto_idle = true

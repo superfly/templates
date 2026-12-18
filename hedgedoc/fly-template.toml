@@ -1,0 +1,35 @@
+format = 1
+
+name = "HedgeDoc"
+summary = "Write Markdown notes together in real time, in the browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://hedgedoc.org"
+source = "https://github.com/hedgedoc/hedgedoc"
+
+[secrets]
+CMD_SESSION_SECRET = "${random:64}"
+HEDGEDOC_FIRST_PASSWORD = "${random:24}"    # read only by the first step's command
+
+[env]
+CMD_DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.HEDGEDOC_FIRST_PASSWORD}"
+
+[[steps]]
+title = "Create your account from your terminal"
+text = "Sign-up is closed, so accounts are made with this command. Put your own email in place of you@example.com."
+copy = "fly ssh console -a ${app.name} -C 'sh -c \"bin/manage_users --add you@example.com --pass $HEDGEDOC_FIRST_PASSWORD\"'"
+
+[[steps]]
+title = "Sign in with your email and the password"
+link = "${app.url}"
+link_text = "Open HedgeDoc"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Several people edit the same note at once, at one public address."

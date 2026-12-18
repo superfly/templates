@@ -1,0 +1,20 @@
+format = 1
+
+name = "PairDrop"
+summary = "Send files between your devices from the browser, like AirDrop"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://pairdrop.net"
+source = "https://github.com/schlagmichdoch/PairDrop"
+
+[[steps]]
+title = "Open PairDrop on two devices"
+text = "Devices on the same network see each other. To pair others, select Pair device and enter the code."
+link = "${app.url}"
+link_text = "Open PairDrop"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts again on the next visit."

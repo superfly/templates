@@ -1,0 +1,38 @@
+format = 1
+
+name = "MLflow"
+summary = "Track experiments, models and LLM traces, with a model registry"
+category = "ai"
+logo = "logo.svg"
+website = "https://mlflow.org"
+source = "https://github.com/mlflow/mlflow"
+
+[secrets]
+MLFLOW_FLASK_SERVER_SECRET_KEY = "${random:32}"
+
+[env]
+MLFLOW_SERVER_ALLOWED_HOSTS = "${app.host}"
+
+[inputs.MLFLOW_AUTH_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "For the user admin. At least 12 characters. Anyone with it can read and change every experiment."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.MLFLOW_AUTH_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Your browser asks for the user name and password. Scripts use MLFLOW_TRACKING_USERNAME and MLFLOW_TRACKING_PASSWORD."
+link = "${app.url}"
+link_text = "Open MLflow"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Training jobs and apps log runs and traces at any time."

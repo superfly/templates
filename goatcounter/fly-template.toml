@@ -1,0 +1,20 @@
+format = 1
+
+name = "GoatCounter"
+summary = "Web analytics without cookies or tracking, for your sites"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.goatcounter.com"
+source = "https://github.com/arp242/goatcounter"
+
+[[steps]]
+title = "Create your site and account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "It counts each visit to your sites, so it must stay up."

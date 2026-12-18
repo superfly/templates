@@ -1,0 +1,46 @@
+format = 1
+
+name = "Apache Answer"
+summary = "A Q&A site for your community or team, like a small Stack Overflow"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://answer.apache.org"
+source = "https://github.com/apache/answer"
+
+[env]
+SITE_URL = "${app.url}"
+
+[inputs.ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it as the admin."
+
+[inputs.CONTACT_EMAIL]
+label = "Contact email"
+type = "email"
+required = true
+help = "Shown to visitors who need to reach the site's owner. It can be the same as the admin email."
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 32
+help = "8 to 32 characters."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin email"
+link = "${app.url}/users/login"
+link_text = "Open Answer"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts from the official image, and stops when nobody visits."

@@ -24,7 +24,7 @@ type = "password"
 max_bytes = 1024
 help = "Lets the assistant create, change and run workflows in that n8n."
 link = "https://docs.n8n.io/api/authentication/"
-link_text = "Create a key"
+link_text = "How to create an n8n key"
 
 [[steps]]
 title = "Save your access token"

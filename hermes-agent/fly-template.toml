@@ -18,7 +18,7 @@ required = true
 max_bytes = 512
 help = "Hermes can't answer without a model. You can add other providers later, in the dashboard."
 link = "https://openrouter.ai/keys"
-link_text = "Get a key"
+link_text = "Get an OpenRouter key"
 
 [[steps]]
 title = "Connect from your terminal"

@@ -14,7 +14,7 @@ required = true
 max_bytes = 512
 help = "Every chat with the access code uses this key and its bill."
 link = "https://platform.openai.com/api-keys"
-link_text = "Get a key"
+link_text = "Get an OpenAI key"
 
 [inputs.CODE]
 label = "Access code"

@@ -214,7 +214,7 @@ default = "https://api.openai.com/v1"
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
 | `link` | string | no | The page where the user gets the value, such as the provider's API keys page. The form shows it beside the label. |
-| `link_text` | string | with `link` | The link's text, such as `"Get a key"` or `"Create a token"`. |
+| `link_text` | string | with `link` | The link's text. Name the provider, since it also shows away from the input: `"Get an OpenRouter key"`, not `"Get a key"`. |
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
 

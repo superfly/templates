@@ -42,4 +42,4 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 
 The admin signed in with the password from the launch, and a wrong password was refused. A pad's text survived a restart and a redeploy.
 
-The logo is [`src/static/img/brand.svg`](https://github.com/ether/etherpad/blob/a7a336a395fc9b180238cab9802d3a10b3b4db5d/src/static/img/brand.svg) from the Etherpad repo.
+The logo is [`src/static/img/brand.svg`](https://github.com/ether/etherpad/blob/a7a336a395fc9b180238cab9802d3a10b3b4db5d/src/static/img/brand.svg) from the Etherpad repo, without its animation and with its lines made opaque, so it shows on a white page.

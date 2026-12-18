@@ -1,0 +1,40 @@
+format = 1
+
+name = "OneDev"
+summary = "Git server with issues, pull requests, CI/CD and packages in one app"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://onedev.io"
+source = "https://github.com/theonedev/onedev"
+
+[env]
+initial_server_url = "${app.url}"
+
+[inputs.initial_email]
+label = "Admin email"
+type = "email"
+required = true
+help = "The email of the first account, admin."
+
+[inputs.initial_password]
+label = "Admin password"
+type = "password"
+required = true
+default = "Od1-${random:24}"
+max_bytes = 256
+help = "OneDev needs an uppercase letter, a lowercase letter, a digit and a symbol."
+
+[[steps]]
+title = "Save the admin password"
+copy = "${secrets.initial_password}"
+
+[[steps]]
+title = "Sign in as admin"
+link = "${app.url}"
+link_text = "Open OneDev"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A Git server for a team, at one public address. It stops when nobody uses it."

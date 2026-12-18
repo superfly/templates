@@ -6,7 +6,7 @@ class FlyClientIp
   def call(env)
     if (ip = env["HTTP_FLY_CLIENT_IP"]).present?
       env["REMOTE_ADDR"] = ip
-      env.delete("HTTP_X_FORWARDED_FOR")
+      %w[HTTP_X_FORWARDED_FOR HTTP_CLIENT_IP].each { |name| env.delete(name) }
     end
     @app.call(env)
   end

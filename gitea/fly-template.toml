@@ -1,0 +1,26 @@
+format = 1
+
+name = "Gitea"
+summary = "Git hosting for you or your team, with issues, pull requests and CI"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://about.gitea.com"
+source = "https://github.com/go-gitea/gitea"
+
+[secrets]
+GITEA__security__SECRET_KEY = "${random:64}"
+
+[env]
+GITEA__server__ROOT_URL = "${app.url}/"
+GITEA__server__DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Create your admin account now: the first account becomes the admin"
+link = "${app.url}/user/sign_up"
+link_text = "Create the admin account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts from the official image, and stops when nobody uses it."

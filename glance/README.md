@@ -23,7 +23,7 @@ At most $2.19 in Ashburn (`iad`), if the Machine never stops. When nobody uses i
 
 - **The first visit after a pause takes about 3 seconds,** while the Machine starts. The Machine stopped after about 7 minutes with no visits.
 - **Each secret that `glance.yml` names must exist.** With one missing, Glance doesn't start.
-- **Glance blocks an address after 5 wrong passwords in 5 minutes.** `proxied: true` in `glance.yml` makes it read the visitor's address from Fly.io's proxy. Without it, 5 wrong passwords would lock everyone out.
+- **5 wrong passwords lock out more than the one visitor.** Glance blocks an address for 5 minutes after 5 wrong passwords, and it takes the address from the last entry of `X-Forwarded-For`. Behind Fly.io that is the Fly.io edge server, not the visitor, so the block hits everyone who comes through the same edge. Glance has no setting to change this. `proxied: true` keeps the block to one edge: without it, Glance sees one internal address for every visitor.
 - **256 MB is the size.** It served the page to 10 clients for 60 seconds with 148 MB free.
 - **Some widgets need a key or are blocked from cloud servers,** such as Reddit and Twitch. The page in `glance.yml` uses only widgets that work without one.
 - Not tested: an upgrade, and widgets other than the 8 on the page.
@@ -32,6 +32,7 @@ At most $2.19 in Ashburn (`iad`), if the Machine never stops. When nobody uses i
 
 - **The deploy fails and the logs name an environment variable.** `glance.yml` names a secret that isn't set. Set it with `fly secrets set -a <app>`.
 - **The logs say `secret-key must be exactly 64 bytes`.** `GLANCE_SECRET_KEY` changed. Make a new one with `docker run --rm glanceapp/glance secret:make` and set it.
+- **Sign-in says there were too many attempts, with the right password.** Someone typed 5 wrong passwords through the same Fly.io edge. Wait 5 minutes.
 - **A widget shows an error.** Its site refused the request. Check the widget's options in the configuration guide, or remove it.
 
 ## Last tested

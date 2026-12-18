@@ -1,0 +1,43 @@
+# New API
+
+[New API](https://www.newapi.ai) is a gateway for AI model APIs. You add your keys for providers such as OpenAI, Anthropic or Gemini, and apps call one OpenAI-style endpoint with keys that New API issues, with quotas, model limits and usage logs per key. This template runs the official image, version v1.0.0-rc.53.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 512 MB, always on.
+- **One volume:** 1 GB at `/data`, for the SQLite database and logs. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One generated secret:** `SESSION_SECRET`, which signs sign-ins and other tokens. If it changes, everyone signs in again.
+
+## Monthly cost
+
+About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. Outbound data and your providers' charges are extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev` right after the deploy. The setup wizard asks for the administrator's name and password and a usage mode; **Personal use** hides pricing and billing. Until you finish it, anyone who opens the URL can make the administrator.
+2. Turn off sign-up: in **System Settings**, **Auth**, turn off **Registration Enabled**, then select **Save Changes**. Until you do, anyone can make an account. New accounts start with no quota.
+
+## Known limits
+
+- **512 MB, not 256 MB.** Each sign-in hashes the password. At 256 MB, 8 sign-ins at the same time ran out of memory and Fly.io restarted New API. At 512 MB, 10 at once passed with 185 MB free. Under 10 requests at a time for a minute on `/v1/models`, about 130 MB of 256 MB stayed free.
+- **Visitors share one address.** New API sees Fly.io's edge address in place of each visitor's, and it counts its limits per address, so all visitors share them: 20 sign-in requests in 20 minutes, right or wrong, and 360 dashboard API requests in 3 minutes. Calls to the model API with a New API key don't count. New API can't read the visitor's address from Fly.io's `Fly-Client-IP` header.
+- **A release candidate.** The v1 line has only `-rc` tags so far.
+- **One Machine only.** The data is in SQLite on one volume.
+- Not tested: calls to a real model provider, email, payments, and an upgrade.
+
+## Troubleshooting
+
+- **Sign-in fails with a 429 for everyone, even with the right password.** There were 20 sign-in requests in the last 20 minutes, from anyone. Wait, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **Strangers have accounts.** Sign-up is open until you turn off **Registration Enabled**. Turn it off, then disable their accounts in **Users**.
+- **The app restarts when several people sign in at once.** The Machine is out of memory. Keep it at 512 MB or more.
+- **The keys and logs are gone after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.38 | `iad` | 21 s |
+
+The setup wizard made the administrator, and the account and settings survived a restart and a redeploy. A stranger's sign-up worked before **Registration Enabled** was turned off and was refused after it. An API key issued by New API listed models on `/v1/models`.
+
+The logo is [`electron/icon.png`](https://github.com/QuantumNous/new-api/blob/0143253591179419b6a1a374ee8e350018dd6c66/electron/icon.png) from the New API repo.

@@ -1,0 +1,29 @@
+format = 1
+
+name = "New API"
+summary = "One OpenAI-style API for many AI model providers, with keys, quotas and logs"
+category = "ai"
+logo = "logo.png"
+website = "https://www.newapi.ai"
+source = "https://github.com/QuantumNous/new-api"
+
+[secrets]
+SESSION_SECRET = "${hex:32}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can make the admin account."
+link = "${app.url}"
+link_text = "Open New API"
+
+[[steps]]
+title = "Turn off sign-up"
+text = "Turn off Registration Enabled, then select Save Changes. Until you do, anyone can make an account."
+link = "${app.url}/system-settings/auth/basic-auth"
+link_text = "Open settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so apps that call the API get an answer at once."

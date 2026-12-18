@@ -1,0 +1,41 @@
+[build]
+  image = "docker.io/drakkan/sftpgo:v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+
+[env]
+  SFTPGO_DATA_PROVIDER__NAME = "/var/lib/sftpgo/sftpgo.db"
+  SFTPGO_DATA_PROVIDER__USERS_BASE_DIR = "/var/lib/sftpgo/data"
+  SFTPGO_DATA_PROVIDER__BACKUPS_PATH = "/var/lib/sftpgo/backups"
+  SFTPGO_DATA_PROVIDER__CREATE_DEFAULT_ADMIN = "true"
+
+[[mounts]]
+  source = "sftpgo_data"
+  destination = "/var/lib/sftpgo"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 2022
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 22
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

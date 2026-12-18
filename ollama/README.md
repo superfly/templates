@@ -40,7 +40,7 @@ To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -s
 
 - **`connection refused` on localhost.** The `fly sprites proxy` command isn't running.
 - **The model isn't found.** Run `ollama list` in the Sprite, and `ollama pull gemma3:1b` if it's missing.
-- **Ollama doesn't answer in the Sprite.** Read the log: `sprite-env services logs http --no-tail`.
+- **Ollama doesn't answer in the Sprite.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

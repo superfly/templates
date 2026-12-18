@@ -72,5 +72,5 @@ for _ in $(seq 120); do
     exit 0
   fi
 done
-echo "Vane did not start. Read: sprite-env services logs http --no-tail and sprite-env services logs searxng --no-tail" >&2
+echo "Vane did not start. Read: /.sprite/logs/services/http.log and /.sprite/logs/services/searxng.log" >&2
 exit 1

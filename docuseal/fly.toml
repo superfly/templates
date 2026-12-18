@@ -5,6 +5,11 @@
   # Fly Proxy ends TLS. Without this, links and cookies use http.
   FORCE_SSL = "true"
 
+# Fly Proxy puts the app's own address last in X-Forwarded-For; this makes Rails use Fly-Client-IP.
+[[files]]
+  guest_path = "/app/config/initializers/fly_client_ip.rb"
+  local_path = "fly_client_ip.rb"
+
 [[mounts]]
   source = "docuseal_data"
   destination = "/data/docuseal"

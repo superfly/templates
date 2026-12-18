@@ -1,0 +1,26 @@
+format = 1
+
+name = "Owncast"
+summary = "Your own live video stream and chat, streamed from OBS"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://owncast.online"
+source = "https://github.com/owncast/owncast"
+ipv4 = "dedicated"
+
+[[steps]]
+title = "Change the admin password and stream key now"
+text = "Both start as abc123, which anyone can look up. Sign in as admin with abc123, then change both under Configuration, Server Setup."
+link = "${app.url}/admin"
+link_text = "Open the admin"
+
+[[steps]]
+title = "Point OBS at your server"
+text = "In OBS, choose Settings, Stream, Custom. Use this server and your new stream key."
+copy = "rtmp://${app.host}/live"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so OBS can stream to it and viewers can watch at any time."

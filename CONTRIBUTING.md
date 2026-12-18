@@ -103,6 +103,8 @@ Run the steps in the table's order, all in one region, and time them from the fi
 7. **Monthly cost,** from [Fly.io's prices](https://docs.fly.io/about/pricing) for the Machines, volumes and services, always on, in `iad`.
 8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 
+For an app with limits per visitor address, fail a sign-in and read the address it logs. Behind Fly.io's proxy, `X-Forwarded-For` is `<visitor>, <Fly.io edge>` and `Fly-Client-IP` is the visitor; if the app logs another address, the README says that visitors share its limits.
+
 On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
 
 ### A new version of a template

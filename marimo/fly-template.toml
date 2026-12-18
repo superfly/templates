@@ -1,0 +1,33 @@
+format = 1
+
+name = "marimo"
+summary = "Reactive Python notebooks saved as plain .py files"
+category = "ai"
+logo = "logo.svg"
+website = "https://marimo.io"
+source = "https://github.com/marimo-team/marimo"
+
+[inputs.MARIMO_PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "The one password for the notebooks. Anyone with it can run code on the Sprite."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.MARIMO_PASSWORD}"
+
+[[steps]]
+title = "Open marimo and make a notebook"
+link = "${app.url}"
+link_text = "Open marimo"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "marimo runs Python you write, and a Sprite keeps the packages you install with it. It sleeps when nobody uses it."
+setup = "sprite/setup.sh"
+auto_idle = true

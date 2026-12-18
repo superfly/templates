@@ -1,14 +1,18 @@
 [build]
   image = "ghcr.io/mlflow/mlflow:v3.18.2-full@sha256:8a1fa99ceb6270c6b967073de710ca2c6fa8a91849cd5053cfabd149071e4cd7"
 
+[[files]]
+  guest_path = "/etc/mlflow/basic_auth.ini"
+  local_path = "basic_auth.ini"
+
 [env]
-  MLFLOW_AUTH_ADMIN_USERNAME = "admin"
+  MLFLOW_AUTH_CONFIG_PATH = "/etc/mlflow/basic_auth.ini"
   # Background jobs (LLM judges, online scoring) start extra processes that need more than 1 GB.
   MLFLOW_SERVER_ENABLE_JOB_EXECUTION = "false"
 
 [processes]
-  # The image has no start command. The user database (basic_auth.db) is made in the working directory.
-  app = "sh -c 'cd /data && exec mlflow server --app-name basic-auth --host 0.0.0.0 --port 5000 --workers 1 --backend-store-uri sqlite:////data/mlflow.db --artifacts-destination /data/artifacts'"
+  # The image has no start command.
+  app = "mlflow server --app-name basic-auth --host 0.0.0.0 --port 5000 --workers 1 --backend-store-uri sqlite:////data/mlflow.db --artifacts-destination /data/artifacts"
 
 [[mounts]]
   source = "mlflow_data"

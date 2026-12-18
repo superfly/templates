@@ -6,6 +6,7 @@
 
 - **One Machine:** `shared-cpu-1x` with 1 GB, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite databases (runs and users) and the run files. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One config file:** `basic_auth.ini`, which puts the user database on the volume.
 - **One generated secret:** `MLFLOW_FLASK_SERVER_SECRET_KEY`, which signs the sign-in forms.
 
 It asks for the password of the user `admin`.
@@ -33,7 +34,7 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 1 min 20 s |
+| Dec 18, 2026 | v0.5.37 | `iad` | 49 s |
 
 `admin` with the password from the launch could use the API, and a request with no password or a wrong one got 401, including the sign-up page. An experiment, a run and its metric survived a restart and a redeploy.
 

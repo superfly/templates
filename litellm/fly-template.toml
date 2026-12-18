@@ -1,0 +1,35 @@
+format = 1
+
+name = "LiteLLM"
+summary = "One OpenAI-style API in front of your model providers, behind a master key"
+category = "ai"
+logo = "logo.svg"
+website = "https://www.litellm.ai"
+source = "https://github.com/BerriAI/litellm"
+
+[secrets]
+LITELLM_MASTER_KEY = "sk-${random:32}"
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+required = true
+max_bytes = 512
+help = "Every request with the master key uses this key and its bill."
+link = "https://platform.openai.com/api-keys"
+link_text = "Get a key"
+
+[[steps]]
+title = "Save your master key"
+copy = "${secrets.LITELLM_MASTER_KEY}"
+
+[[steps]]
+title = "Point your OpenAI client at LiteLLM"
+text = "Use the master key as the API key."
+copy = "${app.url}/v1"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Clients call it from anywhere, so it needs a public URL. It stops when idle."

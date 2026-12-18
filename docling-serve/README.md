@@ -1,0 +1,44 @@
+# Docling Serve
+
+[Docling Serve](https://github.com/docling-project/docling-serve) is an API that turns PDFs, Word, PowerPoint, HTML and image files into Markdown, JSON or HTML, with layout, tables and reading order, for AI apps and search. Its models run on your Machine, so your documents go to no outside service. This template runs the official CPU image, v1.43.0, with the models in the image and the web page at `/ui`.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-4x` with 4 GB. It stops when nobody uses it and starts on the next request.
+- **No volume.** The models are in the image, and results are returned in the response.
+- **One generated secret:** `DOCLING_SERVE_API_KEY`. Every request needs it in the `X-Api-Key` header.
+
+## Monthly cost
+
+At most $26.79 in Ashburn (`iad`), if the Machine runs all month. A stopped Machine costs nothing. Outbound data is extra.
+
+## First sign-in
+
+1. Save the API key from the deploy's steps. Read it later with `fly ssh console -a <app> -C "printenv DOCLING_SERVE_API_KEY"`.
+2. Open `https://<app>.fly.dev/ui`, set the API key at the top of the page, and upload a PDF.
+3. From your apps, send the key with each request: `curl -X POST https://<app>.fly.dev/v1/convert/file -H "X-Api-Key: <key>" -F files=@report.pdf -F to_formats=md`
+
+## Known limits
+
+- **4 GB on four shared CPUs is the size.** Five clients converting a one-page PDF for a minute got 80 conversions, none failed, with 2.1 GB free. On `shared-cpu-2x` with 2 GB the same load got only 11, with 340 MB free.
+- **Files are limited to 50 MB and 200 pages** (`DOCLING_SERVE_MAX_FILE_SIZE`, `DOCLING_SERVE_MAX_NUM_PAGES`). Raise them in `fly.toml` with care: memory grows with page count.
+- **A synchronous request waits at most 120 seconds.** For long documents, use the async endpoints (`/v1/convert/file/async`, then poll the task).
+- **The first request after a quiet spell waits about 40 seconds** while the Machine starts and loads the models.
+- **No GPU.** OCR and the vision-language pipelines run on CPU and are slow on large scans.
+- Not tested: OCR of scanned pages, Office files, the async endpoints, and an upgrade.
+
+## Troubleshooting
+
+- **401 on every request.** The `X-Api-Key` header is missing or wrong. In the web page, set the key again at the top.
+- **The Machine restarts during a big file.** It ran out of memory. Lower `DOCLING_SERVE_MAX_NUM_PAGES`, or raise `memory` in `fly.toml`.
+- **A long document times out.** Use the async endpoints.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 1 min 43 s |
+
+Requests with no key and a wrong key got 401; the generated key converted a PDF to Markdown, before and after a restart and a redeploy.
+
+The logo is [`ui/public/logo.svg`](https://github.com/docling-project/docling-serve/blob/0c53a1ab393384cf8911b1b1cbe92bff5b0e4a81/ui/public/logo.svg) from the Docling Serve repo.

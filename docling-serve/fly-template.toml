@@ -1,0 +1,28 @@
+format = 1
+
+name = "Docling Serve"
+summary = "An API that turns PDFs and Office files into Markdown and JSON for AI apps"
+category = "ai"
+logo = "logo.svg"
+website = "https://docling-project.github.io/docling/"
+source = "https://github.com/docling-project/docling-serve"
+
+[secrets]
+DOCLING_SERVE_API_KEY = "${random:32}"
+
+[[steps]]
+title = "Save your API key"
+text = "Every request needs it in the X-Api-Key header, the web page included."
+copy = "${secrets.DOCLING_SERVE_API_KEY}"
+
+[[steps]]
+title = "Try a conversion in the web page"
+text = "Set the API key at the top of the page, then upload a PDF."
+link = "${app.url}/ui"
+link_text = "Open Docling Serve"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps call the API at any time. It stops when idle and starts on the next request."

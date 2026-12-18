@@ -1,0 +1,35 @@
+format = 1
+
+name = "DbGate"
+summary = "Browse and edit Postgres, MySQL, SQLite and other databases from a browser"
+category = "data"
+logo = "logo.png"
+website = "https://dbgate.io"
+source = "https://github.com/dbgate/dbgate"
+
+[env]
+LOGIN = "admin"
+
+[inputs.PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "For the user admin. Anyone with it can open every database you connect."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin and add a connection"
+text = "A Fly.io database in the same organization is at its .flycast or .internal address."
+link = "${app.url}"
+link_text = "Open DbGate"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Its address can reach your other apps' databases over Fly.io's private network."

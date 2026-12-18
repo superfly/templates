@@ -1,0 +1,33 @@
+format = 1
+
+name = "Node-RED"
+summary = "Wire together devices, APIs and online services in a visual flow editor"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://nodered.org"
+source = "https://github.com/node-red/node-red"
+
+[secrets]
+NODE_RED_CREDENTIAL_SECRET = "${random:32}"
+
+[inputs.NODE_RED_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+default = "${random:24}"
+max_bytes = 256
+help = "For the user admin. Leave it empty to get a generated one."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.NODE_RED_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+link = "${app.url}"
+link_text = "Open Node-RED"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Flows run on schedules and answer webhooks, so it must stay awake."

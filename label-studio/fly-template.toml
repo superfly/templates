@@ -1,0 +1,42 @@
+format = 1
+
+name = "Label Studio"
+summary = "Label text, images, audio and video to train and test AI models"
+category = "ai"
+logo = "logo.svg"
+website = "https://labelstud.io"
+source = "https://github.com/HumanSignal/label-studio"
+
+[env]
+LABEL_STUDIO_HOST = "${app.url}"
+CSRF_TRUSTED_ORIGINS = "${app.url}"
+
+[inputs.LABEL_STUDIO_USERNAME]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. Nothing is sent to it."
+
+[inputs.LABEL_STUDIO_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "Anyone with it can read and export every project."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.LABEL_STUDIO_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin email"
+text = "To add people, send them the invite link from the Organization page."
+link = "${app.url}/user/login"
+link_text = "Open Label Studio"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A team labels together, and the API and webhooks answer at any time."

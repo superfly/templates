@@ -1,0 +1,36 @@
+format = 1
+
+name = "code-server"
+summary = "VS Code in your browser, on a server you own"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://coder.com/docs/code-server"
+source = "https://github.com/coder/code-server"
+
+[inputs.PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "Anyone with it can edit your files and run commands on the server."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+link = "${app.url}"
+link_text = "Open code-server"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A full Linux computer for one person: it sleeps when you close the tab."
+setup = "sprite/setup.sh"
+auto_idle = true
+
+[targets.machine]
+why = "Starts from the official image, and stops when nobody uses it."

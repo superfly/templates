@@ -1,0 +1,34 @@
+[build]
+  image = "ghcr.io/matrix-construct/tuwunel:v2.1.1@sha256:9f6c4e472b63fb0be4c81ad346c32cd596adc9a4370e7b455a7d4c481d869c42"
+
+# Lets a database migration after an upgrade finish before the Machine is killed.
+kill_timeout = 300
+
+[env]
+  TUWUNEL_DATABASE_PATH = "/var/lib/tuwunel"
+  TUWUNEL_ADDRESS = "0.0.0.0"
+  TUWUNEL_PORT = "8008"
+  TUWUNEL_REGISTRATION__ENABLE = "true"
+
+[[mounts]]
+  source = "tuwunel_data"
+  destination = "/var/lib/tuwunel"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8008
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/_matrix/client/versions"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

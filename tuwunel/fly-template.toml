@@ -1,0 +1,37 @@
+format = 1
+
+name = "Tuwunel"
+summary = "Your own Matrix chat server, for Element and any other Matrix app"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://matrix-construct.github.io/tuwunel/"
+source = "https://github.com/matrix-construct/tuwunel"
+
+[secrets]
+TUWUNEL_REGISTRATION__TOKEN = "${random:32}"
+
+[env]
+TUWUNEL_SERVER_NAME = "${app.host}"
+TUWUNEL_WELL_KNOWN__CLIENT = "${app.url}"
+TUWUNEL_WELL_KNOWN__SERVER = "${app.host}:443"
+
+[[steps]]
+title = "Save the registration token"
+text = "Anyone who signs up needs it. Share it only with people you invite."
+copy = "${secrets.TUWUNEL_REGISTRATION__TOKEN}"
+
+[[steps]]
+title = "Create your admin account"
+text = "In Element, choose Create account, edit the homeserver to this address, and enter the token. The first account becomes the admin."
+copy = "${app.host}"
+
+[[steps]]
+title = "Open Element"
+link = "https://app.element.io/#/register"
+link_text = "Open Element"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so messages from your apps and other servers arrive at any time."

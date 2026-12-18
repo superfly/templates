@@ -1,0 +1,20 @@
+format = 1
+
+name = "CyberChef"
+summary = "Encode, decode, encrypt, compress and analyze data in your browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://gchq.github.io/CyberChef/"
+source = "https://github.com/gchq/CyberChef"
+
+[[steps]]
+title = "Open CyberChef"
+text = "It has no accounts. Your data stays in your browser."
+link = "${app.url}"
+link_text = "Open CyberChef"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A static site that stops when nobody uses it and starts again in about a second."

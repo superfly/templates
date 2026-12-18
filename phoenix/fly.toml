@@ -1,0 +1,31 @@
+[build]
+  image = "docker.io/arizephoenix/phoenix:version-23.0.0@sha256:e45e02e58beb664c52af2f251cd808c5ee5326caa5ee2868fc9bf01e72ae41ed"
+
+[env]
+  PHOENIX_ENABLE_AUTH = "true"
+  PHOENIX_USE_SECURE_COOKIES = "true"
+  # Not /phoenix: the image keeps its Python environment there.
+  PHOENIX_WORKING_DIR = "/data"
+
+[[mounts]]
+  source = "phoenix_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 6006
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

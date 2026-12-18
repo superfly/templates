@@ -1,0 +1,42 @@
+# Arize Phoenix
+
+[Arize Phoenix](https://phoenix.arize.com) collects traces from your LLM apps and agents, so you can see each prompt, answer, tool call and cost. It also runs evaluations, keeps datasets and versions your prompts. It takes OpenTelemetry traces and works with OpenAI, Anthropic, LangChain, LlamaIndex and many other libraries. This template runs the official image, version 23.0.0, with its data in SQLite.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 1 GB, always on.
+- **One volume:** 1 GB at `/data`, for the SQLite database with the traces, datasets and users. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One generated secret:** `PHOENIX_SECRET`, which signs the sign-in tokens and encrypts saved provider keys.
+
+It asks for the admin's password. Sign-in is on, and nobody can sign up on their own.
+
+## Monthly cost
+
+About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. Outbound data is extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev/login` and sign in as `admin@localhost` with the password from the deploy.
+2. In **Settings**, create an API key.
+3. In your app, set `PHOENIX_COLLECTOR_ENDPOINT=https://<app>.fly.dev` and `PHOENIX_API_KEY` to the key, and send traces with Phoenix's OpenTelemetry setup.
+4. To add people, invite them from **Settings**, then **Users**.
+
+## Known limits
+
+- **The admin password from the launch counts on the first start only.** After that, change it in Phoenix.
+- **Keep `PHOENIX_SECRET`.** With a new one, everyone is signed out, the API keys stop working, and saved provider keys can't be read.
+- **1 GB is the size.** 10 senders of 20 spans each took 2,820 spans in a minute with no errors and about 290 MB free. At 512 MB the Machine didn't pass its health check.
+- **Traces over HTTP only.** The OTLP gRPC port (4317) isn't open. Send to `https://<app>.fly.dev/v1/traces`.
+- **One Machine only.** The data is in SQLite on one volume. The volume fills with traces: extend it with `fly volumes extend`, or set a retention policy in Phoenix.
+- **The license is the Elastic License 2.0.** You may run it for yourself and your company, but not sell it as a hosted service.
+- Not tested: an upgrade, evaluations, and the playground with a real model.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 17, 2026 | v0.5.37 | `iad` | 1 min 10 s |
+
+The admin signed in with the password from the launch, a wrong password got 401, and the API refused a request with no sign-in. A dataset survived a restart and a redeploy.
+
+The logo is [`.cursor-plugin/logo.svg`](https://github.com/Arize-ai/phoenix/blob/c6430a4c5c862c5d5e2813394c3dce1c2c90ecaa/.cursor-plugin/logo.svg) from the Phoenix repo, at v23.0.0.

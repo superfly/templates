@@ -40,7 +40,7 @@
 
 - **Sign-in says to wait.** 10 wrong passwords in 15 minutes block sign-in for everyone. Wait 15 minutes.
 - **The notes are gone after a deploy.** The volume isn't mounted at `/home/node/trilium-data`. Check `[[mounts]]` and `fly volumes list`.
-- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

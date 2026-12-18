@@ -41,7 +41,7 @@ It asks for one value: the password. Leave it empty to get a generated one.
 ## Troubleshooting
 
 - **The sign-in page says "Login rate limited!"** Too many wrong passwords were tried, by anyone. Wait a minute.
-- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

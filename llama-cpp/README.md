@@ -43,7 +43,7 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 - **401 on every request.** The API key is missing or wrong. Send it as `Authorization: Bearer <key>`.
 - **503 `Loading model`.** The model is still downloading or loading. Wait a minute.
 - **The Machine restarts while answering.** It ran out of memory: choose a smaller model or raise `memory` in `fly.toml`.
-- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 

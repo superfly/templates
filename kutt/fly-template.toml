@@ -1,0 +1,26 @@
+format = 1
+
+name = "Kutt"
+summary = "Shorten links on your own domain and see how often each one is opened"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://kutt.to"
+source = "https://github.com/thedevs-network/kutt"
+
+[secrets]
+JWT_SECRET = "${random:48}"
+
+[env]
+DEFAULT_DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/create-admin"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Short links must open at any time, for anyone who clicks them."

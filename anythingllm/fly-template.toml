@@ -7,11 +7,6 @@ logo = "logo.png"
 website = "https://anythingllm.com"
 source = "https://github.com/Mintplex-Labs/anything-llm"
 
-[secrets]
-JWT_SECRET = "${random:32}"
-SIG_KEY = "${random:40}"
-SIG_SALT = "${random:40}"
-
 [inputs.AUTH_TOKEN]
 label = "Password"
 type = "password"
@@ -26,12 +21,14 @@ copy = "${secrets.AUTH_TOKEN}"
 
 [[steps]]
 title = "Sign in and pick your AI provider"
-text = "AnythingLLM takes about a minute to start. Then it asks for the model and its API key."
+text = "AnythingLLM asks for the model and its API key."
 link = "${app.url}"
 link_text = "Open AnythingLLM"
 
 [targets]
-recommended = "machine"
+recommended = "sprite"
 
-[targets.machine]
-why = "Stops when nobody uses it and starts on the next visit, with your documents on a volume."
+[targets.sprite]
+why = "Keeps its whole disk, so the settings AnythingLLM saves from its UI last. It sleeps when nobody uses it."
+setup = "sprite/setup.sh"
+auto_idle = true

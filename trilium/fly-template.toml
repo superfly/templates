@@ -1,0 +1,25 @@
+format = 1
+
+name = "Trilium Notes"
+summary = "Build a personal knowledge base of linked notes, in a tree"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://triliumnotes.org"
+source = "https://github.com/TriliumNext/Trilium"
+
+[[steps]]
+title = "Set your password"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Open Trilium"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so you can write from any device and the desktop app can sync with it."
+
+[targets.sprite]
+why = "For one person: it sleeps when nobody uses it, and wakes in about 3 seconds."
+setup = "sprite/setup.sh"
+auto_idle = true

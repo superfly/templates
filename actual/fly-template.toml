@@ -1,0 +1,25 @@
+format = 1
+
+name = "Actual Budget"
+summary = "Plan a budget, track spending and sync it across your devices"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://actualbudget.org"
+source = "https://github.com/actualbudget/actual"
+
+[[steps]]
+title = "Set your server password"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Set password"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so each device syncs whenever it opens the budget."
+
+[targets.sprite]
+why = "For one person: it sleeps when nobody uses it, and wakes in about 3 seconds."
+setup = "sprite/setup.sh"
+auto_idle = true

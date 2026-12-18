@@ -1,0 +1,27 @@
+[build]
+  image = "ghcr.io/czlonkowski/n8n-mcp:2.108.0@sha256:e7c6e7e0003e677353f72698af25b1c90828d1350d5b46ec7de6d0db104f8d5f"
+
+[env]
+  MCP_MODE = "http"
+  PORT = "3000"
+  # Fly.io's proxy adds two addresses to X-Forwarded-For. With "1", every user shares one sign-in rate limit.
+  TRUST_PROXY = "2"
+  NODE_ENV = "production"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

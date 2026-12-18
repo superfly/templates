@@ -1,0 +1,28 @@
+[build]
+  image = "docker.io/1dev/server:17.2.12@sha256:ae99b1e70b571598e9a3778a0ff1abda7411518585b3062d8d689e35ba927262"
+
+[env]
+  initial_user = "admin"
+
+[[mounts]]
+  source = "onedev_data"
+  destination = "/opt/onedev"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 6610
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/~login"
+    interval = "30s"
+    timeout = "10s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

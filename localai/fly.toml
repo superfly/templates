@@ -1,0 +1,32 @@
+[build]
+  image = "localai/localai:v5.2.0@sha256:a1d7e168f81f4da1ebaf065933c862b0a4377a16cfa5c3e8642c46cafea28a2c"
+
+[env]
+  LOCALAI_MODELS_PATH = "/data/models"
+  LOCALAI_BACKENDS_PATH = "/data/backends"
+  LOCALAI_CONFIG_DIR = "/data/configuration"
+  LOCALAI_GENERATED_CONTENT_PATH = "/data/generated"
+  LOCALAI_UPLOAD_PATH = "/data/upload"
+
+[[mounts]]
+  source = "localai_data"
+  destination = "/data"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

@@ -1,0 +1,41 @@
+[build]
+  image = "axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721"
+
+[env]
+  MP_DATABASE = "/data/mailpit.db"
+  # Fly.io's proxy encrypts SMTP on port 465, so Mailpit itself sees no TLS.
+  MP_SMTP_AUTH_ALLOW_INSECURE = "true"
+
+[[mounts]]
+  source = "mailpit_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8025
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 1025
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 465
+    handlers = ["tls"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

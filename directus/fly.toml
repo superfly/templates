@@ -1,0 +1,30 @@
+[build]
+  image = "docker.io/directus/directus:12.7.0@sha256:f197911d949a37d882f781b0381955b851c86625435014cd67bdaf3eabcff2a7"
+
+[env]
+  DB_CLIENT = "sqlite3"
+  DB_FILENAME = "/data/database.sqlite"
+  STORAGE_LOCAL_ROOT = "/data"
+
+[[mounts]]
+  source = "directus_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8055
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/server/ping"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

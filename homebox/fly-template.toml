@@ -1,0 +1,28 @@
+format = 1
+
+name = "Homebox"
+summary = "Keep an inventory of what you own, where it is and what it cost"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://homebox.software"
+source = "https://github.com/sysadminsmedia/homebox"
+
+[secrets]
+HBOX_AUTH_API_KEY_PEPPER = "${random:64}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Turn off sign-up"
+text = "Run this once your account exists. Until you do, anyone can make an account. People you invite from Homebox can still join."
+copy = "fly secrets set HBOX_OPTIONS_ALLOW_REGISTRATION=false -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so maintenance reminders go out on time."

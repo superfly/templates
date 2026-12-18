@@ -1,0 +1,44 @@
+# Cloudreve
+
+[Cloudreve](https://cloudreve.org) is a cloud drive you run yourself: upload files in a browser, preview them, share them by link, and reach them over WebDAV. This template runs the official community image, version 4.20.0, with its SQLite database and the files on one volume.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-1x` with 512 MB, always on.
+- **One volume:** 5 GB at `/cloudreve/data`, for the SQLite database, the settings and the uploaded files. Fly.io takes a snapshot each day and keeps it for 5 days. Destroying the app deletes the volume and the files on it.
+- **No secrets.** Cloudreve makes its own keys on its first start and keeps them on the volume.
+
+## Monthly cost
+
+About $4.44 in Ashburn (`iad`): $3.69 for the Machine and $0.75 for the 5 GB volume. Each extra GB of files is $0.15. Outbound data is extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev/session/signup` right after the deploy and create your account. The first account becomes the admin. Until you do, anyone who opens the URL can.
+2. Turn off sign-ups, unless you want strangers to store files on your drive: open the **Dashboard**, then **Settings**, **User session**, and turn off **Accept new signups**. Add other people under **Users**.
+3. On the dashboard's **Summary**, accept the offer to set the site URL to `https://<app>.fly.dev`. Share links and WebDAV use it.
+
+## Known limits
+
+- **Sign-ups are open until you close them.** Cloudreve has no setting that creates the admin or closes sign-ups at launch.
+- **512 MB is the size.** It served 10 users listing folders for a minute with no errors and about 230 MB free. At 256 MB, the same load got 62 answers in a minute and the health check timed out.
+- **One Machine only.** The database and the files are on one volume.
+- **The volume holds the files.** To store more, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`. To keep files in a bucket, add a storage policy in the dashboard.
+- **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
+- Not tested: remote downloads (Aria2), WebDAV, email, Office previews, and an upgrade.
+
+## Troubleshooting
+
+- **Share links or WebDAV point at `localhost:5212`.** The site URL is still the default. Set it to `https://<app>.fly.dev` under **Dashboard**, **Settings**, **Basic**.
+- **Strangers have accounts.** Sign-ups are still on. Turn off **Accept new signups** and delete the accounts under **Users**.
+- **The Machine stops answering during uploads.** It has less than 512 MB. Set `memory = "512mb"` in `fly.toml` and deploy again.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 17, 2026 | v0.5.37 | `iad` | 40 s |
+
+The first account became the admin, a wrong password was refused, and the account and an uploaded file survived a restart and a redeploy.
+
+The logo is [`public/static/img/cloudreve.svg`](https://github.com/cloudreve/frontend/blob/092c1f54dfbead46213fc7d389283d8528779fc9/public/static/img/cloudreve.svg) from the Cloudreve frontend repo.

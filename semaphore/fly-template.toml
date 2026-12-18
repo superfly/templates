@@ -1,0 +1,41 @@
+format = 1
+
+name = "Semaphore UI"
+summary = "Run Ansible, Terraform and OpenTofu jobs from a web page, on a schedule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://semaphoreui.com"
+source = "https://github.com/semaphoreui/semaphore"
+
+[env]
+SEMAPHORE_WEB_ROOT = "${app.url}"
+
+[inputs.SEMAPHORE_ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You can sign in with it or with the name admin."
+
+[inputs.SEMAPHORE_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "Anyone with it can run jobs on every server you add."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.SEMAPHORE_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Then add a key store entry and a repository to run your first playbook."
+link = "${app.url}"
+link_text = "Open Semaphore"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Scheduled jobs need Semaphore to keep running."

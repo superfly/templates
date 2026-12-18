@@ -1,0 +1,8 @@
+{
+  "containers": [{
+    "name": "firefly",
+    "secrets": [
+      { "env_var": "APP_KEY" }
+    ]
+  }]
+}

@@ -1,0 +1,26 @@
+format = 1
+
+name = "Firefly III"
+summary = "Track your money: accounts, budgets, bills and reports"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.firefly-iii.org"
+source = "https://github.com/firefly-iii/firefly-iii"
+
+[secrets]
+APP_KEY = "${hex:16}"
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. Until you do, anyone who opens the URL can. After the first account, sign-up closes."
+link = "${app.url}/register"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit."

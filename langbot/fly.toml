@@ -1,0 +1,29 @@
+[build]
+  image = "rockchin/langbot:v4.12.3@sha256:63fed939a08c1c7a9e01d6998790c475442d345aeed3cc7767a15d0b7c3ef2f4"
+
+# In Docker, LangBot expects its plugin and Box runtimes in other containers; false runs them inside this one.
+[env]
+  DOCKER_ENV = "false"
+
+[[mounts]]
+  source = "langbot_data"
+  destination = "/app/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 5300
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

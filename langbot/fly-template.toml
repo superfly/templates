@@ -1,0 +1,24 @@
+format = 1
+
+name = "LangBot"
+summary = "AI chat bots for Telegram, Discord, Slack and more, from one dashboard"
+category = "agents"
+logo = "logo.png"
+website = "https://langbot.app"
+source = "https://github.com/langbot-app/LangBot"
+
+[[steps]]
+title = "Create your admin account now"
+text = "The first person to open the app creates the admin. Do it before you share the address."
+link = "${app.url}"
+link_text = "Open LangBot"
+
+[[steps]]
+title = "Add a model and a bot"
+text = "Under Models, add a provider key. Under Bots, connect a platform such as Telegram with its bot token."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your bots answer messages at any time."

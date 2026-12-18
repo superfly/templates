@@ -1,0 +1,25 @@
+format = 1
+
+name = "Navidrome"
+summary = "Stream your own music collection to a browser or any Subsonic app"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.navidrome.org"
+source = "https://github.com/navidrome/navidrome"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
+
+[[steps]]
+title = "Copy your music to the volume"
+text = "Make /data/music and put your files in it with fly ssh sftp. Then start a quick scan from the Activity panel, top right in Navidrome."
+copy = "fly ssh sftp shell -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your phone apps can stream at any time. It stops when idle and starts on the next play."

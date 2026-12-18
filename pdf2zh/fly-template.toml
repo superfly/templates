@@ -1,0 +1,22 @@
+format = 1
+
+name = "PDFMathTranslate"
+summary = "Translate PDF papers with an AI model, keeping formulas, charts and layout"
+category = "ai"
+logo = "logo.svg"
+website = "https://pdf2zh-next.com"
+source = "https://github.com/PDFMathTranslate/PDFMathTranslate-next"
+
+[[steps]]
+title = "Translate a PDF"
+text = "Upload a PDF, choose the languages and a translation service, and paste its API key if it needs one."
+link = "${app.url}"
+link_text = "Open PDFMathTranslate"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "It has no sign-in, and a Sprite's address is private to your organization."
+setup = "sprite/setup.sh"
+auto_idle = true

@@ -1,0 +1,39 @@
+format = 1
+
+name = "SillyTavern"
+summary = "A chat app for AI characters and role-play, with the model provider you choose"
+category = "ai"
+logo = "logo.svg"
+website = "https://sillytavern.app"
+source = "https://github.com/SillyTavern/SillyTavern"
+
+[inputs.SILLYTAVERN_BASICAUTHUSER_USERNAME]
+label = "Username"
+type = "text"
+required = true
+default = "admin"
+max_bytes = 64
+
+[inputs.SILLYTAVERN_BASICAUTHUSER_PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+
+[[steps]]
+title = "Save your password"
+text = "The browser asks for this username and password."
+copy = "${secrets.SILLYTAVERN_BASICAUTHUSER_PASSWORD}"
+
+[[steps]]
+title = "Open SillyTavern and connect a model"
+text = "In API Connections, choose your provider and enter its API key."
+link = "${app.url}"
+link_text = "Open SillyTavern"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit."

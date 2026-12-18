@@ -24,6 +24,7 @@ if [ ! -f "$DATA/settings.env" ]; then
   } > "$DATA/settings.env")
 fi
 
+sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$DATA" --cmd /bin/bash \
   --args "-c,set -a; . '$DATA/settings.env'; exec '$HOME/.local/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
 sprite-env services restart http

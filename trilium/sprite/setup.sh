@@ -26,6 +26,7 @@ fi
 
 mkdir -p "$DATA"
 chmod 700 "$DATA"
+sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$APP" --cmd /usr/bin/env \
   --args "TRILIUM_DATA_DIR=$DATA,TRILIUM_NETWORK_HOST=127.0.0.1,TRILIUM_NETWORK_PORT=$PORT,$APP/node/bin/node,$APP/main.mjs"
 sprite-env services restart http

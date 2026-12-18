@@ -1,0 +1,39 @@
+format = 1
+
+name = "PsiTransfer"
+summary = "Send big files by link, like WeTransfer, with uploads behind a password"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://github.com/psi-4ward/psitransfer"
+source = "https://github.com/psi-4ward/psitransfer"
+
+[secrets]
+PSITRANSFER_ADMIN_PASS = "${random:24}"
+
+[inputs.PSITRANSFER_UPLOAD_PASS]
+label = "Upload password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "Anyone with it can upload files. Downloads need only the link."
+
+[[steps]]
+title = "Save your upload password"
+copy = "${secrets.PSITRANSFER_UPLOAD_PASS}"
+
+[[steps]]
+title = "Save your admin password"
+text = "For the list of uploads at /admin."
+copy = "${secrets.PSITRANSFER_ADMIN_PASS}"
+
+[[steps]]
+title = "Send your first file"
+link = "${app.url}"
+link_text = "Open PsiTransfer"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Download links must open when you're not there. It stops when idle and starts on the next visit."

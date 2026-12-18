@@ -1,0 +1,33 @@
+format = 1
+
+name = "Mailpit"
+summary = "Catch the email your apps send while you test them, and read it in a browser"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://mailpit.axllent.org"
+source = "https://github.com/axllent/mailpit"
+
+[secrets]
+MP_UI_AUTH = "admin:${random:24}"
+MP_SMTP_AUTH = "mail:${random:24}"
+
+[[steps]]
+title = "Save your sign-in"
+text = "The user name is before the colon, the password after it."
+copy = "${secrets.MP_UI_AUTH}"
+
+[[steps]]
+title = "Save the SMTP sign-in for your apps"
+text = "Send to ${app.host}, port 465, with TLS (SMTPS). The user name is before the colon."
+copy = "${secrets.MP_SMTP_AUTH}"
+
+[[steps]]
+title = "Open your inbox"
+link = "${app.url}"
+link_text = "Open Mailpit"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so it can take mail from your apps at any time."

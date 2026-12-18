@@ -1,0 +1,45 @@
+format = 1
+
+name = "SFTPGo"
+summary = "A file server for SFTP and the browser, with users you manage on a web page"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://sftpgo.com"
+source = "https://github.com/drakkan/sftpgo"
+ipv4 = "dedicated"
+
+[inputs.SFTPGO_DEFAULT_ADMIN_USERNAME]
+label = "Admin username"
+type = "text"
+required = true
+default = "admin"
+help = "For the admin page, where you add users."
+
+[inputs.SFTPGO_DEFAULT_ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "Anyone with it can add users and read every file."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.SFTPGO_DEFAULT_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in and add a user"
+text = "Each user gets a folder and signs in with SFTP or in the browser."
+link = "${app.url}/web/admin"
+link_text = "Open the admin page"
+
+[[steps]]
+title = "Connect with SFTP"
+text = "Use the user's name and password, on port 22."
+copy = "sftp <user>@${app.host}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, with a dedicated IPv4 address for SFTP, so people and scripts can send files at any time."

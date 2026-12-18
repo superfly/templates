@@ -1,0 +1,29 @@
+[build]
+  image = "docker.io/gotenberg/gotenberg:9.16.0@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d"
+
+[env]
+  API_TIMEOUT = "90s"
+  CHROMIUM_DENY_PRIVATE_IPS = "true"
+  CHROMIUM_MAX_CONCURRENCY = "2"
+  CHROMIUM_START_TIMEOUT = "60s"
+  LIBREOFFICE_START_TIMEOUT = "60s"
+  API_ENABLE_BASIC_AUTH = "true"
+  GOTENBERG_API_BASIC_AUTH_USERNAME = "gotenberg"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

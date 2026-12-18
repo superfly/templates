@@ -7,6 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on. The image runs the web app, its background jobs and a small Redis for them, all in the one Machine.
 - **One volume:** 1 GB at `/data/docuseal`, for the SQLite database and the uploaded documents. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One generated secret:** `SECRET_KEY_BASE`, which signs sign-in sessions and encrypts saved settings.
+- **One added file:** `fly_client_ip.rb`, copied into `/app/config/initializers`. Fly Proxy adds the app's own address as the last hop of `X-Forwarded-For`, so without it DocuSeal records that one address for every signer in the audit trail. The file makes DocuSeal use `Fly-Client-IP`, which Fly Proxy sets to the visitor's real address and overwrites when a visitor sends it.
 
 ## Monthly cost
 
@@ -39,6 +40,6 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 |---|---|---|---|
 | Dec 17, 2026 | v0.5.37 | `iad` | 36 s |
 
-The admin account and a template survived a restart and a redeploy, and `/setup` sent a second visitor to the sign-in page.
+The admin account and a template survived a restart and a redeploy, and `/setup` sent a second visitor to the sign-in page. On Dec 18, with `fly_client_ip.rb`, DocuSeal logged the visitor's real address for a plain request and for requests with made-up `Fly-Client-IP`, `X-Forwarded-For` and `Client-IP` headers.
 
 The logo is [`public/logo.svg`](https://github.com/docusealco/docuseal/blob/d1e84d6a2493776a34550b0330c5cfb63ef8db81/public/logo.svg) from the DocuSeal repo.

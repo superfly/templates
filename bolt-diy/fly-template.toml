@@ -1,0 +1,22 @@
+format = 1
+
+name = "bolt.diy"
+summary = "Build web apps by chatting with the AI model of your choice"
+category = "ai"
+logo = "logo.svg"
+website = "https://stackblitz-labs.github.io/bolt.diy/"
+source = "https://github.com/stackblitz-labs/bolt.diy"
+
+[[steps]]
+title = "Add your AI provider's key"
+text = "Go through its first-run steps, then add a provider and its key in Settings."
+link = "${app.url}"
+link_text = "Open bolt.diy"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "bolt.diy has no sign-in, and a Sprite's address is private to your organization."
+setup = "sprite/setup.sh"
+auto_idle = true

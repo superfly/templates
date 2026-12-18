@@ -1,0 +1,43 @@
+# bolt.diy
+
+[bolt.diy](https://stackblitz-labs.github.io/bolt.diy/) builds web apps from a chat with an AI model, and runs them in your browser as you go. You pick the provider and model. This template runs v1.0.3 on a Sprite.
+
+## Why only a Sprite
+
+bolt.diy has no sign-in: anyone who reaches it can use it, with the API key you add. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users`.
+
+## What it creates
+
+- **One Sprite** at the default size. `sprite/setup.sh` builds bolt.diy from its v1.0.3 source with pnpm 9.15.9 and starts `vite preview` as a service.
+
+It asks for nothing. You add the AI provider in bolt.diy.
+
+## Monthly cost
+
+About 3 cents for each hour awake, and less than a cent a month asleep. It sleeps when nobody uses it. The AI provider bills its own usage.
+
+## First use
+
+1. Open the app's URL and go through bolt.diy's first-run steps. Add an AI provider and its API key there or in Settings.
+2. Describe the app you want.
+
+## Known limits
+
+- **The Sprite's proxy reaches the app as `relay.sprites.dev`** on Sprites 1. The script adds that name and the Sprite's own to Vite's allowed hosts; without them, every page answers "Blocked request".
+- **The apps you build run in your browser,** not on the Sprite.
+- Not tested: a real answer from a model, a browser other than Chrome, and an upgrade.
+
+## Troubleshooting
+
+- **"Blocked request. This host is not allowed."** The Sprite's address changed. Run the setup script again with the new `PUBLIC_URL`.
+- **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
+
+## Last tested
+
+| Target | Date | flyctl | Time to healthy |
+|---|---|---|---|
+| Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 1 min 14 s, most of it the build |
+
+In Chrome through the Sprite's address, the page loaded with cross-origin isolation on, which bolt.diy's in-browser runtime needs, and showed its first-run steps. A second run of the setup script took 24 s and reused the build.
+
+The logo is [`public/logo.svg`](https://github.com/stackblitz-labs/bolt.diy/blob/55801025819399b5616056474fb4190df555f128/public/logo.svg) from the bolt.diy repo.

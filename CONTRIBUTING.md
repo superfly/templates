@@ -69,6 +69,8 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 | In `fly-template.toml` | By hand |
 |---|---|
 | The app | Copy the folder outside the repo, such as `cp -R <id> /tmp/<app>`, and run every command below in the copy. `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to the copy's `fly.toml`. |
+| A public service in `fly.toml` | After `fly apps create`: `fly ips allocate-v4 --shared -a <app>` and `fly ips allocate-v6 -a <app>`. |
+| `ipv4 = "dedicated"` | `fly ips allocate-v4 --yes -a <app>` in place of `--shared`. |
 | `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. In a terminal, attach asks for a user and a database: take the defaults. Pick a region from `fly platform regions` that has Managed Postgres. |
 | `postgres.extensions` | Before the first deploy, for each one: `fly mpg databases extensions enable <name> --cluster <cluster id> --database <database>` |
 | `${postgres.url}` | The URL that attach printed. On a plan above Developer, if its host starts with `pgbouncer.`, use the cluster's `direct.` host. |

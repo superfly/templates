@@ -1,0 +1,28 @@
+format = 1
+
+name = "RSSHub"
+summary = "Turn sites and social accounts that have no feed into RSS feeds"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://docs.rsshub.app"
+source = "https://github.com/DIYgod/RSSHub"
+
+[secrets]
+ACCESS_KEY = "${random:24}"
+
+[[steps]]
+title = "Save your access key"
+text = "Add ?key= and this key to each feed URL. Without it, RSSHub refuses the feed, so strangers can't use your Machine."
+copy = "${secrets.ACCESS_KEY}"
+
+[[steps]]
+title = "Try a feed"
+text = "Find routes in the RSSHub docs, then add one to your app's URL with your key."
+link = "https://docs.rsshub.app/routes/"
+link_text = "Browse routes"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Feed readers check for new items at any time, so it must stay up."

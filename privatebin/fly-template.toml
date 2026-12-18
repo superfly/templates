@@ -1,0 +1,20 @@
+format = 1
+
+name = "PrivateBin"
+summary = "Share text and code that the server can't read, with an expiry"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://privatebin.info"
+source = "https://github.com/PrivateBin/PrivateBin"
+
+[[steps]]
+title = "Make your first paste"
+text = "It has no accounts. Anyone with the URL can make pastes, and only people with a paste's link can read it."
+link = "${app.url}"
+link_text = "Open PrivateBin"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Pastes stay on a volume, and the Machine stops when nobody uses it."

@@ -39,4 +39,4 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 The first account was the admin. An account and its code survived a restart and a redeploy, and so did the sign-in. With registration turned off, a stranger's sign-up got a 403.
 
-The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo.
+The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo, with its white fill made black, so it shows on a white page.

@@ -65,6 +65,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `postgres` | string or table | no | A Managed Postgres cluster. See [Services](#services). | `"dev-256"` |
 | `redis` | string or table | no | An Upstash Redis database. See [Services](#services). | `"fixed-250mb"` |
 | `storage` | string | no | A private bucket. The one value is `"tigris"`. | `"tigris"` |
+| `ipv4` | string | no | The app's public IPv4 address: `"shared"` (the default, free) or `"dedicated"` ($2 a month). See [Addresses](#addresses). | `"dedicated"` |
 | `[secrets]` | table of strings | no | App secrets, set before the first deploy. Never written to a file. | `KEY = "${random:32}"` |
 | `[env]` | table of strings | no | Settings added to `[env]` in the app's `fly.toml` at launch, once their values are filled in. The user can see and change them. | `URL = "${app.url}"` |
 | `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
@@ -114,6 +115,12 @@ Pick the plan by measuring. Pay-as-you-go costs $0.20 per 100,000 commands. An a
 ### `storage`
 
 `storage = "tigris"` creates a private Tigris bucket. Use it when more than one Machine needs the same files, or when the app has no volume.
+
+## Addresses
+
+When `fly.toml` has a public service (`[http_service]` or `[[services]]`), the launch gives the app an IPv6 address and a shared IPv4 address, both free. `fly deploy` alone doesn't add them when `fly.toml` has a `[[services]]` block.
+
+The shared IPv4 address carries HTTP, and TLS with the `tls` handler, such as SMTP on port 465. UDP and raw TCP, such as a game server, need `ipv4 = "dedicated"`: the app gets a dedicated IPv4 address in place of the shared one, since `<app>.fly.dev` points to the shared one while both exist. Put its $2 a month in the README's cost.
 
 ## Several images
 

@@ -1,0 +1,29 @@
+[build]
+  image = "docker.io/verdaccio/verdaccio:7.2.0@sha256:246ec50392b5c89f78fd1b8670d047d264ee1ea392963b1b970309e57ece8b5a"
+
+[[files]]
+  guest_path = "/verdaccio/conf/config.yaml"
+  local_path = "config.yaml"
+
+[[mounts]]
+  source = "verdaccio_storage"
+  destination = "/verdaccio/storage"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 4873
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/-/ping"
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

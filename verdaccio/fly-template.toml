@@ -1,0 +1,27 @@
+format = 1
+
+name = "Verdaccio"
+summary = "A private npm registry that also caches packages from npmjs.com"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://verdaccio.org"
+source = "https://github.com/verdaccio/verdaccio"
+
+[env]
+VERDACCIO_PUBLIC_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. The first account is the only one, and until it exists, anyone can make it."
+copy = "npm adduser --registry ${app.url}"
+
+[[steps]]
+title = "Use the registry"
+text = "Install and publish with it, or set it in your project's .npmrc."
+copy = "npm config set registry ${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next npm install."

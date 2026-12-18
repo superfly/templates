@@ -1,0 +1,42 @@
+format = 1
+
+name = "Directus"
+summary = "A headless CMS and admin app on top of your own database"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://directus.io"
+source = "https://github.com/directus/directus"
+
+[secrets]
+SECRET = "${random:48}"
+
+[env]
+PUBLIC_URL = "${app.url}"
+
+[inputs.ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. Directus doesn't send mail to it unless you set up email."
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin email"
+link = "${app.url}/admin/login"
+link_text = "Open Directus"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your sites and apps read content from it at any time."

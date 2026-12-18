@@ -1,0 +1,42 @@
+format = 1
+
+name = "Glance"
+summary = "A start page with your feeds, videos, weather and releases in one place"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://github.com/glanceapp/glance"
+source = "https://github.com/glanceapp/glance"
+
+[secrets]
+GLANCE_SECRET_KEY = "${random:86}=="    # Glance wants base64 of exactly 64 bytes
+
+[inputs.GLANCE_ADMIN_PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "You sign in as admin with it."
+
+[inputs.GLANCE_WEATHER_LOCATION]
+label = "City for the weather"
+type = "text"
+required = true
+default = "London, United Kingdom"
+help = "A city and its country, such as Berlin, Germany."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.GLANCE_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Then change the widgets in glance.yml and run fly deploy."
+link = "${app.url}"
+link_text = "Open Glance"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody looks and starts in about a second, so it costs almost nothing."

@@ -1,0 +1,23 @@
+format = 1
+
+name = "Mealie"
+summary = "Keep your recipes, plan meals and make shopping lists"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://mealie.io"
+source = "https://github.com/mealie-recipes/mealie"
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Change the default login"
+text = "Sign in with changeme@example.com and MyPassword, then change the email and the password now. Until you do, anyone who knows Mealie's default login can sign in."
+link = "${app.url}/login"
+link_text = "Sign in"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A household shares one cookbook, at one public address."

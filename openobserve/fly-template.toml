@@ -1,0 +1,41 @@
+format = 1
+
+name = "OpenObserve"
+summary = "Logs, metrics and traces in one place, with search and dashboards"
+category = "data"
+logo = "logo.svg"
+website = "https://openobserve.ai"
+source = "https://github.com/openobserve/openobserve"
+
+[env]
+ZO_WEB_URL = "${app.url}"
+
+[inputs.ZO_ROOT_USER_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it, and your apps send data with it. Nothing is sent to it."
+
+[inputs.ZO_ROOT_USER_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "Oo1-${random:24}"
+max_bytes = 128
+help = "8 to 128 characters, with a lowercase and an uppercase letter, a digit and a symbol. Anyone with it can read every log."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ZO_ROOT_USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin email"
+text = "Data sources shows the commands to send logs, metrics and traces."
+link = "${app.url}"
+link_text = "Open OpenObserve"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps send logs and metrics at any time, and alerts run on a schedule."

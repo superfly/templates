@@ -1,0 +1,26 @@
+format = 1
+
+name = "Campfire"
+summary = "Group chat for your team, with rooms, direct messages and file sharing"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://once.com/campfire"
+source = "https://github.com/basecamp/once-campfire"
+
+[secrets]
+SECRET_KEY_BASE = "${hex:64}"
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Live chat must stay up, so messages arrive at once."

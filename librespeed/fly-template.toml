@@ -1,0 +1,20 @@
+format = 1
+
+name = "LibreSpeed"
+summary = "Test the speed of the connection between you and your own server"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://librespeed.org"
+source = "https://github.com/librespeed/speedtest"
+
+[[steps]]
+title = "Run a speed test"
+text = "It has no accounts. Each test moves about 100 MB or more."
+link = "${app.url}"
+link_text = "Open LibreSpeed"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts again on the next visit."

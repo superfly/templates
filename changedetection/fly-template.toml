@@ -1,0 +1,29 @@
+format = 1
+
+name = "changedetection.io"
+summary = "Watches web pages and tells you when they change"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://changedetection.io"
+source = "https://github.com/dgtlmoon/changedetection.io"
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Set a password now"
+text = "Until you do, anyone who opens the URL can see and change your watches. Open Settings, enter a password and save."
+link = "${app.url}/settings"
+link_text = "Open Settings"
+
+[[steps]]
+title = "Add a page to watch"
+text = "Paste its URL on the home page and choose Watch."
+link = "${app.url}"
+link_text = "Open changedetection.io"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "It must stay awake to check your pages on time."

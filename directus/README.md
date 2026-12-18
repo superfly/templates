@@ -30,7 +30,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 - **The admin email and password from the launch count on the first start only.** After that, change them in Directus.
 - **Keep `SECRET`.** With a new one, everyone is signed out.
-- **Uploads go in `/data` next to the database.** The volume's root is the only folder there that Directus can write to. Extend the volume with `fly volumes extend` for many files.
+- **Uploads go in `/data` next to the database.** Directus doesn't create an uploads folder of its own, so the files go in the volume's root. Extend the volume with `fly volumes extend` for many files.
 - **One Machine only.** The data is in SQLite on one volume.
 - **No email.** Password resets and invites need SMTP settings (`EMAIL_TRANSPORT` and others) as secrets.
 - **No geometry fields.** The image has no Spatialite, so map fields are limited.

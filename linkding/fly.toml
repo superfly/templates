@@ -1,0 +1,25 @@
+[build]
+  image = "docker.io/sissbruecker/linkding:1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
+
+[[mounts]]
+  source = "linkding_data"
+  destination = "/etc/linkding/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 9090
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

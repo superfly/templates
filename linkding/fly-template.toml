@@ -1,0 +1,41 @@
+format = 1
+
+name = "linkding"
+summary = "Save, tag and search your bookmarks on your own site"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://linkding.link"
+source = "https://github.com/sissbruecker/linkding"
+
+[env]
+LD_CSRF_TRUSTED_ORIGINS = "${app.url}"
+
+[inputs.LD_SUPERUSER_NAME]
+label = "Admin username"
+type = "text"
+required = true
+default = "admin"
+help = "You sign in with it."
+
+[inputs.LD_SUPERUSER_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "Anyone with it can read and change your bookmarks."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.LD_SUPERUSER_PASSWORD}"
+
+[[steps]]
+title = "Sign in with your admin username"
+link = "${app.url}"
+link_text = "Open linkding"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit, so it costs little."

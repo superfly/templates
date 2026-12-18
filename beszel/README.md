@@ -19,12 +19,14 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 1. Save the admin password that the launch shows.
 2. Open the app and sign in with the admin email and password. Beszel creates this account on its first start, so there is no sign-up page to close.
-3. Select **Add System**, then copy the install command for Docker or the binary and run it on your server. The command sets `HUB_URL` and `TOKEN`, so the agent connects out to the hub over HTTPS and your server needs no open port.
+3. Open `https://<app>.fly.dev/_/#/settings`, sign in with the same email and password, add `Fly-Client-IP` as a trusted proxy header, and save. Until you do, Beszel sees Fly.io's proxy as the address of every visitor, so its limit of 10 sign-ins a minute is shared by everyone, and a stranger's wrong passwords lock you out too.
+4. Select **Add System**, then copy the install command for Docker or the binary and run it on your server. The command sets `HUB_URL` and `TOKEN`, so the agent connects out to the hub over HTTPS and your server needs no open port.
 
 ## Known limits
 
 - **One Machine only.** The data is in SQLite on one volume.
 - **Keep `HUB_URL` and `TOKEN` in the agent's settings.** Without them, the hub must connect to the agent over SSH on port 45876, which needs that port open on your server.
+- **Fly.io sets `Fly-Client-IP` itself** and replaces any value a visitor sends, so the header can't be used to dodge the limit.
 - **The admin email and password are read only on the first start.** Changing the secrets later does nothing. Change the password in the app.
 - Not tested: alerts by email or chat, and an upgrade.
 
@@ -33,6 +35,8 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **A system stays "pending".** The agent can't reach the hub. Check that the agent's `HUB_URL` is `https://<app>.fly.dev` and that its `TOKEN` and `KEY` match the hub's **Add System** dialog.
 - **The sign-in page asks to create an account.** The `USER_EMAIL` and `USER_PASSWORD` secrets were not set before the first start. Create the account now, before anyone else does, then set the secrets for the next launch.
 
+- **Everyone gets "Too Many Requests" at sign-in.** The trusted proxy header isn't set. Set it as First sign-in says.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
@@ -40,5 +44,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 | Dec 17, 2026 | v0.5.37 | `iad` | 25 s |
 
 The admin from the launch form signed in. An agent on a second Machine connected over HTTPS and sent metrics. The system and its history survived a restart and a redeploy. Under 15 requests a second for 60 seconds, all answered 200, the hub kept 142 MB of 210 MB free.
+
+The trusted proxy step was added after a second test on Dec 17, 2026: before it, 10 wrong passwords from one address made a sign-in from another address get "Too Many Requests"; after it, only the first address was limited.
 
 The logo is [`internal/site/public/static/icon.svg`](https://github.com/henrygd/beszel/blob/c97759f0ca4badc824ab0ff43f1571cc3c8f3a72/internal/site/public/static/icon.svg) from the Beszel repo.

@@ -29,6 +29,12 @@ title = "Save your password"
 copy = "${secrets.USER_PASSWORD}"
 
 [[steps]]
+title = "Let the sign-in limit tell visitors apart"
+text = "Sign in with the same email and password, add Fly-Client-IP as a trusted proxy header in Settings, and save."
+link = "${app.url}/_/#/settings"
+link_text = "Open settings"
+
+[[steps]]
 title = "Sign in"
 text = "Then select Add System to get the agent's install command for your server."
 link = "${app.url}"

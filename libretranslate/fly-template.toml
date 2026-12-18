@@ -1,0 +1,25 @@
+format = 1
+
+name = "LibreTranslate"
+summary = "Your own translation API and web page, with no outside service"
+category = "ai"
+logo = "logo.svg"
+website = "https://libretranslate.com"
+source = "https://github.com/LibreTranslate/LibreTranslate"
+
+[[steps]]
+title = "Make an API key"
+text = "Every request needs one, the web page included. This makes a key for 120 requests a minute."
+copy = "fly ssh console -a ${app.name} -C \"ltmanage keys add 120\""
+
+[[steps]]
+title = "Open LibreTranslate and set the key"
+text = "The first start downloads the language models, about 3 minutes. Then choose the key icon and paste the key."
+link = "${app.url}"
+link_text = "Open LibreTranslate"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps call the API at any time. It stops when idle and starts on the next request."

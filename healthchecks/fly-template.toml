@@ -1,0 +1,36 @@
+format = 1
+
+name = "Healthchecks"
+summary = "Get an alert when your cron jobs and scheduled tasks stop running"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://healthchecks.io"
+source = "https://github.com/healthchecks/healthchecks"
+
+[secrets]
+SECRET_KEY = "${random:50}"
+
+[env]
+SITE_ROOT = "${app.url}"
+ALLOWED_HOSTS = "${app.host}"
+
+[[steps]]
+title = "Open a shell on the Machine"
+copy = "fly ssh console -a ${app.name}"
+
+[[steps]]
+title = "Create your admin account"
+text = "In that shell. It asks for your email and a password. Sign-up is closed, so nobody else can make one."
+copy = "/opt/healthchecks/manage.py createsuperuser"
+
+[[steps]]
+title = "Sign in with that email and password"
+text = "Add a check, then make your cron job call its ping URL."
+link = "${app.url}/accounts/login/"
+link_text = "Open Healthchecks"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so it notices a missed ping and sends the alert."

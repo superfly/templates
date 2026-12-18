@@ -1,0 +1,35 @@
+format = 1
+
+name = "FreshRSS"
+summary = "Follow websites, blogs and podcasts in one feed reader"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://freshrss.org"
+source = "https://github.com/FreshRSS/FreshRSS"
+
+[env]
+FRESHRSS_INSTALL = "--default-user admin --auth-type form --base-url ${app.url} --language en"
+FRESHRSS_USER = "--user admin --password $ADMIN_PASSWORD --language en"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 72
+help = "For the user admin. Letters and digits only: FreshRSS's start script splits it at spaces."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin and add a feed"
+link = "${app.url}"
+link_text = "Open FreshRSS"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so it fetches your feeds every 20 minutes."

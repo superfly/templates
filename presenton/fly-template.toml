@@ -1,0 +1,36 @@
+format = 1
+
+name = "Presenton"
+summary = "Make slide decks from a prompt or a document with the AI model you choose"
+category = "ai"
+logo = "logo.png"
+website = "https://presenton.ai"
+source = "https://github.com/presenton/presenton"
+
+[env]
+AUTH_USERNAME = "admin"
+
+[inputs.AUTH_PASSWORD]
+type = "password"
+label = "Admin password"
+help = "For the admin account. At least 8 characters."
+required = true
+default = "${random:24}"
+max_bytes = 256
+
+[[steps]]
+title = "Save your password"
+text = "Sign in as admin with this password."
+copy = "${secrets.AUTH_PASSWORD}"
+
+[[steps]]
+title = "Sign in and pick a model"
+text = "Presenton asks for your AI provider and its API key after you sign in."
+link = "${app.url}"
+link_text = "Open Presenton"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts on the next visit."

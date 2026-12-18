@@ -1,0 +1,45 @@
+# Presenton
+
+[Presenton](https://presenton.ai) makes slide decks from a prompt or a document with the AI model you choose, and exports them as PowerPoint or PDF. You bring the model: OpenAI, Gemini, Anthropic, a ChatGPT sign-in, Presenton Cloud or others. This template runs the official image, version v0.9.13-beta.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-2x` with 2 GB. It stops when nobody uses it and starts on the next visit.
+- **One volume:** 1 GB at `/app_data`, for the SQLite database, your settings and keys, uploads and exports. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One input:** the admin password, generated unless you enter one. The admin account is `admin`, made at the first start.
+
+## Monthly cost
+
+About $13.54 in Ashburn (`iad`) if it runs all month: $13.39 for the Machine and $0.15 for the volume. While it is stopped, only the volume costs. Your model provider's charges are extra.
+
+## First sign-in
+
+1. Save the admin password from the deploy's steps. To read it later: `fly ssh console -a <app> -C "printenv AUTH_PASSWORD"`.
+2. Open `https://<app>.fly.dev` and sign in as `admin`. Presenton then asks for your text and image providers and their keys.
+
+The admin account exists before anyone opens the URL, so a stranger can't take it. The admin adds other people in **Admin**, **Users**.
+
+## Known limits
+
+- **2 GB, one export at a time.** Each export runs Chromium. One at a time, exports took about 7 s (the first about 60 s) and at least 800 MB stayed free. At 1 GB, the first export didn't finish. Three exports at the same time filled 2 GB, left Chromium processes behind and failed the health check until a restart.
+- **The first visit after a stop takes about 25 s.**
+- **The password input only counts at the first start.** Changing `AUTH_PASSWORD` later does nothing unless you also set `AUTH_OVERRIDE_FROM_ENV=true`, as in Troubleshooting.
+- **A beta.** Only `-beta` tags exist so far.
+- **One Machine only.** The data is in SQLite on one volume.
+- Not tested: generation with a real model, image providers, web search and an upgrade.
+
+## Troubleshooting
+
+- **The app stops answering after several exports.** Chromium filled the memory. Restart the Machine: `fly machine restart <machine id> -a <app>`.
+- **You lost the admin password.** Set a new one with `fly secrets set AUTH_PASSWORD=<new> RESET_AUTH=true -a <app>`, sign in, then run `fly secrets unset RESET_AUTH -a <app>`. This also deletes every API key made in Presenton.
+- **The decks are gone after a deploy.** The volume isn't mounted at `/app_data`. Check `[[mounts]]` and `fly volumes list`.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 18, 2026 | v0.5.38 | `iad` | 1 min 33 s |
+
+The generated password signed in as `admin`, a wrong one got 401, and a stranger's account setup got 409. An API key survived a restart and a redeploy, a deck survived a restart, and a blank deck exported to PDF.
+
+The logo is [`electron/build/icon.iconset/icon_512x512.png`](https://github.com/presenton/presenton/blob/259ee3ad22195eb51f95b8ccb72d783457c14a4a/electron/build/icon.iconset/icon_512x512.png) from the Presenton repo.

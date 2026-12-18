@@ -209,7 +209,7 @@ default = "https://api.openai.com/v1"
 | `label` | string | yes | What the form shows. |
 | `type` | string | yes | `text`, `email`, `password` or `select`. |
 | `required` | boolean | no | Default `false`. The launch stops, before it creates anything, when a required input has no value. |
-| `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`. To show a generated one to the user, name it in a step's `copy`. For `select`, one of the option values. |
+| `default` | string | no | Used when the user leaves the input empty. Plain text, `${random:N}` or `${hex:N}`, with text around it if the app needs one, such as `"Oo1-${random:24}"` for a password rule. To show a generated one to the user, name it in a step's `copy`. For `select`, one of the option values. |
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |

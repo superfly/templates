@@ -1,0 +1,38 @@
+format = 1
+
+name = "Arize Phoenix"
+summary = "Trace, evaluate and debug your LLM apps and agents"
+category = "ai"
+logo = "logo.svg"
+website = "https://phoenix.arize.com"
+source = "https://github.com/Arize-ai/phoenix"
+
+[secrets]
+PHOENIX_SECRET = "s1${random:40}"
+
+[env]
+PHOENIX_ROOT_URL = "${app.url}"
+
+[inputs.PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD]
+label = "Admin password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 128
+help = "For admin@localhost. Anyone with it can read every trace and prompt."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin@localhost"
+text = "Then create an API key in Settings, and send traces to this URL."
+link = "${app.url}/login"
+link_text = "Open Phoenix"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps send traces at any time."

@@ -1,0 +1,31 @@
+format = 1
+
+name = "Vikunja"
+summary = "Plan tasks in lists, kanban boards, tables and a Gantt chart"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://vikunja.io"
+source = "https://github.com/go-vikunja/vikunja"
+
+[secrets]
+VIKUNJA_SERVICE_SECRET = "${random:64}"
+
+[env]
+VIKUNJA_SERVICE_PUBLICURL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Turn off sign-up"
+text = "Run this once your account and any others you want exist. Until you do, anyone can make an account."
+copy = "fly secrets set VIKUNJA_SERVICE_ENABLEREGISTRATION=false -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so reminders and email go out on time."

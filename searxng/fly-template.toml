@@ -1,0 +1,26 @@
+format = 1
+
+name = "SearXNG"
+summary = "A private search engine that gathers results from many search engines"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://docs.searxng.org"
+source = "https://github.com/searxng/searxng"
+
+[secrets]
+SEARXNG_SECRET = "${random:32}"
+
+[env]
+SEARXNG_BASE_URL = "${app.url}/"
+
+[[steps]]
+title = "Search"
+text = "It has no accounts. Anyone with the URL can search too."
+link = "${app.url}"
+link_text = "Open SearXNG"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stops when nobody uses it and starts again on the next visit."

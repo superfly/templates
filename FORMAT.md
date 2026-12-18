@@ -1,9 +1,13 @@
 # The template format
 
-A template is a folder with two files:
+A template is a folder. `fly-template.toml` and `README.md` are always in it, the other files only with their target:
 
-- `fly.toml`: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
 - `fly-template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
+- `README.md`: what the user reads on the template's page.
+- `fly.toml`, with a Machine target: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
+- `sprite/setup.sh`, with a Sprite target: the script that installs the app on a Sprite.
+
+A Sprite-only template has no `fly.toml`.
 
 This page is the spec for `fly-template.toml`, `format = 1`.
 
@@ -294,4 +298,3 @@ A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
 8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
 9. **The README is for users up to `## Last tested`.** The template page shows the README above that heading and nothing below it. "Last tested" and the logo's source come last, and nothing a user needs goes after them.
-10. **`[experimental] entrypoint` only links paths onto the volume.** Use it only when the app writes to a fixed path outside the volume that no setting can move: `mkdir -p` or `touch` the target on the volume, `ln -sf` it to that path, then `exec` the image's own entrypoint or command, unchanged. Nothing else goes in it. A comment in `fly.toml` and the pull request name the path and why. AnythingLLM's settings file, `/app/server/.env`, is the example.

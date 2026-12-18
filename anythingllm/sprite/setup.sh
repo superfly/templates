@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+VERSION="${VERSION:-1.21.0}"
+PORT=3001
+APP="$HOME/anything-llm"
+YARN="$HOME/.local/bin/yarn"
+
+[ -x "$YARN" ] || npm install --global --silent --prefix "$HOME/.local" yarn@1.22.22
+
+if [ -d "$APP/.git" ]; then
+  git -C "$APP" fetch --quiet --depth 1 origin tag "v$VERSION"
+  git -C "$APP" checkout --quiet "v$VERSION"
+else
+  git clone --quiet --depth 1 --branch "v$VERSION" https://github.com/Mintplex-Labs/anything-llm.git "$APP"
+fi
+
+if [ ! -f "$APP/server/.env" ]; then
+  : "${AUTH_TOKEN:?Pass AUTH_TOKEN, the password for the site}"
+  (umask 077; {
+    echo "SERVER_PORT=$PORT"
+    echo "STORAGE_DIR=$APP/server/storage"
+    echo "AUTH_TOKEN='$AUTH_TOKEN'"
+    echo "JWT_SECRET=$(openssl rand -hex 32)"
+    echo "SIG_KEY=$(openssl rand -hex 32)"
+    echo "SIG_SALT=$(openssl rand -hex 32)"
+    echo "DISABLE_TELEMETRY=true"
+  } > "$APP/server/.env")
+fi
+[ -f "$APP/collector/.env" ] || cp "$APP/collector/.env.example" "$APP/collector/.env"
+echo "VITE_API_BASE='/api'" > "$APP/frontend/.env"
+
+(cd "$APP/server" && "$YARN" install --silent --frozen-lockfile)
+(cd "$APP/collector" && "$YARN" install --silent --frozen-lockfile)
+(cd "$APP/frontend" && "$YARN" install --silent --frozen-lockfile && "$YARN" build >/dev/null)
+rm -rf "$APP/server/public"
+cp -R "$APP/frontend/dist" "$APP/server/public"
+(cd "$APP/server" && npx prisma generate --schema=./prisma/schema.prisma >/dev/null && npx prisma migrate deploy --schema=./prisma/schema.prisma >/dev/null)
+
+for svc in http collector; do sprite-env services delete "$svc" >/dev/null 2>&1 || true; done
+sprite-env services create collector --dir "$APP/collector" --env NODE_ENV=production --cmd node --args index.js --no-stream >/dev/null
+sprite-env services create http --http-port "$PORT" --needs collector --dir "$APP/server" --env NODE_ENV=production --cmd node --args index.js --no-stream >/dev/null
+
+for _ in $(seq 300); do
+  sleep 1
+  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/ping"; then
+    echo "AnythingLLM $VERSION is ready."
+    exit 0
+  fi
+done
+echo "AnythingLLM did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
+exit 1

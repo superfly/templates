@@ -1,0 +1,29 @@
+[build]
+  image = "syncthing/syncthing:2.2.0@sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078"
+
+[[mounts]]
+  source = "syncthing_data"
+  destination = "/var/syncthing"
+  initial_size = "5gb"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 22000
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 22000
+
+[checks.gui]
+  type = "http"
+  port = 8384
+  path = "/rest/noauth/health"
+  grace_period = "30s"
+  interval = "30s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

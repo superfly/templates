@@ -19,7 +19,7 @@ Choosing is your call. Look for an app that meets most of these:
 ```
 <id>/
   fly.toml
-  fly.template.toml
+  fly-template.toml
   README.md
   logo.svg            or logo.png
   sprite/setup.sh     only with a Sprite target
@@ -39,7 +39,7 @@ Start from the app's own Docker docs, then follow the [rules in FORMAT.md](FORMA
 - Use the smallest `[[vm]]` that holds a light load (see the checklist below).
 - A comment in `fly.toml` explains a setting that a reader would otherwise remove, such as `UPTIME_KUMA_DB_TYPE = "sqlite"`. Leave out comments that repeat the setting.
 
-### `fly.template.toml`
+### `fly-template.toml`
 
 Write it by [FORMAT.md](FORMAT.md). Copy a template close to yours: `uptime-kuma` (nothing but a volume), `n8n` (Postgres), `open-webui` (inputs and a Sprite), `outline` (Postgres, Redis and a bucket).
 
@@ -66,7 +66,7 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 
 ### What each field means in commands
 
-| In `fly.template.toml` | By hand |
+| In `fly-template.toml` | By hand |
 |---|---|
 | The app | Copy the folder outside the repo, such as `cp -R <id> /tmp/<app>`, and run every command below in the copy. `fly apps create <app> --org <org>`. Add `app = "<app>"` and `primary_region = "<region>"` to the copy's `fly.toml`. |
 | `postgres = "<plan>"` | `fly mpg create --name <app>-db --org <org> --region <region> --plan <plan>`, then `fly mpg attach <cluster id> -a <app>`. Attach sets `DATABASE_URL` (another name with `--variable-name NAME`) and prints `postgresql://<user>:<password>@<host>/<database>`. In a terminal, attach asks for a user and a database: take the defaults. Pick a region from `fly platform regions` that has Managed Postgres. |

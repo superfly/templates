@@ -2,6 +2,8 @@
 
 [Hermes Agent](https://hermesagent.com) is an AI agent from Nous Research. You talk to it in a browser, or from Telegram, Discord, Slack and other chat apps. This template runs the official image, v0.23.3, with no public address.
 
+More about Hermes on Fly.io: [Run Hermes Agent on Fly.io](https://docs.fly.io/blueprints/hermes-agent-on-fly-io).
+
 ## What it creates
 
 - **One Machine:** `shared-cpu-1x` with 1 GB, always on.
@@ -48,7 +50,5 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 | Dec 15, 2026 | none: deployed through the deployments API | not recorded | 92 s and 81 s to deployed (two runs) |
 
 A wrong password was refused, the generated one worked, and the app had no public IP address.
-
-More about Hermes on Fly.io: [Run Hermes Agent on Fly.io](https://docs.fly.io/blueprints/hermes-agent-on-fly-io).
 
 The logo is [`assets/icon-master.svg`](https://github.com/NousResearch/hermes-agent/blob/c2b69de66d847318f05356c666f21e046d2e9468/assets/icon-master.svg) from the Hermes Agent repo.

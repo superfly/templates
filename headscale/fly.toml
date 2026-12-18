@@ -1,0 +1,32 @@
+[build]
+  image = "docker.io/headscale/headscale:0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0"
+
+[processes]
+  app = "serve"
+
+[[files]]
+  guest_path = "/etc/headscale/config.yaml"
+  local_path = "config.yaml"
+
+[[mounts]]
+  source = "headscale_data"
+  destination = "/var/lib/headscale"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

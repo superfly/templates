@@ -1,0 +1,31 @@
+format = 1
+
+name = "Headscale"
+summary = "Your own control server for Tailscale clients: a private network of your devices"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://headscale.net"
+source = "https://github.com/juanfont/headscale"
+
+[env]
+HEADSCALE_SERVER_URL = "${app.url}"
+
+[[steps]]
+title = "Create a user"
+copy = "fly ssh console -a ${app.name} -C \"headscale users create me\""
+
+[[steps]]
+title = "Make a key to join a device"
+text = "It lasts one hour. Run it again for each device, or add --reusable."
+copy = "fly ssh console -a ${app.name} -C \"headscale preauthkeys create --user 1 --expiration 1h\""
+
+[[steps]]
+title = "Join a device"
+text = "On a device with Tailscale, paste the key from the last step."
+copy = "tailscale up --login-server ${app.url} --authkey <key>"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your devices reach it from anywhere, so it needs a public URL, and it must stay awake."

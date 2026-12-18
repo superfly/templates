@@ -1,0 +1,54 @@
+# Trilium Notes
+
+[Trilium Notes](https://triliumnotes.org) is a personal knowledge base: notes in a tree, with links between them, rich text, code, diagrams, canvases and search. This template runs the official image, version 0.108.1, on a Machine or on a Sprite. The Trilium desktop app can sync with it.
+
+## Which target
+
+| | Machine (recommended) | Sprite |
+|---|---|---|
+| Good for | Notes from any device, and sync with the desktop app | One person, in a browser |
+| When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth public` |
+
+## What it creates
+
+- **Machine:** one `shared-cpu-1x` with 512 MB, always on. A 1 GB volume at `/home/node/trilium-data` holds the SQLite database, attachments and Trilium's own backups. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **Sprite:** one Sprite at the default size. `sprite/setup.sh` installs the same version from the Trilium release, with its own Node.js, checks its checksum, and starts it as a service.
+- **No secrets.** Trilium has one user, and that user's password is the only sign-in.
+
+## Monthly cost
+
+- **Machine:** about $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. Outbound data is extra.
+- **Sprite:** a few cents for each hour awake, and less than a cent a month asleep.
+
+## First sign-in
+
+1. Open the app's URL right after the deploy. Pick a language, then **New knowledge base**, then **Empty** or **With demo content**.
+2. Set the password. Until you do, anyone who opens the URL can set it, or restore a backup of their own. Trilium has no setting that sets it.
+3. Sign in with the password.
+
+## Known limits
+
+- **One user.** Trilium has no accounts: whoever has the password has every note.
+- **Failed sign-ins share one limit.** Fly.io's proxy is the only address Trilium sees, so 10 wrong passwords in 15 minutes, from anyone, block sign-in for 15 minutes. Trilium's own setting for a trusted proxy doesn't fit Fly.io: the address it would read is Fly.io's edge, not the visitor's.
+- **512 MB is the size.** 10 note reads at a time for a minute held at 512 MB with 348 MB free, and at 256 MB with 97 MB free. 512 MB leaves room for imports, image text recognition and sync, which the test didn't load.
+- **One Machine only.** The data is in SQLite on one volume.
+- **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
+- Not tested: sync with the desktop app, an import, and an upgrade.
+
+## Troubleshooting
+
+- **Sign-in says to wait.** 10 wrong passwords in 15 minutes block sign-in for everyone. Wait 15 minutes.
+- **The notes are gone after a deploy.** The volume isn't mounted at `/home/node/trilium-data`. Check `[[mounts]]` and `fly volumes list`.
+- **The Sprite's page doesn't load.** Read the log in the Sprite: `sprite-env services logs http --no-tail`.
+
+## Last tested
+
+| Target | Date | flyctl | Region | Time to healthy |
+|---|---|---|---|---|
+| Machine | Dec 17, 2026 | v0.5.37 | `iad` | 22 s |
+| Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 1 s to create, then 20 s |
+
+On both targets, the first visitor set the password and signed in, and a note survived a restart and a redeploy.
+
+The logo is [`apps/client/src/assets/icon-color.svg`](https://github.com/TriliumNext/Trilium/blob/5335b281087ee961708efe06882686796f3f8226/apps/client/src/assets/icon-color.svg) from the Trilium repo.

@@ -77,6 +77,8 @@ python3 -m venv .venv
 .venv/bin/python repo-tools/check.py <id>
 ```
 
+Add `--external` to also run `fly config validate --strict` and look up each image. It needs flyctl and `docker buildx` on your PATH. It looks images up with no registry login, as CI does.
+
 ## Test it by hand
 
 Until CI exists, you or your coding agent do each launch step with flyctl. Test in your own organization and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.

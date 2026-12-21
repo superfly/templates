@@ -5,7 +5,9 @@ Each template's fly-template.toml is first checked against
 repo-tools/fly-template.schema.json. A template that fails the schema gets every
 schema error and no other check, since the other checks assume its shape.
 The rest are the rules a schema can't express: placeholders, files, fly.toml,
-containers.json and the README.
+containers.json and the README. With --external, it also runs
+`fly config validate --strict` and checks that each image exists on a public
+registry.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -13,21 +15,29 @@ every folder before it exits, non-zero when any check failed.
 
     python repo-tools/check.py                    # every template
     python repo-tools/check.py n8n ghost          # these folders
+    python repo-tools/check.py --external ...     # also flyctl and the image check
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import ipaddress
 import json
 import os
 import posixpath
 import re
 import shlex
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
+import time
 import tomllib
 from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -69,6 +79,7 @@ MEMORY = re.compile(r"(\d+)(mb|gb)", re.I | re.A)
 VOLUME_SIZE = re.compile(r"\d+gb", re.I | re.A)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SVG_INLINE_IMAGE = re.compile(r"data:image/(png|jpeg|gif|webp)[;,]", re.I)
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 
 
 def ecma(pattern: str) -> str:
@@ -853,6 +864,250 @@ def check_containers(folder: Path, name: str, result: Result) -> None:
             result.fail(name, f"container {container.get('name')} image {image} isn't pinned by digest", "Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it.")
 
 
+# --- flyctl and the image registry --------------------------------------------
+
+
+def images(folder: Path, fly: dict) -> list[tuple[str, str]]:
+    """Each pinned image, with the file that names it."""
+    found = []
+    build = fly.get("build")
+    if isinstance(build, dict) and isinstance(build.get("image"), str) and PINNED.search(build["image"]):
+        found.append((build["image"], "fly.toml"))
+    name = fly.get("machine_config")
+    if isinstance(name, str) and bare_file(folder, name):
+        try:
+            config = json.loads((folder / name).read_text())
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return found
+        containers = config.get("containers") if isinstance(config, dict) else None
+        for container in containers if isinstance(containers, list) else []:
+            image = container.get("image") if isinstance(container, dict) else None
+            if isinstance(image, str) and image != "." and PINNED.search(image):
+                found.append((image, name))
+    return found
+
+
+def run(command: list[str], timeout: int = 180, **kwargs) -> subprocess.CompletedProcess:
+    return subprocess.run(command, capture_output=True, text=True, timeout=timeout, **kwargs)
+
+
+class Budgeted:
+    """Runs jobs a few at a time, each key once, and starts none once budget seconds have passed.
+
+    A job that would start later is skipped, and its result is None. A job that started in
+    time runs to its own timeout, so the work ends at most that long after the budget.
+    """
+
+    def __init__(self, budget: float, workers: int):
+        self.budget = budget
+        self.deadline = time.monotonic() + budget
+        self.pool = ThreadPoolExecutor(workers)
+        self.futures = {}
+
+    def close(self) -> None:
+        self.pool.shutdown(cancel_futures=True)
+
+    def submit(self, key, job: Callable[[], object]) -> None:
+        if key not in self.futures:
+            self.futures[key] = self.pool.submit(lambda: None if time.monotonic() >= self.deadline else job())
+
+    def wait(self, key):
+        return self.futures[key].result()
+
+
+# flyctl validates a fly.toml in a few seconds; a hanging one mustn't use up the job's time.
+FLYCTL_TIMEOUT = 60
+# Validations run this many at a time, and together for at most FLYCTL_BUDGET seconds. They run
+# alongside the image lookups, so a run of every template ends at most about 6 minutes after it
+# starts, well inside the job's 30-minute limit.
+FLYCTL_WORKERS = 4
+FLYCTL_BUDGET = 300
+
+
+class Validations(Budgeted):
+    """Runs `fly config validate --strict` a few at a time, each on a copy with the keys the launch adds.
+
+    Each run has its own copy and home folder, so runs share no files.
+    """
+
+    def __init__(self, flyctl: str, budget: float = FLYCTL_BUDGET, workers: int = FLYCTL_WORKERS):
+        super().__init__(budget, workers)
+        self.flyctl = flyctl
+
+    def start(self, folder: Path, fly: dict) -> None:
+        self.submit(folder, lambda: self.validate(folder, fly))
+
+    def result(self, folder: Path, fly: dict) -> subprocess.CompletedProcess | subprocess.TimeoutExpired | None:
+        """flyctl's result, the timeout when it ran too long, or None when it was skipped for time."""
+        self.start(folder, fly)
+        return self.wait(folder)
+
+    def validate(self, folder: Path, fly: dict) -> subprocess.CompletedProcess | subprocess.TimeoutExpired:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp, "template", folder.name)
+            shutil.copytree(folder, copy, symlinks=True)
+            added = "".join(
+                f'{key} = "{value}"\n'
+                for key, value in (("app", "template-check"), ("primary_region", "iad"))
+                if key not in fly
+            )
+            text = (copy / "fly.toml").read_text()
+            (copy / "fly.toml").write_text(added + text)
+            home = Path(tmp, "home")
+            home.mkdir()
+            # A made-up token and an empty home, so flyctl never uses a real login.
+            env = {
+                "PATH": os.environ.get("PATH", ""),
+                "HOME": str(home),
+                "FLY_API_TOKEN": "template-check-placeholder",
+                "FLY_NO_UPDATE_CHECK": "1",
+                "NO_COLOR": "1",
+            }
+            try:
+                return run([self.flyctl, "config", "validate", "--strict", "-c", "fly.toml"], timeout=FLYCTL_TIMEOUT, cwd=copy, env=env)
+            except subprocess.TimeoutExpired as err:
+                return err
+
+
+def validate_fly_toml(folder: Path, fly: dict, result: Result, validations: Validations) -> None:
+    done = validations.result(folder, fly)
+    if done is None:
+        result.warn("fly.toml", f"couldn't run fly config validate --strict: the validations ran past {validations.budget:g} s, so it was skipped", "Run the check again later.")
+    elif isinstance(done, subprocess.TimeoutExpired):
+        result.warn("fly.toml", f"couldn't run fly config validate --strict: it timed out after {done.timeout:g} s", "Run the check again later.")
+    elif done.returncode != 0:
+        output = ANSI.sub("", done.stdout + "\n" + done.stderr)
+        lines = [
+            line.strip(" -")
+            for line in output.splitlines()
+            if line.strip() and not line.startswith("Validating") and "Configuration is valid" not in line
+        ]
+        detail = "; ".join(lines) or f"exit {done.returncode}"
+        result.fail("fly.toml", f"fly config validate --strict fails: {detail}", "Run `fly config validate --strict -c fly.toml` in a copy with app and primary_region added, and fix what it reports.")
+
+
+# A registry that is rate limiting, down or slow, or a network or DNS server that drops: the lookup says nothing about the template.
+UNAVAILABLE = re.compile(
+    r"toomanyrequests|429 Too Many Requests|rate limit"
+    r"|\b50[0-4] [A-Z]|status(?: code)?:? 50[0-4]\b|service unavailable|bad gateway"
+    r"|i/o timeout|handshake timeout|Client\.Timeout|timed out|deadline exceeded|connection reset|connection refused|unexpected EOF"
+    r"|temporary failure|server misbehaving|network is unreachable|no route to host|no such host",
+    re.I,
+)
+# DNS says the name doesn't exist. Go's resolver writes it as `lookup <host> on <server>: no such host`.
+NO_SUCH_HOST = re.compile(r"lookup (\S+?)(?: on \S+)?: no such host")
+# Names that only a local network resolves.
+PRIVATE_SUFFIXES = (".localhost", ".local", ".localdomain", ".internal", ".lan", ".home.arpa")
+# A registry that refuses a lookup without a login. It gives the same answer for an image that doesn't exist.
+NEEDS_LOGIN = re.compile(r"pull access denied|may require authorization|insufficient_scope|failed to authorize|\b401 Unauthorized|\b403 Forbidden", re.I)
+# Long enough for a slow registry; a hanging one mustn't use up the job's time.
+IMAGE_TIMEOUT = 30
+# Lookups run this many at a time, and together for at most IMAGE_BUDGET seconds. A lookup that
+# would start later is skipped with a warning, so slow registries can't hold the job past its
+# 30-minute limit.
+IMAGE_WORKERS = 4
+IMAGE_BUDGET = 300
+
+
+class Lookups(Budgeted):
+    """Looks up images in their registries a few at a time, each once, with no registry login.
+
+    Docker runs with an empty config folder, so neither the caller's login nor a credential
+    helper is used, and a private image fails locally as it does in CI. The config keeps only
+    where the caller's Docker CLI plugins are, so docker buildx is still found.
+    """
+
+    def __init__(self, budget: float = IMAGE_BUDGET, workers: int = IMAGE_WORKERS):
+        super().__init__(budget, workers)
+        self.folder = tempfile.TemporaryDirectory()
+        own = Path(os.environ.get("DOCKER_CONFIG") or Path.home() / ".docker")
+        try:
+            extra = json.loads((own / "config.json").read_text()).get("cliPluginsExtraDirs", [])
+        except (OSError, ValueError, AttributeError):
+            extra = []
+        extra = [d for d in extra if isinstance(d, str)] if isinstance(extra, list) else []
+        (Path(self.folder.name) / "config.json").write_text(json.dumps({"cliPluginsExtraDirs": [str(own / "cli-plugins"), *extra]}))
+        self.env = {k: v for k, v in os.environ.items() if k != "DOCKER_AUTH_CONFIG"} | {"DOCKER_CONFIG": self.folder.name}
+
+    def close(self) -> None:
+        super().close()
+        self.folder.cleanup()
+
+    def start(self, image: str) -> None:
+        self.submit(image, lambda: self.inspect(image))
+
+    def result(self, image: str) -> subprocess.CompletedProcess | None:
+        """The lookup's result, or None when it was skipped for time."""
+        self.start(image)
+        return self.wait(image)
+
+    def inspect(self, image: str) -> subprocess.CompletedProcess:
+        try:
+            return run(["docker", "buildx", "imagetools", "inspect", "--raw", "--", image], timeout=IMAGE_TIMEOUT, env=self.env)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess([], 1, "", f"timed out after {IMAGE_TIMEOUT} s")
+
+
+def registry_host(image: str) -> str:
+    """The registry's host, as Docker reads the name: nginx and example/app are on docker.io."""
+    first, slash, _ = image.partition("/")
+    if slash and ("." in first or ":" in first or first == "localhost"):
+        return first
+    return "docker.io"
+
+
+def private_host(host: str) -> str | None:
+    """The host without its port when only a local network reaches it, such as localhost:5000 or 10.0.0.1."""
+    name = host[1:host.find("]")] if host.startswith("[") else host.split(":")[0]
+    name = name.lower().rstrip(".")
+    try:
+        public = ipaddress.ip_address(name).is_global
+    except ValueError:
+        public = "." in name and not name.endswith(PRIVATE_SUFFIXES)
+    return None if public else name
+
+
+def check_image(image: str, file: str, result: Result, lookups: Lookups) -> None:
+    host = registry_host(image)
+    private = private_host(host)
+    if private:
+        result.fail(file, f"image {image} isn't a public image: {private} is a local or private host", "Push the image to a public registry, such as Docker Hub or ghcr.io, and name it there.")
+        return
+    done = lookups.result(image)
+    if done is None:
+        result.warn(file, f"couldn't look up image {image}: the lookups ran past {lookups.budget:g} s, so it was skipped", "Run the check again later.")
+        return
+    if done.returncode == 0:
+        return
+    output = (done.stdout + done.stderr).strip()
+    missing = NO_SUCH_HOST.search(output)
+    # Docker Hub's registry is registry-1.docker.io, which exists, so a lookup that says otherwise is the network's DNS.
+    if missing and missing.group(1).lower() == host.split(":")[0].lower():
+        result.fail(file, f"image {image} can't be found: {host} has no DNS record", "Check the registry's name in the image.")
+    elif UNAVAILABLE.search(output):
+        result.warn(file, f"couldn't look up image {image}: {output.splitlines()[-1]}", "Run the check again later.")
+    elif NEEDS_LOGIN.search(output):
+        result.fail(file, f"image {image} can't be found without a registry login: {output.splitlines()[-1]}", "Check the name and digest, and that the image is public: the check looks it up with no login, locally as in CI.")
+    else:
+        detail = output.splitlines()[-1] if output else f"exit {done.returncode}"
+        result.fail(file, f"image {image} can't be found: {detail}", "Check the name and digest: `docker buildx imagetools inspect <image>` must find it.")
+
+
+def start_external(folders: list[Path], validations: Validations, lookups: Lookups) -> None:
+    """Starts every folder's validation and image lookups, in order, so they run while the folders are checked."""
+    for folder in folders:
+        if symlinks(folder) or not (folder / "fly.toml").is_file():
+            continue  # The check reports a symlink before it reads anything.
+        try:
+            fly = tomllib.loads((folder / "fly.toml").read_bytes().decode("utf-8"))
+        except (tomllib.TOMLDecodeError, UnicodeDecodeError):
+            continue
+        validations.start(folder, fly)
+        for image, _ in images(folder, fly):
+            if not private_host(registry_host(image)):
+                lookups.start(image)
+
+
 # --- Template IDs --------------------------------------------------------------
 
 
@@ -878,8 +1133,11 @@ def load_toml(folder: Path, name: str, result: Result) -> tuple[dict | None, str
     return None, ""
 
 
-def check_template(folder: Path, schema: dict) -> Result:
-    """Every check for one template folder. Paths in the result are relative to it."""
+def check_template(folder: Path, schema: dict, validations: Validations | None = None, lookups: Lookups | None = None) -> Result:
+    """Every check for one template folder. Paths in the result are relative to it.
+
+    With validations and lookups, it also runs flyctl and looks up each image.
+    """
     result = Result()
     links = symlinks(folder)
     for link in links:
@@ -909,6 +1167,10 @@ def check_template(folder: Path, schema: dict) -> Result:
 
     check_fly_toml(folder, fly, result)
     check_ipv4(spec, fly, result)
+    if validations and lookups:
+        validate_fly_toml(folder, fly, result, validations)
+        for image, file in images(folder, fly):
+            check_image(image, file, result, lookups)
     return result
 
 
@@ -965,6 +1227,8 @@ def shown(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("folders", nargs="*", type=Path, help="template folders; default every one")
+    parser.add_argument("--external", action="store_true", help="also run `fly config validate --strict` and look up each image")
+    parser.add_argument("--flyctl", default=os.environ.get("FLYCTL", "flyctl"), help="the flyctl binary (default $FLYCTL or flyctl)")
     args = parser.parse_args(argv)
 
     if args.folders:
@@ -975,14 +1239,29 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"no fly-template.toml in {', '.join(missing)}")
     else:
         folders = every_folder(ROOT)
+    lookups = Lookups() if args.external else None
+    if args.external:
+        for tool in (args.flyctl, "docker"):
+            if not shutil.which(tool):
+                parser.error(f"--external needs {tool} on PATH")
+        try:
+            buildx = run(["docker", "buildx", "version"], env=lookups.env)
+        except subprocess.TimeoutExpired:
+            buildx = subprocess.CompletedProcess([], 1, "", "timed out")
+        if buildx.returncode != 0:
+            detail = (buildx.stdout + buildx.stderr).strip().splitlines() or [f"exit {buildx.returncode}"]
+            parser.error(f"--external needs docker buildx, to look up images: {detail[-1]}")
 
     schema = json.loads(SCHEMA.read_text())
     Validator.check_schema(schema)
     github = os.environ.get("GITHUB_ACTIONS") == "true"
+    validations = Validations(args.flyctl) if lookups else None
+    if lookups:
+        start_external(folders, validations, lookups)
     failures, warnings = [], []
     for folder in folders:
         try:
-            result = check_template(folder, schema)
+            result = check_template(folder, schema, validations, lookups)
         except Exception as err:  # One template's surprise mustn't hide the other templates' results.
             result = Result()
             result.fail("", f"the check stopped with {type(err).__name__}: {err}", "Report it as a bug in repo-tools/check.py, with this template's files.")
@@ -994,6 +1273,9 @@ def main(argv: list[str] | None = None) -> int:
         warnings.extend(own_warnings)
 
     report(failures, warnings, len(folders), os.environ.get("GITHUB_STEP_SUMMARY"))
+    if lookups:
+        validations.close()
+        lookups.close()
     return 1 if failures else 0
 
 

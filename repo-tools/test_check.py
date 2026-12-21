@@ -4,14 +4,18 @@
 """
 
 import datetime
+import functools
 import io
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import struct
+import threading
+import time
 import tomllib
 import unittest
 from contextlib import redirect_stdout
@@ -931,6 +935,421 @@ class FlyToml(unittest.TestCase):
                 check.check_containers(Path(tmp), "containers.json", result)
                 with self.subTest(text):
                     self.assertEqual(result.failures == [], ok)
+                    self.assertEqual(check.images(Path(tmp), {"machine_config": "containers.json"}), [])
+
+class External(unittest.TestCase):
+    def validate(self, folder, fly, fake_run, result=None):
+        result = result or check.Result()
+        validations = check.Validations("flyctl")
+        with mock.patch.object(check, "run", fake_run):
+            check.validate_fly_toml(folder, fly, result, validations)
+        validations.close()
+        return result
+
+    def test_fly_config_validate_runs_on_a_copy_with_the_launch_keys_and_no_real_login(self):
+        seen = {}
+
+        def fake_run(command, timeout, cwd, env):
+            seen.update(command=command, timeout=timeout, env=env, fly=(Path(cwd) / "fly.toml").read_text())
+            return subprocess.CompletedProcess(command, 1, "Validating fly.toml\n", "Strict validation found unrecognised sections or keys:\n  - weird\n\nError: strict validation failed\n")
+
+        result = check.Result()
+        folder = BROKEN / "ha-true"
+        fly = tomllib.loads((folder / "fly.toml").read_text())
+        with mock.patch.dict(os.environ, {"FLY_API_TOKEN": "real-token", "OTHER_SECRET": "x"}):
+            self.validate(folder, fly, fake_run, result)
+
+        self.assertEqual(seen["command"], ["flyctl", "config", "validate", "--strict", "-c", "fly.toml"])
+        self.assertEqual(seen["timeout"], 60)
+        self.assertTrue(seen["fly"].startswith('app = "template-check"\nprimary_region = "iad"\n[build]'))
+        self.assertEqual(seen["env"]["FLY_API_TOKEN"], "template-check-placeholder")
+        self.assertNotIn("OTHER_SECRET", seen["env"])
+        self.assertNotEqual(Path(seen["env"]["HOME"]), Path.home())
+        self.assertEqual([str(f) for f in result.failures], [
+            "fly.toml: fly config validate --strict fails: Strict validation found unrecognised sections or keys:; weird; Error: strict validation failed. "
+            "Fix: Run `fly config validate --strict -c fly.toml` in a copy with app and primary_region added, and fix what it reports."
+        ])
+
+    def test_fly_config_validate_output_loses_its_colours(self):
+        def fake_run(command, timeout, cwd, env):
+            return subprocess.CompletedProcess(command, 1, "", "\x1b[1;31mError:\x1b[0m bad \x1b[33mkey\x1b[0m\n")
+
+        result = self.validate(BROKEN / "ha-true", {}, fake_run)
+        self.assertEqual([f.rule for f in result.failures], ["fly config validate --strict fails: Error: bad key"])
+
+    def test_fly_config_validate_keeps_an_app_the_template_already_sets(self):
+        seen = {}
+
+        def fake_run(command, timeout, cwd, env):
+            seen["fly"] = (Path(cwd) / "fly.toml").read_text()
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        folder = BROKEN / "fly-toml-app"
+        self.validate(folder, tomllib.loads((folder / "fly.toml").read_text()), fake_run)
+        self.assertTrue(seen["fly"].startswith('primary_region = "iad"\napp = "demo"'))
+
+    def image_result(self, returncode, output, image="example/app:1@sha256:" + "0" * 64):
+        result, calls = check.Result(), []
+
+        def fake_run(command, timeout, env):
+            calls.append((command, timeout))
+            if output is None:
+                raise subprocess.TimeoutExpired(command, timeout)
+            return subprocess.CompletedProcess(command, returncode, "", output)
+
+        lookups = check.Lookups()
+        with mock.patch.object(check, "run", fake_run):
+            check.check_image(image, "fly.toml", result, lookups)
+            check.check_image(image, "fly.toml", result, lookups)
+        lookups.close()
+        return result, calls
+
+    def test_an_image_that_exists_passes_and_is_looked_up_once(self):
+        result, calls = self.image_result(0, "")
+        self.assertEqual((result.failures, result.warnings, len(calls)), ([], [], 1))
+        self.assertEqual(calls[0], (["docker", "buildx", "imagetools", "inspect", "--raw", "--", "example/app:1@sha256:" + "0" * 64], 30))
+
+    def test_an_image_that_isnt_in_its_registry_fails_with_the_registrys_answer(self):
+        digest = "@sha256:" + "0" * 64
+        # What `docker buildx imagetools inspect --raw` printed for each image.
+        outputs = {
+            "docker.io/library/busybox" + digest: "ERROR: docker.io/library/busybox" + digest + ": not found",
+            "docker.io/library/busybox:no-such-tag": "ERROR: docker.io/library/busybox:no-such-tag: not found",
+        }
+        for image, output in outputs.items():
+            with self.subTest(image):
+                result, _ = self.image_result(1, output + "\n", image)
+                self.assertEqual(result.warnings, [])
+                self.assertEqual([str(f) for f in result.failures], [
+                    f"fly.toml: image {image} can't be found: {output}. "
+                    "Fix: Check the name and digest: `docker buildx imagetools inspect <image>` must find it."
+                ])
+
+    def test_an_image_the_registry_wont_show_without_a_login_fails_and_says_so(self):
+        digest = "@sha256:" + "0" * 64
+        # Each registry's answer for an image that is private or doesn't exist, which it doesn't tell apart.
+        outputs = {
+            "docker.io/no-such-user/app:1" + digest: "ERROR: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed",
+            "ghcr.io/example/no-such-app:1" + digest: "ERROR: failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://ghcr.io/token?scope=repository%3Aexample%2Fno-such-app%3Apull&service=ghcr.io: 403 Forbidden",
+            "quay.io/no-such-user/app" + digest: "ERROR: unexpected status from HEAD request to https://quay.io/v2/no-such-user/app/manifests/sha256:" + "0" * 64 + ": 401 Unauthorized",
+        }
+        for image, output in outputs.items():
+            with self.subTest(image):
+                result, _ = self.image_result(1, output + "\n", image)
+                self.assertEqual(result.warnings, [])
+                self.assertEqual([str(f) for f in result.failures], [
+                    f"fly.toml: image {image} can't be found without a registry login: {output}. "
+                    "Fix: Check the name and digest, and that the image is public: the check looks it up with no login, locally as in CI."
+                ])
+
+    def test_a_lookup_uses_no_registry_login_and_still_finds_buildx(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            own = Path(tmp, "docker")
+            own.mkdir()
+            (own / "config.json").write_text(json.dumps({
+                "auths": {"ghcr.io": {"auth": "dXNlcjp0b2tlbg=="}}, "credsStore": "desktop",
+                "credHelpers": {"gcr.io": "gcloud"}, "cliPluginsExtraDirs": ["/opt/docker/cli-plugins"],
+            }))
+            seen = {}
+
+            def fake_run(command, timeout, env):
+                seen["env"] = env
+                seen["config"] = json.loads(Path(env["DOCKER_CONFIG"], "config.json").read_text())
+                return subprocess.CompletedProcess(command, 0, "", "")
+
+            with mock.patch.dict(os.environ, {"DOCKER_CONFIG": str(own), "DOCKER_AUTH_CONFIG": "{}", "HTTPS_PROXY": "http://proxy:3128"}), \
+                    mock.patch.object(check, "run", fake_run):
+                lookups = check.Lookups()
+                lookups.result("example/app@sha256:" + "0" * 64)
+                lookups.close()
+        self.assertNotEqual(Path(seen["env"]["DOCKER_CONFIG"]), own)
+        self.assertFalse(Path(seen["env"]["DOCKER_CONFIG"]).exists())
+        self.assertNotIn("DOCKER_AUTH_CONFIG", seen["env"])
+        self.assertEqual(seen["env"]["HTTPS_PROXY"], "http://proxy:3128")
+        self.assertEqual(seen["config"], {"cliPluginsExtraDirs": [str(own / "cli-plugins"), "/opt/docker/cli-plugins"]})
+
+    def test_jobs_run_a_few_at_a_time_and_none_starts_after_the_budget(self):
+        running, most, lock = [0], [0], threading.Lock()
+        clock = [0.0]
+
+        def job(n):
+            with lock:
+                running[0] += 1
+                most[0] = max(most[0], running[0])
+            time.sleep(0.05)
+            with lock:
+                running[0] -= 1
+                clock[0] += 10  # Each job takes 10 s of the budget.
+            return n
+
+        with mock.patch.object(check, "time", mock.Mock(monotonic=lambda: clock[0])):
+            jobs = check.Budgeted(budget=40, workers=4)
+            for n in range(12):
+                jobs.submit(n, functools.partial(job, n))
+                jobs.submit(n, functools.partial(job, -1))  # Each key runs once.
+            done = [jobs.wait(n) for n in range(12)]
+            jobs.close()
+        self.assertEqual(most[0], 4)
+        ran = [n for n in done if n is not None]
+        self.assertEqual(ran, list(range(len(ran))))
+        self.assertTrue(4 <= len(ran) < 12, done)
+
+    def test_start_external_starts_each_validation_and_public_image_in_order_and_reads_no_symlinked_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folders = []
+            for name, image in (("a", "example/app"), ("b", "example/app"), ("c", "localhost:5000/app"), ("d", "ghcr.io/x/y")):
+                folder = Path(tmp, name)
+                folder.mkdir()
+                (folder / "fly.toml").write_text(f'[build]\nimage = "{image}@sha256:{"0" * 64}"\n')
+                folders.append(folder)
+            Path(tmp, "e").symlink_to(Path(tmp, "d"))
+            started, validated = [], []
+            validations = mock.Mock(start=lambda folder, fly: validated.append(folder.name))
+            lookups = mock.Mock(start=started.append)
+            check.start_external(folders + [Path(tmp, "e"), Path(tmp, "missing")], validations, lookups)
+        self.assertEqual(validated, ["a", "b", "c", "d"])
+        self.assertEqual(started, ["example/app@sha256:" + "0" * 64, "example/app@sha256:" + "0" * 64, "ghcr.io/x/y@sha256:" + "0" * 64])
+
+    def test_an_image_on_a_local_or_private_host_fails_without_a_lookup(self):
+        digest = "@sha256:" + "0" * 64
+        hosts = {
+            "localhost": "localhost", "localhost:5000": "localhost", "LOCALHOST:5000": "localhost", "127.0.0.1:5000": "127.0.0.1",
+            "10.0.0.1": "10.0.0.1", "192.168.1.2:5000": "192.168.1.2", "[::1]:5000": "::1", "[fd00::1]": "fd00::1",
+            "registry:5000": "registry", "registry.internal": "registry.internal", "nas.local:5000": "nas.local",
+            "dev.localhost": "dev.localhost", "box.home.arpa": "box.home.arpa",
+        }
+        for host, name in hosts.items():
+            with self.subTest(host):
+                result, calls = self.image_result(0, "", f"{host}/app{digest}")
+                self.assertEqual(calls, [])
+                self.assertEqual([f.rule for f in result.failures], [f"image {host}/app{digest} isn't a public image: {name} is a local or private host"])
+        for image in ("nginx", "example/app", "docker.io/library/nginx", "ghcr.io/example/app", "registry.example.com:5000/app", "1.1.1.1/app"):
+            with self.subTest(image):
+                result, calls = self.image_result(0, "", image + digest)
+                self.assertEqual((result.failures, len(calls)), ([], 1))
+
+    def test_an_image_whose_registry_host_has_no_dns_record_fails(self):
+        output = 'ERROR: failed to do request: Head "https://registry.invalid/v2/app/manifests/sha256:000": dial tcp: lookup registry.invalid on 127.0.0.53:53: no such host'
+        result, _ = self.image_result(1, output, "registry.invalid/app@sha256:" + "0" * 64)
+        self.assertEqual([f.rule for f in result.failures], ["image registry.invalid/app@sha256:" + "0" * 64 + " can't be found: registry.invalid has no DNS record"])
+        self.assertEqual(result.warnings, [])
+
+    def test_a_registry_that_is_rate_limited_down_or_out_of_reach_warns_without_failing(self):
+        lookup = 'ERROR: failed to do request: Head "https://registry-1.docker.io/v2/example/app/manifests/sha256:000": dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: '
+        outputs = {
+            # A DNS server that fails, or none to reach. Docker Hub's registry exists, so "no such host" for it is the network's DNS.
+            lookup + "server misbehaving": "server misbehaving",
+            lookup + "no such host": "no such host",
+            lookup + "read udp 127.0.0.1:44996->127.0.0.53:53: i/o timeout": "i/o timeout",
+            lookup + "dial udp 8.8.8.8:53: connect: network is unreachable": "network is unreachable",
+            "ERROR: failed to do request: Head \"https://ghcr.io/v2/\": dial tcp: lookup ghcr.io: Temporary failure in name resolution": "Temporary failure in name resolution",
+            'ERROR: failed to do request: Head "https://ghcr.io/v2/": dial tcp 140.82.112.34:443: connect: no route to host': "no route to host",
+            "ERROR: toomanyrequests: You have reached your pull rate limit.": "ERROR: toomanyrequests: You have reached your pull rate limit.",
+            "ERROR: unexpected status from HEAD request to https://ghcr.io/v2/example/app/manifests/sha256:000: 503 Service Unavailable": "503 Service Unavailable",
+            'ERROR: failed to do request: Head "https://ghcr.io/v2/": dial tcp 140.82.112.34:443: i/o timeout': "i/o timeout",
+            "ERROR: failed to do request: context deadline exceeded": "context deadline exceeded",
+            None: "timed out after 30 s",
+        }
+        for output, shown in outputs.items():
+            with self.subTest(output):
+                result, _ = self.image_result(1, output)
+                self.assertEqual(result.failures, [])
+                self.assertEqual(len(result.warnings), 1)
+                self.assertTrue(result.warnings[0].rule.endswith(shown), result.warnings[0].rule)
+
+    def test_images_lists_fly_toml_and_containers_json_with_their_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            pinned = "docker.io/library/busybox:1.37@sha256:" + "1" * 64
+            (folder / "containers.json").write_text(json.dumps({"containers": [
+                {"name": "web", "image": "."}, {"name": "init"}, {"name": "worker", "image": pinned},
+            ]}))
+            fly = {"build": {"image": "app:1@sha256:" + "2" * 64}, "machine_config": "containers.json"}
+            self.assertEqual(check.images(folder, fly), [
+                ("app:1@sha256:" + "2" * 64, "fly.toml"), (pinned, "containers.json"),
+            ])
+
+
+class ExternalRun(unittest.TestCase):
+    """--external through main, with a stub flyctl and a stub docker on PATH that stands in for the registry."""
+
+    DIGEST = "@sha256:" + "0" * 64
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.bin = self.tmp / "bin"
+        self.bin.mkdir()
+        self.log = self.tmp / "calls.jsonl"
+        # The caller's own Docker config folder, so the run never reads the real one.
+        self.docker_config = self.tmp / "docker"
+        self.docker_config.mkdir()
+        # What the stub registry answers for each image: [seconds to wait, exit code, stderr].
+        self.registry = {}
+        self.stub("docker", f"""
+            if argv[1:3] == ["buildx", "version"]:
+                print("github.com/docker/buildx v0.30.1")
+                sys.exit(0)
+            image = argv[-1]
+            config = Path(os.environ["DOCKER_CONFIG"], "config.json").read_text()
+            log({{"tool": "docker", "argv": argv[1:], "config": json.loads(config)}})
+            wait, code, err = json.loads(Path({str(self.tmp / "registry.json")!r}).read_text()).get(image, [0, 0, ""])
+            time.sleep(wait)
+            sys.stderr.write(err)
+            sys.exit(code)
+        """)
+        self.flyctl(0, "Validating fly.toml\\n✓ Configuration is valid\\n", "")
+
+    def stub(self, name: str, body: str) -> None:
+        script = self.bin / name
+        script.write_text(
+            f"#!{sys.executable}\n"
+            "import json, os, sys, time\nfrom pathlib import Path\nargv = sys.argv\n"
+            f"def log(entry):\n    with open({str(self.log)!r}, 'a') as f:\n        f.write(json.dumps(entry) + '\\n')\n"
+            + "\n".join(line[12:] for line in body.strip("\n").splitlines())
+            + "\n"
+        )
+        script.chmod(0o755)
+
+    def flyctl(self, code: int, out: str, err: str, waits: dict[str, float] | None = None) -> None:
+        """A stub flyctl that answers every template the same, after waiting the seconds waits gives its folder."""
+        self.stub("flyctl", f"""
+            log({{"tool": "flyctl", "argv": argv[1:], "token": os.environ.get("FLY_API_TOKEN"), "home": os.environ["HOME"],
+                 "fly": Path("fly.toml").read_text(), "folder": Path.cwd().name}})
+            time.sleep({waits or {}!r}.get(Path.cwd().name, 0))
+            sys.stdout.write({out!r})
+            sys.stderr.write({err!r})
+            sys.exit({code})
+        """)
+
+    def template(self, name: str, image: str) -> Path:
+        folder = copy_example("ha-true", str(self.tmp))
+        folder = folder.rename(self.tmp / name)
+        fly_toml = folder / "fly.toml"
+        fly_toml.write_text(re.sub(r'(?m)^  image = ".*"$', f'  image = "{image}"', fly_toml.read_text()))
+        return folder
+
+    def run_main(self, folders: list[Path]) -> tuple[int, str]:
+        Path(self.tmp, "registry.json").write_text(json.dumps(self.registry))
+        out, cwd = io.StringIO(), os.getcwd()
+        os.chdir(self.tmp)
+        env = {
+            "PATH": f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", "GITHUB_ACTIONS": "",
+            "FLY_API_TOKEN": "real-token", "DOCKER_CONFIG": str(self.docker_config),
+        }
+        try:
+            with mock.patch.dict(os.environ, env), redirect_stdout(out):
+                os.environ.pop("FLYCTL", None)
+                code = check.main(["--external", *map(str, folders)])
+        finally:
+            os.chdir(cwd)
+        return code, out.getvalue()
+
+    def calls(self, tool: str) -> list[dict]:
+        lines = self.log.read_text().splitlines() if self.log.exists() else []
+        return [c for c in map(json.loads, lines) if c["tool"] == tool]
+
+    def test_a_template_that_flyctl_and_the_registry_accept_passes(self):
+        image = "docker.io/library/nginx:1.29.4" + self.DIGEST
+        code, out = self.run_main([self.template("web", image)])
+        self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
+        [fly] = self.calls("flyctl")
+        self.assertEqual(fly["argv"], ["config", "validate", "--strict", "-c", "fly.toml"])
+        self.assertTrue(fly["fly"].startswith('app = "template-check"\nprimary_region = "iad"\n[build]'))
+        self.assertEqual(fly["token"], "template-check-placeholder")
+        self.assertNotEqual(Path(fly["home"]), Path.home())
+        self.assertEqual([c["argv"] for c in self.calls("docker")], [["buildx", "imagetools", "inspect", "--raw", "--", image]])
+
+    def test_a_template_named_home_passes(self):
+        code, out = self.run_main([self.template("home", "example/app:1" + self.DIGEST)])
+        self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
+        [fly] = self.calls("flyctl")
+        self.assertEqual(fly["folder"], "home")
+
+    def test_a_fly_toml_that_isnt_toml_or_utf8_fails_as_it_does_without_external_and_runs_nothing(self):
+        bad_toml, bad_text = self.template("bad-toml", "example/app:1" + self.DIGEST), self.template("bad-text", "example/app:2" + self.DIGEST)
+        (bad_toml / "fly.toml").write_text((bad_toml / "fly.toml").read_text() + "[build\n")
+        (bad_text / "fly.toml").write_bytes(b"# \xff\n" + (bad_text / "fly.toml").read_bytes())
+        code, out = self.run_main([bad_toml, bad_text])
+        lines = out.splitlines()
+        self.assertEqual(code, 1)
+        self.assertRegex(lines[0], r"^bad-toml/fly.toml: fly.toml isn't valid TOML at line \d+, column \d+\. Fix:")
+        self.assertEqual(lines[1:], ["bad-text/fly.toml: fly.toml isn't UTF-8 text. Fix: Save it as UTF-8.", "Checked 2 templates: 2 failures."])
+        self.assertEqual((self.calls("flyctl"), self.calls("docker")), ([], []))
+
+    def test_a_flyctl_failure_fails_the_template_with_flyctls_reason(self):
+        self.flyctl(1, "Validating fly.toml\n", "Strict validation found unrecognised sections or keys:\n  - weird\n\nError: strict validation failed\n")
+        code, out = self.run_main([self.template("web", "example/app:1" + self.DIGEST)])
+        self.assertEqual(code, 1)
+        self.assertEqual(out, (
+            "web/fly.toml: fly config validate --strict fails: Strict validation found unrecognised sections or keys:; weird; Error: strict validation failed. "
+            "Fix: Run `fly config validate --strict -c fly.toml` in a copy with app and primary_region added, and fix what it reports.\n"
+            "Checked 1 template: 1 failure.\n"
+        ))
+
+    def test_an_image_the_registry_doesnt_have_fails(self):
+        image = "docker.io/library/busybox:no-such-tag" + self.DIGEST
+        self.registry[image] = [0, 1, f"ERROR: {image}: not found\n"]
+        code, out = self.run_main([self.template("web", image)])
+        self.assertEqual(code, 1)
+        self.assertEqual(out, (
+            f"web/fly.toml: image {image} can't be found: ERROR: {image}: not found. "
+            "Fix: Check the name and digest: `docker buildx imagetools inspect <image>` must find it.\n"
+            "Checked 1 template: 1 failure.\n"
+        ))
+
+    def test_an_image_the_registry_refuses_to_an_anonymous_lookup_fails_and_says_so(self):
+        image = "ghcr.io/example/private-app:1" + self.DIGEST
+        refusal = "ERROR: failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://ghcr.io/token: 403 Forbidden"
+        self.registry[image] = [0, 1, refusal + "\n"]
+        (self.docker_config / "config.json").write_text(json.dumps({"auths": {"ghcr.io": {"auth": "dXNlcjp0b2tlbg=="}}, "credsStore": "desktop"}))
+        code, out = self.run_main([self.template("web", image)])
+        self.assertEqual(code, 1)
+        self.assertEqual(out, (
+            f"web/fly.toml: image {image} can't be found without a registry login: {refusal}. "
+            "Fix: Check the name and digest, and that the image is public: the check looks it up with no login, locally as in CI.\n"
+            "Checked 1 template: 1 failure.\n"
+        ))
+        [lookup] = self.calls("docker")
+        self.assertEqual(lookup["config"], {"cliPluginsExtraDirs": [str(self.docker_config / "cli-plugins")]})
+
+    def test_a_slow_registry_uses_up_the_time_and_the_lookups_left_are_skipped_with_a_warning(self):
+        slow, later = "example/slow:1" + self.DIGEST, "example/later:1" + self.DIGEST
+        self.registry[slow] = [1.5, 0, ""]
+        with mock.patch.object(check, "Lookups", functools.partial(check.Lookups, budget=0.5, workers=1)):
+            code, out = self.run_main([self.template("a", slow), self.template("b", later)])
+        self.assertEqual(code, 0)
+        self.assertEqual(out, (
+            f"warning: b/fly.toml: couldn't look up image {later}: the lookups ran past 0.5 s, so it was skipped. Fix: Run the check again later.\n"
+            "Checked 2 templates: all pass.\n"
+        ))
+        self.assertEqual([c["argv"][-1] for c in self.calls("docker")], [slow])
+
+
+    def test_a_slow_flyctl_uses_up_the_time_and_the_validations_left_are_skipped_with_a_warning(self):
+        image = "example/app:1" + self.DIGEST
+        self.flyctl(0, "", "", {"a": 1.5})
+        with mock.patch.object(check, "Validations", functools.partial(check.Validations, budget=0.5, workers=1)):
+            code, out = self.run_main([self.template("a", image), self.template("b", image)])
+        self.assertEqual(code, 0)
+        self.assertEqual(out, (
+            "warning: b/fly.toml: couldn't run fly config validate --strict: the validations ran past 0.5 s, so it was skipped. Fix: Run the check again later.\n"
+            "Checked 2 templates: all pass.\n"
+        ))
+        self.assertEqual([c["folder"] for c in self.calls("flyctl")], ["a"])
+
+    def test_a_flyctl_that_hangs_is_stopped_with_a_warning(self):
+        self.flyctl(0, "", "", {"a": 30})
+        started = time.monotonic()
+        with mock.patch.object(check, "FLYCTL_TIMEOUT", 0.5):
+            code, out = self.run_main([self.template("a", "example/app:1" + self.DIGEST)])
+        self.assertLess(time.monotonic() - started, 10)
+        self.assertEqual((code, out), (0, (
+            "warning: a/fly.toml: couldn't run fly config validate --strict: it timed out after 0.5 s. Fix: Run the check again later.\n"
+            "Checked 1 template: all pass.\n"
+        )))
+
 
 class Main(unittest.TestCase):
     def run_main(self, args, env=None):
@@ -1011,6 +1430,17 @@ class Main(unittest.TestCase):
                 redirect_stdout(out), self.assertRaises(KeyboardInterrupt):
             check.main([str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")])
         self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out.getvalue())
+
+    def test_external_without_docker_buildx_is_one_setup_error(self):
+        def fake_run(command, env):
+            return subprocess.CompletedProcess(command, 1, "", "docker: 'buildx' is not a docker command.\n")
+
+        err = io.StringIO()
+        with mock.patch.object(check.shutil, "which", return_value="/usr/bin/x"), mock.patch.object(check, "run", fake_run), \
+                mock.patch("sys.stderr", err), self.assertRaises(SystemExit) as exit:
+            self.run_main(["--external", str(BROKEN / "ha-true"), str(BROKEN / "fly-toml-app")])
+        self.assertEqual(exit.exception.code, 2)
+        self.assertIn("--external needs docker buildx, to look up images: docker: 'buildx' is not a docker command.", err.getvalue())
 
 
 if __name__ == "__main__":

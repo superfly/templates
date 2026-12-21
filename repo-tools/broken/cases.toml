@@ -1,0 +1,844 @@
+# Each table here is an example template that breaks one rule. It holds what the example
+# changes in base/, a whole template that breaks none.
+# `python repo-tools/build_cases.py <out-dir>` writes every example out as a whole folder.
+#
+# script: the one line repo-tools/check.py prints for it, with paths relative to the
+#   folder. An example with no script key passes the script.
+# dashboard: part of the reason Fly.io's dashboard gives when it refuses the
+#   template. An example with no dashboard key is one the dashboard accepts,
+#   unless a comment above it says otherwise.
+# files: the full text of each file that isn't as in base/. A file that isn't UTF-8 text
+#   has a table instead: its text and encoding, or its bytes as base64.
+# remove: the files in base/ that the example leaves out.
+# symlinks: the links the example holds, each with its target.
+
+# The schema
+
+[unknown-field]
+script = "fly-template.toml: unknown field regions. Fix: Remove the field or fix its spelling. FORMAT.md lists every field."
+dashboard = "unsupported [\"regions\"]"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+regions = ["iad"]
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[format-is-1]
+script = "fly-template.toml: format = 2 isn't allowed. Fix: Set format = 1."
+dashboard = "format must be 1"
+files."fly-template.toml" = '''
+format = 2
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[required-field]
+script = "fly-template.toml: website is required. Fix: Add website. FORMAT.md describes it."
+dashboard = "a gallery field is missing or long"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[summary-too-long]
+script = "fly-template.toml: summary is 91 characters, over 80. Fix: Write one line of at most 80 characters."
+dashboard = "a gallery field is missing or long"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule, with a summary that goes on far past the eighty characters"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[category-enum]
+script = "fly-template.toml: category = \"database\" isn't allowed. Fix: Use one of agents, ai, data or self-hosted."
+dashboard = "unknown category"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "database"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[logo-name]
+script = "fly-template.toml: logo must name an .svg or .png file in the folder itself. Fix: Name an .svg or .png file next to fly-template.toml, such as logo = \"logo.svg\"."
+dashboard = "the logo isn't an SVG or PNG in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "images/logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."images/logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/></svg>
+'''
+
+[website-https]
+script = "fly-template.toml: website must be an https:// URL. Fix: Use the full https:// URL."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "http://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[ipv4-enum]
+script = "fly-template.toml: ipv4 = \"static\" isn't allowed. Fix: Use \"shared\" or \"dedicated\"."
+dashboard = "ipv4 is shared or dedicated"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ipv4 = "static"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[storage-tigris]
+script = "fly-template.toml: storage = \"s3\" isn't allowed. Fix: Set storage = \"tigris\", or remove it."
+dashboard = "storage is \"tigris\""
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+storage = "s3"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[postgres-shape]
+script = "fly-template.toml: postgres is a plan, or a table with plan and extensions. Fix: Write a plan, such as postgres = \"dev-256\", or postgres = { plan = \"dev-256\", extensions = [\"vector\"] }."
+dashboard = "postgres is a plan, or a table with plan and extensions"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = { plan = "dev-256", version = 17 }
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[postgres-plan-newline]
+script = "fly-template.toml: postgres is a plan, or a table with plan and extensions. Fix: Write a plan, such as postgres = \"dev-256\", or postgres = { plan = \"dev-256\", extensions = [\"vector\"] }."
+dashboard = "postgres is a plan, or a table with plan and extensions"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = "dev-256\n"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[redis-shape]
+script = "fly-template.toml: redis is a plan, or a table with plan and eviction. Fix: Write a plan, such as redis = \"fixed-250mb\", or redis = { plan = \"pay-as-you-go\", eviction = false }."
+dashboard = "redis is a plan, or a table with plan and eviction"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+redis = { plan = "fixed-250mb", replicas = 2 }
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[value-not-string]
+script = "fly-template.toml: [env] PORT must be a string, not an integer. Fix: Quote the value: every value is a string."
+dashboard = "[env] PORT: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+PORT = 8080
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[value-name]
+script = "fly-template.toml: [env] 1URL: a name must be letters, digits and underscores, not starting with a digit. Fix: Rename it, such as APP_URL."
+dashboard = "[env] 1URL: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+1URL = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secret-name-newline]
+script = "fly-template.toml: [secrets] \"EXTRA\\n\": a name must be letters, digits and underscores, not starting with a digit. Fix: Rename it, such as SECRET_KEY."
+dashboard = "[secrets] EXTRA\n: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+"EXTRA\n" = "${random:32}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-unknown-key]
+script = "fly-template.toml: [inputs.ADMIN_EMAIL] has an unknown key placeholder. Fix: An input holds only label, type, required, default, options, max_bytes, help, link and link_text."
+dashboard = "[inputs.ADMIN_EMAIL]: bad name or unknown key"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+placeholder = "you@example.com"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-type-enum]
+script = "fly-template.toml: [inputs.SITE_URL] type = \"url\" isn't allowed. Fix: Use text, email, password or select."
+dashboard = "[inputs.SITE_URL]: unknown type"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.SITE_URL]
+label = "Site URL"
+type = "url"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[password-needs-max-bytes]
+script = "fly-template.toml: [inputs.ADMIN_PASSWORD]: a password input needs max_bytes. Fix: Add max_bytes: the longest password the app accepts."
+dashboard = "[inputs.ADMIN_PASSWORD]: needs max_bytes"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[options-only-with-select]
+script = "fly-template.toml: [inputs.MODE]: options go with type = \"select\", and a select input needs them. Fix: Give a select input options, and remove options from any other input."
+dashboard = "[inputs.MODE]: options go with type select"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.MODE]
+label = "Mode"
+type = "text"
+options = [{ label = "Fast", value = "fast" }]
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-needs-link-text]
+script = "fly-template.toml: [inputs.API_KEY]: link needs link_text. Fix: Add link_text, or remove link."
+dashboard = "[inputs.API_KEY]: link needs link_text"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "https://example.com/keys"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-scheme]
+script = "fly-template.toml: [inputs.API_KEY]: link must be an https:// or http:// URL. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "javascript:alert(document.cookie)"
+link_text = "Get an Example key"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-app-url]
+script = "fly-template.toml: [inputs.API_KEY]: link must be an https:// or http:// URL. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "${app.url}/settings/keys"
+link_text = "Get an Example key"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-needs-title]
+script = "fly-template.toml: [[steps]] 1 needs title. Fix: Add title. FORMAT.md describes it."
+dashboard = "[[steps]] 1: title and known keys"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+text = "Open the app."
+link = "${app.url}"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-unknown-key]
+script = "fly-template.toml: [[steps]] 1 has an unknown key url. Fix: A step holds only title, text, copy, link and link_text."
+dashboard = "[[steps]] 1: title and known keys"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+url = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-link-needs-link-text]
+script = "fly-template.toml: [[steps]] 1: link needs link_text. Fix: Add link_text, or remove link."
+dashboard = "[[steps]] 1: link needs link_text"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+link = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-link-scheme]
+script = "fly-template.toml: [[steps]] 1: link must be an https:// or http:// URL, or start with ${app.url}. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+link = "javascript:alert(document.cookie)"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-copy-or-link]
+script = "fly-template.toml: [[steps]] 1: a step has copy or link, not both. Fix: Split it into two steps: one with copy, one with link."
+dashboard = "[[steps]] 1: a step has copy or link, not both"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Sign in"
+copy = "${secrets.ADMIN_PASSWORD}"
+link = "${app.url}"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[targets-unknown-key]
+script = "fly-template.toml: [targets] has an unknown key kubernetes. Fix: [targets] holds only recommended, [targets.machine] and [targets.sprite]."
+dashboard = "unknown target"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.kubernetes]
+why = "Scales."
+'''
+
+[recommended-is-listed]
+script = "fly-template.toml: recommended = \"sprite\" names a target that isn't listed. Fix: Add [targets.sprite], or recommend a target you list."
+dashboard = "recommended must be a listed target"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "sprite"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[sprite-needs-setup]
+script = "fly-template.toml: [targets.sprite] needs setup. Fix: Add setup. FORMAT.md describes it."
+dashboard = "[targets.sprite] setup must be a script in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+'''
+
+# fly-template.toml, past the schema
+
+[invalid-toml]
+script = "fly-template.toml: fly-template.toml isn't valid TOML at line 3, column 13. Fix: Fix the syntax there; `taplo check` or an editor with Even Better TOML shows it."
+dashboard = "Newline in basic string at line 3, column 13"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+# Older dashboard versions refuse this with "[inputs.ADMIN_PASSWORD]: needs max_bytes".
+# Newer ones give the reason in dashboard.
+
+[max-bytes-integer]
+script = "fly-template.toml: [inputs.ADMIN_PASSWORD] max_bytes must be an integer, not a number. Fix: Write it as an integer."
+dashboard = "[inputs.ADMIN_PASSWORD]: max_bytes must be an integer"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+max_bytes = 72.0
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+# Only the dashboard refuses these: the script passes them
+
+[ha-true]
+dashboard = "ha = true needs two Machines"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ha = true
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[auto-idle-false]
+dashboard = "auto_idle = false isn't supported"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+auto_idle = false
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''
+
+[service-without-machine]
+dashboard = "a service needs a Machine target"
+remove = ["fly.toml"]
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''

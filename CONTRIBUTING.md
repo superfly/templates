@@ -67,6 +67,16 @@ Optional for now. If you write one, follow [FORMAT.md](FORMAT.md#aboutmd), write
 
 Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href` or `url(…)`. Check that it shows on a white page.
 
+### Check it
+
+`repo-tools/check.py` checks a folder against FORMAT.md and prints each broken rule with its fix. To run it, with Python 3.11 or later:
+
+```
+python3 -m venv .venv
+.venv/bin/pip install --require-hashes -r repo-tools/requirements.txt
+.venv/bin/python repo-tools/check.py <id>
+```
+
 ## Test it by hand
 
 Until CI exists, you or your coding agent do each launch step with flyctl. Test in your own organization and destroy everything within an hour. Name the app `<id>-test-<4 random letters>`. Keep the output of the commands below out of shared logs: several of them print passwords.

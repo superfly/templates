@@ -1,5 +1,6 @@
 # Editors built on Taplo, such as VS Code's Even Better TOML, read this file when the
 # repository's root folder is open: they complete and check each fly-template.toml.
+
 [[rule]]
 include = ["*/fly-template.toml"]
 

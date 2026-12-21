@@ -36,7 +36,7 @@ The Fly.io dashboard reads each `fly-template.toml` and shows the template in it
 
 ## Where this is going
 
-- CI that deploys every template on each change and on a schedule, and checks each `fly-template.toml` against this spec.
+- CI that deploys every template on each change and on a schedule. Pull requests already run `repo-tools/check.py`, which checks each template against this spec.
 
 ## Add a template
 

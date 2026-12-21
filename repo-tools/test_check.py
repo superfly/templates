@@ -37,6 +37,10 @@ SCHEMA = json.loads(check.SCHEMA.read_text())
 
 def setUpModule():
     global BROKEN
+    # CI builds the examples with the command, and names their folder here.
+    if folder := os.environ.get("BROKEN_EXAMPLES"):
+        BROKEN = Path(folder).resolve()
+        return
     built = tempfile.TemporaryDirectory()
     unittest.addModuleCleanup(built.cleanup)
     BROKEN = Path(built.name).resolve()

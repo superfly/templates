@@ -1,0 +1,25 @@
+format = 1
+
+name = "T3 Code"
+summary = "Run Claude Code, Codex and other coding agents from your browser"
+category = "agents"
+logo = "logo.svg"
+website = "https://t3.codes"
+source = "https://github.com/pingdotgg/t3code"
+
+[[steps]]
+title = "Make a pairing link"
+text = "T3 Code has no password: a link pairs your browser. It works once, within an hour."
+copy = "fly sprites exec -s ${app.name} -- t3 auth pairing create --ttl 1h --base-url ${app.url}"
+
+[[steps]]
+title = "Open the Pair URL in your browser"
+text = "Then set up Claude or Codex on the Welcome page: both are already installed in the Sprite."
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A full Linux computer for your agents: it sleeps when you close the tab."
+setup = "sprite/setup.sh"
+auto_idle = true

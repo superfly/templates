@@ -732,6 +732,10 @@ recommended = "machine"
 why = "Stays on."
 '''
 
+[folder_id]
+script = "fly-template.toml: the folder name folder_id isn't a template ID. Fix: Rename the folder with lowercase letters, digits and single hyphens. \"deploy\" is reserved."
+dashboard = "the folder isn't a valid ID"
+
 [inputs-as-tables]
 script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
 dashboard = "use [inputs.NAME] tables"
@@ -1159,6 +1163,133 @@ recommended = "machine"
 
 [targets.machine]
 why = "Stays on."
+'''
+
+# Files
+
+[logo-missing]
+script = "fly-template.toml: logo logo.svg isn't a file in the folder. Fix: Add the logo next to fly-template.toml, or fix its name."
+dashboard = "the logo isn't an SVG or PNG in the folder"
+remove = ["logo.svg"]
+
+[png-too-small]
+script = "logo.png: logo.png is 64x64 px, under 256 px. Fix: Use a PNG at least 256 px wide and high, or an SVG."
+remove = ["logo.svg"]
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."logo.png" = { base64 = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwNfLaLY1iSH8OITBAtxmr/N1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWPHYBzcOBePtQSUIAAAAASUVORK5CYII=" }
+
+[symlink]
+script = "logo.svg: logo.svg is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks."
+dashboard = "symlinks aren't allowed: symlink/logo.svg"
+symlinks = { "logo.svg" = "../ha-true/logo.svg" }
+
+[extra-file]
+script = "NOTES.md: NOTES.md isn't a file a template holds. Fix: Remove it. Rule 8 in FORMAT.md lists what a template folder holds."
+files."NOTES.md" = '''
+Research notes.
+'''
+
+[setup-missing]
+script = "fly-template.toml: [targets.sprite] setup sprite/setup.sh isn't a file in the folder. Fix: Add the setup script, or fix its path, such as \"sprite/setup.sh\"."
+dashboard = "[targets.sprite] setup must be a script in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+
+[readme-missing]
+script = "README.md: README.md is missing. Fix: Add README.md, with the sections CONTRIBUTING.md lists."
+dashboard = "README.md is missing"
+remove = ["README.md"]
+
+[machine-without-fly-toml]
+script = "fly-template.toml: [targets.machine] needs fly.toml in the folder. Fix: Add fly.toml, or remove [targets.machine]."
+dashboard = "no such file or directory"
+remove = ["fly.toml"]
+
+[fly-toml-without-machine]
+script = "fly.toml: fly.toml is here, but there's no [targets.machine]. Fix: Add [targets.machine], or remove fly.toml."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''
+
+[fly-toml-invalid]
+script = "fly.toml: fly.toml isn't valid TOML at line 2, column 114. Fix: Fix the syntax there; `taplo check` or an editor with Even Better TOML shows it."
+dashboard = "Newline in basic string at line 2, column 114"
+files."config.yaml" = '''
+listen: 80
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[files]]
+  guest_path = "/etc/demo/config.yaml"
+  local_path = "config.yaml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
 '''
 
 # Older dashboard versions refuse this with "[inputs.ADMIN_PASSWORD]: needs max_bytes".

@@ -10,6 +10,7 @@ import re
 import shutil
 import sys
 import tempfile
+import struct
 import tomllib
 import unittest
 from contextlib import redirect_stdout
@@ -209,6 +210,21 @@ class Schema(unittest.TestCase):
                 self.assertEqual([f.rule for f in failures], [want])
 
 
+class TemplateId(unittest.TestCase):
+    def test_is_template_id(self):
+        cases = {
+            "uptime-kuma": True,
+            "n8n": True,
+            "deploy": False,
+            "Uptime-Kuma": False,
+            "uptime_kuma": False,
+            "uptime--kuma": False,
+            "-kuma": False,
+            "kuma-": False,
+        }
+        self.assertEqual({c: check.is_template_id(c) for c in cases}, cases)
+
+
 class Placeholders(unittest.TestCase):
     def test_every_placeholder_in_format_md_is_known_with_its_secrecy(self):
         rows = [
@@ -364,6 +380,129 @@ class Placeholders(unittest.TestCase):
         )
 
 
+class Files(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self.tmp.name, "demo")
+        self.folder.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def logo_rules(self, name, data):
+        path = self.folder / name
+        path.write_bytes(data if isinstance(data, bytes) else data.encode())
+        result = check.Result()
+        check.check_logo(self.folder, name, result)
+        return [f.rule.removeprefix(f"{name} ") for f in result.failures]
+
+    def test_png(self):
+        def png(width, height):
+            return check.PNG_SIGNATURE + b"\x00\x00\x00\rIHDR" + struct.pack(">II", width, height) + b"\x08\x02\x00\x00\x00"
+
+        small = "is {}x{} px, under 256 px"
+        cases = {
+            png(256, 256): [],
+            png(4096, 300): [],
+            png(255, 256): [small.format(255, 256)],
+            png(256, 255): [small.format(256, 255)],
+            png(1000, 10): [small.format(1000, 10)],
+            b"GIF89a" + png(256, 256)[6:]: ["isn't a PNG file"],
+            png(256, 256).replace(b"IHDR", b"IDAT"): ["isn't a PNG file"],
+        }
+        for data, want in cases.items():
+            with self.subTest(data[16:24]):
+                self.assertEqual(self.logo_rules("logo.png", data), want)
+        for length in range(0, 24):
+            with self.subTest(length=length):
+                self.assertEqual(self.logo_rules("logo.png", png(256, 256)[:length]), ["isn't a PNG file"])
+
+    def test_a_setup_path_names_a_file_inside_the_folder(self):
+        (self.folder / "sprite").mkdir()
+        (self.folder / "sprite" / "setup.sh").write_text("echo\n")
+        Path(self.tmp.name, "setup.sh").write_text("echo\n")
+        cases = {
+            "sprite/setup.sh": True,
+            "../setup.sh": False,
+            "sprite/../../setup.sh": False,
+            "sprite/../sprite/setup.sh": False,
+            "./sprite/setup.sh": False,
+            "sprite//setup.sh": False,
+            "/sprite/setup.sh": False,
+            "sprite\\setup.sh": False,
+            "sprite/missing.sh": False,
+            "sprite": False,
+        }
+        self.assertEqual({c: check.inside(self.folder, c) for c in cases}, cases)
+
+    def test_a_file_the_template_names_by_another_spelling_of_its_path_isnt_one_to_remove(self):
+        example = copy_example("setup-missing", self.tmp.name)
+        (example / "sprite").mkdir()
+        (example / "sprite" / "setup.sh").write_text("echo\n")
+        fly_template = (example / "fly-template.toml").read_text()
+        for setup in ("./sprite/setup.sh", "sprite/../sprite/setup.sh", "sprite/setup.sh/", "sprite//setup.sh"):
+            with self.subTest(setup):
+                (example / "fly-template.toml").write_text(fly_template.replace('"sprite/setup.sh"', json.dumps(setup)))
+                self.assertEqual([f.rule for f in check.check_template(example, SCHEMA).failures], [
+                    f"[targets.sprite] setup {setup} isn't a file in the folder",
+                ])
+        fly = {"machine_config": "./containers.json", "files": [{"local_path": "conf/../app.conf"}, {"local_path": "data.json/"}]}
+        self.assertEqual(check.allowed_files({"logo": "logo.svg", "targets": {}}, fly), {
+            "fly-template.toml", "README.md", "fly.toml", "logo.svg", "containers.json", "app.conf", "data.json",
+        })
+
+    def test_a_fly_toml_that_isnt_utf8_skips_only_the_unexpected_file_check(self):
+        example = copy_example("fly-toml-invalid", self.tmp.name)
+        fly = (example / "fly.toml").read_text().replace("5204\n", '5204"\n', 1)
+        (example / "fly.toml").write_bytes(fly.encode().replace(b"[[vm]]", b"# \xff\n[[vm]]"))
+        (example / "logo.svg").unlink()
+        self.assertEqual([f.rule for f in check.check_template(example, SCHEMA).failures], [
+            "fly.toml isn't UTF-8 text",
+            "logo logo.svg isn't a file in the folder",
+        ])
+
+    def link(self, name, target):
+        os.symlink(target, self.folder / name)
+
+    def test_symlinks_are_refused_before_anything_is_read(self):
+        example = copy_example("ha-true", self.tmp.name)
+        shutil.move(example / "logo.svg", Path(self.tmp.name, "outside.svg"))
+        os.symlink("../outside.svg", example / "logo.svg")
+        os.symlink("/etc", example / "config")
+        # The linked fly-template.toml fails the schema, which would show if it were read.
+        outside = Path(self.tmp.name, "outside.toml")
+        outside.write_text((example / "fly-template.toml").read_text().replace("format = 1", "format = 2"))
+        (example / "fly-template.toml").unlink()
+        os.symlink("../outside.toml", example / "fly-template.toml")
+        failures = [str(f) for f in check.check_template(example, SCHEMA).failures]
+        self.assertEqual(failures, [
+            "config: config is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks.",
+            "fly-template.toml: fly-template.toml is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks.",
+            "logo.svg: logo.svg is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks.",
+        ])
+
+    def test_a_symlink_deep_inside_a_template_is_refused_and_not_followed(self):
+        example = copy_example("ha-true", self.tmp.name)
+        (example / "config" / "nested").mkdir(parents=True)
+        os.symlink("../../README.md", example / "config" / "nested" / "README.md")
+        outside = Path(self.tmp.name, "outside")
+        outside.mkdir()
+        (outside / "file.txt").write_text("x\n")
+        os.symlink(outside, example / "config" / "linked")
+        self.assertEqual(
+            [(f.file, f.rule) for f in check.check_template(example, SCHEMA).failures],
+            [("config/linked", "config/linked is a symlink"), ("config/nested/README.md", "config/nested/README.md is a symlink")],
+        )
+
+    def test_a_symlinked_template_folder_is_refused(self):
+        example = copy_example("ha-true", self.tmp.name)
+        os.symlink(example, Path(self.tmp.name, "alias"))
+        self.assertEqual(
+            [(f.file, f.rule) for f in check.check_template(Path(self.tmp.name, "alias"), SCHEMA).failures],
+            [("", "the folder alias is a symlink")],
+        )
+
+
 class Main(unittest.TestCase):
     def run_main(self, args, env=None):
         out, cwd = io.StringIO(), os.getcwd()
@@ -385,6 +524,14 @@ class Main(unittest.TestCase):
     def test_a_passing_template_exits_zero(self):
         code, out = self.run_main([str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
         self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
+
+    def test_a_symlinked_folder_argument_is_checked_as_the_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            example = copy_example("ha-true", tmp)
+            os.symlink(example, Path(tmp, "alias"))
+            code, out = self.run_main([str(Path(tmp, "alias"))], {"GITHUB_ACTIONS": ""})
+        self.assertEqual(code, 1)
+        self.assertIn("alias: the folder alias is a symlink.", out)
 
     def test_in_github_actions_each_failure_is_an_annotation_and_a_summary_line(self):
         with tempfile.TemporaryDirectory() as tmp:

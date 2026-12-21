@@ -4,7 +4,7 @@
 Each template's fly-template.toml is first checked against
 repo-tools/fly-template.schema.json. A template that fails the schema gets every
 schema error and no other check, since the other checks assume its shape.
-The rest are the rules a schema can't express: placeholders.
+The rest are the rules a schema can't express: placeholders and files.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -20,7 +20,9 @@ import argparse
 import datetime
 import json
 import os
+import posixpath
 import re
+import struct
 import sys
 import tomllib
 from collections import Counter
@@ -32,11 +34,13 @@ from jsonschema import Draft7Validator, ValidationError, validators
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "repo-tools" / "fly-template.schema.json"
 
+ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 PLACEHOLDER = re.compile(r"\$\{([^}]*)\}")
 # A ${ with no } after it, which the dashboard leaves as written.
 UNCLOSED = re.compile(r"\$\{[^}]*\Z")
 # How the dashboard finds each input's table, and so the form's order.
 INPUT_HEADER = re.compile(r"^\[inputs\.(\w+)\]", re.M | re.A)
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def ecma(pattern: str) -> str:
@@ -466,6 +470,102 @@ def check_spec_rules(spec: dict, text: str, result: Result) -> None:
             result.fail(file, f"[inputs.{name}] default {json.dumps(input['default'])} isn't one of its options", "Set default to one of the option values, or remove it.")
 
 
+# --- Files --------------------------------------------------------------------
+
+
+def symlinks(folder: Path) -> list[str]:
+    """Every symlink in the folder, relative to it, without following any. "" is the folder itself."""
+    if folder.is_symlink():
+        return [""]
+    found = []
+    # os.walk lists a symlink to a folder in dirnames, and doesn't go into it.
+    for dirpath, dirnames, filenames in os.walk(folder):
+        for name in dirnames + filenames:
+            if Path(dirpath, name).is_symlink():
+                found.append(Path(dirpath, name).relative_to(folder).as_posix())
+    return sorted(found)
+
+
+def check_logo(folder: Path, logo: str, result: Result) -> None:
+    path = folder / logo
+    if not path.is_file():
+        result.fail("fly-template.toml", f"logo {logo} isn't a file in the folder", "Add the logo next to fly-template.toml, or fix its name.")
+        return
+    if logo.endswith(".png"):
+        head = path.read_bytes()[:24]
+        if len(head) < 24 or head[:8] != PNG_SIGNATURE or head[12:16] != b"IHDR":
+            result.fail(logo, f"{logo} isn't a PNG file", "Save it as PNG, or use an SVG.")
+            return
+        width, height = struct.unpack(">II", head[16:24])
+        if min(width, height) < 256:
+            result.fail(logo, f"{logo} is {width}x{height} px, under 256 px", "Use a PNG at least 256 px wide and high, or an SVG.")
+        return
+
+
+def allowed_files(spec: dict, fly: dict | None) -> set[str]:
+    """fly-template.toml, the README, the logo, the setup script, fly.toml and what it names.
+
+    Each is a path as os.walk gives it, so ./sprite/setup.sh and sprite/setup.sh/ are sprite/setup.sh.
+    """
+    allowed = {"fly-template.toml", "README.md", "fly.toml", spec["logo"]}
+    sprite = spec["targets"].get("sprite")
+    if sprite:
+        allowed.add(sprite["setup"])
+    if fly is not None:
+        if isinstance(fly.get("machine_config"), str):
+            allowed.add(fly["machine_config"])
+        for entry in as_list(fly.get("files")):
+            if isinstance(entry, dict) and isinstance(entry.get("local_path"), str):
+                allowed.add(entry["local_path"])
+    return {posixpath.normpath(name) for name in allowed}
+
+
+def check_files(folder: Path, spec: dict, fly: dict | None, result: Result) -> None:
+    check_logo(folder, spec["logo"], result)
+
+    sprite = spec["targets"].get("sprite")
+    if sprite and not inside(folder, sprite["setup"]):
+        result.fail("fly-template.toml", f"[targets.sprite] setup {sprite['setup']} isn't a file in the folder", 'Add the setup script, or fix its path, such as "sprite/setup.sh".')
+
+    machine = "machine" in spec["targets"]
+    has_fly = (folder / "fly.toml").is_file()
+    if machine and not has_fly:
+        result.fail("fly-template.toml", "[targets.machine] needs fly.toml in the folder", "Add fly.toml, or remove [targets.machine].")
+    if has_fly and not machine:
+        result.fail("fly.toml", "fly.toml is here, but there's no [targets.machine]", "Add [targets.machine], or remove fly.toml.")
+
+    readme = folder / "README.md"
+    if not readme.is_file():
+        result.fail("README.md", "README.md is missing", "Add README.md, with the sections CONTRIBUTING.md lists.")
+
+    if has_fly and fly is None:
+        return  # fly.toml didn't parse, so the files it names aren't known.
+    allowed = allowed_files(spec, fly)
+    for dirpath, dirnames, filenames in os.walk(folder):
+        dirnames.sort()
+        for name in sorted(filenames):
+            relative = Path(dirpath, name).relative_to(folder).as_posix()
+            if relative not in allowed:
+                result.fail(relative, f"{relative} isn't a file a template holds", "Remove it. Rule 8 in FORMAT.md lists what a template folder holds.")
+
+
+# --- fly.toml -----------------------------------------------------------------
+
+
+def as_list(value) -> list:
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
+# --- Template IDs --------------------------------------------------------------
+
+
+def is_template_id(name: str) -> bool:
+    """Lowercase letters, digits and single hyphens. /templates/<id>/deploy is the deploy page."""
+    return bool(ID.fullmatch(name)) and name != "deploy"
+
+
 # --- One template -------------------------------------------------------------
 
 
@@ -486,6 +586,12 @@ def load_toml(folder: Path, name: str, result: Result) -> tuple[dict | None, str
 def check_template(folder: Path, schema: dict) -> Result:
     """Every check for one template folder. Paths in the result are relative to it."""
     result = Result()
+    links = symlinks(folder)
+    for link in links:
+        what = f"{link} is a symlink" if link else f"the folder {folder.name} is a symlink"
+        result.fail(link, what, SYMLINK_FIX)
+    if links:
+        return result
     spec, text = load_toml(folder, "fly-template.toml", result)
     if spec is None:
         return result
@@ -493,9 +599,16 @@ def check_template(folder: Path, schema: dict) -> Result:
     if result.failures:
         return result
 
+    if not is_template_id(folder.name):
+        result.fail("fly-template.toml", f"the folder name {folder.name} isn't a template ID", 'Rename the folder with lowercase letters, digits and single hyphens. "deploy" is reserved.')
+
     check_spec_rules(spec, text, result)
     check_copied_placeholders(folder, spec, result)
 
+    fly = None
+    if (folder / "fly.toml").is_file():
+        fly, _ = load_toml(folder, "fly.toml", result)
+    check_files(folder, spec, fly, result)
     return result
 
 
@@ -504,6 +617,9 @@ def check_template(folder: Path, schema: dict) -> Result:
 
 def every_folder(root: Path) -> list[Path]:
     return sorted(p.parent for p in root.glob("*/fly-template.toml"))
+
+
+SYMLINK_FIX = "Replace the link with a copy of what it points to: a template holds no symlinks."
 
 
 # --- Output -------------------------------------------------------------------

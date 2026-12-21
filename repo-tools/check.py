@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Checks template folders against FORMAT.md.
 
-Each template's fly-template.toml is checked against
-repo-tools/fly-template.schema.json.
+Each template's fly-template.toml is first checked against
+repo-tools/fly-template.schema.json. A template that fails the schema gets every
+schema error and no other check, since the other checks assume its shape.
+The rest are the rules a schema can't express: placeholders.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -21,6 +23,7 @@ import os
 import re
 import sys
 import tomllib
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -28,6 +31,12 @@ from jsonschema import Draft7Validator, ValidationError, validators
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "repo-tools" / "fly-template.schema.json"
+
+PLACEHOLDER = re.compile(r"\$\{([^}]*)\}")
+# A ${ with no } after it, which the dashboard leaves as written.
+UNCLOSED = re.compile(r"\$\{[^}]*\Z")
+# How the dashboard finds each input's table, and so the form's order.
+INPUT_HEADER = re.compile(r"^\[inputs\.(\w+)\]", re.M | re.A)
 
 
 def ecma(pattern: str) -> str:
@@ -264,6 +273,199 @@ def check_schema(schema: dict, data: dict) -> list[Failure]:
     return failures
 
 
+# --- Placeholders -------------------------------------------------------------
+
+# The kinds of placeholder that give a secret, and the service each kind needs.
+SECRET_KINDS = {"random", "hex", "secrets", "postgres_secret", "redis_secret", "storage_secret"}
+SERVICES = {
+    "postgres": ("postgres", 'postgres = "dev-256"'),
+    "postgres_secret": ("postgres", 'postgres = "dev-256"'),
+    "redis_secret": ("redis", 'redis = "fixed-250mb"'),
+    "storage": ("storage", 'storage = "tigris"'),
+    "storage_secret": ("storage", 'storage = "tigris"'),
+}
+APP = "${app.name}, ${app.host} and ${app.url}"
+
+
+def kind(inner: str) -> str | None:
+    """The kind of `${inner}`, or None when it isn't a placeholder."""
+    prefix, _, rest = inner.partition(":")
+    if prefix in ("random", "hex") and re.fullmatch(r"[1-9][0-9]{0,2}", rest):
+        return prefix
+    group, _, part = inner.partition(".")
+    if group == "app" and part in ("name", "host", "url"):
+        return "app"
+    if group == "secrets" and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part):
+        return "secrets"
+    if group == "postgres" and part in ("url", "password"):
+        return "postgres_secret"
+    if group == "postgres" and part in ("host", "port", "user", "database"):
+        return "postgres"
+    if group == "redis" and part == "url":
+        return "redis_secret"
+    if group == "storage" and part in ("access_key_id", "secret_access_key"):
+        return "storage_secret"
+    if group == "storage" and part in ("bucket", "endpoint", "region"):
+        return "storage"
+    return None
+
+
+def strings(value, path: list):
+    """Every string in a parsed TOML value, with its path."""
+    if isinstance(value, str):
+        yield path, value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from strings(item, path + [key])
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from strings(item, path + [i])
+
+
+# The fix for a placeholder where nothing is filled in, by the table it is in.
+UNFILLED_FIX = {
+    "inputs": "Only an input's default is filled in. Write the value out, or move it into a step's copy.",
+    "steps": "Move the value into the step's copy, or into a new step's copy if this one has a link.",
+}
+SHOWN_FIX = "Write the value out: only [secrets], [env], an input's default and a step's copy and link are filled in."
+
+
+def filled(path: list) -> tuple[set[str] | None, str | None] | None:
+    """(kinds allowed, fix) where the dashboard fills placeholders in, or None where it shows the text as written.
+
+    Kinds None means [env], which takes every kind that isn't secret.
+    """
+    if len(path) == 2 and path[0] == "secrets":
+        return {"random", "hex", "app"} | set(SERVICES), "In [secrets], use any placeholder but ${secrets.NAME}."
+    if len(path) == 2 and path[0] == "env":
+        return None, None
+    if len(path) == 3 and path[0] == "inputs" and path[2] == "default":
+        return {"random", "hex"}, "An input's default can hold only ${random:N} and ${hex:N}."
+    if len(path) == 3 and path[0] == "steps" and path[2] == "copy":
+        return {"app", "secrets"}, f"A step's copy can hold {APP}, or be one ${{secrets.NAME}}."
+    if len(path) == 3 and path[0] == "steps" and path[2] == "link":
+        return {"app"}, f"A step's link can hold only {APP}."
+    return None
+
+
+def check_placeholders(spec: dict, result: Result) -> None:
+    """Placeholders go only where the dashboard fills them in. Every other string is shown as written."""
+    file = "fly-template.toml"
+    names = set(spec.get("secrets", {})) | set(spec.get("inputs", {}))
+
+    # (where, value, kinds allowed there, the fix that says what is allowed)
+    places = []
+    for path, value in strings(spec, []):
+        place = filled(path)
+        if place is None:
+            # Text like ${HOME} that isn't a placeholder is shown as written, which is what the author wants.
+            for match in PLACEHOLDER.finditer(value):
+                if kind(match.group(1)) is not None:
+                    result.fail(file, f"{where(spec, path)}: {match.group(0)} isn't filled in here", UNFILLED_FIX.get(path[0], SHOWN_FIX))
+            continue
+        places.append((where(spec, path), value, *place))
+
+    used = set()
+    for at, value, allowed, fix in places:
+        unclosed = UNCLOSED.search(value)
+        if unclosed:
+            start = unclosed.group(0).split()[0][:40]
+            result.fail(file, f"{at}: {start} has no closing }}", "End the placeholder with }, or write the value out.")
+        for match in PLACEHOLDER.finditer(value):
+            placeholder, k = match.group(0), kind(match.group(1))
+            if k is None:
+                result.fail(file, f"{at}: {placeholder} isn't a placeholder", "Use one from the list in FORMAT.md's Values section.")
+                continue
+            if allowed is None:  # [env]
+                if k in SECRET_KINDS:
+                    name = at.split(" ", 1)[1]
+                    result.fail(file, f"{at}: {placeholder} is secret, so it can't go in [env]", f"Move {name} to [secrets].")
+                    continue
+            elif k not in allowed:
+                result.fail(file, f"{at}: {placeholder} can't go here", fix)
+                continue
+            used.add(k)
+            if k == "secrets":
+                if value != placeholder:
+                    result.fail(file, f"{at}: ${{secrets.NAME}} must be the whole copy", "Put the placeholder alone in copy, and any words in text.")
+                name = match.group(1).split(".", 1)[1]
+                if name not in names:
+                    result.fail(file, f"{at}: {placeholder} names no secret or input", f"Add {name} to [secrets] or [inputs], or fix the name.")
+
+    for k in sorted(used & set(SERVICES)):
+        service, example = SERVICES[k]
+        if service not in spec:
+            result.fail(file, f"${{{service}.*}} needs {service}", f"Add {example}, or remove the placeholders.")
+
+
+def inside(folder: Path, relative) -> bool:
+    """A relative path, with no `..`, to a regular file in the folder."""
+    if not isinstance(relative, str) or not relative or relative.startswith("/") or "\\" in relative:
+        return False
+    if any(part in ("", ".", "..") for part in relative.split("/")):
+        return False
+    return (folder / relative).is_file()
+
+
+# The fix for a placeholder in a file the dashboard sends as it is.
+COPIED_FIX = "Set the value in fly-template.toml's [secrets] or [env]: placeholders are filled in only in fly-template.toml."
+SETUP_FIX = "Use $PUBLIC_URL, or an input's variable: the setup script gets those, and its placeholders aren't filled in."
+
+
+def check_copied_placeholders(folder: Path, spec: dict, result: Result) -> None:
+    """The dashboard sends fly.toml, the files it names and a Sprite's setup script as they are, so a placeholder there reaches the app as written.
+
+    Only the dashboard's own placeholders fail. Shell text such as ${HOME} or ${PORT:-8080} isn't one.
+    """
+    fly = {}
+    if (folder / "fly.toml").is_file():
+        try:
+            fly = tomllib.loads((folder / "fly.toml").read_bytes().decode("utf-8"))
+        except (tomllib.TOMLDecodeError, UnicodeDecodeError):
+            pass  # The fly.toml checks report it.
+        for path, value in strings(fly, []):
+            for match in PLACEHOLDER.finditer(value):
+                if kind(match.group(1)) is not None:
+                    result.fail("fly.toml", f"{where(fly, path)}: {match.group(0)} isn't filled in here", COPIED_FIX)
+
+    files = fly.get("files", [])
+    named = [(fly.get("machine_config"), COPIED_FIX)]
+    named += [(entry.get("local_path"), COPIED_FIX) for entry in (files if isinstance(files, list) else [files]) if isinstance(entry, dict)]
+    sprite = spec["targets"].get("sprite")
+    if sprite:
+        named.append((sprite["setup"], SETUP_FIX))
+    for name, fix in named:
+        if not inside(folder, name):
+            continue  # The file checks report it.
+        text = (folder / name).read_bytes().decode("utf-8", errors="replace")
+        for match in PLACEHOLDER.finditer(text):
+            if kind(match.group(1)) is not None:
+                result.fail(name, f"{name} holds {match.group(0)}, which isn't filled in there", fix)
+
+
+def check_spec_rules(spec: dict, text: str, result: Result) -> None:
+    """The rules for fly-template.toml that the schema can't express."""
+    file = "fly-template.toml"
+    inputs = spec.get("inputs", {})
+    headers = Counter(INPUT_HEADER.findall(text))
+    for name in inputs:
+        if not headers[name]:
+            result.fail(file, f"input {name} isn't written as an [inputs.{name}] table", f"Give it its own [inputs.{name}] header at the start of a line, with no spaces inside the brackets.")
+    for name, count in sorted(headers.items()):
+        if count > (name in inputs):
+            result.fail(file, f"a line inside a string starts with [inputs.{name}]", f"Reword it: only the input's own header may start a line with [inputs.{name}].")
+
+    check_placeholders(spec, result)
+
+    for name in sorted(set(spec.get("secrets", {})) & set(inputs)):
+        result.fail(file, f"{name} is both a secret and an input", "Remove the secret or rename one: an input already becomes a secret with its name.")
+
+    for name, input in inputs.items():
+        values = [o["value"] for o in input.get("options", [])]
+        if input.get("type") == "select" and "default" in input and input["default"] not in values:
+            result.fail(file, f"[inputs.{name}] default {json.dumps(input['default'])} isn't one of its options", "Set default to one of the option values, or remove it.")
+
+
 # --- One template -------------------------------------------------------------
 
 
@@ -284,10 +486,16 @@ def load_toml(folder: Path, name: str, result: Result) -> tuple[dict | None, str
 def check_template(folder: Path, schema: dict) -> Result:
     """Every check for one template folder. Paths in the result are relative to it."""
     result = Result()
-    spec, _ = load_toml(folder, "fly-template.toml", result)
+    spec, text = load_toml(folder, "fly-template.toml", result)
     if spec is None:
         return result
     result.failures.extend(check_schema(schema, spec))
+    if result.failures:
+        return result
+
+    check_spec_rules(spec, text, result)
+    check_copied_placeholders(folder, spec, result)
+
     return result
 
 

@@ -6,6 +6,8 @@
 import io
 import json
 import os
+import re
+import shutil
 import sys
 import tempfile
 import tomllib
@@ -31,6 +33,12 @@ def setUpModule():
     unittest.addModuleCleanup(built.cleanup)
     BROKEN = Path(built.name).resolve()
     build_cases.build(BROKEN)
+
+
+def copy_example(name: str, into: str) -> Path:
+    folder = Path(into, name)
+    shutil.copytree(BROKEN / name, folder, symlinks=True)
+    return folder
 
 
 class BrokenExamples(unittest.TestCase):
@@ -104,6 +112,19 @@ class Schema(unittest.TestCase):
         for node in rules:
             with self.subTest(node["x-rule"]):
                 self.assertIn("x-fix", node)
+
+    def test_a_schema_failure_reports_every_schema_error_and_skips_the_other_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = copy_example("password-needs-max-bytes", tmp)
+            (folder / "NOTES.md").write_text("A file no template holds.\n")
+            spec = folder / "fly-template.toml"
+            spec.write_text(spec.read_text().replace('"self-hosted"', '"database"'))
+            failures = [f.rule for f in check.check_template(folder, SCHEMA).failures]
+        self.assertEqual(failures, [
+            'category = "database" isn\'t allowed',
+            "[inputs.ADMIN_PASSWORD]: a password input needs max_bytes",
+        ])
+
 
     def test_an_empty_field_is_filled_in_and_only_an_optional_one_removed(self):
         spec = tomllib.loads((BROKEN / "ha-true" / "fly-template.toml").read_text())
@@ -186,6 +207,161 @@ class Schema(unittest.TestCase):
             with self.subTest(toml):
                 failures = check.check_schema(SCHEMA, {**spec, **tomllib.loads(toml)})
                 self.assertEqual([f.rule for f in failures], [want])
+
+
+class Placeholders(unittest.TestCase):
+    def test_every_placeholder_in_format_md_is_known_with_its_secrecy(self):
+        rows = [
+            line for line in (ROOT / "FORMAT.md").read_text().splitlines()
+            if line.startswith("| `${")
+        ]
+        self.assertTrue(rows)
+        for row in rows:
+            cells = [c.strip() for c in row.strip("|").split("|")]
+            secret = cells[-1] == "yes"
+            for placeholder in re.findall(r"`\$\{([^}]+)\}`", cells[0]):
+                inner = placeholder.replace(":N", ":8")
+                with self.subTest(placeholder):
+                    kind = check.kind(inner)
+                    self.assertIsNotNone(kind)
+                    self.assertEqual(kind in check.SECRET_KINDS, secret)
+
+    def test_each_place_takes_only_its_kinds_of_placeholder(self):
+        examples = {
+            "random": "${random:8}", "hex": "${hex:8}", "app": "${app.url}", "secrets": "${secrets.S}",
+            "postgres": "${postgres.host}", "postgres_secret": "${postgres.url}", "redis_secret": "${redis.url}",
+            "storage": "${storage.bucket}", "storage_secret": "${storage.access_key_id}",
+        }
+        services = {"random", "hex", "postgres", "postgres_secret", "redis_secret", "storage", "storage_secret"}
+        # Every string field FORMAT.md lists. Only the places the dashboard fills take any kind.
+        allowed = {
+            ("secrets", "V"): {"app"} | services,
+            ("env", "V"): {"app", "postgres", "storage"},
+            ("inputs", "I", "default"): {"random", "hex"},
+            ("steps", 0, "copy"): {"app", "secrets"},
+            ("steps", 0, "link"): {"app"},
+            ("name",): set(),
+            ("summary",): set(),
+            ("website",): set(),
+            ("source",): set(),
+            ("postgres", "plan"): set(),
+            ("postgres", "extensions", 0): set(),
+            ("redis", "plan"): set(),
+            ("targets", "machine", "why"): set(),
+            ("targets", "sprite", "why"): set(),
+            ("targets", "sprite", "setup"): set(),
+            ("inputs", "I", "label"): set(),
+            ("inputs", "I", "help"): set(),
+            ("inputs", "I", "link"): set(),
+            ("inputs", "I", "link_text"): set(),
+            ("inputs", "I", "options", 0, "label"): set(),
+            ("inputs", "I", "options", 0, "value"): set(),
+            ("steps", 0, "title"): set(),
+            ("steps", 0, "text"): set(),
+            ("steps", 0, "link_text"): set(),
+        }
+        for path, kinds in allowed.items():
+            for kind, placeholder in examples.items():
+                spec = {
+                    "postgres": {"plan": "dev-256", "extensions": ["vector"]}, "redis": {"plan": "fixed-250mb"}, "storage": "tigris",
+                    "secrets": {"S": "x"}, "inputs": {"I": {"options": [{"label": "L", "value": "v"}]}},
+                    "targets": {"machine": {}, "sprite": {}}, "steps": [{"title": "T"}],
+                }
+                table = spec
+                for part in path[:-1]:
+                    table = table.setdefault(part, {}) if isinstance(part, str) else table[part]
+                table[path[-1]] = placeholder
+                result = check.Result()
+                check.check_placeholders(spec, result)
+                with self.subTest(path=path, placeholder=placeholder):
+                    self.assertEqual(result.failures == [], kind in kinds, result.failures)
+                    if not kinds:
+                        self.assertEqual([f.rule for f in result.failures], [f"{check.where(spec, list(path))}: {placeholder} isn't filled in here"])
+
+    def test_text_that_isnt_a_placeholder_is_refused_only_where_placeholders_are_filled(self):
+        for path, refused in ((("name",), False), (("steps", 0, "text"), False), (("inputs", "I", "help"), False), (("env", "V"), True), (("steps", 0, "copy"), True)):
+            spec = {"inputs": {"I": {}}, "steps": [{"title": "T"}], "name": "N"}
+            table = spec
+            for part in path[:-1]:
+                table = table.setdefault(part, {}) if isinstance(part, str) else table[part]
+            table[path[-1]] = "cd ${HOME}"
+            result = check.Result()
+            check.check_placeholders(spec, result)
+            with self.subTest(path=path):
+                self.assertEqual([f.rule.split(": ", 1)[1] for f in result.failures], ["${HOME} isn't a placeholder"] if refused else [])
+
+    def test_an_unclosed_placeholder_is_refused_where_placeholders_are_filled(self):
+        filled = {("secrets", "V"), ("env", "V"), ("inputs", "I", "default"), ("steps", 0, "copy"), ("steps", 0, "link")}
+        shown = {("name",), ("steps", 0, "text"), ("inputs", "I", "help")}
+        values = {"${random:64": "${random:64", "https://x/${hex:8 y": "${hex:8", "a ${": "${", "${random:8}${hex:8": "${hex:8"}
+        for path in filled | shown:
+            for value, start in values.items():
+                spec = {"inputs": {"I": {}}, "steps": [{"title": "T"}], "name": "N"}
+                table = spec
+                for part in path[:-1]:
+                    table = table.setdefault(part, {}) if isinstance(part, str) else table[part]
+                table[path[-1]] = value
+                result = check.Result()
+                check.check_placeholders(spec, result)
+                rules = [f.rule for f in result.failures if "random:8}" not in f.rule]
+                with self.subTest(path=path, value=value):
+                    self.assertEqual(rules, [f"{check.where(spec, list(path))}: {start} has no closing }}"] if path in filled else [])
+
+    def test_a_placeholder_in_a_file_the_dashboard_sends_as_it_is_fails_and_shell_text_passes(self):
+        placeholders = ["${app.url}", "${random:8}", "${secrets.S}", "${postgres.url}", "${storage.bucket}"]
+        shell = 'echo "$HOME ${HOME} ${PORT:-8080} ${app} ${random} ${hex:x} ${APP_URL}"\n'
+        spec = {"targets": {"machine": {}, "sprite": {"setup": "sprite/setup.sh"}}}
+        fly = 'machine_config = "containers.json"\n[[files]]\nlocal_path = "app.conf"\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "sprite").mkdir()
+            for name in ("containers.json", "app.conf", "sprite/setup.sh"):
+                (folder / name).write_text(shell)
+            (folder / "fly.toml").write_text(fly + f"[env]\nSHELL = {json.dumps(shell)}\n")
+            result = check.Result()
+            check.check_copied_placeholders(folder, spec, result)
+            self.assertEqual(result.failures, [])
+
+            for placeholder in placeholders:
+                with self.subTest(placeholder):
+                    for name in ("containers.json", "app.conf", "sprite/setup.sh"):
+                        (folder / name).write_text(f"x {placeholder} y\n")
+                    (folder / "fly.toml").write_text(fly + f'[env]\nURL = "{placeholder}"\n')
+                    result = check.Result()
+                    check.check_copied_placeholders(folder, spec, result)
+                    self.assertEqual([(f.file, f.rule, f.fix) for f in result.failures], [
+                        ("fly.toml", f"[env] URL: {placeholder} isn't filled in here", check.COPIED_FIX),
+                        ("containers.json", f"containers.json holds {placeholder}, which isn't filled in there", check.COPIED_FIX),
+                        ("app.conf", f"app.conf holds {placeholder}, which isn't filled in there", check.COPIED_FIX),
+                        ("sprite/setup.sh", f"sprite/setup.sh holds {placeholder}, which isn't filled in there", check.SETUP_FIX),
+                    ])
+
+    def test_a_placeholder_anywhere_in_fly_toml_fails_not_only_in_env(self):
+        fly = '[build.args]\nURL = "${app.url}"\n[[services]]\nprocesses = ["app", "${app.name}"]\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "fly.toml").write_text(fly)
+            result = check.Result()
+            check.check_copied_placeholders(Path(tmp), {"targets": {"machine": {}}}, result)
+        self.assertEqual([(f.file, f.rule, f.fix) for f in result.failures], [
+            ("fly.toml", "[build.args] URL: ${app.url} isn't filled in here", check.COPIED_FIX),
+            ("fly.toml", "[[services]] 1 processes 2: ${app.name} isn't filled in here", check.COPIED_FIX),
+        ])
+
+    def test_a_fly_toml_comment_or_a_file_outside_the_folder_isnt_read_for_placeholders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp, "t")
+            folder.mkdir()
+            Path(tmp, "outside.json").write_text("${app.url}\n")
+            (folder / "fly.toml").write_text('# URL = "${app.url}"\nmachine_config = "../outside.json"\n')
+            result = check.Result()
+            check.check_copied_placeholders(folder, {"targets": {"machine": {}}}, result)
+            self.assertEqual(result.failures, [])
+
+    def test_random_and_hex_lengths_run_from_1_to_999_in_ascii_digits(self):
+        self.assertEqual(
+            [check.kind(f"random:{n}") for n in ("0", "1", "999", "1000", "x", "1\u0663", "\uff11")],
+            [None, "random", "random", None, None, None, None],
+        )
 
 
 class Main(unittest.TestCase):

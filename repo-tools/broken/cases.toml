@@ -732,6 +732,435 @@ recommended = "machine"
 why = "Stays on."
 '''
 
+[inputs-as-tables]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs]
+ADMIN_EMAIL = { label = "Admin email", type = "email" }
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-indented]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+  [inputs.ADMIN_EMAIL]
+  label = "Admin email"
+  type = "email"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-spaced]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[ inputs.ADMIN_EMAIL ]
+label = "Admin email"
+type = "email"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-in-string]
+script = "fly-template.toml: a line inside a string starts with [inputs.MODEL]. Fix: Reword it: only the input's own header may start a line with [inputs.MODEL]."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+help = """
+The key for the model you set in
+[inputs.MODEL] of the app config.
+"""
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[unknown-placeholder]
+script = "fly-template.toml: [env] REGION: ${app.region} isn't a placeholder. Fix: Use one from the list in FORMAT.md's Values section."
+dashboard = "[env] REGION: ${app.region} isn't a placeholder the page fills"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+REGION = "${app.region}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-not-allowed]
+script = "fly-template.toml: [inputs.SITE_URL] default: ${app.url} can't go here. Fix: An input's default can hold only ${random:N} and ${hex:N}."
+dashboard = "[inputs.SITE_URL]: ${app.url} can't go here"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.SITE_URL]
+label = "Site URL"
+type = "text"
+default = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-unterminated]
+script = "fly-template.toml: [secrets] SECRET_KEY_BASE: ${random:64 has no closing }. Fix: End the placeholder with }, or write the value out."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+SECRET_KEY_BASE = "${random:64"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-step-text]
+script = "fly-template.toml: [[steps]] 1 text: ${app.host} isn't filled in here. Fix: Move the value into the step's copy, or into a new step's copy if this one has a link."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Point your apps at Demo"
+text = "Send to ${app.host}, port 465."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-name]
+script = "fly-template.toml: name: ${app.name} isn't filled in here. Fix: Write the value out: only [secrets], [env], an input's default and a step's copy and link are filled in."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo on ${app.name}"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-why]
+script = "fly-template.toml: [targets.machine] why: ${app.url} isn't filled in here. Fix: Write the value out: only [secrets], [env], an input's default and a step's copy and link are filled in."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on at ${app.url}."
+'''
+
+[placeholder-in-input-help]
+script = "fly-template.toml: [inputs.WEBHOOK_SECRET] help: ${app.url} isn't filled in here. Fix: Only an input's default is filled in. Write the value out, or move it into a step's copy."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.WEBHOOK_SECRET]
+label = "Webhook secret"
+type = "text"
+help = "Paste it into the webhook settings for ${app.url}."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-fly-toml]
+script = "fly.toml: [env] SITE_URL: ${app.url} isn't filled in here. Fix: Set the value in fly-template.toml's [secrets] or [env]: placeholders are filled in only in fly-template.toml."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[env]
+  SITE_URL = "${app.url}"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[secret-placeholder-in-env]
+script = "fly-template.toml: [env] SECRET_KEY: ${random:32} is secret, so it can't go in [env]. Fix: Move SECRET_KEY to [secrets]."
+dashboard = "[env] SECRET_KEY: ${random:32} can't go here"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+SECRET_KEY = "${random:32}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secrets-placeholder-whole-copy]
+script = "fly-template.toml: [[steps]] 1 copy: ${secrets.NAME} must be the whole copy. Fix: Put the placeholder alone in copy, and any words in text."
+dashboard = "[[steps]] 1: ${secrets.NAME} must be the whole copy"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Save your password"
+copy = "Password: ${secrets.ADMIN_PASSWORD}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secrets-placeholder-unknown-name]
+script = "fly-template.toml: [[steps]] 1 copy: ${secrets.ADMIN_PASSWORD_TYPO} names no secret or input. Fix: Add ADMIN_PASSWORD_TYPO to [secrets] or [inputs], or fix the name."
+dashboard = "[[steps]] 1: names an unset ADMIN_PASSWORD_TYPO"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.ADMIN_PASSWORD_TYPO}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secret-and-input-same-name]
+script = "fly-template.toml: ADMIN_PASSWORD is both a secret and an input. Fix: Remove the secret or rename one: an input already becomes a secret with its name."
+dashboard = "a secret and an input have the same name"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+max_bytes = 72
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[select-default-not-option]
+script = "fly-template.toml: [inputs.MODE] default \"slow\" isn't one of its options. Fix: Set default to one of the option values, or remove it."
+dashboard = "[inputs.MODE]: bad default"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.MODE]
+label = "Mode"
+type = "select"
+options = [{ label = "Fast", value = "fast" }, { label = "Safe", value = "safe" }]
+default = "slow"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[service-placeholder-needs-service]
+script = "fly-template.toml: ${redis.*} needs redis. Fix: Add redis = \"fixed-250mb\", or remove the placeholders."
+dashboard = "${redis.*} needs redis"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+REDIS_URL = "${redis.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
 # Older dashboard versions refuse this with "[inputs.ADMIN_PASSWORD]: needs max_bytes".
 # Newer ones give the reason in dashboard.
 

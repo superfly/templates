@@ -167,6 +167,8 @@ A value in `[secrets]`, `[env]` or a step's `copy` or `link` can hold text and t
 
 Every other field, except an input's `default`, is shown exactly as written.
 
+Placeholders are filled in only in `fly-template.toml`. `fly.toml`, the files it names and a Sprite's setup script reach the app as written.
+
 | Placeholder | Gives | Secret |
 |---|---|---|
 | `${random:N}` | N random letters and digits | yes |

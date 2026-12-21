@@ -43,6 +43,8 @@ type = "password"
 required = true
 max_bytes = 8192
 help = "Limit access to this prefix plus a trailing hyphen. Deny token administration. Never enter a Fly login token."
+link = "https://docs.sprites.dev/integrations/amp-orbs#launch-from-the-fly-app-template"
+link_text = "Create a restricted Sprites token"
 
 [targets]
 recommended = "machine"

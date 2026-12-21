@@ -67,7 +67,7 @@ If sessions stay queued, check the outpost name or ID. If `queue watch failed` o
 
 ## Last tested
 
-December 21, 2026: checked the dashboard catalog, secret inputs and local image configuration. No live Fly deployment yet.
+December 21, 2026: validated the dashboard inputs and Machine configuration with the dashboard catalog and flyctl v0.5.38. Pulled the published Linux amd64 image anonymously and ran its dispatcher with simulated Devin and Sprites APIs through outpost lookup, checkpoint lookup and queue watch. No live Fly deployment or Devin session yet.
 
 ## Logo
 

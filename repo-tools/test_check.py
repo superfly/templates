@@ -49,11 +49,15 @@ class BrokenExamples(unittest.TestCase):
     def setUp(self):
         self.cases = build_cases.cases()
 
-    def test_each_example_says_what_refuses_it_and_has_no_unknown_key(self):
+    def test_each_example_says_what_refuses_it_or_that_it_passes_and_has_no_unknown_key(self):
         for name, case in self.cases.items():
             with self.subTest(name):
-                self.assertTrue({"script", "dashboard"} & set(case))
-                self.assertLessEqual(set(case), {"script", "dashboard", "files", "remove", "symlinks"})
+                if "passes" in case:
+                    self.assertIs(case["passes"], True)
+                    self.assertFalse({"script", "dashboard"} & set(case))
+                else:
+                    self.assertTrue({"script", "dashboard"} & set(case))
+                self.assertLessEqual(set(case), {"script", "dashboard", "passes", "files", "remove", "symlinks"})
 
     def test_the_base_passes(self):
         self.assertEqual(check.check_template(build_cases.BASE, SCHEMA).failures, [])
@@ -454,6 +458,100 @@ class Files(unittest.TestCase):
         check.check_logo(self.folder, name, result)
         return [f.rule.removeprefix(f"{name} ") for f in result.failures]
 
+    def test_svg(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">{}</svg>'
+        doctype = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
+        doctype_1_0 = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">'
+        png = "data:image/png;base64,iVBORw0KGgo="
+        reference = "has a numeric character reference, such as &#117;"
+        cases = {
+            '<rect width="4" height="4"/>': [],
+            '<use href="#a"/><use xlink:href="#b"/>': [],
+            '<rect style="fill:url(#g)"/><style>.a{fill:url( "#g" )}</style>': [],
+            '<set attributeName="fill" to="red"/>': [],
+            '<foreignObject requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/" width="1">\n</foreignObject>': [],
+            '<foreignObject width="1"/>': [],
+            '<foreignObject width="1" />': [],
+            '<foreignObject title="a > b"/>': [],
+            '<foreignObject title="a/>b"><div>hi</div></foreignObject>': ["holds a <foreignObject> element with content"],
+            "<foreignObject title='/>'>hi</foreignObject>": ["holds a <foreignObject> element with content"],
+            '<foreignObject width="1">\u00a0</foreignObject>': ["holds a <foreignObject> element with content"],
+            "<script>alert(1)</script>": ["holds a <script> element"],
+            "<SCRIPT>alert(1)</SCRIPT>": ["holds a <script> element"],
+            "<svg:script>alert(1)</svg:script>": ["holds a <script> element"],
+            "<a-b:script>alert(1)</a-b:script>": ["holds a <script> element"],
+            "<a.b:script>alert(1)</a.b:script>": ["holds a <script> element"],
+            "<_é1:script>alert(1)</_é1:script>": ["holds a <script> element"],
+            '<a-b:foreignObject width="1"></a-b:foreignObject>': [],
+            '<a.b:foreignObject width="9"><div>hi</div></a.b:foreignObject>': ["holds a <foreignObject> element with content"],
+            "<a-b:style>.a{fill:u\\72l(x)}</a-b:style>": ["has a backslash in its CSS"],
+            '<a-b:set attributeName="x.y:href" to="https://example.com/x.png"/>': ["animates a link"],
+            '<set to="a>b" attributeName="href"/>': ["animates a link"],
+            '<set to="attributeName=\'href\'" attributeName="fill"/>': [],
+            # The style ends at its closing tag, prefix and all, so the backslash after it is text, not CSS.
+            "<a-b:style>.a{fill:red}</a-b:style><text>a\\b</text>": [],
+            "<style>.a{fill:red}</style><text>a\\b</text>": [],
+            '<rect onload="alert(1)"/>': ["has an on… event attribute"],
+            '<rect ONCLICK = "alert(1)"/>': ["has an on… event attribute"],
+            '<foreignObject width="9"><div>hi</div></foreignObject>': ["holds a <foreignObject> element with content"],
+            "<style>@import 'x.css';</style>": ["has a CSS @import"],
+            "<style>.a{fill:u\\72l(x)}</style>": ["has a backslash in its CSS"],
+            '<rect style="fill:u\\72l(x)"/>': ["has a backslash in its CSS"],
+            '<animate attributeName="href" values="https://example.com/x.png"/>': ["animates a link"],
+            "<set attributeName='xlink:href' to='https://example.com/x.png'/>": ["animates a link"],
+            '<image src="https://example.com/x.png"/>': ["loads https://example.com/x.png, outside the file"],
+            '<image href="https://example.com/x.png"/>': ["loads https://example.com/x.png, outside the file"],
+            '<image xlink:href="https://example.com/x.png"/>': ["loads https://example.com/x.png, outside the file"],
+            '<rect style="fill:url(https://example.com/p.svg#p)"/>': ["loads https://example.com/p.svg#p, outside the file"],
+            # The XML parser decodes each of these before the browser reads it.
+            '<rect style="fill:&#117;rl(https://example.com/p.svg#p)"/>': [reference],
+            "<style>&#64;import 'x.css';</style>": [reference],
+            '<set attributeName="&#x68;ref" to="https://example.com/x.png"/>': [reference],
+            "<style>.a{fill:u&#92;72l(x)}</style>": [reference],
+            "<text>&#169; Example</text>": [reference],
+            "<text>&lt;&amp;&gt;</text>": [],
+        }
+        for body, want in cases.items():
+            with self.subTest(body):
+                self.assertEqual(self.logo_rules("logo.svg", svg.format(body)), want)
+        declarations = {
+            doctype + svg.format(""): [],
+            doctype_1_0 + svg.format(""): [],
+            doctype.replace(" svg PUBLIC ", "\nsvg\n  PUBLIC\n").replace(">", "\n>") + svg.format(""): [],
+            doctype_1_0.replace('" "', '"\r\n\t"') + svg.format(""): [],
+            # No spec has these: a made-up SVG 1.0 name, one version's name with the other's URL, and another case.
+            doctype.replace("1.1", "1.0").replace("svg11", "svg10") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype.replace("SVG 1.1", "SVG 20010904") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype_1_0.replace("SVG 20010904", "SVG 1.1") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype.replace("W3C", "w3c") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            '<!DOCTYPE svg [<!ENTITY a "aaaa">]>' + svg.format("&a;"): ["declares an entity or a DOCTYPE of its own"],
+            '<!DOCTYPE svg SYSTEM "https://example.com/x.dtd">' + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype.replace(">", ' [<!ENTITY a "aaaa">]>') + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype.replace(">", " []>") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype_1_0.replace(">", " []>") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+            doctype.replace(" svg ", "\u00a0svg ") + svg.format(""): ["declares an entity or a DOCTYPE of its own"],
+        }
+        for text, want in declarations.items():
+            with self.subTest(text):
+                self.assertEqual(self.logo_rules("logo.svg", text), want)
+
+    def test_svg_data_urls_may_hold_only_raster_images(self):
+        cases = {
+            "data:image/png;base64,iVBO": True,
+            "data:image/jpeg;base64,/9j/": True,
+            "data:image/gif;base64,R0lG": True,
+            "data:image/webp;base64,UklG": True,
+            "DATA:IMAGE/PNG,x": True,
+            "data:image/svg+xml;base64,PHN2Zz4=": False,
+            "data:text/html,<script>alert(1)</script>": False,
+            "data:,hello": False,
+            "data:image/pngx,x": False,
+        }
+        for url, ok in cases.items():
+            with self.subTest(url):
+                rules = self.logo_rules("logo.svg", f'<svg><image href="{url}"/></svg>')
+                self.assertEqual(rules == [], ok, rules)
+
     def test_png(self):
         def png(width, height):
             return check.PNG_SIGNATURE + b"\x00\x00\x00\rIHDR" + struct.pack(">II", width, height) + b"\x08\x02\x00\x00\x00"
@@ -523,7 +621,7 @@ class Files(unittest.TestCase):
         os.symlink(target, self.folder / name)
 
     def test_symlinks_are_refused_before_anything_is_read(self):
-        example = copy_example("ha-true", self.tmp.name)
+        example = copy_example("svg-script", self.tmp.name)
         shutil.move(example / "logo.svg", Path(self.tmp.name, "outside.svg"))
         os.symlink("../outside.svg", example / "logo.svg")
         os.symlink("/etc", example / "config")
@@ -838,9 +936,9 @@ class Main(unittest.TestCase):
         return code, out.getvalue()
 
     def test_collects_every_failure_and_exits_non_zero(self):
-        code, out = self.run_main([str(BROKEN / "required-field"), str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+        code, out = self.run_main([str(BROKEN / "svg-script"), str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
-        self.assertIn("required-field/fly-template.toml: website is required. Fix:", out)
+        self.assertIn("svg-script/logo.svg: logo.svg holds a <script> element. Fix:", out)
         self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out)
         self.assertIn("Checked 3 templates: 2 failures.", out)
 
@@ -887,10 +985,10 @@ class Main(unittest.TestCase):
             return real(folder, *args)
 
         with mock.patch.object(check, "check_template", flaky):
-            code, out = self.run_main([str(BROKEN / "fly-toml-app"), str(BROKEN / "required-field")], {"GITHUB_ACTIONS": ""})
+            code, out = self.run_main([str(BROKEN / "fly-toml-app"), str(BROKEN / "svg-script")], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
         self.assertIn("fly-toml-app: the check stopped with KeyError: 'logo'. Fix:", out)
-        self.assertIn("required-field/fly-template.toml: website is required.", out)
+        self.assertIn("svg-script/logo.svg: logo.svg holds a <script> element.", out)
 
     def test_each_templates_failures_print_before_the_next_template_is_checked(self):
         real = check.check_template

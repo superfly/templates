@@ -65,7 +65,7 @@ Optional for now. If you write one, follow [FORMAT.md](FORMAT.md#aboutmd), write
 
 ### The logo
 
-Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href` or `url(…)`. Check that it shows on a white page.
+Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href`, `src` or `url(…)`. Check that it shows on a white page.
 
 ### Check it
 

@@ -1,5 +1,5 @@
-# Each table here is an example template that breaks one rule. It holds what the example
-# changes in base/, a whole template that breaks none.
+# Each table here is an example template that breaks one rule, or that passes. It holds
+# what the example changes in base/, a whole template that passes.
 # `python repo-tools/build_cases.py <out-dir>` writes every example out as a whole folder.
 #
 # script: the one line repo-tools/check.py prints for it, with paths relative to the
@@ -7,6 +7,8 @@
 # dashboard: part of the reason Fly.io's dashboard gives when it refuses the
 #   template. An example with no dashboard key is one the dashboard accepts,
 #   unless a comment above it says otherwise.
+# passes: true for an example that the script and the dashboard both accept. It has none
+#   of the keys above.
 # files: the full text of each file that isn't as in base/. A file that isn't UTF-8 text
 #   has a table instead: its text and encoding, or its bytes as base64.
 # remove: the files in base/ that the example leaves out.
@@ -1193,6 +1195,56 @@ recommended = "machine"
 why = "Stays on."
 '''
 files."logo.png" = { base64 = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwNfLaLY1iSH8OITBAtxmr/N1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWPHYBzcOBePtQSUIAAAAASUVORK5CYII=" }
+
+[svg-script]
+script = "logo.svg: logo.svg holds a <script> element. Fix: Remove the script, or take the logo from another source."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><script>alert(1)</script></svg>
+'''
+
+[svg-script-prefix]
+script = "logo.svg: logo.svg holds a <script> element. Fix: Remove the script, or take the logo from another source."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:a-b="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><a-b:script>alert(1)</a-b:script></svg>
+'''
+
+[svg-not-utf8]
+script = "logo.svg: logo.svg isn't UTF-8 text. Fix: Save it as UTF-8."
+files."logo.svg" = { encoding = "utf-16", text = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><script>alert(1)</script></svg>
+''' }
+
+[svg-event-attribute]
+script = "logo.svg: logo.svg has an on… event attribute. Fix: Remove each on… attribute, such as onload."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect onclick="alert(1)" width="16" height="16" fill="#7b3be2"/></svg>
+'''
+
+[svg-outside-href]
+script = "logo.svg: logo.svg loads https://example.com/logo.png, outside the file. Fix: Remove the link, or embed the image as a PNG or JPEG data: URL."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><image href="https://example.com/logo.png" width="16" height="16"/></svg>
+'''
+
+[svg-outside-url]
+script = "logo.svg: logo.svg loads https://example.com/paint.svg#p, outside the file. Fix: Remove the link, or embed the image as a PNG or JPEG data: URL."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" style="fill: url(https://example.com/paint.svg#p)"/></svg>
+'''
+
+[svg-character-reference]
+script = "logo.svg: logo.svg has a numeric character reference, such as &#117;. Fix: Write the character itself."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" style="fill:&#117;rl(https://example.com/paint.svg#p)"/></svg>
+'''
+
+[svg-1-0-doctype]
+passes = true
+files."logo.svg" = '''
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+ "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/></svg>
+'''
 
 [symlink]
 script = "logo.svg: logo.svg is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks."

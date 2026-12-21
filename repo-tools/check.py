@@ -68,6 +68,7 @@ MEMORY = re.compile(r"(\d+)(mb|gb)", re.I | re.A)
 # A volume size the dashboard prices, such as "3gb".
 VOLUME_SIZE = re.compile(r"\d+gb", re.I | re.A)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+SVG_INLINE_IMAGE = re.compile(r"data:image/(png|jpeg|gif|webp)[;,]", re.I)
 
 
 def ecma(pattern: str) -> str:
@@ -523,6 +524,50 @@ def symlinks(folder: Path) -> list[str]:
     return sorted(found)
 
 
+# A namespace prefix, such as svg: in <svg:script>. An XML name holds letters, digits, -, . and _,
+# Unicode letters included. This takes any run of characters other than space, markup and a colon,
+# which covers every name.
+SVG_PREFIX = r"""(?:[^\s<>/:="']+:)?"""
+# A tag's attributes, up to the > that ends it. A quoted value may hold > and />.
+SVG_ATTRIBUTES = r"""(?:[^>"']|"[^"]*"|'[^']*')*"""
+# What follows <!DOCTYPE in the W3C's own declaration for SVG 1.0 or SVG 1.1, up to the > that ends it.
+# The names and URLs are case-sensitive in XML, so they are here too.
+SVG_W3C_DOCTYPE = (
+    r'(?-i:\s+svg\s+PUBLIC\s+(?:'
+    r'"-//W3C//DTD SVG 20010904//EN"\s+"http://www\.w3\.org/TR/2001/REC-SVG-20010904/DTD/svg10\.dtd"'
+    r'|"-//W3C//DTD SVG 1\.1//EN"\s+"http://www\.w3\.org/Graphics/SVG/1\.1/DTD/svg11\.dtd"'
+    r')\s*>)'
+)
+# (pattern, what the logo does, fix) for SVG that can run code or load something.
+SVG_RULES = [
+    (re.compile(rf"<{SVG_PREFIX}script", re.I), "holds a <script> element", "Remove the script, or take the logo from another source."),
+    (re.compile(r"\son[a-z]+\s*=", re.I), "has an on… event attribute", "Remove each on… attribute, such as onload."),
+    # The W3C's own DOCTYPE, which potrace and many editors write, declares nothing in the file.
+    (
+        re.compile(rf"<!(ENTITY|DOCTYPE(?!{SVG_W3C_DOCTYPE}))", re.I | re.A),
+        "declares an entity or a DOCTYPE of its own",
+        "Remove the declaration: a logo needs at most SVG 1.1's own DOCTYPE.",
+    ),
+    # Illustrator writes an empty one, which holds nothing to show. A tag that ends in /> holds nothing either.
+    (
+        re.compile(rf"<{SVG_PREFIX}foreignObject\b{SVG_ATTRIBUTES}(?<!/)>(?![ \t\r\n]*</{SVG_PREFIX}foreignObject[ \t\r\n]*>)", re.I),
+        "holds a <foreignObject> element with content",
+        "Remove it, and draw the logo with SVG shapes alone.",
+    ),
+    (re.compile(r"@import", re.I), "has a CSS @import", "Remove the @import, and put the styles in the file."),
+    (
+        re.compile(rf"""<{SVG_PREFIX}(animate\w*|set)\b{SVG_ATTRIBUTES}?\battributeName\s*=\s*["']\s*{SVG_PREFIX}href\s*["']""", re.I),
+        "animates a link",
+        "Remove the <animate> or <set> element that changes href.",
+    ),
+    # The XML parser turns &#117; into u before the browser reads the value, so a reference
+    # could hide url(, @import, href or a CSS escape from the rules here.
+    (re.compile(r"&#"), "has a numeric character reference, such as &#117;", "Write the character itself."),
+]
+SVG_STYLES = re.compile(rf"""<{SVG_PREFIX}style\b[^>]*>.*?(?:</{SVG_PREFIX}style\s*>|\Z)|\bstyle\s*=\s*("[^"]*"|'[^']*')""", re.I | re.S)
+SVG_LINKS = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']*)["']|url\(\s*["']?([^)"']*)""", re.I)
+
+
 def check_logo(folder: Path, logo: str, result: Result) -> None:
     path = folder / logo
     if not path.is_file():
@@ -537,6 +582,21 @@ def check_logo(folder: Path, logo: str, result: Result) -> None:
         if min(width, height) < 256:
             result.fail(logo, f"{logo} is {width}x{height} px, under 256 px", "Use a PNG at least 256 px wide and high, or an SVG.")
         return
+    try:
+        svg = path.read_bytes().decode("utf-8")
+    except UnicodeDecodeError:
+        # In UTF-16, say, a <script> element has a zero byte between its letters, which the rules below don't match.
+        result.fail(logo, f"{logo} isn't UTF-8 text", "Save it as UTF-8.")
+        return
+    for pattern, does, fix in SVG_RULES:
+        if pattern.search(svg):
+            result.fail(logo, f"{logo} {does}", fix)
+    if any("\\" in style.group(0) for style in SVG_STYLES.finditer(svg)):
+        result.fail(logo, f"{logo} has a backslash in its CSS", "Write the CSS without \\ escapes.")
+    for match in SVG_LINKS.finditer(svg):
+        link = match.group(1) if match.group(1) is not None else match.group(2)
+        if not (link.startswith("#") or SVG_INLINE_IMAGE.match(link)):
+            result.fail(logo, f"{logo} loads {link[:60]}, outside the file", "Remove the link, or embed the image as a PNG or JPEG data: URL.")
 
 
 def allowed_files(spec: dict, fly: dict | None) -> set[str]:

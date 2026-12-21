@@ -1,0 +1,51 @@
+format = 1
+
+name = "Amp Orbs on Sprites"
+summary = "Give each Amp Orb its own persistent Linux workspace on a Sprite"
+category = "agents"
+logo = "logo.svg"
+website = "https://docs.sprites.dev/integrations/amp-orbs"
+source = "https://github.com/superfly/amp-orbs-on-sprites"
+
+[[steps]]
+title = "Check the connection to Amp"
+text = "Wait for connected, then start a new thread in Amp with your provider."
+copy = 'fly ssh console -a ${app.name} -C "cat /data/provider-status.json"'
+
+[[steps]]
+title = "Schedule a reminder to rotate the Sprites token"
+text = "Replace it before its actual expiry, which can be sooner than 90 days."
+
+[inputs.SPRITE_ORG]
+label = "Fly organization slug"
+type = "text"
+required = true
+help = "Use the organization with Sprites 2 that issued the Sprites token."
+
+[inputs.SPRITES_PROVIDER_ID]
+label = "Sprite name prefix"
+type = "text"
+required = true
+help = "For a token scoped to amp-team-, enter amp-team. Use 1–20 lowercase letters, digits or hyphens, starting with a letter."
+
+[inputs.AMP_ORB_PROVIDER_TOKEN]
+label = "Amp provider token"
+type = "password"
+required = true
+max_bytes = 8192
+help = "Register a new provider in Amp first. Use its provider token, not an Amp API key."
+link = "https://ampcode.com/settings/orbs"
+link_text = "Open Amp Orbs settings"
+
+[inputs.SPRITE_TOKEN]
+label = "Restricted Sprites token"
+type = "password"
+required = true
+max_bytes = 8192
+help = "Limit access to this prefix plus a trailing hyphen. Deny token administration. Never enter a Fly login token."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The dispatcher stays connected to Amp even when every Orb's Sprite is asleep."

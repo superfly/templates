@@ -3,6 +3,7 @@
     python -m unittest discover -s repo-tools
 """
 
+import datetime
 import io
 import json
 import os
@@ -25,6 +26,8 @@ import check  # noqa: E402
 
 # The folder setUpModule builds the broken examples in.
 BROKEN = Path()
+# A fly.toml that passes check_fly_toml, for the specs to add to.
+FLY_TOML = {"build": {"image": "a:1@sha256:" + "0" * 64}, "vm": [{"size": "shared-cpu-1x", "memory": "512mb"}]}
 SCHEMA = json.loads(check.SCHEMA.read_text())
 
 
@@ -68,6 +71,24 @@ class BrokenExamples(unittest.TestCase):
                 result = check.check_template(BROKEN / name, SCHEMA)
                 want = [case["script"]] if "script" in case else []
                 self.assertEqual([str(f) for f in result.failures], want)
+
+    def test_a_single_mounts_or_vm_table_checks_as_a_list_of_one(self):
+        # flyctl reads [mounts] and [vm] as [[mounts]] and [[vm]] with one entry.
+        cases = (
+            (ROOT, "uptime-kuma", []),
+            (BROKEN, "files-in-volume", [self.cases["files-in-volume"]["script"]]),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for parent, name, want in cases:
+                with self.subTest(name):
+                    folder = Path(tmp, name)
+                    shutil.copytree(parent / name, folder, symlinks=True)
+                    fly_toml = folder / "fly.toml"
+                    single = re.sub(r"^\[\[(mounts|vm)\]\]$", r"[\1]", fly_toml.read_text(), flags=re.M)
+                    self.assertRegex(single, r"(?ms)^\[mounts\]$.*^\[vm\]$")
+                    fly_toml.write_text(single)
+                    result = check.check_template(folder, SCHEMA)
+                    self.assertEqual([str(f) for f in result.failures], want)
 
     def test_the_base_isnt_checked_as_one_of_the_repositorys_templates(self):
         self.assertNotIn(build_cases.BASE, check.every_folder(ROOT))
@@ -380,6 +401,43 @@ class Placeholders(unittest.TestCase):
         )
 
 
+class Shell(unittest.TestCase):
+    def test_runs_shell(self):
+        cases = {
+            "sh -c 'exec app'": True,
+            "/bin/bash -lc 'exec app'": True,
+            "bash -ec 'exec app'": True,
+            "sh -e -c 'exec app'": True,
+            "bash --login -c 'exec app'": True,
+            "bash -O extglob -c 'exec app'": True,
+            "bash -eo pipefail -c 'exec app'": True,
+            "/usr/bin/env bash -c 'exec app'": True,
+            "ksh -c 'exec app'": True,
+            "mksh -c 'exec app'": True,
+            "fish -c 'exec app'": True,
+            "fish --command='exec app'": True,
+            "fish -C 'exec app'": True,
+            "bash -C script.sh": False,
+            "app serve --port 8080": False,
+            "bash script.sh": False,
+            "bash script.sh -c": False,
+            "bash -- -c": False,
+            "ssh -c aes128-ctr host": False,
+            "postgres -c config_file=/etc/postgresql.conf": False,
+            "docker-entrypoint.sh postgres -c shared_buffers=128MB": False,
+        }
+        self.assertEqual({c: check.runs_shell(c) for c in cases}, cases)
+
+    def test_a_command_as_a_list(self):
+        self.assertTrue(check.runs_shell(["sh", "-c", "exec app"]))
+        self.assertFalse(check.runs_shell(["app", "-c", "x"]))
+
+    def test_a_command_that_isnt_a_string_or_a_list_is_its_own_failure(self):
+        result = check.Result()
+        check.check_fly_toml(Path("."), FLY_TOML | {"processes": {"app": 5}}, result)
+        self.assertEqual([f.rule for f in result.failures], ["[processes] app must be a command, not an integer"])
+
+
 class Files(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -503,6 +561,68 @@ class Files(unittest.TestCase):
         )
 
 
+class FlyToml(unittest.TestCase):
+    def failures(self, fly):
+        result = check.Result()
+        check.check_fly_toml(Path("."), FLY_TOML | fly, result)
+        return [f.rule for f in result.failures]
+
+    def test_env_is_one_table(self):
+        cases = {
+            '[env]\nA = "1"': [],
+            '[[env]]\nA = "1"': ["env must be an [env] table"],
+            'env = "A=1"': ["env must be an [env] table"],
+            "env = 2024-01-01": ["env must be an [env] table"],
+        }
+        for toml, want in cases.items():
+            with self.subTest(toml):
+                self.assertEqual(self.failures(tomllib.loads(toml)), want)
+
+    def test_an_image_is_pinned_by_a_64_hex_digit_sha256_digest(self):
+        cases = {
+            "a:1@sha256:" + "0" * 64: True,
+            "registry.example.com/a/b:1.2@sha256:" + "9f" * 32: True,
+            "a@sha256:" + "0" * 64: True,
+            "a:1@sha256:" + "0" * 63: False,
+            "a:1@sha256:" + "0" * 65: False,
+            "a:1@sha256:" + "A" * 64: False,
+            "a:1@sha256:" + "0" * 64 + "x": False,
+            "a:1@sha512:" + "0" * 64: False,
+            "a:1": False,
+        }
+        for image, ok in cases.items():
+            with self.subTest(image):
+                self.assertEqual(self.failures({"build": {"image": image}}) == [], ok)
+
+    def test_a_file_may_not_be_written_into_a_volume(self):
+        cases = {
+            "/data": False,
+            "/data/x.yml": False,
+            "//data/x.yml": False,
+            "/data//x.yml": False,
+            "/etc/../data/x.yml": False,
+            "/data/./x.yml": False,
+            "/database/x.yml": True,
+            "/etc/x.yml": True,
+            "/dat": True,
+        }
+        for destination in ("/data", "/data/", "//data"):
+            for guest, ok in cases.items():
+                fly = {"mounts": [{"source": "d", "destination": destination}], "files": [{"guest_path": guest, "raw_value": "eA=="}]}
+                with self.subTest(destination=destination, guest=guest):
+                    self.assertEqual(self.failures(fly) == [], ok)
+
+    def test_a_file_name_that_isnt_a_string_is_shown_as_toml_writes_it(self):
+        self.assertEqual(self.failures({"machine_config": [datetime.date(2024, 1, 1)], "files": [{"local_path": True}]}), [
+            "[[files]] local_path true isn't a file name in the folder",
+            "machine_config [2024-01-01] isn't a file name in the folder",
+        ])
+
+    def test_a_volume_at_the_root_holds_every_file(self):
+        fly = {"mounts": [{"source": "d", "destination": "/"}], "files": [{"guest_path": "/etc/x.yml", "raw_value": "eA=="}]}
+        self.assertEqual(self.failures(fly), ["[[files]] guest_path /etc/x.yml is inside the volume at /"])
+
+
 class Main(unittest.TestCase):
     def run_main(self, args, env=None):
         out, cwd = io.StringIO(), os.getcwd()
@@ -515,10 +635,10 @@ class Main(unittest.TestCase):
         return code, out.getvalue()
 
     def test_collects_every_failure_and_exits_non_zero(self):
-        code, out = self.run_main([str(BROKEN / "required-field"), str(BROKEN / "format-is-1"), str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+        code, out = self.run_main([str(BROKEN / "required-field"), str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
         self.assertIn("required-field/fly-template.toml: website is required. Fix:", out)
-        self.assertIn("format-is-1/fly-template.toml: format = 2 isn't allowed. Fix:", out)
+        self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out)
         self.assertIn("Checked 3 templates: 2 failures.", out)
 
     def test_a_passing_template_exits_zero(self):
@@ -536,11 +656,11 @@ class Main(unittest.TestCase):
     def test_in_github_actions_each_failure_is_an_annotation_and_a_summary_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             summary = Path(tmp, "summary.md")
-            code, out = self.run_main([str(BROKEN / "format-is-1")], {"GITHUB_ACTIONS": "true", "GITHUB_STEP_SUMMARY": str(summary)})
+            code, out = self.run_main([str(BROKEN / "fly-toml-app")], {"GITHUB_ACTIONS": "true", "GITHUB_STEP_SUMMARY": str(summary)})
             text = summary.read_text()
         self.assertEqual(code, 1)
-        self.assertIn("::error file=format-is-1/fly-template.toml::format-is-1/fly-template.toml: format = 2 isn't allowed. Fix: Set format = 1.\n", out)
-        self.assertIn("format-is-1/fly-template.toml: format = 2 isn't allowed. Fix: Set format = 1.\n", text)
+        self.assertIn("::error file=fly-toml-app/fly.toml::fly-toml-app/fly.toml: fly.toml sets app. Fix: Remove app: the launch sets it.\n", out)
+        self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix: Remove app: the launch sets it.\n", text)
 
     def test_annotations_escape_what_github_reads_as_syntax(self):
         self.assertEqual(check.escape("50%\r\nnext"), "50%25%0D%0Anext")
@@ -559,14 +679,14 @@ class Main(unittest.TestCase):
         real = check.check_template
 
         def flaky(folder, *args):
-            if folder.name == "format-is-1":
+            if folder.name == "fly-toml-app":
                 raise KeyError("logo")
             return real(folder, *args)
 
         with mock.patch.object(check, "check_template", flaky):
-            code, out = self.run_main([str(BROKEN / "format-is-1"), str(BROKEN / "required-field")], {"GITHUB_ACTIONS": ""})
+            code, out = self.run_main([str(BROKEN / "fly-toml-app"), str(BROKEN / "required-field")], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
-        self.assertIn("format-is-1: the check stopped with KeyError: 'logo'. Fix:", out)
+        self.assertIn("fly-toml-app: the check stopped with KeyError: 'logo'. Fix:", out)
         self.assertIn("required-field/fly-template.toml: website is required.", out)
 
     def test_each_templates_failures_print_before_the_next_template_is_checked(self):
@@ -580,8 +700,8 @@ class Main(unittest.TestCase):
         out = io.StringIO()
         with mock.patch.object(check, "check_template", cancelled), mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}), \
                 redirect_stdout(out), self.assertRaises(KeyboardInterrupt):
-            check.main([str(BROKEN / "format-is-1"), str(BROKEN / "ha-true")])
-        self.assertIn("format-is-1/fly-template.toml: format = 2 isn't allowed. Fix:", out.getvalue())
+            check.main([str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")])
+        self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out.getvalue())
 
 
 if __name__ == "__main__":

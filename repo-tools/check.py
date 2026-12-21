@@ -4,7 +4,7 @@
 Each template's fly-template.toml is first checked against
 repo-tools/fly-template.schema.json. A template that fails the schema gets every
 schema error and no other check, since the other checks assume its shape.
-The rest are the rules a schema can't express: placeholders and files.
+The rest are the rules a schema can't express: placeholders, files and fly.toml.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -22,6 +22,7 @@ import json
 import os
 import posixpath
 import re
+import shlex
 import struct
 import sys
 import tomllib
@@ -35,11 +36,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "repo-tools" / "fly-template.schema.json"
 
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+PINNED = re.compile(r"@sha256:[0-9a-f]{64}\Z")
 PLACEHOLDER = re.compile(r"\$\{([^}]*)\}")
 # A ${ with no } after it, which the dashboard leaves as written.
 UNCLOSED = re.compile(r"\$\{[^}]*\Z")
 # How the dashboard finds each input's table, and so the form's order.
 INPUT_HEADER = re.compile(r"^\[inputs\.(\w+)\]", re.M | re.A)
+SHELLS = {"sh", "bash", "ash", "dash", "zsh", "ksh", "mksh", "fish"}
+# Shell options that take the next word as their value, besides -o and -O, as in `bash -O extglob`.
+SHELL_OPTION_VALUE = {"--rcfile", "--init-file"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
@@ -473,6 +478,16 @@ def check_spec_rules(spec: dict, text: str, result: Result) -> None:
 # --- Files --------------------------------------------------------------------
 
 
+def as_written(value) -> str:
+    """A string as it is, and any other value as TOML writes it."""
+    return value if isinstance(value, str) else toml_text(value)
+
+
+def bare_file(folder: Path, name) -> bool:
+    """A file name with no folder part, for a regular file next to fly.toml."""
+    return isinstance(name, str) and name not in ("", ".", "..") and "/" not in name and "\\" not in name and (folder / name).is_file()
+
+
 def symlinks(folder: Path) -> list[str]:
     """Every symlink in the folder, relative to it, without following any. "" is the folder itself."""
     if folder.is_symlink():
@@ -558,6 +573,93 @@ def as_list(value) -> list:
     return value if isinstance(value, list) else [value]
 
 
+def runs_shell(command: str | list) -> bool:
+    """True when the command starts a shell that runs a string, such as `sh -c "…"`.
+
+    After the shell's name it reads options up to the first word that isn't one,
+    so `bash -O extglob -c "…"` counts and `bash script.sh -c` doesn't.
+    """
+    try:
+        words = shlex.split(command) if isinstance(command, str) else [str(w) for w in command]
+    except ValueError:
+        words = command.split()
+    for i, word in enumerate(words):
+        shell = os.path.basename(word)
+        if shell not in SHELLS:
+            continue
+        options = iter(words[i + 1:])
+        for option in options:
+            if option == "--" or len(option) < 2 or option[0] not in "-+":
+                break
+            if re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", option) or option.split("=")[0] in ("--command", "--init-command"):
+                return True
+            if shell == "fish" and option == "-C":
+                return True
+            if option in SHELL_OPTION_VALUE or re.fullmatch(r"[-+][A-Za-z]*[oO]", option):
+                next(options, None)
+    return False
+
+
+def normal(path: str) -> str:
+    """The path with `.`, `..` and repeated slashes resolved: //data/./x -> /data/x."""
+    path = posixpath.normpath(path)
+    # POSIX keeps a leading //, which Linux reads as /.
+    return "/" + path.lstrip("/") if path.startswith("/") else path
+
+
+def check_fly_toml(folder: Path, fly: dict, result: Result) -> None:
+    file = "fly.toml"
+    for key in ("app", "primary_region"):
+        if key in fly:
+            result.fail(file, f"fly.toml sets {key}", f"Remove {key}: the launch sets it.")
+    # The dashboard adds the template's [env] to this table, so it must be one.
+    if "env" in fly and not isinstance(fly["env"], dict):
+        result.fail(file, "env must be an [env] table", 'Write it as one [env] table, with a NAME = "value" line for each variable.')
+
+    build = fly.get("build") if isinstance(fly.get("build"), dict) else {}
+    extra = sorted(set(build) - {"image"})
+    if extra:
+        names = ", ".join(extra)
+        result.fail(file, f"[build] holds {names}", f"Remove {names}: nothing is built, so [build] holds only image.")
+    image = build.get("image")
+    if not isinstance(image, str):
+        result.fail(file, "[build] has no image", 'Add image = "<name>:<tag>@sha256:<digest>" to [build].')
+    elif not PINNED.search(image):
+        result.fail(file, f"[build] image {image} isn't pinned by digest", "Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it.")
+
+    if isinstance(fly.get("experimental"), dict) and "entrypoint" in fly["experimental"]:
+        result.fail(file, "fly.toml sets [experimental] entrypoint", "Remove it, and run the image's own entrypoint.")
+
+    processes = fly.get("processes") if isinstance(fly.get("processes"), dict) else {}
+    for name, command in processes.items():
+        if not isinstance(command, (str, list)):
+            result.fail(file, f"[processes] {name} must be a command, not {type_word(command)}", f'Write the command as a string, such as {name} = "server --port 8080".')
+        elif runs_shell(command):
+            result.fail(file, f"[processes] {name} runs a shell", "Run the program directly with its arguments, and put settings in [env].")
+
+    destinations = [
+        normal(m["destination"])
+        for m in as_list(fly.get("mounts"))
+        if isinstance(m, dict) and isinstance(m.get("destination"), str)
+    ]
+    for entry in as_list(fly.get("files")):
+        if not isinstance(entry, dict):
+            continue
+        if "local_path" in entry and not bare_file(folder, entry["local_path"]):
+            result.fail(file, f"[[files]] local_path {as_written(entry['local_path'])} isn't a file name in the folder", 'Put the file next to fly.toml and give its name alone, such as local_path = "config.yaml".')
+        guest = entry.get("guest_path")
+        if not isinstance(guest, str) or not guest:
+            continue
+        for destination in destinations:
+            if normal(guest) == destination or normal(guest).startswith(destination.rstrip("/") + "/"):
+                result.fail(file, f"[[files]] guest_path {guest} is inside the volume at {destination}", "Write the file to a path outside the volume.")
+
+    if "machine_config" in fly:
+        name = fly["machine_config"]
+        if not bare_file(folder, name):
+            result.fail(file, f"machine_config {as_written(name)} isn't a file name in the folder", 'Put the file next to fly.toml and give its name alone, such as machine_config = "containers.json".')
+
+
 # --- Template IDs --------------------------------------------------------------
 
 
@@ -609,6 +711,10 @@ def check_template(folder: Path, schema: dict) -> Result:
     if (folder / "fly.toml").is_file():
         fly, _ = load_toml(folder, "fly.toml", result)
     check_files(folder, spec, fly, result)
+    if fly is None or "machine" not in spec["targets"]:
+        return result
+
+    check_fly_toml(folder, fly, result)
     return result
 
 

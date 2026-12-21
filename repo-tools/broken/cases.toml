@@ -1292,6 +1292,255 @@ files."fly.toml" = '''
   memory = "256mb"
 '''
 
+# fly.toml
+
+[image-not-pinned]
+script = "fly.toml: [build] image docker.io/library/nginx:1.29.4 isn't pinned by digest. Fix: Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it."
+dashboard = "[build] image must be pinned by digest"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[fly-toml-app]
+script = "fly.toml: fly.toml sets app. Fix: Remove app: the launch sets it."
+dashboard = "app is set by the deploy"
+files."fly.toml" = '''
+app = "demo"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[fly-toml-primary-region]
+script = "fly.toml: fly.toml sets primary_region. Fix: Remove primary_region: the launch sets it."
+dashboard = "primary_region is set by the deploy"
+files."fly.toml" = '''
+primary_region = "iad"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[build-holds-only-image]
+script = "fly.toml: [build] holds dockerfile. Fix: Remove dockerfile: nothing is built, so [build] holds only image."
+dashboard = "[build] holds only image"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[build-without-image]
+script = "fly.toml: [build] has no image. Fix: Add image = \"<name>:<tag>@sha256:<digest>\" to [build]."
+dashboard = "[build] image must be pinned by digest"
+files."fly.toml" = '''
+[build]
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[machine-config-name]
+script = "fly.toml: machine_config config/containers.json isn't a file name in the folder. Fix: Put the file next to fly.toml and give its name alone, such as machine_config = \"containers.json\"."
+dashboard = "no config/containers.json"
+files."config/containers.json" = '''
+{
+  "containers": [{ "name": "web", "image": "." }]
+}
+'''
+files."fly.toml" = '''
+machine_config = "config/containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[files-local-path]
+script = "fly.toml: [[files]] local_path conf/demo.yml isn't a file name in the folder. Fix: Put the file next to fly.toml and give its name alone, such as local_path = \"config.yaml\"."
+dashboard = "no conf/demo.yml"
+files."conf/demo.yml" = '''
+greeting: hello
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[files]]
+  guest_path = "/etc/demo.yml"
+  local_path = "conf/demo.yml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[files-in-volume]
+script = "fly.toml: [[files]] guest_path /data/demo.yml is inside the volume at /data. Fix: Write the file to a path outside the volume."
+files."demo.yml" = '''
+greeting: hello
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[files]]
+  guest_path = "/data/demo.yml"
+  local_path = "demo.yml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[experimental-entrypoint]
+script = "fly.toml: fly.toml sets [experimental] entrypoint. Fix: Remove it, and run the image's own entrypoint."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[experimental]
+  entrypoint = ["nginx", "-g", "daemon off;"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[processes-shell]
+script = "fly.toml: [processes] app runs a shell. Fix: Run the program directly with its arguments, and put settings in [env]."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[processes]
+  app = "sh -c 'nginx -g \"daemon off;\"'"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Older dashboard versions take this, and `fly config validate --strict` does too. Newer
+# dashboard versions refuse it, with the script's reason before "Fix:".
+
+[env-not-table]
+script = "fly.toml: env must be an [env] table. Fix: Write it as one [env] table, with a NAME = \"value\" line for each variable."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[[env]]
+  GREETING = "hello"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
 # Older dashboard versions refuse this with "[inputs.ADMIN_PASSWORD]: needs max_bytes".
 # Newer ones give the reason in dashboard.
 

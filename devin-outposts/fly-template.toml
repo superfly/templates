@@ -1,0 +1,48 @@
+format = 1
+
+name = "Devin Outposts"
+summary = "Run each session on a shared Devin outpost in its own persistent Sprite"
+category = "agents"
+logo = "logo.svg"
+website = "https://docs.devin.ai/cloud/outposts/overview"
+source = "https://github.com/superfly/sprites-devin-outposts"
+ha = false
+
+[inputs.OUTPOST]
+label = "Outpost name or ID"
+type = "text"
+required = true
+help = "In Devin, create a shared Linux outpost under Settings → Environment → Outposts."
+
+[inputs.DEVIN_OUTPOSTS_TOKEN]
+label = "Devin Outposts token"
+type = "password"
+required = true
+max_bytes = 8192
+help = "Use the token from that outpost or a v3 service-user token with Outposts write access."
+
+[inputs.SPRITE_TOKEN]
+label = "Restricted Sprites token"
+type = "password"
+required = true
+max_bytes = 8192
+help = "For your Sprites 2 organization, run fly tokens create sprites --org YOUR_ORG --name devin-outposts --name-prefix outpost-"
+link = "https://docs.sprites.dev/integrations/devin-outposts#deploy-a-shared-outpost"
+link_text = "Token instructions"
+
+[[steps]]
+title = "Check the dispatcher"
+text = "Look for “serving outpost” in the logs. The dispatcher makes outbound connections only, so there’s no app URL to open."
+copy = "fly logs -a ${app.name} --no-tail"
+
+[[steps]]
+title = "Start a session in Devin Cloud"
+text = "Choose your outpost under Configuration → Virtual environment. Ask Devin to run hostname. The name should start with outpost-."
+link = "https://app.devin.ai/"
+link_text = "Open Devin"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "One dispatcher must stay awake to watch the queue and renew session claims."

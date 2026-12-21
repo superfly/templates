@@ -1,0 +1,10 @@
+[build]
+  image = "ghcr.io/superfly/sprites-devin-outposts:ea31e2c11c9ac8ebdb19b84caf76f4977be1bef0@sha256:bc3ec348fce8ed6a6d64395e1d44ea7ec5f734fbb52a8477c138f98dca5a87f2"
+
+# The dispatcher polls Devin over outbound connections. No public service or idle stop.
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

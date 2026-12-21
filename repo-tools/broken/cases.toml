@@ -1292,7 +1292,7 @@ files."fly.toml" = '''
   memory = "256mb"
 '''
 
-# fly.toml
+# fly.toml and containers.json
 
 [image-not-pinned]
 script = "fly.toml: [build] image docker.io/library/nginx:1.29.4 isn't pinned by digest. Fix: Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it."
@@ -1300,6 +1300,36 @@ dashboard = "[build] image must be pinned by digest"
 files."fly.toml" = '''
 [build]
   image = "docker.io/library/nginx:1.29.4"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[containers-image-not-pinned]
+script = "containers.json: container worker image docker.io/library/busybox:1.37 isn't pinned by digest. Fix: Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it."
+dashboard = "docker.io/library/busybox:1.37 must be pinned"
+files."containers.json" = '''
+{
+  "containers": [
+    { "name": "web", "image": "." },
+    { "name": "worker", "image": "docker.io/library/busybox:1.37" }
+  ]
+}
+'''
+files."fly.toml" = '''
+container = "web"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
 
 [http_service]
   internal_port = 80
@@ -1894,6 +1924,56 @@ files."fly.toml" = '''
 
 # Older dashboard versions crash on these, with the message in dashboard. Newer ones refuse
 # them with the script's reason before "Fix:".
+
+[containers-json-list]
+script = "containers.json: containers.json must be a JSON object with a \"containers\" list. Fix: Write it as { \"containers\": [ … ] }, with an object for each container."
+dashboard = "the Access module supports only keyword lists (with atom keys), got: \"containers\""
+files."containers.json" = '''
+[]
+'''
+files."fly.toml" = '''
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[containers-json-shape]
+script = "containers.json: containers.json must be a JSON object with a \"containers\" list. Fix: Write it as { \"containers\": [ … ] }, with an object for each container."
+dashboard = "protocol Enumerable not implemented for BitString"
+files."containers.json" = '''
+{
+  "containers": "web"
+}
+'''
+files."fly.toml" = '''
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
 
 [volume-size-string]
 script = "fly.toml: a volume's initial_size must be a string. Fix: Quote it, in whole GB, such as initial_size = \"1gb\"."

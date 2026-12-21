@@ -4,7 +4,8 @@
 Each template's fly-template.toml is first checked against
 repo-tools/fly-template.schema.json. A template that fails the schema gets every
 schema error and no other check, since the other checks assume its shape.
-The rest are the rules a schema can't express: placeholders, files and fly.toml.
+The rest are the rules a schema can't express: placeholders, files, fly.toml
+and containers.json.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -585,7 +586,7 @@ def check_files(folder: Path, spec: dict, fly: dict | None, result: Result) -> N
                 result.fail(relative, f"{relative} isn't a file a template holds", "Remove it. Rule 8 in FORMAT.md lists what a template folder holds.")
 
 
-# --- fly.toml -----------------------------------------------------------------
+# --- fly.toml and containers.json ---------------------------------------------
 
 
 def as_list(value) -> list:
@@ -685,6 +686,8 @@ def check_fly_toml(folder: Path, fly: dict, result: Result) -> None:
         name = fly["machine_config"]
         if not bare_file(folder, name):
             result.fail(file, f"machine_config {as_written(name)} isn't a file name in the folder", 'Put the file next to fly.toml and give its name alone, such as machine_config = "containers.json".')
+        else:
+            check_containers(folder, name, result)
 
 
 def vm_tables(fly: dict) -> list[tuple[str, dict]]:
@@ -768,6 +771,23 @@ def is_public(fly: dict) -> bool:
 def check_ipv4(spec: dict, fly: dict, result: Result) -> None:
     if spec.get("ipv4") == "dedicated" and not is_public(fly):
         result.fail("fly-template.toml", "a dedicated ipv4 needs a public service", "Add an [http_service], or a [[services]] with ports, to fly.toml, or remove ipv4.")
+
+
+def check_containers(folder: Path, name: str, result: Result) -> None:
+    try:
+        config = json.loads((folder / name).read_text())
+    except (json.JSONDecodeError, UnicodeDecodeError) as err:
+        result.fail(name, f"{name} isn't valid JSON: {err}", "Fix the syntax at the place shown.")
+        return
+    if not isinstance(config, dict) or not isinstance(config.get("containers"), list):
+        result.fail(name, f'{name} must be a JSON object with a "containers" list', 'Write it as { "containers": [ … ] }, with an object for each container.')
+        return
+    for container in config["containers"]:
+        if not isinstance(container, dict) or "image" not in container or container["image"] == ".":
+            continue
+        image = container["image"]
+        if not isinstance(image, str) or not PINNED.search(image):
+            result.fail(name, f"container {container.get('name')} image {image} isn't pinned by digest", "Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it.")
 
 
 # --- Template IDs --------------------------------------------------------------

@@ -817,6 +817,14 @@ class FlyToml(unittest.TestCase):
         fly = {"mounts": [{"source": "d", "destination": "/"}], "files": [{"guest_path": "/etc/x.yml", "raw_value": "eA=="}]}
         self.assertEqual(self.failures(fly), ["[[files]] guest_path /etc/x.yml is inside the volume at /"])
 
+    def test_containers_json_is_an_object_with_a_containers_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for text, ok in (('{"containers": []}', True), ("[]", False), ('{"containers": {}}', False), ('{"containers": null}', False), ("{}", False), ('"x"', False)):
+                Path(tmp, "containers.json").write_text(text)
+                result = check.Result()
+                check.check_containers(Path(tmp), "containers.json", result)
+                with self.subTest(text):
+                    self.assertEqual(result.failures == [], ok)
 
 class Main(unittest.TestCase):
     def run_main(self, args, env=None):

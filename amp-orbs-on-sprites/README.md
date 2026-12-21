@@ -1,6 +1,6 @@
 # Amp Orbs on Sprites
 
-[Amp Orbs](https://docs.sprites.dev/integrations/amp-orbs) give coding agents persistent Linux workspaces. This template runs the dispatcher (revision `4696e60`) that connects Amp to your Fly organization. For guided registration and credential management instead, use the [existing installer](https://github.com/superfly/amp-orbs-on-sprites#readme). Choose one path per provider. Existing installations don't need to migrate.
+[Amp Orbs](https://docs.sprites.dev/integrations/amp-orbs) give coding agents persistent Linux workspaces. This template runs the dispatcher (revision [70e8919](https://github.com/superfly/amp-orbs-on-sprites/commit/70e891943e6d7457f4bb82f56acb0ef977a3ecab)) that connects Amp to your Fly organization. For guided registration and credential management instead, use the [existing installer](https://github.com/superfly/amp-orbs-on-sprites#readme). Choose one path per provider. Existing installations don't need to migrate.
 
 ## What it creates
 
@@ -67,8 +67,8 @@ Rotation is manual. Request a replacement Sprites token with the same restrictio
 
 | Target | Date | flyctl | Region | Time to connected |
 |---|---|---|---|---|
-| Local image and config | Dec 21, 2026 | 0.5.38 | Local | Not measured |
+| Published image and config | Dec 21, 2026 | 0.5.38 | Local | Not measured |
 
-Strict config validation passed. Locally checked the Linux x86-64 image, status writes and Amp CLI download. Image publication, a Fly deployment and a live Orb remain unverified. For the live test, write a marker in the Orb, record its Sprite ID and the dispatcher's volume ID, then restart the Machine and redeploy separately. After each operation, resume the same Orb and confirm both IDs and the marker are unchanged.
+Strict config validation passed. Pulled the public Linux x86-64 image anonymously by digest, matched it to the release tag and checked status writes and the verified Amp CLI download locally. A Fly deployment and a live Orb remain unverified. For the live test, write a marker in the Orb, record its Sprite ID and the dispatcher's volume ID, then restart the Machine and redeploy separately. After each operation, resume the same Orb and confirm both IDs and the marker are unchanged.
 
 The logo is [Amp's favicon](https://ampcode.com/favicon.svg?v=2).

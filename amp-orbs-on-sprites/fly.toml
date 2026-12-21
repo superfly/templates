@@ -2,7 +2,7 @@ kill_signal = "SIGTERM"
 kill_timeout = "30s"
 
 [build]
-  image = "ghcr.io/superfly/amp-orbs-on-sprites:4696e60@sha256:228eae7b59a4e47343039892358672c83f82d93406368b791e317fb41e61d1f4"
+  image = "ghcr.io/superfly/amp-orbs-on-sprites:70e891943e6d7457f4bb82f56acb0ef977a3ecab@sha256:2c74e72b9ce5671d20d33316b28a28085e1a6ae0fd07f93bbcfd193b2c4559fe"
 
 [env]
   # The user supplies the organization slug and token independently.

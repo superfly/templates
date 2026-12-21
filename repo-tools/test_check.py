@@ -658,6 +658,14 @@ class Files(unittest.TestCase):
             [("", "the folder alias is a symlink")],
         )
 
+    def test_a_readme_with_crlf_line_ends_has_no_last_tested_heading(self):
+        for readme, ok in (("# A\n\n## Last tested\n", True), ("# A\r\n\r\n## Last tested\r\n", False), ("# A\n\n## Last tested", True)):
+            example = copy_example("ha-true", self.tmp.name)
+            (example / "README.md").write_bytes(readme.encode())
+            with self.subTest(readme):
+                self.assertEqual(check.check_template(example, SCHEMA).failures == [], ok)
+            shutil.rmtree(example)
+
 
 class FlyToml(unittest.TestCase):
     def failures(self, fly):

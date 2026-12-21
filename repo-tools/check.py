@@ -4,8 +4,8 @@
 Each template's fly-template.toml is first checked against
 repo-tools/fly-template.schema.json. A template that fails the schema gets every
 schema error and no other check, since the other checks assume its shape.
-The rest are the rules a schema can't express: placeholders, files, fly.toml
-and containers.json.
+The rest are the rules a schema can't express: placeholders, files, fly.toml,
+containers.json and the README.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
@@ -634,6 +634,9 @@ def check_files(folder: Path, spec: dict, fly: dict | None, result: Result) -> N
     readme = folder / "README.md"
     if not readme.is_file():
         result.fail("README.md", "README.md is missing", "Add README.md, with the sections CONTRIBUTING.md lists.")
+    # Bytes, not text: the dashboard reads the file as it is, so "## Last tested\r\n" isn't the heading.
+    elif not re.search(r"^## Last tested$", readme.read_bytes().decode("utf-8", errors="replace"), re.M):
+        result.fail("README.md", 'README.md has no "## Last tested" heading', 'Add a "## Last tested" section, as CONTRIBUTING.md describes.')
 
     if has_fly and fly is None:
         return  # fly.toml didn't parse, so the files it names aren't known.

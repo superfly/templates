@@ -1287,6 +1287,32 @@ script = "README.md: README.md is missing. Fix: Add README.md, with the sections
 dashboard = "README.md is missing"
 remove = ["README.md"]
 
+[readme-last-tested]
+script = "README.md: README.md has no \"## Last tested\" heading. Fix: Add a \"## Last tested\" section, as CONTRIBUTING.md describes."
+dashboard = "README.md needs a ## Last tested section"
+files."README.md" = '''
+# Demo
+
+The template that each example in `repo-tools/broken/cases.toml` starts from.
+
+## Tested
+
+Never deployed.
+'''
+
+[readme-crlf]
+script = "README.md: README.md has no \"## Last tested\" heading. Fix: Add a \"## Last tested\" section, as CONTRIBUTING.md describes."
+dashboard = "README.md needs a ## Last tested section"
+files."README.md" = """
+# Demo\r
+\r
+The template that each example in `repo-tools/broken/cases.toml` starts from.\r
+\r
+## Last tested\r
+\r
+Never deployed.\r
+"""
+
 [machine-without-fly-toml]
 script = "fly-template.toml: [targets.machine] needs fly.toml in the folder. Fix: Add fly.toml, or remove [targets.machine]."
 dashboard = "no such file or directory"

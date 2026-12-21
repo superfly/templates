@@ -4,16 +4,42 @@
 
 ## Before you launch
 
-1. In Devin, open **Settings → Environment → Outposts** and create a shared Linux outpost. Enter its name and token in the launch form.
-2. With [flyctl](https://fly.io/docs/flyctl/install/) v0.5.34 or later, replace `my-org` with your [Sprites 2 organization](https://docs.sprites.dev/sprites-2/overview#get-access) and run:
+You need a Devin plan with Outposts (Pro, Max or Teams). An account admin or someone with **Outposts write** permission can create a shared outpost.
+
+1. In Devin, open **Settings → Environment → Outposts** and create a shared Linux outpost. Save its name or ID.
+2. Create a [Devin v3 service-user token](https://docs.devin.ai/cloud/outposts/reference#authentication) with **Outposts write** permission. The dispatcher needs it to read the queue and claim sessions.
+3. With [flyctl](https://fly.io/docs/flyctl/install/) v0.5.34 or later, replace `my-org` with your [Sprites 2 organization](https://docs.sprites.dev/sprites-2/overview#get-access) and run:
 
    ```sh
    fly tokens create sprites --org my-org --name devin-outposts --name-prefix outpost-
    ```
 
-3. Paste the result into **Restricted Sprites token**. Reserve `outpost-` for this dispatcher. The token lets it manage every Sprite with that prefix.
+Reserve `outpost-` for this dispatcher. The token lets it manage every Sprite with that prefix.
 
-Prefer to build from source? Follow the [manual setup guide](https://docs.sprites.dev/integrations/devin-outposts) instead.
+## Launch the dispatcher
+
+Open the [Devin Outposts launch form](https://fly.io/templates/devin-outposts/deploy). Choose your organization, app name and region. Enter the outpost name or ID, the Devin service-user token and the restricted Sprites token, then select **Deploy**.
+
+### Deploy with flyctl instead
+
+From a checkout of [superfly/templates](https://github.com/superfly/templates), run these commands in Bash. Replace `my-app` with a unique app name, `my-org` with your Fly organization and `iad` with your region. The prompts keep tokens out of your shell history.
+
+```bash
+(
+  set -e
+  cd devin-outposts
+  read -rp 'Outpost name or ID: ' outpost
+  read -rsp 'Devin Outposts token: ' devin; echo
+  read -rsp 'Restricted Sprites token: ' sprites; echo
+  test -n "$outpost" && test -n "$devin" && test -n "$sprites" || exit 1
+  fly apps create my-app --org my-org
+  printf 'OUTPOST="%s"\nDEVIN_OUTPOSTS_TOKEN="%s"\nSPRITE_TOKEN="%s"\n' "$outpost" "$devin" "$sprites" |
+    fly secrets import --stage -a my-app
+  fly deploy -a my-app --primary-region iad --ha=false
+)
+```
+
+To build the dispatcher from source, follow the [Sprites guide](https://docs.sprites.dev/integrations/devin-outposts) instead.
 
 ## What it creates
 
@@ -27,7 +53,7 @@ About $2.19 for the Machine in Ashburn (`iad`). Sprites usage, outbound data and
 
 ## First session
 
-Look for `serving outpost` in the app logs. In Devin Cloud, choose the outpost under **Configuration → Virtual environment** and start a session. Ask Devin to run `hostname`. Expect a name starting with `outpost-`.
+Run `fly logs -a my-app` with your app name. The dispatcher logs `serving outpost` after it prepares the template Sprite, before it checks the queue. To verify the whole setup, choose the outpost under **Configuration → Virtual environment** in Devin Cloud and start a session. Ask Devin to run `hostname`. Expect a name starting with `outpost-`.
 
 ## Known limits
 
@@ -35,12 +61,14 @@ Keep exactly one Machine. A second would claim sessions under the same identity.
 
 ## Troubleshooting
 
-If the dispatcher can't prepare `outpost-template`, check that the token belongs to a Sprites 2 organization and that its prefix includes the trailing hyphen in `outpost-`. If it can't find the outpost, check the name and the Devin token's **Outposts write** permission.
+If the dispatcher can't prepare `outpost-template`, check that the token belongs to a Sprites 2 organization and that its prefix includes the trailing hyphen in `outpost-`.
+
+If sessions stay queued, check the outpost name or ID. If `queue watch failed` or `reconcile failed` includes a 401 or 403 from Devin, check that the service-user token is valid and has **Outposts write** permission for the right account.
 
 ## Last tested
 
-No live Fly deployment yet.
+December 21, 2026: checked the dashboard catalog, secret inputs and local image configuration. No live Fly deployment yet.
 
 ## Logo
 
-[Devin's website icon](https://devin.ai/favicon.svg).
+[Devin's website icon](https://devin.ai/favicon.svg), [copy captured December 21, 2026](https://github.com/superfly/templates/blob/bb55032273813be2d34651c10a5759ca4569c6e7/devin-outposts/logo.svg).

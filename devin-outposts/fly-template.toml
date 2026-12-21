@@ -19,7 +19,9 @@ label = "Devin Outposts token"
 type = "password"
 required = true
 max_bytes = 8192
-help = "Use the token from that outpost or a v3 service-user token with Outposts write access."
+help = "Use a Devin v3 service-user token with Outposts write permission to claim sessions."
+link = "https://docs.devin.ai/cloud/outposts/reference#authentication"
+link_text = "Token permissions"
 
 [inputs.SPRITE_TOKEN]
 label = "Restricted Sprites token"
@@ -31,9 +33,9 @@ link = "https://docs.sprites.dev/integrations/devin-outposts#deploy-a-shared-out
 link_text = "Token instructions"
 
 [[steps]]
-title = "Check the dispatcher"
-text = "Look for “serving outpost” in the logs. The dispatcher makes outbound connections only, so there’s no app URL to open."
-copy = "fly logs -a ${app.name} --no-tail"
+title = "Watch the dispatcher start"
+text = "The dispatcher logs “serving outpost” after preparing the template Sprite. Keep the logs open to catch queue errors during your first session."
+copy = "fly logs -a ${app.name}"
 
 [[steps]]
 title = "Start a session in Devin Cloud"

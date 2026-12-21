@@ -45,6 +45,27 @@ INPUT_HEADER = re.compile(r"^\[inputs\.(\w+)\]", re.M | re.A)
 SHELLS = {"sh", "bash", "ash", "dash", "zsh", "ksh", "mksh", "fish"}
 # Shell options that take the next word as their value, besides -o and -O, as in `bash -O extglob`.
 SHELL_OPTION_VALUE = {"--rcfile", "--init-file"}
+# The [vm] sizes flyctl takes, with each one's CPU kind and count, and the memory a Machine
+# takes per CPU in MB with the step it goes up in: MachinePresets and MIN_/MAX_MEMORY_MB_PER_*
+# in fly-go v0.12.23's machine_types.go. Fly.io's dashboard (Fly.Templates.Catalog in ui-ex)
+# checks the same, and leaves out the GPU sizes, which it can't price. `fly config validate
+# --strict` doesn't check memory, so a template outside it would fail only at the deploy.
+MACHINE_SIZES = {f"shared-cpu-{n}x": ("shared", n) for n in (1, 2, 4, 6, 8)} | {
+    f"performance-{n}x": ("performance", n) for n in (1, 2, 4, 6, 8, 10, 12, 14, 16)
+}
+MEMORY_MB_PER_CPU = {"shared": (256, 2048, 256), "performance": (2048, 8192, 1024)}
+# The [vm] keys flyctl copies over the Machine that size and memory make, each with the one it
+# overrides (computeToGuest in flyctl v0.5.38). The dashboard labels and prices the Machine from
+# size and memory alone, so it refuses them.
+VM_OVERRIDES = {"cpus": "size", "cpu_kind": "size", "memory_mb": "memory", "gpus": "size", "gpu_kind": "size"}
+# flyctl's other names for [vm] and [mounts], each with the table it reads it as (patchCompute and
+# patchMounts in flyctl v0.5.38). flyctl merges them into that table, and the dashboard reads only
+# its own name, so a [compute] could set a Machine no check sees, and a [mount] a volume.
+TABLE_ALIASES = {"compute": "vm", "computes": "vm", "mount": "mounts"}
+# A memory the dashboard reads, such as "512mb" or "2GB".
+MEMORY = re.compile(r"(\d+)(mb|gb)", re.I | re.A)
+# A volume size the dashboard prices, such as "3gb".
+VOLUME_SIZE = re.compile(r"\d+gb", re.I | re.A)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
@@ -627,6 +648,12 @@ def check_fly_toml(folder: Path, fly: dict, result: Result) -> None:
     elif not PINNED.search(image):
         result.fail(file, f"[build] image {image} isn't pinned by digest", "Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it.")
 
+    for name, table in TABLE_ALIASES.items():
+        if name in fly:
+            result.fail(file, f"fly.toml sets [{name}], flyctl's other name for [{table}]", f"Write it as [[{table}]] instead.")
+    check_vm(fly, result)
+    check_volumes(fly, result)
+
     if isinstance(fly.get("experimental"), dict) and "entrypoint" in fly["experimental"]:
         result.fail(file, "fly.toml sets [experimental] entrypoint", "Remove it, and run the image's own entrypoint.")
 
@@ -658,6 +685,89 @@ def check_fly_toml(folder: Path, fly: dict, result: Result) -> None:
         name = fly["machine_config"]
         if not bare_file(folder, name):
             result.fail(file, f"machine_config {as_written(name)} isn't a file name in the folder", 'Put the file next to fly.toml and give its name alone, such as machine_config = "containers.json".')
+
+
+def vm_tables(fly: dict) -> list[tuple[str, dict]]:
+    """Each [vm] table with the name a message gives it: [vm] when there's one, else its number and its process groups, such as [[vm]] 2 (worker)."""
+    vms = [vm if isinstance(vm, dict) else {} for vm in as_list(fly.get("vm"))]
+    if len(vms) <= 1:
+        return [("[vm]", vms[0] if vms else {})]
+    tables = []
+    for n, vm in enumerate(vms, 1):
+        groups = vm.get("processes")
+        named = isinstance(groups, list) and groups and all(isinstance(g, str) for g in groups)
+        tables.append((f"[[vm]] {n} ({', '.join(groups)})" if named else f"[[vm]] {n}", vm))
+    return tables
+
+
+def check_vm(fly: dict, result: Result) -> None:
+    """Each [vm] or [[vm]] has a size flyctl takes and a memory that fits it, as the dashboard reads them, and nothing that overrides them.
+
+    So does [deploy] release_command_vm, which flyctl reads as it reads a [[vm]] table to size the Machine that runs the release command.
+    """
+    for label, vm in vm_tables(fly):
+        check_vm_table(label, vm, result)
+    deploy = fly.get("deploy")
+    if isinstance(deploy, dict) and "release_command_vm" in deploy:
+        vm = deploy["release_command_vm"]
+        check_vm_table("[deploy] release_command_vm", vm if isinstance(vm, dict) else {}, result)
+
+
+def check_vm_table(label: str, vm: dict, result: Result) -> None:
+    for key, overridden in VM_OVERRIDES.items():
+        if key in vm:
+            result.fail("fly.toml", f"{label} sets {key}, which overrides {overridden}", "Set the Machine with size and memory only.")
+    size, memory = vm.get("size"), vm.get("memory")
+    match = MEMORY.fullmatch(memory) if isinstance(memory, str) else None
+    if match is None or not isinstance(size, str):
+        rule = "[vm] or [[vm]] needs a size and memory" if label == "[vm]" else f"{label} needs a size and memory"
+        if "size" not in vm and "memory" not in vm:
+            fix = 'Add [[vm]] with a size and memory' if label == "[vm]" else "Give it a size and memory"
+            result.fail("fly.toml", rule, f'{fix}, such as size = "shared-cpu-1x" and memory = "512mb".')
+            return
+        fixes = []
+        if "size" not in vm:
+            fixes.append('Add a size, such as size = "shared-cpu-1x".')
+        elif not isinstance(size, str):
+            fixes.append('Write size as a string, such as size = "shared-cpu-1x".')
+        if "memory" not in vm:
+            fixes.append('Add a memory, such as memory = "512mb".')
+        elif match is None:
+            fixes.append('Write memory as a string in MB or GB, such as memory = "512mb".')
+        result.fail("fly.toml", rule, " ".join(fixes))
+        return
+    if size not in MACHINE_SIZES:
+        result.fail("fly.toml", f"{label} size {json.dumps(size, ensure_ascii=False)} isn't a shared-cpu or performance size flyctl takes", f"Use one of {', '.join(MACHINE_SIZES)}.")
+        return
+    kind, cpus = MACHINE_SIZES[size]
+    low, high, step = MEMORY_MB_PER_CPU[kind]
+    low, high = low * cpus, high * cpus
+    mb = int(match[1]) * (1024 if match[2].lower() == "gb" else 1)
+    if not (low <= mb <= high and mb % step == 0):
+        nearest = min(max(round(mb / step) * step, low), high)
+        result.fail("fly.toml", f"{label} memory {json.dumps(memory, ensure_ascii=False)} doesn't fit {size}, which takes {low} to {high} MB in steps of {step} MB", f'Set memory in that range, such as memory = "{nearest}mb", or pick a size that takes it.')
+
+
+def check_volumes(fly: dict, result: Result) -> None:
+    """Each volume's initial_size is in GB, as the dashboard prices it."""
+    for mount in as_list(fly.get("mounts")):
+        size = mount.get("initial_size", "1gb") if isinstance(mount, dict) else "1gb"
+        if not isinstance(size, str):
+            result.fail("fly.toml", "a volume's initial_size must be a string", 'Quote it, in whole GB, such as initial_size = "1gb".')
+        elif not VOLUME_SIZE.fullmatch(size):
+            result.fail("fly.toml", f"a volume's initial_size is in GB, not {json.dumps(size, ensure_ascii=False)}", 'Write it in whole GB, such as initial_size = "1gb".')
+
+
+def is_public(fly: dict) -> bool:
+    """True when fly.toml has [http_service], or a service with ports, as the dashboard reads it."""
+    return "http_service" in fly or any(
+        isinstance(service, dict) and as_list(service.get("ports")) for service in as_list(fly.get("services"))
+    )
+
+
+def check_ipv4(spec: dict, fly: dict, result: Result) -> None:
+    if spec.get("ipv4") == "dedicated" and not is_public(fly):
+        result.fail("fly-template.toml", "a dedicated ipv4 needs a public service", "Add an [http_service], or a [[services]] with ports, to fly.toml, or remove ipv4.")
 
 
 # --- Template IDs --------------------------------------------------------------
@@ -715,6 +825,7 @@ def check_template(folder: Path, schema: dict) -> Result:
         return result
 
     check_fly_toml(folder, fly, result)
+    check_ipv4(spec, fly, result)
     return result
 
 

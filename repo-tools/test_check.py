@@ -578,6 +578,201 @@ class FlyToml(unittest.TestCase):
             with self.subTest(toml):
                 self.assertEqual(self.failures(tomllib.loads(toml)), want)
 
+    def test_vm_has_a_size_flyctl_takes_and_memory_that_fits_it(self):
+        needs = "[vm] or [[vm]] needs a size and memory"
+        cases = {
+            ("shared-cpu-1x", "256mb"): None,
+            ("shared-cpu-1x", "2048MB"): None,
+            ("shared-cpu-1x", "2Gb"): None,
+            ("shared-cpu-1x", "0512mb"): None,
+            ("shared-cpu-8x", "16gb"): None,
+            ("performance-1x", "2gb"): None,
+            ("performance-2x", "5gb"): None,
+            ("performance-16x", "128gb"): None,
+            ("shared-cpu-1x", "0mb"): "low",
+            ("shared-cpu-2x", "256mb"): "low",
+            ("performance-2x", "2gb"): "low",
+            ("shared-cpu-1x", "2304mb"): "high",
+            ("performance-1x", "9gb"): "high",
+            ("shared-cpu-4x", "1100mb"): "step",
+            ("performance-2x", "4608mb"): "step",
+            ("shared-cpu-3x", "512mb"): "size",
+            ("performance-cpu-1x", "2gb"): "size",
+            ("Shared-cpu-1x", "512mb"): "size",
+            ("a10", "32gb"): "size",
+            (None, "512mb"): needs,
+            ("shared-cpu-1x", None): needs,
+            (None, None): needs,
+            (1, "512mb"): needs,
+            ("shared-cpu-1x", 512): needs,
+            ("shared-cpu-1x", "512"): needs,
+            ("shared-cpu-1x", "512m"): needs,
+            ("shared-cpu-1x", "512 mb"): needs,
+            ("shared-cpu-1x", "1.5gb"): needs,
+            ("shared-cpu-1x", "512mb\n"): needs,
+            ("shared-cpu-1x", "\uff15\uff11\uff12mb"): needs,
+        }
+        for (size, memory), want in cases.items():
+            vm = {k: v for k, v in (("size", size), ("memory", memory)) if v is not None}
+            with self.subTest(size=size, memory=memory):
+                rules = self.failures({"vm": [vm]})
+                if want in (None, needs):
+                    self.assertEqual(rules, [want] if want else [])
+                elif want == "size":
+                    self.assertEqual(rules, [f"[vm] size {json.dumps(size)} isn't a shared-cpu or performance size flyctl takes"])
+                else:
+                    self.assertEqual(len(rules), 1)
+                    self.assertRegex(rules[0], rf"\A\[vm\] memory {re.escape(json.dumps(memory))} doesn't fit {size}, which takes ")
+
+    def test_each_vm_key_that_overrides_size_or_memory_is_refused(self):
+        overrides = {"cpus": (2, "size"), "cpu_kind": ("performance", "size"), "memory_mb": (1024, "memory"), "gpus": (1, "size"), "gpu_kind": ("a10", "size")}
+        self.assertEqual(set(overrides), set(check.VM_OVERRIDES))
+        for key, (value, overridden) in overrides.items():
+            with self.subTest(key):
+                rules = self.failures({"vm": [{"size": "shared-cpu-1x", "memory": "512mb", key: value}]})
+                self.assertEqual(rules, [f"[vm] sets {key}, which overrides {overridden}"])
+
+    def test_vm_ranges_are_per_cpu_times_the_cpu_count(self):
+        for size, (kind, cpus) in check.MACHINE_SIZES.items():
+            low, high, step = {"shared": (256, 2048, 256), "performance": (2048, 8192, 1024)}[kind]
+            for mb, ok in ((low * cpus - step, False), (low * cpus, True), (high * cpus, True), (high * cpus + step, False), (low * cpus + step // 2, False)):
+                with self.subTest(size=size, mb=mb):
+                    self.assertEqual(self.failures({"vm": [{"size": size, "memory": f"{mb}mb"}]}) == [], ok)
+
+    def test_a_missing_vm_needs_one(self):
+        self.assertEqual(self.failures({"vm": {"size": "shared-cpu-1x", "memory": "128mb"}}), ["[vm] memory \"128mb\" doesn't fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB"])
+        for vm in ([], None, ["shared-cpu-1x"]):
+            with self.subTest(vm=vm):
+                fly = dict(FLY_TOML)
+                if vm is None:
+                    del fly["vm"]
+                else:
+                    fly["vm"] = vm
+                result = check.Result()
+                check.check_fly_toml(Path("."), fly, result)
+                self.assertEqual([f.rule for f in result.failures], ["[vm] or [[vm]] needs a size and memory"])
+
+    def test_every_vm_table_is_checked_and_named_by_number_and_process_groups_when_there_are_several(self):
+        app = {"processes": ["app"], "size": "shared-cpu-1x", "memory": "512mb"}
+        worker = {"processes": ["worker"], "size": "shared-cpu-1x", "memory": "512mb"}
+        cases = [
+            ([app, worker], []),
+            ([app, worker | {"cpus": 16}], ["[[vm]] 2 (worker) sets cpus, which overrides size"]),
+            ([app, worker | {"size": "a10"}], ['[[vm]] 2 (worker) size "a10" isn\'t a shared-cpu or performance size flyctl takes']),
+            ([app, worker | {"memory": "128mb"}], ['[[vm]] 2 (worker) memory "128mb" doesn\'t fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB']),
+            ([app, {"processes": ["worker"]}], ["[[vm]] 2 (worker) needs a size and memory"]),
+            ([app, worker | {"processes": ["worker", "cron"], "gpus": 1}], ["[[vm]] 2 (worker, cron) sets gpus, which overrides size"]),
+            ([app | {"cpus": 2}, worker], ["[[vm]] 1 (app) sets cpus, which overrides size"]),
+            ([app, {"size": "shared-cpu-1x", "memory": "512mb", "cpus": 2}], ["[[vm]] 2 sets cpus, which overrides size"]),
+            ([app, worker | {"processes": [1]}, "x"], ["[[vm]] 3 needs a size and memory"]),
+        ]
+        for vms, want in cases:
+            with self.subTest(vms=vms):
+                self.assertEqual(self.failures({"vm": vms}), want)
+
+    def test_flyctls_other_names_for_vm_and_mounts_are_refused_next_to_them_or_alone(self):
+        # flyctl v0.5.38's patchCompute merges compute, computes and vm, in that order, into vm, and
+        # patchMounts merges mount and mounts into mounts.
+        compute = {"size": "performance-16x", "memory": "32gb"}
+        mount = {"source": "d", "destination": "/data", "initial_size": "500mb"}
+        cases = [
+            ({"compute": compute}, "compute", "vm"),
+            ({"compute": [compute]}, "compute", "vm"),
+            ({"computes": [compute]}, "computes", "vm"),
+            ({"mount": mount}, "mount", "mounts"),
+            ({"mount": [mount]}, "mount", "mounts"),
+            ({"mount": mount, "mounts": [mount | {"initial_size": "1gb"}]}, "mount", "mounts"),
+        ]
+        self.assertEqual({(name, table) for _, name, table in cases}, set(check.TABLE_ALIASES.items()))
+        for fly, name, table in cases:
+            with self.subTest(fly=fly):
+                self.assertEqual(self.failures(fly), [f"fly.toml sets [{name}], flyctl's other name for [{table}]"])
+        fly = {k: v for k, v in FLY_TOML.items() if k != "vm"} | {"compute": compute}
+        result = check.Result()
+        check.check_fly_toml(Path("."), fly, result)
+        self.assertEqual([f.rule for f in result.failures], ["fly.toml sets [compute], flyctl's other name for [vm]", "[vm] or [[vm]] needs a size and memory"])
+
+    def test_format_md_names_each_of_flyctls_other_names_for_a_table(self):
+        format_md = (ROOT / "FORMAT.md").read_text()
+        for name, table in check.TABLE_ALIASES.items():
+            with self.subTest(name):
+                self.assertRegex(format_md, rf"flyctl also reads [^.]*`\[{name}\]`[^.]* as `\[{table}\]`, and the dashboard doesn't\.")
+
+    def test_a_vm_without_a_size_and_memory_is_told_what_is_wrong_with_it(self):
+        add = 'Add [[vm]] with a size and memory, such as size = "shared-cpu-1x" and memory = "512mb".'
+        give = 'Give it a size and memory, such as size = "shared-cpu-1x" and memory = "512mb".'
+        add_size = 'Add a size, such as size = "shared-cpu-1x".'
+        add_memory = 'Add a memory, such as memory = "512mb".'
+        size_string = 'Write size as a string, such as size = "shared-cpu-1x".'
+        memory_string = 'Write memory as a string in MB or GB, such as memory = "512mb".'
+        cases = [
+            ("vm", {}, add),
+            ("vm", {"size": "shared-cpu-1x", "memory": 1024}, memory_string),
+            ("vm", {"size": "shared-cpu-1x", "memory": "1gib"}, memory_string),
+            ("vm", {"size": 1, "memory": "512mb"}, size_string),
+            ("vm", {"size": 1, "memory": 1024}, f"{size_string} {memory_string}"),
+            ("vm", {"memory": "512mb"}, add_size),
+            ("vm", {"size": "shared-cpu-1x"}, add_memory),
+            ("vm", {"memory": "1gib"}, f"{add_size} {memory_string}"),
+            ("release_command_vm", {}, give),
+            ("release_command_vm", {"size": "shared-cpu-1x", "memory": 1024}, memory_string),
+        ]
+        for key, vm, want in cases:
+            with self.subTest(key=key, vm=vm):
+                fly = {"vm": [vm]} if key == "vm" else {"deploy": {"release_command_vm": vm}}
+                result = check.Result()
+                check.check_fly_toml(Path("."), FLY_TOML | fly, result)
+                self.assertEqual([f.fix for f in result.failures], [want])
+
+    def test_release_command_vm_is_checked_as_a_vm_table(self):
+        label = "[deploy] release_command_vm"
+        ok = {"size": "shared-cpu-1x", "memory": "512mb"}
+        cases = [
+            ({"release_command": "migrate"}, []),
+            ({"release_command_vm": ok}, []),
+            ({"release_command_vm": ok | {"processes": ["app"]}}, []),
+            *(({"release_command_vm": ok | {key: 1}}, [f"{label} sets {key}, which overrides {overridden}"]) for key, overridden in check.VM_OVERRIDES.items()),
+            ({"release_command_vm": {"size": "shared-cpu-1x"}}, [f"{label} needs a size and memory"]),
+            ({"release_command_vm": {"memory": "512mb"}}, [f"{label} needs a size and memory"]),
+            ({"release_command_vm": [ok]}, [f"{label} needs a size and memory"]),
+            ({"release_command_vm": ok | {"size": "a10"}}, [f'{label} size "a10" isn\'t a shared-cpu or performance size flyctl takes']),
+            ({"release_command_vm": ok | {"memory": "128mb"}}, [f'{label} memory "128mb" doesn\'t fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB']),
+        ]
+        for deploy, want in cases:
+            with self.subTest(deploy=deploy):
+                self.assertEqual(self.failures({"deploy": deploy}), want)
+        self.assertEqual(self.failures({"deploy": "x"}), [])
+
+    def test_a_volume_initial_size_is_in_gb(self):
+        in_gb = "a volume's initial_size is in GB, not {}"
+        not_string = "a volume's initial_size must be a string"
+        cases = {"3gb": None, "3GB": None, "1Gb": None, None: None, "500mb": in_gb, "3": in_gb, "3 gb": in_gb, "1.5gb": in_gb, "3gb\n": in_gb, "\uff13gb": in_gb, 3: not_string, False: not_string}
+        for size, rule in cases.items():
+            mount = {"source": "d", "destination": "/data"} | ({} if size is None else {"initial_size": size})
+            for mounts in (mount, [mount], [{"source": "e", "destination": "/e"}, mount]):
+                with self.subTest(size=size, mounts=mounts):
+                    rules = self.failures({"mounts": mounts})
+                    self.assertEqual(rules, [] if rule is None else [rule.format(json.dumps(size, ensure_ascii=False))])
+
+    def test_a_dedicated_ipv4_needs_a_public_service(self):
+        cases = [
+            ({}, False),
+            ({"http_service": {"internal_port": 80}}, True),
+            ({"services": [{"internal_port": 80, "ports": [{"port": 443}]}]}, True),
+            ({"services": {"internal_port": 80, "ports": {"port": 443}}}, True),
+            ({"services": [{"internal_port": 80}, {"internal_port": 81, "ports": [{"port": 443}]}]}, True),
+            ({"services": [{"internal_port": 80}]}, False),
+            ({"services": [{"internal_port": 80, "ports": []}]}, False),
+        ]
+        for fly, public in cases:
+            for ipv4 in ("dedicated", "shared", None):
+                spec = {} if ipv4 is None else {"ipv4": ipv4}
+                with self.subTest(fly=fly, ipv4=ipv4):
+                    result = check.Result()
+                    check.check_ipv4(spec, FLY_TOML | fly, result)
+                    want = [] if public or ipv4 != "dedicated" else ["a dedicated ipv4 needs a public service"]
+                    self.assertEqual([f.rule for f in result.failures], want)
+
     def test_an_image_is_pinned_by_a_64_hex_digit_sha256_digest(self):
         cases = {
             "a:1@sha256:" + "0" * 64: True,

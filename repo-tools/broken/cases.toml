@@ -1517,8 +1517,359 @@ files."fly.toml" = '''
   memory = "256mb"
 '''
 
-# Older dashboard versions take this, and `fly config validate --strict` does too. Newer
-# dashboard versions refuse it, with the script's reason before "Fix:".
+[vm-size-memory]
+script = "fly.toml: [vm] or [[vm]] needs a size and memory. Fix: Add [[vm]] with a size and memory, such as size = \"shared-cpu-1x\" and memory = \"512mb\"."
+dashboard = "[[vm]] needs a size and memory"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+'''
+
+[volume-size-gb]
+script = "fly.toml: a volume's initial_size is in GB, not \"500mb\". Fix: Write it in whole GB, such as initial_size = \"1gb\"."
+dashboard = "a volume's initial_size is in GB"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "500mb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[dedicated-ipv4-without-public-service]
+script = "fly-template.toml: a dedicated ipv4 needs a public service. Fix: Add an [http_service], or a [[services]] with ports, to fly.toml, or remove ipv4."
+dashboard = "a dedicated ipv4 needs a public service"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ipv4 = "dedicated"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Dashboard versions word this reason differently; each names the size.
+[vm-size-gpu]
+script = "fly.toml: [vm] size \"a10\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+dashboard = "size"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "a10"
+  memory = "32gb"
+'''
+
+# Older dashboard versions take any size named like shared-cpu-<n>x, any memory and any other
+# [vm] key, check only the first [vm] table, take an env that isn't a table, and don't read
+# [compute], [mount] or [deploy] release_command_vm. Newer ones refuse these, with the script's
+# reason before "Fix:". `fly config validate --strict` takes [[env]] too.
+
+[vm-size-name]
+script = "fly.toml: [vm] size \"shared-cpu-3x\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-3x"
+  memory = "512mb"
+'''
+
+[vm-memory-too-low]
+script = "fly.toml: [vm] memory \"128mb\" doesn't fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"256mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "128mb"
+'''
+
+[vm-memory-too-high]
+script = "fly.toml: [vm] memory \"8GB\" doesn't fit shared-cpu-2x, which takes 512 to 4096 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"4096mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "8GB"
+'''
+
+[vm-memory-off-step]
+script = "fly.toml: [vm] memory \"1000mb\" doesn't fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"1024mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1000mb"
+'''
+
+[vm-override-cpus]
+script = "fly.toml: [vm] sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 2
+'''
+
+[vm-override-memory-mb]
+script = "fly.toml: [vm] sets memory_mb, which overrides memory. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  memory_mb = 1024
+'''
+
+[vm-override-gpu]
+script = "fly.toml: [vm] sets gpu_kind, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  gpu_kind = "a100-pcie-40gb"
+'''
+
+[vm-second-override]
+script = "fly.toml: [[vm]] 2 (worker) sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[processes]
+  app = "nginx -g 'daemon off;'"
+  worker = "nginx -g 'daemon off;'"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 16
+'''
+
+[vm-second-size]
+script = "fly.toml: [[vm]] 2 (worker) size \"a10\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[processes]
+  app = "nginx -g 'daemon off;'"
+  worker = "nginx -g 'daemon off;'"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "a10"
+  memory = "32gb"
+'''
+
+[vm-compute]
+script = "fly.toml: fly.toml sets [compute], flyctl's other name for [vm]. Fix: Write it as [[vm]] instead."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[compute]
+  size = "performance-16x"
+  memory = "32gb"
+'''
+
+[mounts-mount]
+script = "fly.toml: fly.toml sets [mount], flyctl's other name for [mounts]. Fix: Write it as [[mounts]] instead."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[mount]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "1gb"
+'''
+
+[release-command-vm-cpus]
+script = "fly.toml: [deploy] release_command_vm sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[deploy]
+  release_command = "nginx -t"
+
+  [deploy.release_command_vm]
+    size = "shared-cpu-1x"
+    memory = "512mb"
+    cpus = 8
+'''
 
 [env-not-table]
 script = "fly.toml: env must be an [env] table. Fix: Write it as one [env] table, with a NAME = \"value\" line for each variable."
@@ -1535,6 +1886,33 @@ files."fly.toml" = '''
   auto_stop_machines = "stop"
   auto_start_machines = true
   min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Older dashboard versions crash on these, with the message in dashboard. Newer ones refuse
+# them with the script's reason before "Fix:".
+
+[volume-size-string]
+script = "fly.toml: a volume's initial_size must be a string. Fix: Quote it, in whole GB, such as initial_size = \"1gb\"."
+dashboard = "no function clause matching in Kernel.=~/2"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = 500
 
 [[vm]]
   size = "shared-cpu-1x"

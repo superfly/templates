@@ -10,7 +10,7 @@ A template is a folder. `fly-template.toml` and `README.md` are always in it, `a
 
 A Sprite-only template has no `fly.toml`.
 
-This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`.
+This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`. The JSON Schema in [`repo-tools/fly-template.schema.json`](repo-tools/fly-template.schema.json) follows it; where the two differ, this page is right.
 
 The Fly.io dashboard reads each template's `fly-template.toml` when the dashboard is built. Its templates gallery and each template's deploy page show what it reads. A person can also do each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
@@ -163,7 +163,9 @@ An app that needs more than one Machine and a database that Fly.io doesn't run n
 
 ## Values
 
-A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. The list is closed: anything else is an error.
+A value in `[secrets]`, `[env]` or a step's `copy` or `link` can hold text and these placeholders. The list is closed: anything else is an error.
+
+Every other field, except an input's `default`, is shown exactly as written.
 
 | Placeholder | Gives | Secret |
 |---|---|---|
@@ -218,7 +220,7 @@ default = "https://api.openai.com/v1"
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
-| `link` | string | no | The page where the user gets the value, such as the provider's API keys page. The form shows it beside the label. |
+| `link` | string | no | The page where the user gets the value, such as the provider's API keys page, as an `https://` or `http://` URL. The form shows it beside the label. |
 | `link_text` | string | with `link` | The link's text. Name the provider, since it also shows away from the input: `"Get an OpenRouter key"`, not `"Get a key"`. |
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
@@ -283,7 +285,7 @@ link_text = "Open Hermes Agent"
 | `title` | string | yes | What to do, in a few words. |
 | `text` | string | no | One line under the title. |
 | `copy` | string | no | A command or a value, in a box with a copy button. |
-| `link` | string | no | The URL that the step's button opens. |
+| `link` | string | no | The URL that the step's button opens: an `https://` or `http://` URL, or one that starts with `${app.url}`. |
 | `link_text` | string | with `link` | The button's text, such as `"Create account"`. |
 
 A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.

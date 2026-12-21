@@ -44,6 +44,8 @@ Start from the app's own Docker docs, then follow the [rules in FORMAT.md](FORMA
 
 Write it by [FORMAT.md](FORMAT.md). Copy a template close to yours: `uptime-kuma` (nothing but a volume), `n8n` (Postgres), `open-webui` (inputs and a Sprite), `outline` (Postgres, Redis and a bucket).
 
+Open the repository's root folder in VS Code with the Even Better TOML extension, or another Taplo-based editor: it completes and checks `fly-template.toml`.
+
 ### `README.md`
 
 Use these sections, in this order. Add a section only when the app needs one. Keep each one short, and write for someone who has never used the app.

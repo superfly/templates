@@ -2,7 +2,11 @@ kill_signal = "SIGTERM"
 kill_timeout = "30s"
 
 [build]
-  image = "ghcr.io/superfly/amp-orbs-on-sprites:61879fe@sha256:d99d79a647d4a7a483e339d1ed438a455274d5e66821848636711fadea9a7342"
+  image = "ghcr.io/superfly/amp-orbs-on-sprites:4696e60@sha256:228eae7b59a4e47343039892358672c83f82d93406368b791e317fb41e61d1f4"
+
+[env]
+  # The user supplies the organization slug and token independently.
+  SPRITES_REQUIRE_ORG_MATCH = "1"
 
 # Only one dispatcher may use the provider token. It connects outbound to Amp.
 [deploy]

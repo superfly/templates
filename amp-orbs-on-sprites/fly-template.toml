@@ -9,8 +9,9 @@ source = "https://github.com/superfly/amp-orbs-on-sprites"
 
 [[steps]]
 title = "Check the connection to Amp"
-text = "Wait for connected, then start a new thread in Amp with your provider."
-copy = 'fly ssh console -a ${app.name} -C "cat /data/provider-status.json"'
+text = "Check that the provider is connected. Start a thread on it, run hostname and confirm the Sprite appears in your Fly organization."
+link = "https://ampcode.com/settings/orbs"
+link_text = "Open Amp Orbs settings"
 
 [[steps]]
 title = "Schedule a reminder to rotate the Sprites token"

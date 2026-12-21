@@ -937,6 +937,105 @@ class FlyToml(unittest.TestCase):
                     self.assertEqual(result.failures == [], ok)
                     self.assertEqual(check.images(Path(tmp), {"machine_config": "containers.json"}), [])
 
+class Folders(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        for name in ("alpha", "beta"):
+            (self.root / name).mkdir()
+            (self.root / name / "fly-template.toml").write_text("format = 1\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def names(self, paths):
+        return [f.name for f in check.changed_folders(self.root, paths)]
+
+    def test_a_changed_file_checks_its_template(self):
+        self.assertEqual(self.names(["alpha/fly.toml", "README.md"]), ["alpha"])
+
+    def test_a_deleted_template_is_skipped(self):
+        self.assertEqual(self.names(["gone/fly.toml", "gone/fly-template.toml"]), [])
+
+    def test_a_change_to_the_checks_checks_every_template(self):
+        for path in ("repo-tools/fly-template.schema.json", "repo-tools/check.py", "repo-tools/broken/cases.toml", ".github/workflows/check.yml"):
+            with self.subTest(path):
+                self.assertEqual(self.names([path]), ["alpha", "beta"])
+
+    def misplaced(self, paths):
+        return [f.rule for f in check.misplaced(self.root, paths)]
+
+    def test_a_changed_folder_without_fly_template_toml_fails(self):
+        (self.root / "newapp").mkdir()
+        (self.root / "newapp" / "fly-template.tml").write_text("format = 1\n")
+        (self.root / "nested" / "app").mkdir(parents=True)
+        (self.root / "nested" / "app" / "fly-template.toml").write_text("format = 1\n")
+        self.assertEqual(self.misplaced(["newapp/fly-template.tml", "nested/app/fly-template.toml", "alpha/README.md"]), [
+            "the folder nested has no fly-template.toml",
+            "the folder newapp has no fly-template.toml",
+        ])
+        self.assertEqual(self.names(["newapp/fly-template.tml", "nested/app/fly-template.toml"]), [])
+
+    def test_the_folders_that_arent_templates_pass(self):
+        for name in (".github/workflows", "repo-tools"):
+            (self.root / name).mkdir(parents=True)
+            (self.root / name / "f").write_text("x\n")
+        self.assertEqual(self.misplaced([".github/workflows/f", "repo-tools/f"]), [])
+
+    def test_a_deleted_folder_passes(self):
+        self.assertEqual(self.misplaced(["gone/fly-template.toml"]), [])
+
+    def test_a_top_level_file_passes(self):
+        names = ("README.md", "LICENSE", ".gitignore", "renovate.json", "pyproject.toml", "fly-template.toml", "fly.toml", "containers.json", "banner.svg", "logo.png")
+        for name in names:
+            (self.root / name).write_text("x\n")
+        self.assertEqual(self.misplaced(list(names)), [])
+        self.assertEqual(self.names(list(names)), [])
+
+    def test_a_dot_folder_passes(self):
+        for name in (".vscode", ".devcontainer"):
+            (self.root / name).mkdir()
+            (self.root / name / "settings.json").write_text("{}\n")
+        self.assertEqual(self.misplaced([".vscode/settings.json", ".devcontainer/settings.json"]), [])
+
+    def test_a_top_level_symlink_fails_whatever_it_points_to_and_whatever_its_name(self):
+        (self.root / "README.md").write_text("x\n")
+        links = {"AGENTS.md": "README.md", "alias": "alpha", "dangling": "gone", ".vscode": "alpha", "repo-tools": "alpha"}
+        for name, target in links.items():
+            os.symlink(target, self.root / name)
+        self.assertEqual(self.misplaced(list(links)), [f"{name} is a symlink" for name in sorted(links)])
+
+    def test_git_changed_lists_the_files_since_the_merge_base(self):
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        run = lambda *a: subprocess.run(git + list(a), cwd=self.root, check=True, capture_output=True)  # noqa: E731
+        run("init", "-q", "-b", "main")
+        run("add", ".")
+        run("commit", "-q", "-m", "base")
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, capture_output=True, text=True).stdout.strip()
+        (self.root / "beta" / "README.md").write_text("# Beta\n")
+        run("add", ".")
+        run("commit", "-q", "-m", "change")
+        self.assertEqual(check.git_changed(self.root, base), ["beta/README.md"])
+
+    def test_git_changed_gives_paths_outside_ascii_as_they_are(self):
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        run = lambda *a: subprocess.run(git + list(a), cwd=self.root, check=True, capture_output=True)  # noqa: E731
+        run("init", "-q", "-b", "main")
+        run("add", ".")
+        run("commit", "-q", "-m", "base")
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, capture_output=True, text=True).stdout.strip()
+        (self.root / "café").mkdir()
+        (self.root / "café" / "fly-template.toml").write_text("format = 1\n")
+        (self.root / "beta" / "notes-é.txt").write_text("x\n")
+        run("add", ".")
+        run("commit", "-q", "-m", "change")
+        # Git's default, which a user's own config may turn off.
+        with mock.patch.dict(os.environ, {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.quotePath", "GIT_CONFIG_VALUE_0": "true"}):
+            paths = check.git_changed(self.root, base)
+        self.assertEqual(sorted(paths), ["beta/notes-é.txt", "café/fly-template.toml"])
+        self.assertEqual(self.names(paths), ["beta", "café"])
+
+
 class External(unittest.TestCase):
     def validate(self, folder, fly, fake_run, result=None):
         result = result or check.Result()
@@ -1430,6 +1529,35 @@ class Main(unittest.TestCase):
                 redirect_stdout(out), self.assertRaises(KeyboardInterrupt):
             check.main([str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")])
         self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out.getvalue())
+
+    def test_base_checks_folders_and_files_whose_names_are_outside_ascii(self):
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        with tempfile.TemporaryDirectory() as tmp:
+            run = lambda *a: subprocess.run(git + list(a), cwd=tmp, check=True, capture_output=True)  # noqa: E731
+            copy_example("ha-true", tmp).rename(Path(tmp, "n8n"))
+            run("init", "-q", "-b", "main")
+            run("add", ".")
+            run("commit", "-q", "-m", "base")
+            run("branch", "base")
+            copy_example("ha-true", tmp).rename(Path(tmp, "café"))
+            Path(tmp, "n8n", "notes-é.txt").write_text("x\n")
+            run("add", ".")
+            run("commit", "-q", "-m", "change")
+            quote = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.quotePath", "GIT_CONFIG_VALUE_0": "true"}
+            with mock.patch.object(check, "ROOT", Path(tmp)):
+                code, out = self.run_main(["--base", "base"], {"GITHUB_ACTIONS": ""} | quote)
+        self.assertEqual(code, 1)
+        self.assertIn("café/fly-template.toml: the folder name café isn't a template ID.", out)
+        self.assertIn("n8n/notes-é.txt: notes-é.txt isn't a file a template holds.", out)
+        self.assertIn("Checked 2 templates: 2 failures.", out)
+
+    def test_base_reports_a_changed_folder_that_isnt_a_template(self):
+        with mock.patch.object(check, "git_changed", return_value=["newapp/fly-template.tml"]), \
+                mock.patch.object(check, "misplaced", return_value=[check.Failure("newapp", "the folder newapp has no fly-template.toml", "Add it.")]):
+            code, out = self.run_main(["--base", "main"], {"GITHUB_ACTIONS": ""})
+        self.assertEqual(code, 1)
+        self.assertIn("newapp: the folder newapp has no fly-template.toml. Fix: Add it.\n", out)
+        self.assertIn("Checked 0 templates: 1 failure.", out)
 
     def test_external_without_docker_buildx_is_one_setup_error(self):
         def fake_run(command, env):

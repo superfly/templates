@@ -15,6 +15,7 @@ every folder before it exits, non-zero when any check failed.
 
     python repo-tools/check.py                    # every template
     python repo-tools/check.py n8n ghost          # these folders
+    python repo-tools/check.py --base <sha>       # folders changed since <sha>
     python repo-tools/check.py --external ...     # also flyctl and the image check
 """
 
@@ -45,6 +46,13 @@ from jsonschema import Draft7Validator, ValidationError, validators
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "repo-tools" / "fly-template.schema.json"
+
+# A pull request that changes one of these checks every folder: they change
+# what the checks do, not one template.
+CHECK_EVERY_FOLDER = ("repo-tools/", ".github/workflows/")
+
+# Folders at the top of the repository that aren't templates, besides dot folders such as .github.
+NOT_TEMPLATES = {"repo-tools"}
 
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 PINNED = re.compile(r"@sha256:[0-9a-f]{64}\Z")
@@ -1181,7 +1189,44 @@ def every_folder(root: Path) -> list[Path]:
     return sorted(p.parent for p in root.glob("*/fly-template.toml"))
 
 
+def changed_folders(root: Path, paths: list[str]) -> list[Path]:
+    """The template folders that changed files belong to, or every folder."""
+    if any(p.startswith(CHECK_EVERY_FOLDER) for p in paths):
+        return every_folder(root)
+    tops = {p.split("/", 1)[0] for p in paths if "/" in p}
+    return sorted(root / t for t in tops if (root / t / "fly-template.toml").is_file())
+
+
 SYMLINK_FIX = "Replace the link with a copy of what it points to: a template holds no symlinks."
+
+
+def misplaced(root: Path, paths: list[str]) -> list[Failure]:
+    """A failure for each changed folder at the top of the repository that no template check covers.
+
+    That is a folder with no fly-template.toml, such as one with fly-template.tml or
+    with the template a folder further down, or a symlink, whatever its name and target.
+    Only folders hold templates, so a regular file at the top of the repository passes.
+    """
+    failures = []
+    for top in sorted({p.split("/", 1)[0] for p in paths}):
+        path = root / top
+        if path.is_symlink():
+            failures.append(Failure(top, f"{top} is a symlink", SYMLINK_FIX))
+        # A dot folder, such as .vscode or .devcontainer, holds tooling, not a template.
+        elif top in NOT_TEMPLATES or top.startswith(".") or not path.exists():
+            continue
+        elif path.is_dir() and not (path / "fly-template.toml").is_file():
+            failures.append(Failure(top, f"the folder {top} has no fly-template.toml", "Add fly-template.toml to the folder, next to README.md. FORMAT.md describes it."))
+    return failures
+
+
+def git_changed(root: Path, base: str) -> list[str]:
+    # -z: without it, git quotes a path with a character outside ASCII, such as "caf\303\251/".
+    done = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--no-renames", f"{base}...HEAD"],
+        cwd=root, capture_output=True, check=True,
+    )
+    return [os.fsdecode(path) for path in done.stdout.split(b"\0") if path]
 
 
 # --- Output -------------------------------------------------------------------
@@ -1227,11 +1272,19 @@ def shown(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("folders", nargs="*", type=Path, help="template folders; default every one")
+    parser.add_argument("--base", help="check the folders changed between this commit and HEAD")
     parser.add_argument("--external", action="store_true", help="also run `fly config validate --strict` and look up each image")
     parser.add_argument("--flyctl", default=os.environ.get("FLYCTL", "flyctl"), help="the flyctl binary (default $FLYCTL or flyctl)")
     args = parser.parse_args(argv)
 
-    if args.folders:
+    if args.folders and args.base:
+        parser.error("give folders or --base, not both")
+    stray = []
+    if args.base:
+        paths = git_changed(ROOT, args.base)
+        folders = changed_folders(ROOT, paths)
+        stray = misplaced(ROOT, paths)
+    elif args.folders:
         # abspath, not resolve: a symlinked folder must stay a symlink for its check.
         folders = [Path(os.path.abspath(f)) for f in args.folders]
         missing = [str(f) for f in folders if not (f / "fly-template.toml").is_file()]
@@ -1259,6 +1312,8 @@ def main(argv: list[str] | None = None) -> int:
     if lookups:
         start_external(folders, validations, lookups)
     failures, warnings = [], []
+    failures.extend(Failure(shown(ROOT / f.file), f.rule, f.fix) for f in stray)
+    show(failures, [], github)
     for folder in folders:
         try:
             result = check_template(folder, schema, validations, lookups)

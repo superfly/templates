@@ -1,0 +1,26 @@
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  image = "ghcr.io/superfly/amp-orbs-on-sprites:70e891943e6d7457f4bb82f56acb0ef977a3ecab@sha256:2c74e72b9ce5671d20d33316b28a28085e1a6ae0fd07f93bbcfd193b2c4559fe"
+
+[env]
+  # The user supplies the organization slug and token independently.
+  SPRITES_REQUIRE_ORG_MATCH = "1"
+
+# Only one dispatcher may use the provider token. It connects outbound to Amp.
+[deploy]
+  strategy = "immediate"
+
+[[restart]]
+  policy = "always"
+
+[[mounts]]
+  source = "dispatcher_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  # Downloading and unpacking the Amp CLI alone used about 460 MiB at startup.
+  memory = "1gb"

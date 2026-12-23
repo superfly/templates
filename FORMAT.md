@@ -12,7 +12,7 @@ A Sprite-only template has no `fly.toml`.
 
 This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`.
 
-Nothing reads `fly-template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+The Fly.io dashboard reads each template's `fly-template.toml` when the dashboard is built. Its templates gallery and each template's deploy page show what it reads. A person can also do each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
 ## An example
 

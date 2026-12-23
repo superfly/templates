@@ -1005,6 +1005,34 @@ class Folders(unittest.TestCase):
             os.symlink(target, self.root / name)
         self.assertEqual(self.misplaced(list(links)), [f"{name} is a symlink" for name in sorted(links)])
 
+    def test_every_tracked_symlink_outside_the_checked_folders_fails(self):
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        run = lambda *a: subprocess.run(git + list(a), cwd=self.root, check=True, capture_output=True)  # noqa: E731
+        links = [".github/workflows/check.yml", "repo-tools/check.py", "repo-tools/fly-template.schema.json", "repo-tools/broken/base/logo.svg", "repo-tools/test_check.py", "alpha/logo.svg", "AGENTS.md"]
+        for link in links:
+            (self.root / link).parent.mkdir(parents=True, exist_ok=True)
+            os.symlink("/etc/hostname", self.root / link)
+        (self.root / "untracked").symlink_to("alpha")
+        run("init", "-q", "-b", "main")
+        run("add", *links)
+        failures = check.outside_symlinks(self.root, [self.root / "alpha"])
+        self.assertEqual([str(f) for f in failures], [
+            f"{path}: {path} is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks."
+            for path in (".github/workflows/check.yml", "AGENTS.md", "repo-tools/broken/base/logo.svg", "repo-tools/check.py", "repo-tools/fly-template.schema.json", "repo-tools/test_check.py")
+        ])
+        self.assertEqual(check.tracked_symlinks(self.root), sorted(links))
+
+    def test_tracked_symlinks_says_why_git_cant_list_the_files(self):
+        # self.root is a folder in no git checkout; the ceiling stops git looking above it.
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.root.parent)}):
+            with self.assertRaisesRegex(check.NoGit, r"^not a git repository"):
+                check.tracked_symlinks(self.root)
+        with mock.patch.dict(os.environ, {"PATH": str(self.root)}), self.assertRaisesRegex(check.NoGit, r"^git isn't installed$"):
+            check.tracked_symlinks(self.root)
+
+    def test_the_repository_tracks_no_symlink(self):
+        self.assertEqual(check.tracked_symlinks(ROOT), [])
+
     def test_git_changed_lists_the_files_since_the_merge_base(self):
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
         run = lambda *a: subprocess.run(git + list(a), cwd=self.root, check=True, capture_output=True)  # noqa: E731
@@ -1550,6 +1578,30 @@ class Main(unittest.TestCase):
         self.assertIn("café/fly-template.toml: the folder name café isn't a template ID.", out)
         self.assertIn("n8n/notes-é.txt: notes-é.txt isn't a file a template holds.", out)
         self.assertIn("Checked 2 templates: 2 failures.", out)
+
+    def test_base_and_every_template_report_each_tracked_symlink_and_folders_dont(self):
+        with mock.patch.object(check, "tracked_symlinks", return_value=["AGENTS.md", "repo-tools/x.py"]), \
+                mock.patch.object(check, "git_changed", return_value=["AGENTS.md"]), \
+                mock.patch.object(check, "every_folder", return_value=[]):
+            for args in (["--base", "main"], []):
+                with self.subTest(args):
+                    code, out = self.run_main(args, {"GITHUB_ACTIONS": ""})
+                    self.assertEqual(code, 1)
+                    self.assertEqual(out.count("AGENTS.md: AGENTS.md is a symlink."), 1)
+                    self.assertIn("repo-tools/x.py: repo-tools/x.py is a symlink.", out)
+            code, out = self.run_main([str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+        self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
+
+    def test_every_template_outside_a_git_checkout_warns_that_it_skipped_the_symlinks_outside_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_example("ha-true", tmp)
+            with mock.patch.object(check, "ROOT", Path(tmp)):
+                code, out = self.run_main([], {"GITHUB_ACTIONS": "", "GIT_CEILING_DIRECTORIES": str(Path(tmp).parent)})
+        lines = out.splitlines()
+        self.assertEqual(code, 0)
+        self.assertRegex(lines[0], rf"^warning: {re.escape(tmp)}: couldn't look for symlinks outside the template folders: not a git repository.*\. "
+                         r"Fix: Run the check in a git clone of the repository\. CI does, for every pull request\.$")
+        self.assertEqual(lines[1:], ["Checked 1 template: all pass."])
 
     def test_base_reports_a_changed_folder_that_isnt_a_template(self):
         with mock.patch.object(check, "git_changed", return_value=["newapp/fly-template.tml"]), \

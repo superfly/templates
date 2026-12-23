@@ -13,9 +13,9 @@ Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
 every folder before it exits, non-zero when any check failed.
 
-    python repo-tools/check.py                    # every template
+    python repo-tools/check.py                    # every template, and every symlink
     python repo-tools/check.py n8n ghost          # these folders
-    python repo-tools/check.py --base <sha>       # folders changed since <sha>
+    python repo-tools/check.py --base <sha>       # folders changed since <sha>, and every symlink
     python repo-tools/check.py --external ...     # also flyctl and the image check
 """
 
@@ -1200,6 +1200,38 @@ def changed_folders(root: Path, paths: list[str]) -> list[Path]:
 SYMLINK_FIX = "Replace the link with a copy of what it points to: a template holds no symlinks."
 
 
+class NoGit(Exception):
+    """git can't list the repository's files: it isn't installed, or the folder isn't a git checkout."""
+
+
+def tracked_symlinks(root: Path) -> list[str]:
+    """Every symlink git tracks in the repository."""
+    try:
+        done = subprocess.run(["git", "ls-files", "--stage", "-z"], cwd=root, capture_output=True)
+    except FileNotFoundError:
+        raise NoGit("git isn't installed") from None
+    if done.returncode != 0:
+        lines = os.fsdecode(done.stderr).strip().splitlines() or [f"git exited {done.returncode}"]
+        raise NoGit(lines[-1].removeprefix("fatal: "))
+    found = []
+    for entry in done.stdout.split(b"\0"):
+        info, _, path = entry.partition(b"\t")
+        # 120000 is the mode git gives a symlink.
+        if info.startswith(b"120000 "):
+            found.append(os.fsdecode(path))
+    return sorted(found)
+
+
+def outside_symlinks(root: Path, folders: list[Path]) -> list[Failure]:
+    """A failure for each tracked symlink outside the template folders being checked, which report their own."""
+    checked = {f.name for f in folders if f.parent == root}
+    return [
+        Failure(path, f"{path} is a symlink", SYMLINK_FIX)
+        for path in tracked_symlinks(root)
+        if path.split("/", 1)[0] not in checked
+    ]
+
+
 def misplaced(root: Path, paths: list[str]) -> list[Failure]:
     """A failure for each changed folder at the top of the repository that no template check covers.
 
@@ -1292,6 +1324,14 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"no fly-template.toml in {', '.join(missing)}")
     else:
         folders = every_folder(ROOT)
+    # Every symlink, not only those in the folders that changed: FORMAT.md allows none in the repository.
+    # Without git, as in a downloaded zip, the template folders still get their own symlink check.
+    skipped = []
+    if not args.folders:
+        try:
+            stray += [f for f in outside_symlinks(ROOT, folders) if f not in stray]
+        except NoGit as err:
+            skipped.append(Failure("", f"couldn't look for symlinks outside the template folders: {err}", "Run the check in a git clone of the repository. CI does, for every pull request."))
     lookups = Lookups() if args.external else None
     if args.external:
         for tool in (args.flyctl, "docker"):
@@ -1311,9 +1351,9 @@ def main(argv: list[str] | None = None) -> int:
     validations = Validations(args.flyctl) if lookups else None
     if lookups:
         start_external(folders, validations, lookups)
-    failures, warnings = [], []
-    failures.extend(Failure(shown(ROOT / f.file), f.rule, f.fix) for f in stray)
-    show(failures, [], github)
+    failures = [Failure(shown(ROOT / f.file), f.rule, f.fix) for f in stray]
+    warnings = [Failure(shown(ROOT / f.file), f.rule, f.fix) for f in skipped]
+    show(failures, warnings, github)
     for folder in folders:
         try:
             result = check_template(folder, schema, validations, lookups)

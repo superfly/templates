@@ -10,6 +10,8 @@ A template is a folder. `fly-template.toml` and `README.md` are always in it, `a
 
 A Sprite-only template has no `fly.toml`.
 
+The repository holds no symlinks.
+
 This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`. The JSON Schema in [`repo-tools/fly-template.schema.json`](repo-tools/fly-template.schema.json) follows it; where the two differ, this page is right.
 
 The Fly.io dashboard reads each template's `fly-template.toml` when the dashboard is built. Its templates gallery and each template's deploy page show what it reads. A person can also do each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.

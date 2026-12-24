@@ -26,7 +26,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ## Why run SFTPGo on Fly.io
 
-- **SFTP is on its usual port, 22.**
+- **SFTP is on its usual port, 22.** Partners connect with no special settings.
 - **A nightly upload script finds the server running.** The Machine stays on.
 - **Files and password hashes are on a Volume encrypted at rest.** Fly.io snapshots it daily and keeps each snapshot for 5 days.
 
@@ -38,7 +38,7 @@ Only users that an admin adds. A user can also make a public link to their files
 
 ### How many people can use SFTPGo at once?
 
-About 20 connections, counting strangers who haven't signed in. SFTPGo allows 20 for each IP address, and here every visitor has Fly Proxy's address, so one stranger can block SFTP and the web pages for everyone. To raise it, set `SFTPGO_COMMON__MAX_PER_HOST_CONNECTIONS` under `[env]` in `fly.toml` (`0` means no limit) and deploy. Leave automatic blocking off, because it would block everyone too.
+SFTPGo allows 20 connections at a time from each IP address, and sets no limit on the total. SFTP and the web pages count together, and people behind one office or home address share the 20. Above that, only that address is refused. To change it, set `SFTPGO_COMMON__MAX_PER_HOST_CONNECTIONS` under `[env]` in `fly.toml` (`0` means no limit) and deploy.
 
 ### How big a file can I send to SFTPGo?
 

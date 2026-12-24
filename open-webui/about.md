@@ -18,16 +18,18 @@ For one person, the template can instead use a Linux VM that sleeps between uses
 
 ## After you deploy
 
+If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+
 1. Sign in with the admin email right away. If the sign-in fails, destroy the app: no admin was made, and anyone could sign up as one.
 2. Open WebUI reads the launch settings only on its first start. Change the provider or key later under Connections in the admin settings.
 3. To let others in, turn on sign-ups in the admin settings. New accounts wait until you approve them.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. The database changes are one-way.
-5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. On a Sprite, run the setup script again as `VERSION=<version> bash setup.sh`.
+5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
 6. A full backup is the data folder plus the secret key. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 
 ## Why run Open WebUI on Fly.io
 
-- **Automations need a server that's on.** A daily summary runs whether or not anyone has a tab open.
+- **Automations need a server that's on.** A daily summary runs with no tab open.
 - **HTTPS from the first deploy.** Open WebUI has no HTTPS of its own, and the phone install needs it.
 - **Chats and the provider key sit on an encrypted disk.** The Volume is encrypted at rest.
 - **A Sprite costs almost nothing between chats.** Asleep, it costs only its stored data, and it wakes on the next request with your chats on its disk.

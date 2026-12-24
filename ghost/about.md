@@ -16,10 +16,12 @@ This template runs Ghost and MySQL as two containers on one VM that stays on, wh
 
 ## After you deploy
 
+If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+
 1. Open `/ghost/` on your site and create the owner account right away.
 2. Set up mail: a few `mail__` settings and a password secret, which the README lists. Then remove `security__staffDeviceVerification` from `fly.toml` and deploy.
 3. Ghost's Network page (the social web) doesn't work here, so turn it off under Settings > Growth > Network. Connect Stripe for paid tiers, and pick a theme under Settings > Site > Theme.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it, because Ghost changes its database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. Move to the latest minor version before a new major one. Each deploy briefly takes the site down.
+4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it, because Ghost changes its database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. Move to the latest minor version before a new major one. Each deploy briefly takes the site down.
 5. A full backup is the MySQL database plus the content folder. Ghost's own export leaves out comments, member activity and media. For a dump, run `fly ssh console --container mysql`, then `mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" ghost > /data/ghost.sql`, and copy it off with `fly ssh sftp get /data/ghost.sql`.
 
 ## Why run Ghost on Fly.io
@@ -33,7 +35,7 @@ This template runs Ghost and MySQL as two containers on one VM that stays on, wh
 
 ### Can Ghost send my newsletter?
 
-Yes, through Mailgun: add its domain and private API key under Settings > Membership > Newsletters. Sign-in links, invites and password resets go through SMTP, which you set up separately.
+Yes, through Mailgun: add its domain and private API key under Settings > Membership > Newsletters. Ghost's other mail goes through SMTP.
 
 ### Do readers need mail to sign up?
 
@@ -41,7 +43,7 @@ Yes. Members have no password and sign in with a link that Ghost emails them, so
 
 ### Can I run two Machines?
 
-No. Ghost runs one instance for each site, and a second Machine would be a separate, empty Ghost.
+No. A second Machine would be a separate, empty Ghost.
 
 ### Can I move from Substack or WordPress?
 

@@ -16,27 +16,29 @@ This template runs n8n on one VM that stays on, which Fly.io calls a Machine. It
 
 ## After you deploy
 
+If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+
 1. Open the app and create the owner account right away. Until someone does, anyone who opens the URL can.
 2. Save a copy of the encryption key somewhere safe. A restored database can't decrypt its credentials without it.
 3. Invite your team from Settings, under People & access. Without email settings, n8n gives you invite links to send yourself, and nobody can reset a forgotten password.
-4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. n8n changes its database when the new version starts, and the old image doesn't undo that, so read the release notes first.
-5. A full backup is the database plus the encryption key. Managed Postgres takes backups on its own, and `fly mpg backup create <cluster id>` takes one before an update.
+4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. n8n changes its database when the new version starts, and the old image doesn't undo that, so read the release notes first.
+5. A full backup is the database plus the encryption key. Managed Postgres takes backups on its own, and `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) takes one before an update.
 
 ## Why run n8n on Fly.io
 
 - **Webhooks get an address that answers.** The Machine stays on behind an HTTPS address from the first deploy, and every webhook URL in n8n already uses it.
-- **n8n and its data stay together.** The Machine and the database run in the region you pick and talk over your private network, not the public internet.
+- **n8n and its data stay together.** The Machine and the database run in the region you pick and talk over your private network.
 - **The key never sits in a file.** Fly.io keeps secrets encrypted in a vault and hands them to n8n as environment variables.
 
 ## Questions
 
 ### Does n8n need a database?
 
-n8n uses SQLite unless you give it Postgres. This template uses Managed Postgres, so workflows and run history live outside the Machine and survive every deploy.
+This template uses Managed Postgres, so workflows and run history live outside the Machine and survive every deploy.
 
 ### Can I use my own domain?
 
-Yes. Add it with `fly certs add <domain>`, point your DNS at the app, and Fly.io issues the certificate. Then set n8n's editor and webhook URLs in `fly.toml` to the new address and deploy.
+Yes. Add it with `fly certs add <domain>`, and point your DNS at the app. Then set n8n's editor and webhook URLs in `fly.toml` to the new address and deploy.
 
 ### Is self-hosted n8n free?
 

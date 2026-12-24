@@ -15,24 +15,26 @@ This template runs Gitea on one VM that stops when nobody uses it, which Fly.io 
 
 ## After you deploy
 
+If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+
 1. Register right away: the first account becomes the admin. Later sign-ups wait until you activate them under Site Administration > Identity & Access > User Accounts.
-2. Gitea reads `GITEA__section__KEY` environment variables when it starts. Add them to `[env]` in `fly.toml` and deploy, such as `GITEA__service__DISABLE_REGISTRATION = "true"` to close sign-up. To undo one, set it back to its old value: deleting the line doesn't.
+2. Add `GITEA__section__KEY` settings to `[env]` in `fly.toml` and deploy, such as `GITEA__service__DISABLE_REGISTRATION = "true"` to close sign-up. To undo one, set it back to its old value: deleting the line doesn't.
 3. Turn on two-factor sign-in under Settings > Security. After that, Git over HTTPS takes an access token from Settings > Applications in place of your password.
 4. Gitea syncs pull mirrors only while it runs. To keep one in sync, set `auto_stop_machines` to `off` in `fly.toml`, so the Machine stays on.
-5. Before an update, read the changelog, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`.
+5. Before an update, read the changelog, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. For a backup, run `su-exec git gitea dump --file /tmp/gitea.zip` in `fly ssh console`, then copy it off with `fly ssh sftp get /tmp/gitea.zip`. Delete the old zip before the next dump.
 
 ## Why run Gitea on Fly.io
 
 - **Idle time costs only storage.** The Machine stops when nobody uses it, and a stopped Machine isn't billed for CPU or memory. The next page view or `git pull` over HTTPS starts it again.
 - **The whole instance is one Volume, encrypted at rest.** Fly.io snapshots it every day, keeps each snapshot for 5 days, and can restore one into a new Volume.
-- **Clone URLs are right from the first deploy.** Gitea builds them from its address, which the template sets to the app's HTTPS URL.
+- **Clone URLs are right from the first deploy.** The template sets Gitea's address to the app's HTTPS URL.
 
 ## Questions
 
 ### Can I push over SSH?
 
-No. The template turns SSH off, so you clone and push over HTTPS with your password or an access token. SSH would need a TCP service on port 22 and, over IPv4, a dedicated address.
+No. You clone and push over HTTPS with your password or an access token. SSH would need a TCP service on port 22 and, over IPv4, a dedicated address.
 
 ### Can I run CI?
 

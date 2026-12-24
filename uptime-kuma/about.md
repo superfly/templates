@@ -16,16 +16,18 @@ This template runs Uptime Kuma on one VM that stays on, which Fly.io calls a Mac
 
 ## After you deploy
 
-1. Open the app and create the admin account right away. No setting creates it at launch, so until you do, anyone who opens the URL can.
+If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+
+1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
 2. Select Add New Monitor. Add your alert channels under Settings > Notifications, and tick "Default enabled" for the monitors you add later and "Apply on all existing monitors" for the ones you have. Turn on two-factor sign-in under Security.
 3. To reset a forgotten password, run `npm run reset-password` in `fly ssh console`.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
-5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. A deploy stops the checks for a few seconds.
+5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A deploy stops the checks for a few seconds.
 6. Uptime Kuma's one supported backup is a copy of its data folder. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 
 ## Why run Uptime Kuma on Fly.io
 
-- **The checks don't sleep.** The Machine stays on, so monitors run on their schedule whether or not anyone has the page open.
+- **The checks don't sleep.** The Machine stays on, so monitors run with no page open.
 - **SQLite gets a local disk.** The Volume is on an NVMe drive in the same server as the Machine.
 - **Monitor credentials sit on an encrypted disk.** The tokens and passwords you give your monitors are on a Volume encrypted at rest.
 

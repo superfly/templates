@@ -30,6 +30,17 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 - **Not on a Sprite.** A Sprite's address is private, and the browser extension and the bookmarklet need a public one.
 - Not tested: an upgrade, and the browser extension.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open linkding so the Machine runs, then run `cd /etc/linkding && .venv/bin/python manage.py full_backup /tmp/linkding.zip` in `fly ssh console`. Copy it off with `fly ssh sftp get /tmp/linkding.zip`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Forgotten password:** open linkding so the Machine runs. In `fly ssh console`, run `cd /etc/linkding && .venv/bin/python manage.py changepassword <username>`.
+- **Use a long password.** linkding doesn't limit sign-in attempts.
+- **Keep the launch username.** If you rename or delete that user, linkding creates it again with the launch password at its next start.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then add `,https://<domain>` to the end of `LD_CSRF_TRUSTED_ORIGINS` in `fly.toml` and run `fly deploy`. Without that, sign-in on the domain fails with a 403 error.
+
 ## Troubleshooting
 
 - **Sign-in fails with "CSRF verification failed".** `LD_CSRF_TRUSTED_ORIGINS` in `[env]` doesn't match the address in the browser. Set it to `https://<app>.fly.dev`, or add your own domain after a comma.

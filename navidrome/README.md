@@ -1,6 +1,6 @@
 # Navidrome
 
-[Navidrome](https://www.navidrome.org) streams your own music collection. You listen in its web player or in any Subsonic app on your phone or desktop, such as Symfonium, Feishin or play:Sub. This template runs the official image, version 0.65.0.
+[Navidrome](https://www.navidrome.org) streams your own music collection. You listen in its web player or in any Subsonic app on your phone or desktop, such as Symfonium, Feishin or play:Sub. This template runs the official image, version 0.66.0.
 
 ## What it creates
 
@@ -29,7 +29,7 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 - **The first play after a quiet spell waits a few seconds,** while the Machine starts.
 - **One Machine only.** The data is in SQLite on one volume.
 - **The volume holds the music.** To store more, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`.
-- Not tested: transcoding, the phone apps, and an upgrade.
+- Not tested: transcoding and the phone apps.
 
 ## Troubleshooting
 
@@ -40,8 +40,8 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 18 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 21 s |
 
-The first admin was made, a second one was refused, and a wrong password was refused. A song copied with `fly ssh sftp` showed up after a scan, and it and the admin survived a restart and a redeploy.
+The first admin was made, a second one was refused, and a wrong password was refused. A song copied with `fly ssh sftp put -R` showed up after a scan, and it and the admin survived a restart and a redeploy. An app on 0.65.0 upgraded to 0.66.0 with one deploy, and kept its admin, song, star, rating and playlist.
 
 The logo is [`ui/public/android-chrome-512x512.png`](https://github.com/navidrome/navidrome/blob/c7544f024686bbcd2f58d0dcd9a821e521a7ffe9/ui/public/android-chrome-512x512.png) from the Navidrome repo.

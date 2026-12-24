@@ -19,7 +19,7 @@ n8n is built around business apps, with ready-made nodes for hundreds of online 
 
 ### Node-RED vs Zapier
 
-Zapier is a hosted service with a very large catalog of apps, and it needs no technical skill. It bills by the number of tasks you run. Node-RED asks you to think a bit more like a programmer, and in return a flow can run every second without adding to a bill. Pick Zapier to link two popular apps quickly. Pick Node-RED for busy flows, unusual services and full control.
+Zapier is a hosted service with a very large catalog of apps, and it needs no technical skill. It bills by the number of tasks you run. Node-RED asks you to think a bit more like a programmer, and in return a flow can run every second without adding to a bill, on a server small enough to fit in Fly.io's Free plan. Pick Zapier to link two popular apps quickly. Pick Node-RED for busy flows, unusual services and full control.
 
 ### Node-RED vs Home Assistant
 

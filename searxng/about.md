@@ -6,7 +6,7 @@ This template runs SearXNG on Fly.io on a private network, so it is yours alone 
 
 - **Ask many engines at once.** One search for "used road bike" brings back results from several engines, with the duplicates merged.
 - **Give your AI web search.** Connect Open WebUI or an agent of your own, and it looks things up with no search API key.
-- **Jump straight to a site.** Type `!gh` before your words to search GitHub, or use another shortcut for Wikipedia, maps or images.
+- **Jump straight to a site.** Type `!gh` before your words to search GitHub, or use another shortcut for images, news or maps.
 - **Choose who answers.** Turn engines on and off, and leave out the ones whose results you don't like.
 - **Search more than pages.** Images, news, videos, maps, code and science papers each have a tab.
 
@@ -18,7 +18,7 @@ Google has the bigger index, instant answers, ads, and a record of what you sear
 
 ### SearXNG vs Kagi
 
-Kagi is a paid search engine with no ads and no tracking, and it is very good. After a short trial it is a subscription, and you trust one company with your searches. SearXNG has no subscription and no limit on searches, and the server is yours. Pick Kagi if you want polish and don't mind paying. Pick SearXNG if you want control, or search for your own apps.
+Kagi is a paid search engine with no ads and no tracking, and it is very good. After a short trial it is a subscription, and you trust one company with your searches. SearXNG has no subscription and no monthly quota, and the server is yours. It is small enough to fit in Fly.io's Free plan. Pick Kagi if you want polish and don't mind paying. Pick SearXNG if you want control, or search for your own apps.
 
 ### SearXNG vs DuckDuckGo
 

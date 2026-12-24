@@ -40,7 +40,7 @@ The control server has to be somewhere every device can reach, on a public addre
 
 1. Create your user and a join key with the two commands that the deploy shows.
 2. On a computer with Tailscale installed, run the join command with that key.
-3. On a phone, open the Tailscale app, choose a custom control server and enter your app's address.
+3. On a phone, open the Tailscale app, choose a custom control server and enter your app's address. Then approve the phone with the command in the deploy notes.
 4. Add a second device, and reach it by name.
 
 The deploy notes below cover updates, backups, access rules and exit nodes.

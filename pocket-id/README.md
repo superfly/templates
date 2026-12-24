@@ -16,9 +16,9 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 1. Open `https://<app>.fly.dev/signup/setup` right after the deploy and create the admin account. Until you do, anyone who opens the URL can.
 2. Add a passkey when Pocket ID asks. It is the only way to sign in.
-3. In **Settings**, select **Add client** for each app, with its callback URL. Pocket ID shows the client ID and secret to give the app.
+3. Open **Administration**, then **Clients**, and select **Add client** for each app, with its callback URL. Pocket ID shows the client ID and secret to give the app. Then choose who can sign in on the client's **Access** tab: until you do, nobody can, you included.
 
-Sign-up for other people is off. Invite them from **Settings**, **Users**.
+Sign-up for other people is off. Add them under **Administration**, then **Users**.
 
 ## Known limits
 
@@ -35,7 +35,6 @@ Sign-up for other people is off. Invite them from **Settings**, **Users**.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Back up:** Fly.io's daily snapshots are kept 5 days. `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. A restored copy starts only with the same `ENCRYPTION_KEY`, so don't change that secret or delete the app.
-- **Let people sign in to an app:** a new client lets nobody in, you included. Open **Administration**, then **Clients**, and choose who can sign in on the client's **Access** tab.
 - **Add a person:** open **Administration**, then **Users**, then **Add user**. Then choose **Login code** and send them the link.
 - **Add a spare passkey:** open **My account**, then **Passkeys**, on another device.
 - **Your own domain, best on the first day:** passkeys belong to one address, so after `APP_URL` changes, everyone needs a new one. Sign in with the link command under Troubleshooting and add yours again.

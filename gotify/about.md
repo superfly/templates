@@ -1,52 +1,82 @@
-Gotify is a server for push notifications that you run yourself. Your scripts and services send it messages over HTTP, and they show up in its Android app and on its web page, where they stay until you delete them. It is open source under the MIT license.
+Send yourself a push notification from any script with one REST call, on a small server of your own. Gotify is a free, open source notification server that you host yourself, and a simple self-hosted alternative to Pushover for Android users. Your scripts and services send it messages over HTTP, and they show up at once in the Gotify Android app and on its web page, where they stay until you delete them. The Android app gets messages over its own connection, with no Google push service in between.
+
+This template runs Gotify on Fly.io with a disk for its messages and an HTTPS address, and creates your admin account with a generated password.
 
 ## What you can do with Gotify
 
-- Send a message from a cron job or a deploy script with one `curl` line.
-- Give each sender its own token and message list, and delete one without touching the rest.
-- Choose per message whether the phone stays quiet, makes a sound or vibrates.
-- Let an AI agent send you a message when it finishes, through the built-in MCP endpoint.
+- **Hear from your servers.** Send a message from a cron job, a deploy script or a backup with one `curl` line.
+- **Keep every sender apart.** Give each app or script its own token and message list, and clear one without touching the rest.
+- **Decide how loud each message is.** Pick a priority per message, so a failed backup makes a sound and a finished one stays quiet.
+- **Keep a history.** Messages stay on the server until you delete them, so nothing is lost while your phone is off.
+- **Let your AI agent check in.** Gotify's built-in MCP endpoint lets an agent send you a message when it finishes or needs you.
+- **Add your family or team.** The admin adds users, and each person sees only the messages from their own apps.
+
+## Gotify compared with other tools
+
+### Gotify vs Pushover
+
+Pushover is a hosted service with apps for Android, iPhone and desktop, sold as a one-time purchase on each platform. Gotify and its app are free, your messages stay on your own server, and that server is small enough to fit in Fly.io's Free plan. Pick Pushover if you use an iPhone or want nothing to run. Pick Gotify for a free, private server for your Android phone and browser.
+
+### Gotify vs ntfy
+
+ntfy is also free and self-hosted, and adds an iPhone app, shared topics, action buttons and attachments. Gotify is simpler: each sender gets a token, each person gets their own messages, and every message stays until you delete it. Pick ntfy if anyone has an iPhone or you want topics a whole team subscribes to. Pick Gotify for the simplest Android setup. Fly.io has a template for each.
 
 ## Hosting Gotify on Fly.io
 
-Gotify is one Go program that keeps users, tokens and messages in a SQLite database. The Android app holds a WebSocket open to the server and gets each message over it, without Google's push service.
-
-This template runs Gotify on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database. An open WebSocket counts as use, so the Machine runs, and is billed, while a phone or a browser tab is connected.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the password from the launch. Nobody can sign up: the admin adds people under Users, and each person sees only messages from their own applications.
-2. Under Apps, create an application and set its default priority to 5. Copy the token, which Gotify shows once.
-3. Send a test: `curl "https://<app>.fly.dev/message?token=<token>" -F "message=Backup done"`.
-4. Sign in to the Android app with your app's address, and turn off battery optimization for Gotify, or Android can stop it.
-5. A new version can change the database. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own copy, stay signed in to Gotify in a browser tab so the Machine runs. In `fly ssh console`, run `apt-get update && apt-get install -y sqlite3`, then `sqlite3 /app/data/gotify.db ".backup /tmp/gotify.db"`. Copy it off with `fly ssh sftp get /tmp/gotify.db`.
+Gotify is one small Go program that keeps users, tokens and messages in a SQLite database. The Android app holds a WebSocket open to the server and gets each message over it. This template runs Gotify on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database. An open WebSocket counts as use, so the Machine runs while a phone or browser is connected, and stops when none is. The launch generates the admin password, and the app gets an HTTPS address from the first deploy, so the WebSocket works with no proxy to set up.
 
 ## Why run Gotify on Fly.io
 
-- **WebSockets work as they are.** Gotify's docs list nginx and Apache settings that let its WebSocket through. Fly.io's proxy passes it with no setup.
-- **A server that only collects messages costs little.** With no phone or tab connected, the Machine stops, and you pay for its disk. The next message starts it.
-- **Your message history is on an encrypted disk.** Alerts name servers and errors, and the Volume that holds them is encrypted at rest.
+- **It costs little while it waits.** With no phone or browser connected, the Machine stops and you pay mostly for its small disk. The next request starts it again.
+- **WebSockets work as they are.** Gotify's docs list proxy settings to let its WebSocket through. Fly.io passes it with no setup.
+- **Your messages are protected.** Alerts name your servers and errors, and the Volume that holds them is encrypted at rest.
+- **Reachable from anywhere.** Any script on any server can send to its HTTPS address.
+
+## After you deploy
+
+1. Save the admin password from the deploy's first step and sign in as `admin`.
+2. Under Apps, create an app, set its default priority to 5 and copy its token, which Gotify shows once.
+3. Send a test with one `curl` line, then sign in to the Android app with your server's address.
+
+The deploy notes below cover backups, updates and a lost password.
 
 ## Questions
 
-### Why does my phone show no notification?
+### Is Gotify free?
 
-A new application's default priority is 0, and the Android app shows no notification for that. Raise it under Apps. Priority 1 to 3 shows an icon, 4 to 7 adds a sound, and 8 to 10 also vibrates.
+Yes. Gotify is open source under the MIT license, with a free Android app and no paid edition. On Fly.io you pay only for the Machine and its Volume, and the Machine stops when nothing is connected.
+
+### How much does it cost to self-host Gotify?
+
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io, and less when the Machine stops. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to Gotify?
+
+ntfy, if you want a self-hosted server with an iPhone app. Pushover, if you want a hosted service with nothing to run.
 
 ### Is there an iPhone app?
 
-Gotify has no official one. The Android app stays connected in the background, and an iPhone needs Apple's push service for that. iGotify, a separate project, has an iPhone app, but it needs a second server that this template doesn't run.
+Not an official one. Gotify's Android app stays connected in the background, which iPhones don't allow without Apple's push service. If anyone uses an iPhone, look at ntfy.
 
 ### Do I lose messages while my phone is offline?
 
-No. Gotify stores each message even with no phone connected, and the Android app fetches the ones it missed when it reconnects.
+No. Gotify stores each message on the server, and the Android app fetches the ones it missed when it reconnects.
 
-### How do I reset a lost admin password?
+### Why does my phone show no notification?
 
-Load Gotify's page to start the Machine, which stops again within minutes if nobody is signed in. In `fly ssh console`, run `cd /app && ./gotify-app user set-password admin` and type a new one. Then run `fly apps restart <app>`, because Gotify's docs warn against changing users under a running server.
+A new app's default priority is 0, and the Android app shows no notification for that. Raise it under Apps: from 4 a message makes a sound, and from 8 it also vibrates.
+
+### Can my family or team use it?
+
+Yes. The admin adds a user for each person under Users, and each person sees only the messages from their own apps. Nobody else can sign up.
+
+### Can my AI agent send me messages?
+
+Yes. Gotify has a built-in MCP endpoint, so an agent that supports MCP can send you a message with an app token.
+
+## Deploy Gotify on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you sign in, create an app and send your first message to your phone.
 
 ## Links
 
@@ -54,5 +84,5 @@ Load Gotify's page to start the Machine, which stops again within minutes if nob
 - [Gotify source on GitHub](https://github.com/gotify/server)
 - [Gotify docs](https://gotify.net/docs/)
 - [Gotify for Android](https://github.com/gotify/android)
-- [Message priorities](https://gotify.net/docs/priority)
+- [MCP endpoint](https://gotify.net/docs/mcp)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)

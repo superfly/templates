@@ -26,11 +26,21 @@ About $13.84 in Ashburn (`iad`): $3.69 for the Machine, $0.15 for the volume and
 
 - **Pay-as-you-go Redis costs more here.** With only the two sample monitors, Kener sent about 24 Redis commands a second, which is about $120 a month at $0.20 per 100,000. With 30 monitors it sent more. The fixed plan is $10.
 - **512 MB is the size.** With 30 monitors that check each minute, 10 visitors at once for 30 seconds got no errors, and 245 MB stayed free. At 256 MB the health check failed under the same load.
-- **No email until you add a mail server.** Invitations, password resets and subscriber emails need SMTP or Resend: `fly secrets set -a <app> SMTP_HOST=… SMTP_PORT=… SMTP_USER=… SMTP_PASSWORD=… SMTP_SENDER=…`.
+- **No email until you add a mail server.** Invitations, password resets and subscriber emails need SMTP or Resend: `fly secrets set -a <app> SMTP_HOST=… SMTP_PORT=… SMTP_USER=… SMTP_PASSWORD=… SMTP_SENDER=…`. For port 465, also set `SMTP_SECURE=1`.
 - **Never change `KENER_SECRET_KEY`.** A new one signs everyone out and stops every API key.
 - **For a custom domain,** run `fly certs add <domain>`, change `ORIGIN` in `fly.toml`, deploy, and change the site URL under **Site Configurations**. Forms work only at the address in `ORIGIN`.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, alerts, OpenID Connect, monitors other than HTTP, a Redis outage, and an upgrade.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Alerts:** add a webhook, Slack or Discord under **Triggers**, then an alert that uses it under **Alerts**. Without both, Kener stays silent.
+- **Keep a monitor private:** turn off its **Visible** switch under **Monitors**. Leaving it off every page isn't enough: its own page and badges stay public.
+- **Fewer false outages:** a new monitor has a grace period of 1, so every failed check counts as downtime. Raise it to 3 in the monitor's general settings.
+- **Back up:** open `fly ssh console` and run `sqlite3 /data/kener.sqlite.db ".backup /tmp/kener.db"`. Then run `fly ssh sftp get /tmp/kener.db` on your computer. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
 
 ## Troubleshooting
 

@@ -1,3 +1,7 @@
+# The image saves the world on SIGTERM, not on SIGINT, and gives the server 60 seconds to do it.
+kill_signal = "SIGTERM"
+kill_timeout = "90s"
+
 [build]
   image = "itzg/minecraft-server:2026.12.0@sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1"
 

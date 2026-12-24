@@ -7,6 +7,13 @@ logo = "logo.svg"
 website = "https://www.open-notebook.ai"
 source = "https://github.com/lfnovo/open-notebook"
 
+[secrets]
+OPEN_NOTEBOOK_ENCRYPTION_KEY = "${hex:32}"
+SURREAL_PASSWORD = "${hex:24}"
+
+[env]
+API_URL = "${app.url}"
+
 [inputs.OPEN_NOTEBOOK_PASSWORD]
 label = "Password"
 type = "password"
@@ -21,14 +28,17 @@ copy = "${secrets.OPEN_NOTEBOOK_PASSWORD}"
 
 [[steps]]
 title = "Sign in and add your AI provider"
-text = "Add an API key under Settings, then pick the models."
+text = "Add an API key under Models, then pick the models."
 link = "${app.url}"
 link_text = "Open Open Notebook"
 
 [targets]
 recommended = "sprite"
 
+[targets.machine]
+why = "Stays on, so long imports finish after you close the page, and a group can open it at one public address."
+
 [targets.sprite]
-why = "Keeps its whole disk, so the database and your sources in two fixed folders last. It sleeps when nobody uses it."
+why = "For one person: it costs cents, because it sleeps when nobody uses it, and it keeps its whole disk."
 setup = "sprite/setup.sh"
 auto_idle = true

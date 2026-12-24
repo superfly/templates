@@ -44,6 +44,18 @@ Headscale has no web page. You manage it with its command line, through `fly ssh
 - **256 MB is the size.** With 13 devices on the network, 10 of them joining at the same time, 144 MB stayed free. 10 clients on the health check for a minute had no failures.
 - Not tested: devices behind different networks (the test devices were on one network, so they connected directly), and the Tailscale apps for phones and desktops.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Headscale won't start if you skip a minor version or go back.
+- **Back up:** Fly.io's daily snapshots are kept 5 days. `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60.
+- **Join a phone:** on Android, open **Settings**, then **Accounts**, and under the three dots choose **Use an alternate server**. On an iPhone, tap the account icon, then **Log in**, and in the menu choose **Use custom coordination server**. Enter the app's URL. The next page shows a `headscale auth register` command. Put your user's name in it and run it with `fly ssh console -C "<command>"`.
+- **Remove a lost device:** `fly ssh console -C "headscale nodes delete --identifier <id> --force"`. `headscale nodes list` shows the ID.
+- **Use an exit node:** on the device, run `tailscale set --advertise-exit-node`, then approve it with `fly ssh console -C "headscale nodes approve-routes --identifier <id> --routes 0.0.0.0/0"`. Linux also needs IP forwarding on.
+- **Change `config.yaml`, or limit who reaches what:** in the saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `config.yaml` and replace `raw_value` with `local_path = 'config.yaml'`, then run `fly deploy`. For a policy, write it in `policy.json`, add a second `[[files]]` block with `guest_path = '/etc/headscale/policy.json'` and `local_path = 'policy.json'`, and in the config set `path: /etc/headscale/policy.json` under `policy:`.
+- **Your own domain, best before devices join:** run `fly certs add <domain>` and point its DNS at the app, then set `HEADSCALE_SERVER_URL` under `[env]` in `fly.toml` to the new address and deploy. Devices that joined earlier keep using the old address.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

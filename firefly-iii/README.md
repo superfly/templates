@@ -18,12 +18,23 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 
 ## Known limits
 
-- **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Set `STATIC_CRON_TOKEN` to 32 characters with `fly secrets set`, add it to `secrets` in `containers.json`, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use.
+- **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Copy the token under **Command line token** in your profile, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use. Use the first account's token: it runs the jobs for every user.
 - **Sign-in limits are per visitor address.** A few wrong passwords for an account block that address for up to a minute. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Firefly III finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit. The limit slows guessing but doesn't stop it, so use a long password.
 - **The first visit after a stop takes about 15 s.**
 - **512 MB.** Under 10 page loads at a time for a minute, 295 MB stayed free with all answers 2xx. At 256 MB, 63 MB stayed free and a few answers failed.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, the data importer, and the API with personal access tokens.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** a full backup is the folders `/var/www/html/storage/database` and `/var/www/html/storage/upload`, plus `APP_KEY`. Firefly III's own export isn't a backup. Fly.io's daily snapshots of the Volume are kept 5 days, and `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. A restored copy needs the same `APP_KEY`, so don't change that secret or delete the app.
+- **Missed recurring transactions:** Firefly III doesn't go back for the days when nothing called the cron URL. Add those by hand.
+- **Invite someone:** at `https://<app>.fly.dev/settings/users`, invite their email address, then send them the link from the list. It works for two days.
+- **Forgotten password:** under `[env]` in `fly.toml`, set `APP_LOG_LEVEL = "debug"` and run `fly deploy`. Ask for a reset on the sign-in page and open the link in `fly logs`. Then remove the line and deploy, so reset links stay out of the logs.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app, then set `APP_URL` in `fly.toml` to the new address and deploy. Password resets fail if the two don't match.
 
 ## Troubleshooting
 

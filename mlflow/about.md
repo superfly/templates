@@ -1,4 +1,4 @@
-Know which experiment gave your best model, and how to make it again. MLflow is a free, open source platform that records every training run, and a popular self-hosted alternative to Weights & Biases. Add a few lines to your code, and it saves the parameters, the metrics, the charts and the model files. A registry keeps the versions you ship, and tracing shows what your LLM apps and agents do. There is no charge for each person, each run or each hour of training.
+Know which experiment gave your best model, and how to make it again. MLflow is a free, open source experiment tracking platform that records every training run, and a popular self-hosted alternative to Weights & Biases. Add a few lines to your code, and it saves the parameters, the metrics, the charts and the model files. A registry keeps the versions you ship, and tracing shows what your LLM apps and agents do. There is no charge for each person, each run or each hour of training.
 
 This template runs an MLflow server on Fly.io with a password, a disk for your runs and an HTTPS address, so notebooks, training jobs and teammates all log to one place.
 

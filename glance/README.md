@@ -28,6 +28,17 @@ At most $2.19 in Ashburn (`iad`), if the Machine never stops. When nobody uses i
 - **Some widgets need a key or are blocked from cloud servers,** such as Reddit and Twitch. The page in `glance.yml` uses only widgets that work without one.
 - Not tested: an upgrade, and widgets other than the 8 on the page.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Change the page after a dashboard launch:** the layout is the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit it there, or move its text into `glance.yml` and replace `raw_value` with `local_path = 'glance.yml'`. Then run `fly deploy`.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** Glance keeps no data. Keep `fly.toml` and `glance.yml` in Git.
+- **Releases from GitHub:** GitHub allows 60 requests an hour without a token. Run `fly secrets set --stage GITHUB_TOKEN=<token>`, add `token: ${GITHUB_TOKEN}` to the releases widget, and run `fly deploy`.
+- **Reddit:** it refuses servers that don't sign in. If you have an approved Reddit app, put its name, ID and secret under `app-auth`.
+- **Change the password:** `fly secrets set GLANCE_ADMIN_PASSWORD=<new password>`. Browsers that are signed in stay signed in for up to 14 days. To sign them out, run `fly secrets set GLANCE_SECRET_KEY="$(openssl rand -base64 64 | tr -d '\n')"`.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Glance needs no change.
+
 ## Troubleshooting
 
 - **The deploy fails and the logs name an environment variable.** `glance.yml` names a secret that isn't set. Set it with `fly secrets set -a <app>`.

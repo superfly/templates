@@ -1,58 +1,87 @@
-Glance is a dashboard for your browser's start page. It puts feeds, YouTube uploads, Hacker News, the weather, markets and new software releases on one page, and you lay it out in a YAML file. It is free and open source under the AGPL-3.0 license.
+Open one page in the morning and know what's going on. Glance is a free, open source start page that puts your feeds, YouTube channels, Hacker News, the weather, markets and new software releases side by side. It loads quickly, looks good on a phone, and shows only what you picked. It's a self-hosted alternative to start.me and to a browser window full of pinned tabs.
+
+This template runs Glance on Fly.io behind a password, with an HTTPS address. You type your city for the weather, choose Deploy, and a few minutes later you have a start page to make your own.
 
 ## What you can do with Glance
 
-- Read new posts from your blogs, Hacker News and Lobsters on one page.
-- See new videos from the YouTube channels you pick.
-- Track new releases of the projects you depend on, from GitHub, GitLab, Codeberg or Docker Hub.
-- Make separate pages for work, home or markets.
-- Show data from any JSON API with the custom API widget, or copy one from the community's collection.
+- **Read the headlines you care about.** Blogs, Hacker News and Lobsters sit next to each other, without ads or suggestions.
+- **See new videos without the homepage.** Follow the YouTube channels you like, and skip the recommendations.
+- **Know when your tools have a new version.** Track releases from GitHub, GitLab, Codeberg or Docker Hub.
+- **Make a page for each part of your day.** Keep one for work, one for home and one for the markets.
+- **Start searching at once.** Put a search box at the top of the page, with shortcuts for the sites you search most.
+- **Show anything with an API.** A custom widget can display data from any JSON address, and the community shares many ready-made ones.
+
+## Glance compared with other tools
+
+### Glance vs start.me
+
+start.me is a hosted start page that you build with the mouse, with bookmarks, widgets and pages you can share with a team. Its free version shows ads, and removing them takes a subscription. Glance has no ads and no account with another company, on a server small enough to fit in Fly.io's Free plan. You set it up in a text file. Pick start.me to drag widgets around. Pick Glance for a clean, fast page that you can keep in Git.
+
+### Glance vs Homarr
+
+Homarr is a dashboard for the apps you run, with a drag-and-drop editor, user accounts and live data from tools such as Jellyfin and Home Assistant. Glance is closer to a morning paper: news, videos, weather and releases. Pick Homarr to open and watch your services. Pick Glance to read. Fly.io has a template for both.
+
+### Glance vs an RSS reader
+
+A reader such as FreshRSS keeps every article until you've read it, and counts what's left. Glance shows the newest few and lets the rest go by. Pick a reader if you don't want to miss anything. Pick Glance if an inbox of unread articles makes you tired. Plenty of people use Glance for the overview and a reader for the few blogs they love.
 
 ## Hosting Glance on Fly.io
 
-Glance is one small Go program on port 8080. It has no database and no settings page: the layout, the users and the widgets are all in `glance.yml`. It fetches each widget's data when you open the page, and keeps it in memory for that widget's cache time.
-
-This template runs Glance on one VM that stops when nobody uses it, which Fly.io calls a Machine, with no disk of its own. The next visit starts it again, and that first page waits for the start and for fresh data. The launch asks for your weather location and puts a password on the page.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the password from the launch. Visitors without it see only the sign-in page.
-2. Change the widgets. In the saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `glance.yml` and replace `raw_value` with `local_path = 'glance.yml'`, then run `fly deploy`.
-3. Put API tokens in secrets. Run `fly secrets set --stage GITHUB_TOKEN=<token>`, add `token: ${GITHUB_TOKEN}` to the releases widget, and run `fly deploy`. GitHub allows only 60 requests an hour without a token.
-4. If the app doesn't start after a change, run `fly logs`. The mistake, with its line number or the missing secret, comes after `Config has errors`.
-5. For your own domain, run `fly certs add <domain>` and point its DNS at the app. Glance needs no change.
-6. Your backup is `fly.toml` and `glance.yml`, so keep them in Git.
-7. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
+Glance is one small program with no database. The whole page, with its columns, widgets and colors, is described in a file called `glance.yml`, which comes with the template and is easy to change. This template runs Glance on one VM that stops when nobody uses it, which Fly.io calls a Machine. The next visit starts it again in a few seconds. A password protects the page from the first minute.
 
 ## Why run Glance on Fly.io
 
-- **An unused start page costs little.** The Machine stops when nobody visits, and then only storage is billed.
-- **The same page is on every device.** It has a public HTTPS address and a mobile layout for your phone.
-- **Tokens stay out of the layout file.** They are in an encrypted vault, and `glance.yml` holds only their names.
+- **It costs almost nothing when you're not looking.** The Machine stops between visits, and a stopped Machine isn't billed for CPU or memory.
+- **The same page on every screen.** Set one address as the start page at work, at home and on your phone.
+- **Your layout is a file.** Keep it in Git, change it, and run one command to publish it. If you break something, go back to the last version.
+- **Tokens stay secret.** Keys for GitHub and other services go in Fly.io's encrypted vault, and the file holds only their names.
+
+## After you deploy
+
+1. Sign in as `admin` with the password from the deploy.
+2. Look at the starter page, and decide what you'd change: your blogs, your channels, your projects.
+3. Edit `glance.yml` and deploy again. The deploy notes show where the file is.
+4. Set the address as your browser's start page.
+
+The deploy notes below cover widgets that need a token, your own domain, updates and password changes.
 
 ## Questions
 
-### Why does the right password say there were too many attempts?
+### Is Glance free?
 
-After 5 wrong passwords, Glance blocks the address for 5 minutes. Here that is your app's own public address, which visitors share, so someone else's wrong passwords can block you too. Wait 5 minutes.
+Yes. It's open source under the AGPL-3.0 license, with every widget included. On Fly.io you pay only for the server.
 
-### How do I change the password or sign everyone out?
+### How much does it cost to self-host Glance?
 
-Run `fly secrets set GLANCE_ADMIN_PASSWORD=<new password>`. Browsers that are signed in stay signed in for up to 14 days. To sign them out, run `fly secrets set GLANCE_SECRET_KEY="$(openssl rand -base64 64 | tr -d '\n')"`.
+Very little: one very small Machine that stops when nobody looks at it, and no disk. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Why is the Reddit widget empty?
+### What are the alternatives to Glance?
 
-Reddit refuses requests from servers that don't sign in, and it no longer accepts new requests for API access. If you already have an approved Reddit app, put its name, ID and secret under `app-auth`.
+start.me, if you want a hosted page. Homarr or Homepage, if you want a dashboard for your own apps. FreshRSS, if you mostly want to read feeds.
+
+### Do I need to know how to code?
+
+No, but you edit a text file. Each widget is a few lines, such as a type and a list of sites, and Glance's guide has examples to copy.
+
+### Can I add Reddit?
+
+Reddit blocks requests from servers that don't sign in, so that widget needs a Reddit app that's already approved. Many subreddits are easier to follow in a feed reader.
 
 ### Can Glance watch my home server?
 
-Only if the server has a public address, because Glance runs on Fly.io and not in your network. The monitor widget checks only when you open the page, and it sends no alerts.
+Only if the server has a public address, because Glance runs on Fly.io and not in your home. To be told when a site goes down, use Uptime Kuma, which Fly.io also has a template for.
 
-### Can each person have their own page?
+### Can several people use it?
 
-No. You can add users under `auth.users`, but everyone who signs in sees the same pages. To-do lists are the exception: each browser keeps its own.
+Yes. You can add more sign-ins, and everyone sees the same pages. For a different page for each person, deploy one for each: they cost little.
+
+### Can I use my own domain?
+
+Yes. Run `fly certs add <domain>` and point its DNS at the app. There is nothing to change in Glance.
+
+## Deploy Glance on Fly.io
+
+Choose Deploy, enter your city and a password, and Fly.io creates the Machine and the HTTPS address. A few minutes later your browser opens on a page that shows only what you asked for.
 
 ## Links
 

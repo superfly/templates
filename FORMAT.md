@@ -1,10 +1,10 @@
 # The template format
 
-A template is a folder. `fly-template.toml`, `README.md` and `about.md` are always in it, the other files only with their target:
+A template is a folder. `fly-template.toml` and `README.md` are always in it, `about.md` is optional for now, and the other files come only with their target:
 
 - `fly-template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
 - `README.md`: what the user reads on the template's page.
-- `about.md`: the page's copy for someone deciding whether to run the app. See [`about.md`](#aboutmd).
+- `about.md`, if the template has one: the page's copy for someone deciding whether to run the app. See [`about.md`](#aboutmd).
 - `fly.toml`, with a Machine target: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
 - `sprite/setup.sh`, with a Sprite target: the script that installs the app on a Sprite.
 
@@ -292,6 +292,8 @@ A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}
 
 `about.md` is the template page's copy, for a person deciding whether to run the app, and for search engines and AI assistants that answer "how do I host it?". The README stays the deploy notes. The page shows the name, summary, cost and services from the catalog, so `about.md` doesn't repeat them. `n8n/about.md` is the example.
 
+A template may have an `about.md`, and every rule below applies when it does. Templates without one get it in a later pass.
+
 It starts with the lead, which has no heading of its own, then has these six headings in this order, with the template's `name` in place of `<Name>`:
 
 | Heading | What goes under it |
@@ -320,6 +322,6 @@ It starts with the lead, which has no heading of its own, then has these six hea
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
-8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, `about.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `about.md` if it has one, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
 9. **The README is for users up to `## Last tested`.** The template page shows the README above that heading and nothing below it. "Last tested" and the logo's source come last, and nothing a user needs goes after them.
 10. **A file that `fly.toml` names sits in the folder itself.** Each `[[files]]` `local_path` and the `machine_config` file is a bare name, such as `local_path = "settings.js"`, with no `/` or `..`. The dashboard deploys with no copy of the folder: it sends each file's contents with the config, as the `[[files]]` entry's `raw_value` and as `machine_config` JSON. `[build]` holds only `image`, because nothing is built.

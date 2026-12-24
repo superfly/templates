@@ -20,7 +20,7 @@ Choosing is your call. Look for an app that meets most of these:
 <id>/
   fly-template.toml
   README.md
-  about.md
+  about.md            optional for now
   logo.svg            or logo.png
   fly.toml            only with a Machine target
   sprite/setup.sh     only with a Sprite target
@@ -59,7 +59,7 @@ Use these sections, in this order. Add a section only when the app needs one. Ke
 
 ### `about.md`
 
-Write it by [FORMAT.md](FORMAT.md#aboutmd) for someone deciding whether to run the app, and check each claim in the app's own docs at the version the template runs.
+Optional for now. If you write one, follow [FORMAT.md](FORMAT.md#aboutmd), write for someone deciding whether to run the app, and check each claim in the app's own docs at the version the template runs.
 
 ### The logo
 

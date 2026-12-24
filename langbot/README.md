@@ -35,6 +35,6 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 |---|---|---|---|
 | Dec 18, 2026 | v0.5.38 | `iad` | 55 s |
 
-The first account became the admin; a second attempt got "System already initialized". The API answered 401 without a token. With `DOCKER_ENV = "false"`, the plugin runtime and Box connected over stdio. The admin survived a restart and a redeploy. 25 API requests a second for 60 seconds, all 200, left 295 MB of 965 MB free.
+The first account became the admin; a second attempt got "System already initialized". The API answered 401 without a token. With `DOCKER_ENV = "false"`, the plugin runtime and Box connected over stdio. The admin survived a restart and a redeploy. With `API__WEBHOOK_PREFIX` set to the app's URL, a LINE bot showed its webhook address at that URL. 25 API requests a second for 60 seconds, all 200, left 295 MB of 965 MB free.
 
 The logo is [`res/logo-blue.png`](https://github.com/langbot-app/LangBot/blob/df40f3d9e209f8bd3f2ad08bc26d296103fa6da8/res/logo-blue.png) from the LangBot repo.

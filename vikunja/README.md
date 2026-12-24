@@ -1,6 +1,6 @@
 # Vikunja
 
-[Vikunja](https://vikunja.io) is a to-do app for one person or a team: projects with lists, kanban boards, tables and a Gantt chart, with labels, due dates, reminders and sharing. This template runs the official image, version 2.8.0.
+[Vikunja](https://vikunja.io) is a to-do app for one person or a team: projects with lists, kanban boards, tables and a Gantt chart, with labels, due dates, reminders and sharing. This template runs the official image, version 2.9.1.
 
 ## What it creates
 
@@ -24,7 +24,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **256 MB is enough.** Under 10 task searches at a time for a minute, at least 112 MB stayed free, with no failures.
 - **No shell in the image.** `fly ssh console` doesn't work; run Vikunja's own commands with `fly machine exec <machine id> "/app/vikunja/vikunja <command>" -a <app>`.
 - **One Machine only.** The data is in SQLite on one volume.
-- Not tested: email, the desktop and phone apps, and an upgrade.
+- Not tested: email, and the desktop and phone apps.
 
 ## Troubleshooting
 
@@ -36,8 +36,8 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 26 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 20 s |
 
-The first account signed up and a task survived a restart and a redeploy. A stranger's sign-up worked before `VIKUNJA_SERVICE_ENABLEREGISTRATION=false` and got a 404 after it.
+The first account signed up and a task survived a restart and a redeploy. A stranger's sign-up worked before `VIKUNJA_SERVICE_ENABLEREGISTRATION=false` and got a 404 after it. An app on 2.8.0 upgraded to 2.9.1 with one deploy, and kept its account, task, attachment and share link.
 
 The logo is [`frontend/originalMedia/images/logo.svg`](https://github.com/go-vikunja/vikunja/blob/6e788bf87cebe50e2b8d034b213fcf94ae5449ee/frontend/originalMedia/images/logo.svg) from the Vikunja repo.

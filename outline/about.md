@@ -1,58 +1,104 @@
-Outline is a knowledge base and wiki for teams. People write documents together in real time, keep them in collections and find them with search. Teams use it for internal docs, specs, support answers and onboarding. Outline stores no passwords: people sign in with a passkey, a sign-in provider such as Slack or Google Workspace, or a link sent by email.
+Give your team one place where the answer is written down, and where people can find it. Outline is a fast, good-looking wiki that you can host yourself: an alternative to Notion and Atlassian's Confluence for handbooks, specs and support answers. People write together in real time, sort documents into collections, and search the lot in a second. Teams pick it because it does one job well, and because the self-hosted edition has no charge per person.
+
+This template gives you Outline with its database, its Redis and its file storage already created and connected.
 
 ## What you can do with Outline
 
-- Start docs from templates with placeholders such as the date and the author.
-- Edit a document together live, comment on a passage, and `@` mention a teammate to notify them.
-- Publish a document or a collection at a public share link, with an expiry date.
-- Let Anthropic's Claude, OpenAI's ChatGPT or Cursor search, read and edit your docs through Outline's built-in MCP server at `/mcp`, which an admin can turn off.
-- Import Word and Markdown files, or a Notion workspace once you connect a Notion app.
+- **Stop answering the same question.** Write down how expenses work once, and send the link the next time someone asks.
+- **Write together.** Edit a spec at the same time as a colleague, comment on a sentence, and mention someone to bring them in.
+- **Welcome new people.** Collect the first week's reading in one place, with templates for the pages that every team needs.
+- **Let AI read your docs.** Connect Anthropic's Claude, OpenAI's ChatGPT or Cursor through the built-in MCP server, and ask questions about what your team wrote.
+- **Share outside the team.** Publish a help page or a whole collection at a public link, and set a date when it ends.
+- **Bring your old pages.** Import Markdown files, Microsoft Word documents or a Notion workspace.
+
+## Outline compared with other tools
+
+### Outline vs Notion
+
+Notion is documents, databases, calendars and AI agents in one tool, with a charge for each person on a paid plan. Outline is a wiki: fewer things to set up, a clean page and quick search. Pick Notion if you run projects and databases in it. Pick Outline if you mainly want documents that people can find, on a server that you control.
+
+### Outline vs Confluence
+
+Confluence fits companies that live in Jira, with deep permissions and hundreds of add-ons. Atlassian is also ending the version that companies host themselves, so its future is in Atlassian's cloud. Outline is lighter and quicker to learn. Pick Confluence if your work is tied to Jira. Pick Outline if you want to keep hosting your own wiki.
+
+### Outline vs DokuWiki
+
+DokuWiki, which has a Fly.io template too, keeps pages as plain text files and needs no database, so it costs very little to run. It has no live editing, and it looks its age. Pick DokuWiki for a handbook that a few people maintain. Pick Outline for a team that writes every day.
+
+### Outline vs Google Docs
+
+Google Docs is hard to beat for one document. It is less good when there are five hundred of them, because folders fill up and nobody knows which file is current. Pick Google Docs for drafts and files you send around. Pick Outline for knowledge that should stay findable.
+
+## Outline cloud or self-hosting
+
+Outline's makers run it for you on their cloud plans, with updates, support and guest accounts ([pricing](https://www.getoutline.com/pricing)). For a handful of people, that can be the cheaper way. Self-hosting gives you the Community Edition with no charge per person, your documents in your own database, and your own rules. It leaves out AI answers, guests and SAML sign-in, which need a paid license. Running it yourself usually means a server, PostgreSQL, Redis, file storage, HTTPS and secrets. This template sets them up.
 
 ## Hosting Outline on Fly.io
 
-Outline is a Node.js app that needs PostgreSQL, Redis and storage for uploads, on local disk or S3-compatible. It needs HTTPS, WebSockets for live editing, and 512 MB of memory, with 1 GB or more recommended. Its secret key encrypts tokens and integration settings, not your documents.
+Outline is a pleasure to use and some work to install, because it needs four services that must find each other. This template creates them all in one go: a Managed Postgres database for the documents, a Redis database from Upstash, and a private Tigris bucket for images and files. Outline itself runs on one VM that stays on, which Fly.io calls a Machine, with no disk of its own.
 
-This template runs Outline on one VM that stays on, which Fly.io calls a Machine, with no disk of its own. The launch creates a Managed Postgres database, a Redis database from Upstash and a private Tigris bucket for uploads. It connects Outline to all three, keeps the keys as secrets, and turns on its scheduler for background jobs.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and create your workspace right away. Whoever fills in the form first becomes the admin.
-2. Add a passkey in your account settings. Without one, you can't get back in after you sign out.
-3. To let others in, add a sign-in provider or set up email for sign-in links and invites. Then limit who can join under Settings > Security.
-4. Before an update, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) and wait until `fly mpg backup list <cluster id>` shows it finished, because Outline changes its database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-5. On the plan the template starts with, Managed Postgres keeps its daily backup for one day, so export Markdown, HTML or JSON from the settings to keep a copy. Save the secret key too, with `fly ssh console -C "printenv SECRET_KEY"`, and never change it.
+The secret keys are generated for you, and HTTPS is on from the start. There is no sign-in provider to register first either: the first visitor creates the workspace and becomes its admin, and that should be you.
 
 ## Why run Outline on Fly.io
 
-- **Everything Outline needs comes with the launch.** It reaches its database and Redis over the private network.
-- **Assistants can reach the MCP server.** Claude connects from Anthropic's cloud, so Outline must answer on the internet, and the app has an HTTPS address from the first deploy.
-- **Nothing on the Machine to lose.** Documents live in Managed Postgres and uploads in Tigris.
+- **Four services, one launch.** You don't sign up for a database here and a bucket there, and you don't copy addresses between them.
+- **A database that looks after itself.** Fly.io's Managed Postgres makes daily backups and handles the server under it.
+- **Private wiring.** Outline reaches its database and Redis over a private network, not over the internet.
+- **Ready for AI assistants.** They need to reach your wiki at a secure address, and the app has one from the first minute.
+- **Flat cost.** Ten people or a hundred can read the same wiki, and the bill follows the servers and not the head count.
+
+## After you deploy
+
+1. Open the app at once and create your workspace, so you're the admin.
+2. Add a passkey in your account settings. It is how you get back in.
+3. Write a first document, or import some that you have.
+4. Add a sign-in provider, such as Google Workspace or Slack, and invite your team.
+
+The deploy notes below cover sign-in providers, updates, backups and your own domain.
 
 ## Questions
 
-### Who can join once I add a sign-in provider?
+### Is Outline free?
 
-Anyone who can sign in with it, unless you set Allowed domains or Require invites under Settings > Security. With GitLab.com, or a Google app that isn't limited to your organization, that includes strangers.
+The Community Edition is free to host for your own team, with no charge per person. Its license, the Business Source License, doesn't let you sell it to others as a document service. AI answers, guests and SAML need a paid license, and Fly.io bills the servers.
 
-### Which sign-in providers work?
+### How much does it cost to self-host Outline?
 
-Google, with Google Workspace only, plus Microsoft, Slack, Discord, email links and any OpenID Connect provider, such as GitLab.
+The software costs nothing, so the cost is the servers: here, one small Machine, a Managed Postgres database and a Redis database, billed by Fly.io. This page shows that monthly cost before you deploy. It stays the same when your team grows, which is where it beats a price per person.
 
-### Is self-hosted Outline free?
+### What are the alternatives to Outline?
 
-The Community Edition is, under the Business Source License 1.1. Use it for your team, but don't sell it to others as a document service. AI answers, guests and SAML need a paid license.
+Notion and Confluence, for hosted services. BookStack and Docmost, for other wikis that you host yourself. DokuWiki, for a wiki in plain files, and HedgeDoc, for shared Markdown notes: both have a Fly.io template.
+
+### Can I move from Notion to Outline?
+
+Yes. Outline has an importer for Notion that brings over your pages, after you connect a Notion app to your server. Try it on one part of your workspace first. Confluence imports need a paid license.
+
+### How do people sign in to Outline?
+
+Outline has no passwords. People use Google Workspace, Microsoft, Slack, Discord, any OpenID Connect provider, a link by email, or a passkey. You choose which ones to turn on.
+
+### Is Outline secure?
+
+Your documents are in your own database and your files in a private bucket. You decide who can join: limit it to your company's domain, or allow invited people only. Do that before you turn on a sign-in provider that anyone can use.
+
+### Does Outline have a mobile app?
+
+Outline works well in a phone's browser, and you can add it to the home screen. That is enough to look something up on the way to a meeting.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>`, point its DNS at the app, change `URL` in `fly.toml`, deploy, and update the redirect URL at your sign-in provider. Set up a sign-in provider or email links before you switch, because a passkey from the old address doesn't work on the new one.
+Yes. Run `fly certs add <domain>`, point the domain at the app and change the address in the settings, as the deploy notes explain. Do it early, because passkeys belong to one address.
+
+## Deploy Outline on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the database, Redis, the bucket and the wiki. Then open the address, create your workspace, and write down the first answer that you're tired of giving.
 
 ## Links
 
 - [Outline website](https://www.getoutline.com)
-- [Outline source on GitHub](https://github.com/outline/outline)
-- [Outline hosting docs](https://docs.getoutline.com/s/hosting)
 - [Outline user guide](https://docs.getoutline.com/s/guide)
+- [Outline hosting docs](https://docs.getoutline.com/s/hosting)
+- [Outline source on GitHub](https://github.com/outline/outline)
 - [Managed Postgres on Fly.io](https://docs.fly.io/postgres)
 - [Tigris object storage](https://docs.fly.io/tigris)

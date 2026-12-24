@@ -14,7 +14,7 @@ copy = "fly sprites exec -s ${app.name} -- orca-ide pair --address wss://${app.h
 
 [[steps]]
 title = "Open the browser link"
-text = "Open the link under \"Or open it in a browser\". Then sign in to Claude Code or Codex in an Orca terminal."
+text = "Open the link under \"Or open it in a browser\". If Fly.io asks you to sign in first, open the link again after. Then sign in to Claude Code or Codex in an Orca terminal."
 
 [targets]
 recommended = "sprite"

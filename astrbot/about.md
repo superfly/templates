@@ -32,7 +32,7 @@ A chatbot only answers while its server is running, so a laptop is a poor home f
 ## Why run AstrBot on Fly.io
 
 - **The bot stays online.** The Machine is always on, so AstrBot keeps its connections to Telegram, Discord and Slack open and scheduled tasks run on time.
-- **Webhooks work from the start.** Some chat platforms only talk to a public HTTPS address, and the app has one from the first deploy.
+- **Ready for webhooks.** Some chat platforms only talk to a public HTTPS address, and the app has one from the first deploy.
 - **Plugins stay installed.** Plugins, settings and documents are on the Volume, so they survive a restart or an update.
 - **Your tokens stay on a disk of your own.** The Volume that holds your model keys and bot tokens is encrypted at rest, and Fly.io takes a snapshot of it every day.
 
@@ -43,7 +43,7 @@ A chatbot only answers while its server is running, so a laptop is a poor home f
 3. Connect a chat platform. Telegram is the quickest: create a bot with BotFather and paste its token.
 4. Say hello to your bot.
 
-The deploy notes below cover updates and backups.
+The deploy notes below cover updates, backups and platforms that use webhooks.
 
 ## Questions
 
@@ -58,6 +58,10 @@ The software costs nothing, so the cost is one small Machine and a Volume, plus 
 ### What are the alternatives to AstrBot?
 
 LangBot, if a team manages the bots together. Coze, if you want a hosted builder. Hermes Agent, if you want a personal agent that builds up skills and memory over time.
+
+### How do I add an AI bot to Discord or Telegram?
+
+Create a bot in Discord's developer portal or with Telegram's BotFather, and paste its token into AstrBot's dashboard. Add a model provider's API key, and the bot answers in your server or group. No code is needed.
 
 ### Which chat platforms does AstrBot support?
 

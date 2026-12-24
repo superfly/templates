@@ -26,6 +26,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume.
 - **Keep a backup of `APP_KEY`:** `fly ssh console -a <app> -C "printenv APP_KEY"`. A new key makes the saved accounts unreadable.
 - **No email.** 2FAuth makes new accounts confirm their email address by default. This template sends no email, so `ENFORCE_EMAIL_VERIFICATION = "false"` in `fly.toml` turns that off. Without that line, a new account can't add anything. To use it, set up email with [2FAuth's `MAIL_*` settings](https://docs.2fauth.app/getting-started/config/env-vars/#email-setting) first.
+- **Sign-in limits are per visitor address.** 5 wrong passwords for an account block that address for a minute, and 20 from any addresses block the account for a minute. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that 2FAuth finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: email, passkeys and SSO.
 
 ## Troubleshooting
@@ -39,5 +40,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 | Dec 24, 2026 | v0.5.38 | `iad` | 33 s |
 
 The first account was the admin. An account and its code survived a restart and a redeploy, and so did the sign-in. With registration turned off, a stranger's sign-up got a 403. An app on 9.1.0 upgraded to 10.0.0 with one deploy and kept its account and codes. People who were signed in had to sign in again.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo, with its white fill made black, so it shows on a white page.

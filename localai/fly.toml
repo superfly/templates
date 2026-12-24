@@ -7,6 +7,8 @@
   LOCALAI_CONFIG_DIR = "/data/configuration"
   LOCALAI_GENERATED_CONTENT_PATH = "/data/generated"
   LOCALAI_UPLOAD_PATH = "/data/upload"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  LOCALAI_TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
 
 [[mounts]]
   source = "localai_data"

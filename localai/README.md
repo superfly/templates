@@ -27,6 +27,7 @@ About $1.50 a month for the volume while the Machine is stopped. Running all mon
 - **CPU only.** This image has no GPU support.
 - **One Machine only.** Models and settings are on one volume.
 - **A deploy doesn't upgrade the backends.** They stay on the volume. After you move to a new version, open **Backends** in the web UI and install the upgrades it shows.
+- **Sign-in limits are per visitor address.** Each gets 5 tries a minute in the web UI. `LOCALAI_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that LocalAI finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: speech and images.
 
 ## Troubleshooting
@@ -42,5 +43,7 @@ About $1.50 a month for the volume while the Machine is stopped. Running all mon
 | Dec 24, 2026 | v0.5.38 | `iad` | 41 s |
 
 Without the key, or with a wrong key, the API answered 401. `qwen3-0.6b` installed from the gallery in 44 seconds and answered a chat. The model survived a restart, a redeploy and an upgrade from 5.2.0. Four clients chatting for 60 seconds got 52 answers, all 200, and left 342 MB free. After a restart, the first chat answered in 43 seconds.
+
+On Dec 24, one address entered wrong keys until it was refused. The right key still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`core/http/static/favicon.svg`](https://github.com/mudler/LocalAI/blob/238b1cbdb5d3c60cb33e62f3afef347c520a6921/core/http/static/favicon.svg) from the LocalAI repo.

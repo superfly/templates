@@ -6,6 +6,11 @@
   SFTPGO_DATA_PROVIDER__USERS_BASE_DIR = "/var/lib/sftpgo/data"
   SFTPGO_DATA_PROVIDER__BACKUPS_PATH = "/var/lib/sftpgo/backups"
   SFTPGO_DATA_PROVIDER__CREATE_DEFAULT_ADMIN = "true"
+  # Fly Proxy connects from 172.16.0.0/12 and passes on the visitor's address.
+  SFTPGO_COMMON__PROXY_PROTOCOL = "1"
+  SFTPGO_COMMON__PROXY_ALLOWED = "172.16.0.0/12"
+  SFTPGO_HTTPD__BINDINGS__0__PROXY_ALLOWED = "172.16.0.0/12"
+  SFTPGO_HTTPD__BINDINGS__0__CLIENT_IP_PROXY_HEADER = "Fly-Client-IP"
 
 [[mounts]]
   source = "sftpgo_data"
@@ -35,6 +40,7 @@
 
   [[services.ports]]
     port = 22
+    handlers = ["proxy_proto"]
 
 [[vm]]
   size = "shared-cpu-1x"

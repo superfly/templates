@@ -28,6 +28,14 @@ The admin account exists before anyone opens the URL, so a stranger can't take i
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: generation with a real model, image providers, web search and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** copy `/app_data` off with `fly ssh sftp get -R /app_data` when nobody is using the app. It holds the database, your settings and keys, uploads and exports. The Machine must be running, so open the app first. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **A lost admin password:** see Troubleshooting.
+
 ## Troubleshooting
 
 - **The app stops answering after several exports.** Chromium filled the memory. Restart the Machine: `fly machine restart <machine id> -a <app>`.

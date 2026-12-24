@@ -1,7 +1,7 @@
 format = 1
 
 name = "Beszel"
-summary = "Watch the CPU, memory, disk and containers of your servers"
+summary = "Server monitoring for CPU, memory, disk and Docker containers, with alerts"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://beszel.dev"

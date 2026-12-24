@@ -21,8 +21,8 @@ copy = "ntfy user add --role=admin admin"
 
 [[steps]]
 title = "Make a token for your scripts"
-text = "In the same shell. Scripts send it as Authorization: Bearer <token>."
-copy = "ntfy token add admin"
+text = "In the same shell. It asks for a password. The token can only send to the topic backups. Scripts send it as Authorization: Bearer <token>."
+copy = "ntfy user add backup && ntfy access backup backups write-only && ntfy token add backup"
 
 [[steps]]
 title = "Sign in with your admin user"

@@ -1,3 +1,4 @@
+kill_signal = "SIGTERM"
 # Lets a database migration after an upgrade finish before the Machine is killed.
 kill_timeout = 300
 
@@ -9,11 +10,12 @@ kill_timeout = 300
   TUWUNEL_ADDRESS = "0.0.0.0"
   TUWUNEL_PORT = "8008"
   TUWUNEL_REGISTRATION__ENABLE = "true"
+  TUWUNEL_HTTP__IP_SOURCE = "fly_client_ip"
 
 [[mounts]]
   source = "tuwunel_data"
   destination = "/var/lib/tuwunel"
-  initial_size = "1gb"
+  initial_size = "5gb"
 
 [http_service]
   internal_port = 8008

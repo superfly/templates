@@ -23,4 +23,4 @@ link_text = "Create account"
 recommended = "machine"
 
 [targets.machine]
-why = "Signers open their links at any time, and emails and reminders go out on schedule."
+why = "Signers open their links at any time, and emails go out right away."

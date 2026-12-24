@@ -6,6 +6,8 @@
   DB = "sqlite"
   DB_NAME = "/data/hc.sqlite"
   REGISTRATION_OPEN = "False"
+  # With no mail host, Healthchecks 5.1 stops at an email integration and never tries the ones after it.
+  EMAIL_HOST = "127.0.0.1"
   GUNICORN_WORKERS = "2"
 
 [[mounts]]

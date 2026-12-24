@@ -1,7 +1,7 @@
 format = 1
 
 name = "Healthchecks"
-summary = "Get an alert when your cron jobs and scheduled tasks stop running"
+summary = "Cron job monitoring that alerts you when a scheduled task doesn't run"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://healthchecks.io"

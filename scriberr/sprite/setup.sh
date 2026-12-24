@@ -6,6 +6,9 @@ PORT=8080
 APP="$HOME/scriberr"
 BIN="$HOME/.local/bin"
 
+PUBLIC_URL="${PUBLIC_URL:-$(sprite-env services get http 2>/dev/null | jq -r '.env.ALLOWED_ORIGINS // empty' 2>/dev/null || true)}"
+: "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"
+
 command -v ffmpeg >/dev/null || {
   sudo apt-get update -qq
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg >/dev/null

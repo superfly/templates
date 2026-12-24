@@ -24,6 +24,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **256 MB is enough.** Under 10 task searches at a time for a minute, at least 112 MB stayed free, with no failures.
 - **No shell in the image.** `fly ssh console` doesn't work; run Vikunja's own commands with `fly machine exec <machine id> "/app/vikunja/vikunja <command>" -a <app>`.
 - **One Machine only.** The data is in SQLite on one volume.
+- **Sign-in limits are per visitor address.** Each gets 10 tries a minute. `VIKUNJA_SERVICE_TRUSTEDPROXIES` in `fly.toml` lists Fly.io's addresses, so that Vikunja finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: email, and the desktop and phone apps.
 
 ## Troubleshooting
@@ -39,5 +40,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 | Dec 24, 2026 | v0.5.38 | `iad` | 20 s |
 
 The first account signed up and a task survived a restart and a redeploy. A stranger's sign-up worked before `VIKUNJA_SERVICE_ENABLEREGISTRATION=false` and got a 404 after it. An app on 2.8.0 upgraded to 2.9.1 with one deploy, and kept its account, task, attachment and share link.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`frontend/originalMedia/images/logo.svg`](https://github.com/go-vikunja/vikunja/blob/6e788bf87cebe50e2b8d034b213fcf94ae5449ee/frontend/originalMedia/images/logo.svg) from the Vikunja repo.

@@ -42,4 +42,4 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 Mail sent over SMTPS on port 465, through the shared IPv4 address, showed in the inbox, and a wrong SMTP password was refused. The messages survived a restart and a redeploy. Five senders for 60 seconds (206 messages, none failed) and 20 inbox requests a second, all answered, left 147 MB of 210 MB free. Sending over IPv6 was not tested.
 
-The logo is [`server/ui/mailpit.svg`](https://github.com/axllent/mailpit/blob/e7518f1b9476a67ba824c65bb651438497a02ac1/server/ui/mailpit.svg) from the Mailpit repo.
+The logo is [`server/ui/favicon.svg`](https://github.com/axllent/mailpit/blob/e7518f1b9476a67ba824c65bb651438497a02ac1/server/ui/favicon.svg) from the Mailpit repo.

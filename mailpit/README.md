@@ -25,7 +25,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 - **Port 465 only.** Fly.io's proxy handles the TLS, so a client that only speaks STARTTLS on port 587 or plain SMTP on port 25 can't connect from outside.
 - **Mailpit keeps the newest 500 messages** and deletes older ones. Set `MP_MAX_MESSAGES` in `[env]` to keep more, or `0` for no limit.
-- **Mail up to 25 MB.** A larger one is refused with a `552` error. A mail over about 10 MB can take a minute or more to store, and the inbox may not answer meanwhile. One that is nearly all HTML tags can still run Mailpit out of memory, and that mail is lost.
+- **Mail up to 25 MB,** which is an attachment of about 18 MB, because email encoding makes files larger. A larger mail is refused with a `552` error. A mail over about 10 MB can take a minute or more to store, and the inbox may not answer meanwhile. One that is nearly all HTML tags can still run Mailpit out of memory, and that mail is lost.
 - **One Machine only.** The messages are in SQLite on one volume.
 - Not tested: sending from your other Fly.io apps over the private network (`<app>.internal`, port `1025`), the POP3 server, message relay, and an upgrade.
 
@@ -42,7 +42,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 | Dec 24, 2026 | v0.5.41 | `iad` | 24 s |
 | Dec 17, 2026 | v0.5.37 | `iad` | 21 s |
 
-On Dec 24, with swap added: the messages survived a restart and a redeploy. Then, with the 25 MB limit added too: a 25 MB attachment and a 25 MB HTML report were stored, and a 30 MB mail was refused.
+On Dec 24, with swap added: the messages survived a restart and a redeploy. Then, with the 25 MB limit added too: a 25 MB mail with an attachment and a 25 MB HTML report were stored, and a 30 MB mail was refused.
 
 On Dec 17, before those two settings: mail sent over SMTPS on port 465, through the shared IPv4 address, showed in the inbox, and a wrong SMTP password was refused. The messages survived a restart and a redeploy. Five senders for 60 seconds (206 messages, none failed) and 20 inbox requests a second, all answered, left 147 MB of 210 MB free. Sending over IPv6 was not tested.
 

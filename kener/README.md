@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite database of monitors, results, incidents and accounts. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **One Upstash Redis database** on the Fixed 250MB plan, with eviction off. Kener runs its checks through a queue in Redis and doesn't start without it.
+- **One Upstash Redis database** on the Fixed 250MB plan, with eviction off. Kener runs its checks through a queue in Redis. It starts when Redis is down, but its checks stop.
 - **One generated secret:** `KENER_SECRET_KEY`, which signs sessions and API keys.
 
 Destroying the app leaves Redis, which keeps costing money until you destroy it too: `fly redis destroy <name>`.
@@ -18,8 +18,8 @@ About $13.84 in Ashburn (`iad`): $3.69 for the Machine, $0.15 for the volume and
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/account/signin` right after the deploy and create your admin account. The first visitor becomes the admin, and sign-up closes after that. The password needs at least 8 characters, with an uppercase letter, a lowercase letter and a digit.
-2. Under **Monitors**, select **New Monitor** and add a site to check.
-3. A new monitor isn't on the status page yet. Open it and select the **Home** page under **Page Visibility**.
+2. Under **Monitors**, select **New Monitor**, give it a name and save it. Then set its type and URL under **Configuration** and save that too. Until you do, it checks nothing.
+3. A new monitor isn't on the status page yet. Select the **Home** page under **Page Visibility**.
 4. Delete the two sample monitors, **Earth - Planet 3** and **Kener.ing**.
 
 ## Known limits

@@ -25,7 +25,7 @@ To add sites and alerts:
 
 ## Known limits
 
-- **Anyone with the URL can see the status page,** with the URL of each site you check. To add a password, add this to `config.yaml`, set `GATUS_PASSWORD_HASH` to the output of `htpasswd -bnBC 9 "" <password> | tr -d ':\n' | base64`, and deploy:
+- **Anyone with the URL can see the status page,** with the URL of each site you check. To add a password, add this to `config.yaml`, set `GATUS_PASSWORD_HASH` to the output of `htpasswd -bnBC 9 "" '<password>' | tr -d ':\n' | openssl base64 -A`, and deploy:
 
   ```yaml
   security:
@@ -42,7 +42,7 @@ To add sites and alerts:
 
 ## Troubleshooting
 
-- **The deploy fails and the logs say `invalid configuration`.** `config.yaml` has an error. The log line names it.
+- **The deploy fails and the logs say `error parsing config`.** `config.yaml` has an error. The rest of the log line names it.
 - **A check shows `${WATCH_URL}` or an empty URL.** The secret isn't set. Run `fly secrets list -a <app>`.
 
 ## Last tested

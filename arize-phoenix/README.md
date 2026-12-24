@@ -30,6 +30,7 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 - **Usage tracking is off.** Without `PHOENIX_TELEMETRY_ENABLED = "false"` in `[env]`, each page also loads trackers from Reo.dev and Scarf.
 - **One Machine only.** The data is in SQLite on one volume. The volume fills with traces: extend it with `fly volumes extend`, or set a retention policy in Phoenix.
 - **The license is the Elastic License 2.0.** You may run it for yourself and your company, but not sell it as a hosted service.
+- **Sign-in limits are per visitor address.** Each gets about 12 tries a minute. `FORWARDED_ALLOW_IPS` in `fly.toml` lists Fly.io's addresses, so that Phoenix finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: evaluations, and the playground with a real model.
 
 ## Last tested
@@ -39,5 +40,7 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 | Dec 24, 2026 | v0.5.38 | `iad` | 1 min 9 s |
 
 The admin signed in with the password from the launch, a wrong password got 401, and the API refused a request with no sign-in. A dataset and a trace survived a restart, a redeploy and an upgrade from 23.0.0.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`.cursor-plugin/logo.svg`](https://github.com/Arize-ai/phoenix/blob/c6430a4c5c862c5d5e2813394c3dce1c2c90ecaa/.cursor-plugin/logo.svg) from the Phoenix repo, at v23.0.0.

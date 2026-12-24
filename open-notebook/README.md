@@ -20,14 +20,21 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Open
 
 1. Open the Sprite's address.
 2. Sign in with the password from the launch.
-3. Open **Settings**, add your AI provider's API key, then pick the models.
+3. Open **Models**, add your AI provider's API key, then pick a language model and an embedding model.
 4. Create a notebook and add a source.
 
 ## Known limits
 
 - **One password for everyone.** Open Notebook has no user accounts.
-- **To upgrade,** run the setup script again with `VERSION=<new version>`. It checks out that release in place and keeps the data and settings.
 - Not tested: adding sources, a real answer from a model, podcasts, and an upgrade.
+
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It checks out that release in place and keeps the data and settings.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r open-notebook/data ./data` and `fly sprites file pull -s <sprite> open-notebook/.env .`. The first holds the database and your files. The second holds `OPEN_NOTEBOOK_ENCRYPTION_KEY`: without it, the API keys that you saved can't be read.
+- **Change the password:** edit `OPEN_NOTEBOOK_PASSWORD` in `~/open-notebook/.env` on the Sprite, then run `sprite-env services restart api`.
+- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

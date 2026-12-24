@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite database of monitors, results, incidents and accounts. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **One Upstash Redis database** on the Fixed 250MB plan, with eviction off. Kener runs its checks through a queue in Redis and doesn't start without it.
+- **One Upstash Redis database** on the Fixed 250MB plan, with eviction off. Kener runs its checks through a queue in Redis. It starts when Redis is down, but its checks stop.
 - **One generated secret:** `KENER_SECRET_KEY`, which signs sessions and API keys.
 
 Destroying the app leaves Redis, which keeps costing money until you destroy it too: `fly redis destroy <name>`.

@@ -1,11 +1,11 @@
-Docker Registry is the open source server behind the `registry` image. It stores the container images you push and gives them back on `docker pull`, under an address of your own. Teams use it to keep private images off a public registry. The project is called Distribution and is free under the Apache 2.0 license.
+Docker Registry is the open source server behind the `registry` image. It stores the container images you push and gives them back on `docker pull`, under an address of your own. The project is called Distribution and is free under the Apache 2.0 license.
 
 ## What you can do with Docker Registry
 
 - Push images from a CI job, then pull them on your servers or in a Kubernetes cluster.
 - Keep your own base images and start a Dockerfile with `FROM <app>.fly.dev/base`.
 - Copy the public images you depend on into it, so a build doesn't fail when the original is gone.
-- Store Helm charts and other OCI artifacts next to your images.
+- Store Helm charts and other OCI artifacts.
 
 ## Hosting Docker Registry on Fly.io
 
@@ -17,10 +17,10 @@ This template runs Docker Registry on one VM that stops when nobody uses it, whi
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it. `fly ssh` needs a running Machine, so open the app's address before you use it. It doesn't count as traffic, so for a long cleanup or copy, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy first.
 
-1. Save the password right away with `fly logs --no-tail | grep 'default user'`. The registry prints it once, and the log soon drops it.
+1. Save the password right away, before the log drops it: `fly logs --no-tail | grep 'default user'`.
 2. Run `docker login <app>.fly.dev -u docker`. Then tag an image as `<app>.fly.dev/myimage` and push it.
-3. To add a user, run `docker run --rm --entrypoint htpasswd httpd:2 -Bbn <user> <password>` on your computer. In `fly ssh console`, add the line it prints with `printf '\n%s\n' '<line>' >> /var/lib/registry/auth/htpasswd`.
-4. To delete an image, use the digest that `docker push` printed: `curl -u docker -X DELETE https://<app>.fly.dev/v2/<image>/manifests/<digest>`. To free the disk space, run `fly ssh console -C "registry garbage-collect --delete-untagged /etc/distribution/config.yml"` while nobody pushes, then `fly apps restart <app>`. The cleanup also removes images with no tag.
+3. To add a user, run `docker run --rm --entrypoint htpasswd httpd:2 -Bbn <user> <password>` on your computer. In `fly ssh console`, add the line it prints with `printf '\n%s\n' '<line>' >> /var/lib/registry/auth/htpasswd`. To remove a user, delete their line with `vi`.
+4. To delete an image, use the digest that `docker buildx imagetools inspect <app>.fly.dev/<image>:<tag>` shows: `curl -u docker -X DELETE https://<app>.fly.dev/v2/<image>/manifests/<digest>`. To free the disk space, run `fly ssh console -C "registry garbage-collect --delete-untagged /etc/distribution/config.yml"` while nobody pushes, then `fly apps restart <app>`. The cleanup also removes images with no tag.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. Fly.io snapshots the Volume every day and keeps each snapshot for 5 days. For a copy of your own, run `fly ssh sftp get -R /var/lib/registry`.
 
@@ -46,7 +46,7 @@ Run `curl -u docker https://<app>.fly.dev/v2/_catalog` to list the images. `/v2/
 
 ### I lost the password. How do I get back in?
 
-Run `fly ssh console -C "rm /var/lib/registry/auth/htpasswd"`, then `fly apps restart <app>`. The registry prints a new password for `docker` in its log. Your images stay, but users you added are gone.
+Open the app's address, so the Machine runs. Run `fly ssh console -C "rm /var/lib/registry/auth/htpasswd"`, then `fly apps restart <app>`. `fly logs --no-tail | grep 'default user'` shows a new password for `docker`. Your images stay, but users you added are gone.
 
 ## Links
 

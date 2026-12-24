@@ -6,15 +6,16 @@ Browserless runs headless Chromium, the open source browser behind Google's Chro
 - Turn a URL or your own HTML into a PDF, for invoices and tickets.
 - Get the HTML of a page after its JavaScript has run, or only the elements that match your CSS selectors.
 - Point an existing Playwright or Puppeteer script at a remote browser by changing the line that connects.
-- Measure a page with Google's Lighthouse through the `/performance` route.
+- Let an AI agent drive a browser over the `/chromium/agent` WebSocket.
+- Measure a page with Google's Lighthouse at `/performance`.
 
 ## Hosting Browserless on Fly.io
 
-Browserless is a Node.js server that starts a browser for each request or connection and closes it afterwards. Each open page needs memory, and a long one can need far more than a short one.
+Browserless is a Node.js server that starts a browser for each request or connection and closes it afterwards. Each open page needs memory, a long one far more.
 
 This template runs Browserless on one VM that stops when nobody uses it, which Fly.io calls a Machine, with no disk of its own. The first call starts the Machine, and that call is slow because Chromium also launches for the first time. Two sessions run at once, and ten more can wait.
 
-The launch generates one token, kept as an encrypted secret, and every API route needs it, as `?token=<token>` or in an `Authorization: Bearer` header. The API reference at `/docs/` opens without it. Whoever has the token can open any page from your Machine and run their own Puppeteer code there. That includes private `.internal` addresses in your Fly.io organization, which nothing blocks by default. Keep the token on your server, and check any URL that comes from a visitor.
+The launch generates one token, kept as an encrypted secret, and every API route needs it, as `?token=<token>` or in an `Authorization: Bearer` header. The API reference at `/docs/` opens without it. Whoever has the token can open any page from your Machine and run their own Puppeteer code there. That includes private `.internal` addresses in your Fly.io organization, which nothing blocks by default. Keep the token on your server, and check any URL or HTML that comes from a visitor.
 
 ## After you deploy
 
@@ -22,14 +23,14 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Open `https://<app>.fly.dev/docs/`, so the Machine runs. Then print the token with `fly ssh console -C "printenv TOKEN"`.
 2. Post `{"url":"https://example.com"}` as JSON to `/screenshot?token=<token>` and save the reply as a PNG. `/pdf` and `/content` take the same body.
-3. For Playwright, connect with `chromium.connectOverCDP('wss://<app>.fly.dev?token=<token>')`. Close the browser when your script ends, so the next session can start.
+3. For Playwright, connect with `chromium.connectOverCDP('wss://<app>.fly.dev?token=<token>')`. Close the browser when your script ends, so the next session can start. A session longer than `TIMEOUT` is cut off, unless you add `&timeout=<milliseconds>` to the address.
 4. To run more sessions at once, raise `memory` under `[[vm]]` in `fly.toml` first. Then raise `CONCURRENT` and run `fly deploy`.
 5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Nothing on the Machine needs a backup.
 
 ## Why run Browserless on Fly.io
 
 - **A heavy page can't take your app down.** Chromium has its own VM and memory, away from the app that calls it.
-- **You don't pay for CPU and memory between jobs.** The Machine stops when no scripts are connected, which suits nightly reports and occasional screenshots.
+- **You don't pay for CPU and memory between jobs.** The Machine stops when no scripts are connected.
 - **Playwright and Puppeteer connect with no proxy setup.** Both use WebSockets, which work on Fly.io without extra configuration.
 
 ## Questions
@@ -44,7 +45,7 @@ A 408 means that the job ran past the time limit. Raise `TIMEOUT` in `fly.toml`,
 
 ### Does Browserless get past CAPTCHAs and bot checks?
 
-No. CAPTCHA solving, stealth mode and managed proxies are in Browserless's paid products, not in the image that this template runs. You can pass a proxy of your own when you launch the browser.
+Mostly no. CAPTCHA solving, stealth routes and managed proxies are in Browserless's paid products. This image has only a basic `stealth` launch option, and takes a proxy of your own.
 
 ## Links
 

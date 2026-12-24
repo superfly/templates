@@ -1,4 +1,4 @@
-Directus puts an admin app and a REST and GraphQL API on top of a SQL database. Developers define the content in the browser, editors fill it in, and websites and apps read it from the API. Teams use it as a headless CMS or as the back office for internal tools.
+Directus puts an admin app and a REST and GraphQL API on top of a SQL database. Developers define the content in the browser, editors fill it in, and websites and apps read it from the API. Teams use it as a headless CMS or a back office.
 
 ## What you can do with Directus
 
@@ -9,9 +9,9 @@ Directus puts an admin app and a REST and GraphQL API on top of a SQL database. 
 
 ## Hosting Directus on Fly.io
 
-Directus needs a database and a place for uploads. Its docs give 512 MB of memory as the minimum and recommend 2 GB. A fixed secret signs its sign-in tokens.
+Directus needs a database and a place for uploads. Its docs give 512 MB of memory as the minimum and recommend 2 GB.
 
-This template runs Directus on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for a SQLite database and the uploads. The launch creates the admin and the secret.
+This template runs Directus on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for a SQLite database and the uploads. The launch creates the admin.
 
 ## After you deploy
 
@@ -19,7 +19,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Sign in and create collections under **Settings** > **Data Model**.
 2. For your website, add a user whose policy allows reading but not app access, and create a static token on its page. Keep the token on your server.
-3. Change the admin password inside Directus. The `ADMIN_EMAIL` and `ADMIN_PASSWORD` secrets count on the first start only.
+3. Change the admin password inside Directus: the `ADMIN_EMAIL` and `ADMIN_PASSWORD` secrets count on the first start only. Add a second admin too. After 25 wrong passwords, even a stranger's, Directus suspends an account until another admin sets it active.
 4. To send invites and password resets, set `EMAIL_TRANSPORT`, `EMAIL_FROM` and your mail provider's settings as secrets.
 5. For your own backup, open `fly ssh console` and run `node -e "new (require('node:sqlite').DatabaseSync)('/data/database.sqlite').exec(\"VACUUM INTO '/data/backup.sqlite'\")"`. Then copy the folder with `fly ssh sftp get -R /data`, and delete `backup.sqlite` before the next one.
 6. Before an update, read the breaking changes, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
@@ -28,7 +28,6 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 - **The API answers at any time.** The Machine stays on, so your site doesn't wait for Directus to start.
 - **Content and uploads are on one Volume, encrypted at rest.** Fly.io snapshots it every day and keeps each snapshot for 5 days.
-- **A license key and MCP sign-in need a full public URL.** The template sets `PUBLIC_URL` to the app's HTTPS address at launch.
 
 ## Questions
 
@@ -42,7 +41,11 @@ Not by default: the public role starts with every permission off. On the Core ti
 
 ### Can I use Postgres instead of SQLite?
 
-Yes, but choose it before you add content. Setting `DB_CLIENT` to `pg` and `DB_CONNECTION_STRING` to your database starts an empty Directus there. To move later, recreate the collections and import each one's items from a JSON or CSV export.
+Yes, but choose it before you add content. Setting `DB_CLIENT` to `pg` and `DB_CONNECTION_STRING` to your database starts an empty Directus there. To move later, recreate the collections and import each one's items.
+
+### I lost the admin password. How do I get back in?
+
+Open `fly ssh console` and run `node /directus/cli.js users passwd --email <email> --password <new password>`.
 
 ### Can I use my own domain?
 

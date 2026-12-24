@@ -18,13 +18,13 @@ This template runs Bifrost on one VM that stops when nobody uses it, which Fly.i
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open the app, enter the setup token and create the admin account. Its password needs 12 characters, with upper and lower case, a number and a special character.
+1. Open the app, enter the setup token and create the admin account. Use a long random password with a symbol and save it: Bifrost doesn't limit guesses and has no reset link.
 2. Under Models > Model Providers, add a provider and its API key.
 3. Under Governance > Virtual Keys, create a key, then choose its providers and models. A new key allows none. Set its budget here too.
 4. Point your OpenAI client at `https://<app>.fly.dev/v1`, with the virtual key as the API key. Name models as `provider/model`.
 5. Bifrost stores prompts and answers for a year by default. To change that, set Disable Content Logging or Log Retention Days under Observability > Logs Settings.
 6. With the app open, run `fly ssh console -C "printenv BIFROST_ENCRYPTION_KEY"` and save the key. Without it, a restored database can't read its provider keys.
-7. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes one every day and keeps each for 5 days. Going back to an old image doesn't undo database changes. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+7. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also keeps a daily one for 5 days. Going back to an old image doesn't undo database changes. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run Bifrost on Fly.io
 
@@ -36,11 +36,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Who can call my Bifrost API?
 
-Only someone with a virtual key: the dashboard password doesn't work as an API key. The holder can spend up to the key's budget on the models you allowed, and never sees your provider keys.
+Only someone with a virtual key: the dashboard password doesn't work as an API key. The holder can spend up to the key's budget, if you set one, on the models you allowed, and never sees your provider keys.
 
 ### Can a virtual key go over its budget?
 
-Yes, a little. Bifrost checks the budget before a request and adds the cost after it, so requests already running still finish.
+Yes, a little: requests already running still finish. Calls to a model that Bifrost has no price for don't count at all, so set a rate limit too.
 
 ### Is Bifrost free?
 
@@ -53,4 +53,3 @@ The open source version is, under the Apache 2.0 license. Single sign-on, role-b
 - [Bifrost docs](https://docs.getbifrost.ai/overview)
 - [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys)
 - [Retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks)
-- [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)

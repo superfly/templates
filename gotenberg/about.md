@@ -9,7 +9,7 @@ Gotenberg is an open source API that makes PDFs. It puts Chromium and LibreOffic
 
 ## Hosting Gotenberg on Fly.io
 
-Gotenberg is one server that starts Chromium for web pages and LibreOffice for Office files. It has no accounts and no web page, and it deletes a request's files once it answers. LibreOffice converts one document at a time, and the others wait their turn.
+Gotenberg is one server that starts Chromium for web pages and LibreOffice for Office files. It has no accounts and no web page. LibreOffice converts one document at a time, and the others wait their turn.
 
 This template runs Gotenberg on one VM that stops when nobody uses it, which Fly.io calls a Machine, with no disk of its own. The first call starts the Machine. The first conversion after that is slower, because Chromium or LibreOffice has to start too.
 
@@ -22,8 +22,8 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 1. Open `https://<app>.fly.dev/health`, so the Machine runs. Then print the password with `fly ssh console -C "printenv GOTENBERG_API_BASIC_AUTH_PASSWORD"`.
 2. Make a first PDF: `curl -u gotenberg:<password> -F url=https://example.com -o page.pdf https://<app>.fly.dev/forms/chromium/convert/url`.
 3. For your own HTML, upload it as `index.html` to `/forms/chromium/convert/html`, together with its images and styles. Link to them by file name alone, with no folders.
-4. If your users choose what gets converted, close the other ways to your private network. The template stops Chromium from opening private addresses, but not file downloads or webhooks. Set `API_DOWNLOAD_FROM_DENY_PRIVATE_IPS`, `WEBHOOK_DENY_PRIVATE_IPS`, `LIBREOFFICE_DENY_PRIVATE_IPS` and `PDF_DENY_PRIVATE_IPS` to `"true"` under `[env]` in `fly.toml`, then run `fly deploy`. The second one also refuses webhooks to your own private apps.
-5. Don't convert spreadsheets from people you don't trust until you run a release that fixes [GHSA-84jm-m229-j23p](https://github.com/gotenberg/gotenberg/security/advisories/GHSA-84jm-m229-j23p). A crafted file can run code in the container through LibreOffice. `LIBREOFFICE_RESTART_AFTER = "1"` under `[env]` blocks the known exploit, but not the flaw.
+4. If your users choose what gets converted, close the other ways to your private network. The template stops Chromium from opening private addresses, but not file downloads or webhooks. Set `API_DOWNLOAD_FROM_DENY_PRIVATE_IPS`, `WEBHOOK_DENY_PRIVATE_IPS`, `LIBREOFFICE_DENY_PRIVATE_IPS` and `PDF_DENY_PRIVATE_IPS` to `"true"` under `[env]` in `fly.toml`, then run `fly deploy`. The first two also refuse your own private apps.
+5. Don't convert Office files from people you don't trust until you run a release that fixes [GHSA-84jm-m229-j23p](https://github.com/gotenberg/gotenberg/security/advisories/GHSA-84jm-m229-j23p). A crafted spreadsheet, even one renamed to `.docx`, can run code in the container. `LIBREOFFICE_RESTART_AFTER = "1"` under `[env]` blocks the known exploit, not the flaw. If you convert only HTML, set `LIBREOFFICE_DISABLE_ROUTES = "true"`.
 6. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Nothing on the Machine needs a backup.
 
 ## Why run Gotenberg on Fly.io
@@ -44,7 +44,7 @@ Gotenberg's docs ask for at least 512 MB, and Office files with many photos need
 
 ### Why does a Gotenberg conversion fail with a 503 error?
 
-The conversion took longer than the request limit, and time spent waiting behind other conversions counts. Send fewer at once, or raise `API_TIMEOUT` in `fly.toml` and run `fly deploy`.
+The conversion, with its wait behind others, took longer than the request limit, or Chromium crashed. Send fewer at once, or raise `API_TIMEOUT` or `memory` in `fly.toml` and run `fly deploy`.
 
 ## Links
 

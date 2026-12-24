@@ -42,11 +42,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Who can use my LiteLLM gateway?
 
-Anyone with the master key, for any model in the settings file, at the expense of your provider accounts. To replace a leaked key, run `fly secrets set LITELLM_MASTER_KEY=sk-<new key>`, and the old one stops working.
+Anyone with the master key, at your providers' expense. The settings file doesn't limit them: LiteLLM's `/openai/` paths pass any call, a file delete included, to OpenAI with your key. To replace a leaked key, run `fly secrets set LITELLM_MASTER_KEY=sk-<new key>`, and the old one stops working.
 
 ### Can I give each person their own LiteLLM key?
 
-Not without a Postgres database, such as Fly.io's Managed Postgres. With `DATABASE_URL` and a random `LITELLM_SALT_KEY` set as secrets, LiteLLM has virtual keys with budgets and an admin UI at `/ui`. Never change the salt key after you add a model there.
+Not without a Postgres database, such as Fly.io's Managed Postgres. With `DATABASE_URL` and a random `LITELLM_SALT_KEY` set as secrets, LiteLLM has virtual keys with budgets and an admin UI at `/ui`. To add models there, also set `STORE_MODEL_IN_DB = "True"` in `[env]`, and never change the salt key after that.
 
 ### Does LiteLLM store my prompts?
 

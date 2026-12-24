@@ -17,7 +17,7 @@ This template runs New API on one VM that stays on, which Fly.io calls a Machine
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open the app and finish the setup wizard right away. Until you do, anyone who opens the address can become the administrator. Choose Personal use if you don't plan to charge people.
+1. Open the app and finish the setup wizard right away. Until you do, anyone who opens the address can become the administrator. Save the password: a reset needs email, which isn't set up. Choose Personal use if you don't plan to charge people.
 2. Close sign-up: under System Settings > Authentication > Basic Authentication, turn off Registration Enabled and save.
 3. Add `SESSION_COOKIE_SECURE = "true"` and `SESSION_COOKIE_TRUSTED_URL = "https://<app>.fly.dev"` to `[env]` in `fly.toml`, then run `fly deploy`. New API's docs ask for both on a public address.
 4. Under Channels, create a channel with your provider's key and models, and test it.
@@ -27,7 +27,6 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 ## Why run New API on Fly.io
 
 - **Provider keys sit on an encrypted disk.** New API saves them in its database as plain text, and the Volume under it is encrypted at rest. Guard any copy you download.
-- **Apps anywhere can call it from the first deploy.** It has a public HTTPS address, and Fly.io passes through the WebSockets that OpenAI's Realtime API uses.
 - **Quotas and logs outlast an update.** They stay on the Volume, and Fly.io keeps each daily snapshot of it for 5 days.
 
 ## Questions
@@ -42,11 +41,15 @@ The account ran out, even if the key is set to Unlimited Quota. Each call also d
 
 ### Why does sign-in fail with a 429 error?
 
-New API counts sign-in attempts by address, and on Fly.io it sees one address for all visitors, so they share the limit. Wait 20 minutes, or run `fly machine restart <machine id>` (`fly machine list` shows the ID). Calls with an API key don't count.
+New API allows 20 sign-ins and page loads in 20 minutes from each address, and here all visitors share one. To count each visitor separately, add `TRUSTED_PROXIES = "172.16.0.0/12,<address>,<address>"` to `[env]`, with every address that `fly ips list` shows, and run `fly deploy`. That also clears the count.
 
 ### Can I use my own domain with New API?
 
 Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change Server Address under System Settings > Site & Branding, which password-reset links and sign-in providers use, and put the new address in `SESSION_COOKIE_TRUSTED_URL`.
+
+### Is New API free?
+
+Yes, under the AGPL 3.0 license. Your model providers bill the usage, and Fly.io bills the Machine and Volume.
 
 ## Links
 
@@ -55,4 +58,3 @@ Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change Serv
 - [New API docs](https://docs.newapi.ai/en/docs)
 - [Environment variables](https://docs.newapi.ai/en/docs/installation/config-maintenance/environment-variables)
 - [Common questions](https://docs.newapi.ai/en/docs/support/faq)
-- [Volume snapshots on Fly.io](https://docs.fly.io/volumes/snapshots)

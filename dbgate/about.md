@@ -1,4 +1,4 @@
-DbGate is a database client that runs in the browser. Developers use it to look through tables, fix rows and run SQL on Postgres, MySQL, MariaDB, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse and others, without a desktop app on each computer. The Community edition, which this template runs, is free under the GPL-3.0 license.
+DbGate is a database client that runs in the browser, an alternative to DBeaver and phpMyAdmin. Developers use it to look through tables, fix rows and run SQL on Postgres, MySQL, MariaDB, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse and others, without a desktop app on each computer. The Community edition, which this template runs, is free under the GPL-3.0 license.
 
 ## What you can do with DbGate
 
@@ -28,7 +28,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 ## Why run DbGate on Fly.io
 
 - **It reaches databases that aren't on the internet.** DbGate is on your organization's private network, so your Fly.io databases need no public port for it.
-- **An unused DbGate costs only storage.** A stopped Machine isn't billed for CPU or memory, and opening DbGate starts it again.
+- **An unused DbGate costs only storage.** Close its tab and the Machine stops, with no bill for CPU or memory. Opening DbGate starts it again.
 - **Saved connections are on a Volume encrypted at rest.** The admin password is in Fly.io's secrets vault.
 
 ## Questions
@@ -39,11 +39,11 @@ DbGate and the database must be in the same Fly.io organization. For Managed Pos
 
 ### Can I open a SQLite file?
 
-Yes, if the file is on DbGate's own Volume. With DbGate open, run `fly ssh sftp put <file> /root/.dbgate/<file>`, then add a SQLite connection with that path. DbGate can't open a SQLite file on another app's Volume.
+Yes, if the file is on DbGate's own Volume. With DbGate open, run `fly ssh sftp put <file> /root/.dbgate/<file>`, then add a SQLite connection with that path.
 
 ### Why do I have to sign in again so often?
 
-DbGate makes a new session key each time it starts, so an idle stop, a restart or a deploy signs you out. To prevent idle stops, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy. The Machine is then billed all the time.
+A sign-in lasts one day, which `TOKEN_LIFETIME = "30d"` under `[env]` changes. DbGate also makes a new session key each time it starts, so an idle stop, a restart or a deploy signs you out. To prevent idle stops, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy. The Machine is then billed all the time.
 
 ### Can my team use one DbGate?
 

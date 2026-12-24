@@ -22,7 +22,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Open `https://<app>.fly.dev/ui`, so the Machine runs. Then print the key with `fly ssh console -C "printenv DOCLING_SERVE_API_KEY"`, set it at the top of the page and convert a file.
 2. From your code, post the file to `/v1/convert/file` in the `files` field, with `to_formats` set to `md`.
-3. For long documents, post to `/v1/convert/file/async`, poll `/v1/status/poll/<task_id>` until it finishes, then fetch `/v1/result/<task_id>`. Keep polling: with no requests the Machine stops, and unfinished work is lost.
+3. For long documents, post to `/v1/convert/file/async`, poll `/v1/status/poll/<task_id>` until it finishes, then fetch `/v1/result/<task_id>`. Keep polling: with no requests the Machine stops, and unfinished work and unfetched results are lost.
 4. A key holder can make Docling Serve send callbacks and results to any address, your private network included. To stop that, set `DOCLING_SERVE_ENABLE_CALLBACKS = "false"` and `DOCLING_SERVE_ALLOWED_TARGET_TYPES = "inbody,zip"` under `[env]` in `fly.toml`, then run `fly deploy`.
 5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Nothing on the Machine needs a backup.
 

@@ -20,7 +20,7 @@ Anyone can open the web page, but neither the page nor the API translates withou
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open the app, so the Machine runs. Then make a key with `fly ssh console -C "ltmanage keys add 120"`. The number is how many requests a minute the key allows.
+1. Open the app, so the Machine runs. Then make a key with `fly ssh console -C "ltmanage keys add 120"`. The number is a rough limit of requests a minute, because four worker processes count separately.
 2. On the web page, choose the key icon at the top and paste the key. Your browser remembers it.
 3. From your app, send the key as `api_key` in a POST request to `/translate`, with `q`, `source` and `target`. Call it from your server, because visitors can read a key in a page's code.
 4. Give each app or person their own key. Run `ltmanage keys` the same way to list them, and `ltmanage keys remove <key>` to remove one.

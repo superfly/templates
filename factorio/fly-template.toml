@@ -1,7 +1,7 @@
 format = 1
 
 name = "Factorio server"
-summary = "A dedicated Factorio server for you and your friends"
+summary = "A dedicated game server for building factories with your friends"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://factorio.com"

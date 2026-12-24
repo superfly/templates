@@ -1,0 +1,16 @@
+{
+  "containers": [
+    {
+      "name": "openclaw",
+      "image": ".",
+      "cmd": ["node", "openclaw.mjs", "gateway", "--allow-unconfigured", "--bind", "loopback", "--port", "18789"],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [{ "env_var": "OPENCLAW_GATEWAY_TOKEN", "name": "OPENCLAW_GATEWAY_TOKEN" }]
+    },
+    {
+      "name": "forward",
+      "image": "docker.io/alpine/socat:1.8.1.3@sha256:9377a8c05fe81402d2f68885eb417d485c02c1456b9ca6b8b60ce09064252908",
+      "cmd": ["TCP6-LISTEN:3000,ipv6only=0,fork,reuseaddr", "TCP4:127.0.0.1:18789"]
+    }
+  ]
+}

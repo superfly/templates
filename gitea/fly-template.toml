@@ -12,7 +12,6 @@ GITEA__security__SECRET_KEY = "${random:64}"
 
 [env]
 GITEA__server__ROOT_URL = "${app.url}/"
-GITEA__server__DOMAIN = "${app.host}"
 
 [[steps]]
 title = "Create your admin account now: the first account becomes the admin"

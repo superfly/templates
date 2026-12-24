@@ -21,11 +21,12 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 
 ## Known limits
 
-- **Never change or lose `MB_ENCRYPTION_SECRET_KEY`.** Metabase can't read the saved database passwords without it. A new `MB_SESSION_SECRET_KEY` signs everyone out.
+- **Never change or lose `MB_ENCRYPTION_SECRET_KEY`.** Metabase won't start without it, or with another key. Save a copy: `fly ssh console -a <app> -C "printenv MB_ENCRYPTION_SECRET_KEY"`. A new `MB_SESSION_SECRET_KEY` signs everyone out.
 - **The first start needs two CPUs.** It runs 1,659 database migrations. With one shared CPU, the deploy failed after 10 minutes. With two CPUs and 1 GB, Metabase wasn't healthy in 10 minutes.
 - **Each deploy takes Metabase down for about 2 minutes.** A restart right after a deploy can take 6 minutes.
 - **One Machine.** Two could use more than the 20 connections that the Developer plan allows.
-- **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
+- **An upgrade changes the database.** Back up first: run `fly mpg backup create <cluster id>`, and wait until `fly mpg backup list <cluster id>` shows it finished.
+- **Daily backups last one day** on the Developer plan. Keep a copy of your own for anything older.
 - Not tested: an upgrade, a custom domain, email, a real data source, and many users.
 
 ## Troubleshooting

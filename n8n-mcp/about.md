@@ -15,7 +15,7 @@ This template puts n8n-MCP on Fly.io at one HTTPS address, protected by a token,
 
 ### n8n-MCP vs n8n's built-in MCP server
 
-n8n comes with an MCP server of its own, and it covers a lot: building, editing and running workflows on that one instance. If you have one recent n8n and set up credentials by hand, it may be all you need. n8n-MCP adds strict validation, automatic fixes, analysis of failed runs and credential management, and it works with older n8n versions. The two also work together. Start with the built-in server if you only want to try AI editing. Add n8n-MCP when you build a lot, or when your n8n is older.
+n8n comes with an MCP server of its own, and it covers a lot: building, editing and running workflows on that one instance. If you have one recent n8n and set up credentials by hand, it may be all you need. n8n-MCP is an independent project, not an n8n product. It adds strict validation, automatic fixes, analysis of failed runs and credential management, and it works with older n8n versions. The two also work together. Start with the built-in server if you only want to try AI editing. Add n8n-MCP when you build a lot, or when your n8n is older.
 
 ### n8n-MCP vs asking an assistant without it
 
@@ -29,7 +29,7 @@ You can start n8n-MCP on your own computer with one `npx` command, and for one p
 
 The author of n8n-MCP runs a hosted service with a free tier. It has one-click sign-in for claude.ai and OpenAI's ChatGPT, handles several n8n instances from one account, and follows each n8n release. It is a fast way to try the tool. The [n8n-MCP website](https://www.n8n-mcp.com) has the details.
 
-Self-hosting has no daily limit on calls, and your n8n API key stays on a server that you control. That normally means a server with HTTPS, a token to guard it and correct proxy settings. This template sets those up, and you only paste your n8n address and key.
+Self-hosting has no daily limit on calls, and your n8n API key stays on a server that you control. The template also turns off n8n-MCP's usage reporting, so the workflows you build aren't sent to its author. That normally means a server with HTTPS, a token to guard it and correct proxy settings. This template sets those up, and you only paste your n8n address and key.
 
 ## Hosting n8n-MCP on Fly.io
 

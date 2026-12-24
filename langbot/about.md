@@ -49,7 +49,7 @@ LangBot is a web dashboard, a plugin system and a set of live connections to cha
 3. Under Bots, connect a platform. For Telegram, paste the token that BotFather gives you.
 4. Send your bot a message.
 
-The deploy notes below cover updates, backups and the setting for platforms that use webhooks.
+The deploy notes below cover updates, backups and platforms that use webhooks.
 
 ## Questions
 

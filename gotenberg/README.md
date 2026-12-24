@@ -20,7 +20,7 @@ Gotenberg has no web page. Send a request with the password from the launch:
 curl -u gotenberg:<password> -F url=https://example.com -o page.pdf https://<app>.fly.dev/forms/chromium/convert/url
 ```
 
-The [API docs](https://gotenberg.dev/docs/routes) list the other routes, such as `/forms/chromium/convert/html` and `/forms/libreoffice/convert`.
+The [API docs](https://gotenberg.dev/docs) list the other routes, such as `/forms/chromium/convert/html` and `/forms/libreoffice/convert`.
 
 ## Known limits
 
@@ -30,6 +30,17 @@ The [API docs](https://gotenberg.dev/docs/routes) list the other routes, such as
 - **Two Chromium conversions run at once; the rest wait.** With Gotenberg's default of 6, four long pages at once used all 1 GB and the Machine stopped answering. With `CHROMIUM_MAX_CONCURRENCY = "2"`, eight long pages at once all finished within 41 seconds, and 159 MB stayed free.
 - **Private addresses are refused.** `CHROMIUM_DENY_PRIVATE_IPS` makes Chromium refuse `.internal`, loopback and metadata addresses (the test got 403 for each), so an app that passes its visitors' URLs can't reach your private network.
 - Not tested: an upgrade.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Nothing on the Machine needs a backup.
+- **Read the password:** open `https://<app>.fly.dev/health`, so the Machine runs, then run `fly ssh console -C "printenv GOTENBERG_API_BASIC_AUTH_PASSWORD"`.
+- **Your own HTML:** upload it as `index.html` to `/forms/chromium/convert/html`, together with its images and styles. Link to them by file name alone, with no folders.
+- **If your users choose what gets converted,** close the other ways to your private network. The template stops Chromium from opening private addresses, but not file downloads or webhooks. Set `API_DOWNLOAD_FROM_DENY_PRIVATE_IPS`, `WEBHOOK_DENY_PRIVATE_IPS`, `LIBREOFFICE_DENY_PRIVATE_IPS` and `PDF_DENY_PRIVATE_IPS` to `"true"` under `[env]` and deploy. The first two also refuse your own private apps.
+- **Missing fonts:** a substitute font has other widths, so lines and pages break in other places. For HTML, upload the font and load it with `@font-face`. For Office files, build your own image from Gotenberg's with your fonts added.
+- **Office files with many photos:** LibreOffice opens each picture at full size, so a deck of 40 camera photos needs about 2 GB. Raise `memory` under `[[vm]]` and deploy.
+- **A 503 on a busy server:** the conversion, with its wait behind others, took longer than `API_TIMEOUT`, or Chromium crashed. Send fewer at once, or raise `API_TIMEOUT` or `memory`.
 
 ## Troubleshooting
 

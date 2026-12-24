@@ -37,7 +37,7 @@ If you launched a Machine from the dashboard, run `fly config save -a <app>` in 
 
 ### Why can't I sign in with the right password?
 
-Ten wrong passwords in 15 minutes block sign-in, and new sync connections, for up to 15 minutes. Behind Fly.io's proxy everyone shares that limit, so a stranger can cause it. `fly apps restart <app>` clears it.
+Ten wrong passwords in 15 minutes from one address block sign-in, and new sync connections, from that address for up to 15 minutes. `fly apps restart <app>` clears it.
 
 ### Can I use Trilium on my phone?
 

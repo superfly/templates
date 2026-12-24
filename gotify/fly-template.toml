@@ -1,7 +1,7 @@
 format = 1
 
 name = "Gotify"
-summary = "Send push notifications to your phone and browser with a simple REST call"
+summary = "Send push notifications to Android phones and browsers with one REST call"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://gotify.net"

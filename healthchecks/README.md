@@ -25,12 +25,23 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Known limits
 
 - **No email until you add a mail server.** Email alerts, reports and sign-in links need SMTP: `fly secrets set -a <app> EMAIL_HOST=… EMAIL_HOST_USER=… EMAIL_HOST_PASSWORD=… DEFAULT_FROM_EMAIL=…`. Webhook and chat integrations work without it. Until then, `EMAIL_HOST` is `127.0.0.1`, where no mail server runs: an email integration shows "SMTP connection error", and the sign-in page offers a link by email that never comes. Sign in with the password.
+- **Two-factor setup and Set Password also need email.** Each first emails you a code. An invited teammate joins but gets no email, so set their password under **Site Administration**.
 - **Without a mail server, turn off Email Reports.** They are on for every new account, and a monthly report that comes due stops Healthchecks. Fly.io starts it again, but for a few seconds pings and pages fail. Turn them off in **Account Settings**, **Email Reports**.
 - **Sign-up is closed.** `REGISTRATION_OPEN = "False"` in `fly.toml`. Invite people to a project from its **Settings**, which needs email, or create their accounts the same way as the admin.
 - **512 MB is the size.** It took 10 jobs pinging at once for a minute (1,479 pings) with no errors, with 155 MB free. At 256 MB the Machine never passed its health check.
 - **One Machine only.** The data is in SQLite on one volume.
 - **`fly ssh console --pty -C` gives no terminal,** so `createsuperuser` can't ask its questions that way. Open the shell first, as above.
 - Not tested: typing the answers in the shell (the test passed them as options), an upgrade, email, and the integrations other than a webhook.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up:** run `python3 -c "import sqlite3; sqlite3.connect('/data/hc.sqlite').backup(sqlite3.connect('/tmp/hc.sqlite'))"` in `fly ssh console`. Then run `fly ssh sftp get /tmp/hc.sqlite` on your computer. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **A lost password without email:** run `createsuperuser` again with a second email address and sign in with it. Then open **Site Administration** in the Account menu, find your first account under **Users** and set a new password.
+- **Discord:** it needs a Discord app of your own, with `https://<app>.fly.dev/integrations/add_discord/` as its redirect address. Set its `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` with `fly secrets set`.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. In `fly.toml`, set `SITE_ROOT` to the new address, add the domain to `ALLOWED_HOSTS` after a comma, with no space, and deploy. Keep the old host there, so old ping URLs work.
 
 ## Troubleshooting
 

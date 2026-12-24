@@ -18,7 +18,7 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 
 ## Known limits
 
-- **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Set `STATIC_CRON_TOKEN` to 32 characters with `fly secrets set`, add it to `secrets` in `containers.json`, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use.
+- **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Copy the token under **Command line token** in your profile, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use. Use the first account's token: it runs the jobs for every user.
 - **Sign-in limits are per visitor address.** A few wrong passwords for an account block that address for up to a minute. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Firefly III finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit. The limit slows guessing but doesn't stop it, so use a long password.
 - **The first visit after a stop takes about 15 s.**
 - **512 MB.** Under 10 page loads at a time for a minute, 295 MB stayed free with all answers 2xx. At 256 MB, 63 MB stayed free and a few answers failed.

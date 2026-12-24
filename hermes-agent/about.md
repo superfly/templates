@@ -15,7 +15,7 @@ This template gives you a Hermes that never goes to sleep, on a server of its ow
 
 ### Hermes Agent vs OpenClaw
 
-These are the two names people compare for a personal agent of their own, and both are open source. OpenClaw connects to more chat apps and has a larger collection of ready-made skills. Hermes puts its effort into learning: it writes its own skills and improves them as it works. Pick OpenClaw if you want the widest choice of add-ons. Pick Hermes if you want an agent that adapts to how you work.
+These are the two names people compare for a personal agent of their own. Both are open source, and both have a Fly.io template. OpenClaw connects to more chat apps and has a larger collection of ready-made skills. Hermes puts its effort into learning: it writes its own skills and improves them as it works. Pick OpenClaw if you want the widest choice of add-ons. Pick Hermes if you want an agent that adapts to how you work.
 
 ### Hermes Agent vs ChatGPT
 
@@ -64,7 +64,7 @@ The software costs nothing, so the cost is the server: here, one Machine that st
 
 ### What are the alternatives to Hermes Agent?
 
-OpenClaw, for the closest rival. AstrBot, for bots in group chats. n8n, for automations that follow fixed steps, with a Fly.io template of its own. ChatGPT or Claude, if you don't want to run anything.
+OpenClaw, for the closest rival. AstrBot, for bots in group chats. n8n, for automations that follow fixed steps. All three have a Fly.io template. ChatGPT or Claude, if you don't want to run anything.
 
 ### Which chat apps work with Hermes Agent?
 

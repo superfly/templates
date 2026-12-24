@@ -20,7 +20,7 @@ This template runs n8n on one Machine that stays on. It creates a Postgres datab
 2. Save a copy of the encryption key somewhere safe. A restored database can't decrypt its credentials without it.
 3. Invite your team from Settings, under People & access. Without email settings, n8n gives you invite links to send yourself, and nobody can reset a forgotten password.
 4. To update, change the image tag in `fly.toml` and run `fly deploy`. n8n changes its database when the new version starts, and the old image doesn't undo that, so read the release notes first.
-5. A full backup is the database plus the encryption key. Managed Postgres takes backups on its own, and `fly mpg backup create` takes one before an update.
+5. A full backup is the database plus the encryption key. Managed Postgres takes backups on its own, and `fly mpg backup create <cluster id>` takes one before an update.
 
 ## Why run n8n on Fly.io
 

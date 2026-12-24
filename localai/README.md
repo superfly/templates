@@ -1,6 +1,6 @@
 # LocalAI
 
-[LocalAI](https://localai.io) runs open models for chat, embeddings, speech and images on CPU, behind an OpenAI-compatible API. You install models from its gallery in the web UI. This template runs the official CPU image, version 5.2.0.
+[LocalAI](https://localai.io) runs open models for chat, embeddings, speech and images on CPU, behind an OpenAI-compatible API. You install models from its gallery in the web UI. This template runs the official CPU image, version 5.3.1.
 
 ## What it creates
 
@@ -23,9 +23,11 @@ About $1.50 a month for the volume while the Machine is stopped. Running all mon
 
 - **Model size:** 2 GB of memory fits models of about 1B parameters. For larger models, run `fly scale vm performance-2x -a <app>` (4 GB) and extend the volume.
 - **Slow first answer:** after the Machine starts, the first answer took about 40 to 50 seconds while LocalAI loaded its backend and the model. Later answers took under a second.
+- **Constant chat uses up the CPU.** The Machine's shared CPUs have a burst balance. Four clients that chatted for two minutes without a pause used it up, and then answers took more than a minute. For steady use, pick a `performance` Machine.
 - **CPU only.** This image has no GPU support.
 - **One Machine only.** Models and settings are on one volume.
-- Not tested: speech, images and an upgrade.
+- **A deploy doesn't upgrade the backends.** They stay on the volume. After you move to a new version, open **Backends** in the web UI and install the upgrades it shows.
+- Not tested: speech and images.
 
 ## Troubleshooting
 
@@ -37,8 +39,8 @@ About $1.50 a month for the volume while the Machine is stopped. Running all mon
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 46 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 41 s |
 
-Without the key, or with a wrong key, the API answered 401. `qwen3-0.6b` installed from the gallery in 49 seconds and answered a chat. The model survived a restart and a redeploy. Four clients chatting for 60 seconds got 89 answers, all 200, and left 518 MB of 1,971 MB free. From stopped, the first chat answered in 53 seconds.
+Without the key, or with a wrong key, the API answered 401. `qwen3-0.6b` installed from the gallery in 44 seconds and answered a chat. The model survived a restart, a redeploy and an upgrade from 5.2.0. Four clients chatting for 60 seconds got 52 answers, all 200, and left 342 MB free. After a restart, the first chat answered in 43 seconds.
 
 The logo is [`core/http/static/favicon.svg`](https://github.com/mudler/LocalAI/blob/238b1cbdb5d3c60cb33e62f3afef347c520a6921/core/http/static/favicon.svg) from the LocalAI repo.

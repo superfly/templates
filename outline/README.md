@@ -1,6 +1,6 @@
 # Outline
 
-[Outline](https://www.getoutline.com) is a wiki where a team writes together, with live editing. This template runs the official image, version 1.13.0.
+[Outline](https://www.getoutline.com) is a wiki where a team writes together, with live editing. This template runs the official image, version 1.14.1.
 
 ## What it creates
 
@@ -38,11 +38,12 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 
 - **Pay-as-you-go Redis costs more here.** Idle, Outline sent about 11 Redis commands a second: about $60 a month at $0.20 per 100,000. The fixed plan is $10.
 - **Never change `SECRET_KEY`.** Outline encrypts data with it.
-- **512 MB is the smallest size.** About 200 MB stays free. With 256 MB, Outline wasn't healthy in 4 minutes.
+- **512 MB is the smallest size.** About 180 MB stays free. With 256 MB, Outline wasn't healthy in 4 minutes.
 - **One Machine only** in this template.
 - **For a custom domain,** run `fly certs add <domain>`, change `URL` in `fly.toml`, deploy, and change the redirect URL at the provider. A passkey belongs to one domain, so add a new one.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
-- Not tested: a real sign-in through a provider, email, an upgrade, and more than one user at a time.
+- **Each address gets 1,000 requests a minute.** After that, Outline answers 429 until the minute ends.
+- Not tested: a real sign-in through a provider, email, and more than one user at a time.
 
 ## Troubleshooting
 
@@ -54,9 +55,10 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 41 s |
 | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 40 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 2 min 28 s |
 
-An image uploaded in a browser went to the bucket and loaded again. A document and its image survived a restart. A passkey worked after a sign-out.
+An image uploaded in a browser went to the bucket and loaded again. A document, its image and a passkey sign-in from a new browser survived a restart, a redeploy and an upgrade from 1.13.0.
 
 The logo is [`public/images/icon-512.png`](https://github.com/outline/outline/blob/643188b2f3297b4bcd4d73e045f4d7ed29b67ec5/public/images/icon-512.png) from the Outline repo.

@@ -31,6 +31,17 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **Sign-in limits are per visitor address.** 5 wrong passwords for an account block that address for a minute, and 20 from any addresses block the account for a minute. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that 2FAuth finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: email, passkeys and SSO.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** `fly ssh sftp get /2fauth/database.sqlite`. Keep the file apart from `APP_KEY`, and keep both: with **Protect sensitive data** on, one is no use without the other. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Add people:** with registration off, open **Admin**, then **Users**, then **Create a user**. To let people share accounts, turn on **Enable sharing** in **Admin**, then **App setup**.
+- **Move accounts out:** open **Manage**, select the accounts and choose **Export**. The file shows the secrets in plain text.
+- **Forgotten password:** under `[env]` in `fly.toml`, set `MAIL_MAILER = "log"` and `LOG_LEVEL = "debug"`, run `fly deploy`, and ask for a reset link on the sign-in page. `fly ssh console -C "grep -rh password/reset /2fauth/storage/logs"` prints it. Then remove both lines and deploy.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app, then set `APP_URL` under `[env]` in `fly.toml` to the new address and deploy. Passkeys belong to the old address, so register them again.
+
 ## Troubleshooting
 
 - **The health check fails for a minute under load.** The Machine used up its CPU share. It comes back when the load stops.

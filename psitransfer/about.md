@@ -1,61 +1,92 @@
-PsiTransfer sends files by link, like WeTransfer, from a server of your own. You drop files in a browser, choose how long they stay, and share one download link. The person who gets it needs no account. It is made for files too big for email, and is open source under a BSD license.
+Send the video, the photo shoot or the print file that email refuses, from your own address. PsiTransfer is a self-hosted WeTransfer alternative. Drop in the files, choose how long they stay, and send one link. The person who gets it clicks and downloads, with no account, no ads and no app. When the time is up, the files are gone.
+
+This template runs PsiTransfer on Fly.io with a password on uploads, so only you and the people you trust can send. It stops between transfers, so you pay little for the quiet days.
 
 ## What you can do with PsiTransfer
 
-- Send many files behind one link. The recipient takes one file, or all of them as a zip or tar.gz.
-- Let files expire after a time you choose, from 1 hour to 8 weeks.
-- Make a one-time upload: PsiTransfer deletes each file after its first download.
-- Give a client the upload password, so they can send you files the same way.
+- **Deliver work to a client.** Put a whole project behind one link. They take a single file, or everything as a zip.
+- **Collect files as well.** Give a client the upload password, and they can send you their material the same way.
+- **Make a link that works once.** Each file disappears after its first download.
+- **Choose how long it lasts.** An hour, a day, a week or two months, for each transfer.
+- **Keep going after a dropped connection.** A large upload continues where it stopped, as long as the page is open.
+- **Lock a transfer.** Set a password on the download page, and send it separately.
+
+## PsiTransfer compared with other tools
+
+### PsiTransfer vs WeTransfer
+
+WeTransfer is simple, looks good and has servers built for huge crowds. The free version limits how much you can send, and the paid ones charge by the month for more size, longer links and your own branding. PsiTransfer has no transfer limits of its own. Your disk is the limit. Pick WeTransfer for a few files a year. Pick PsiTransfer when you send large files often, or when they shouldn't go through another company.
+
+### PsiTransfer vs Google Drive and Dropbox
+
+A drive keeps files until you tidy up, and shared links pile up over the years. PsiTransfer is for handing over. Files leave by themselves, and the other person never meets a sign-in page. Pick a drive to work on files together. Pick PsiTransfer to send them and forget them.
+
+### PsiTransfer vs PairDrop
+
+PairDrop sends files straight from one device to another, while both have the page open. PsiTransfer keeps the file for someone who fetches it tomorrow. Pick PairDrop for the person beside you. Pick PsiTransfer for the person in another city. Fly.io has a template for each.
+
+### PsiTransfer vs SFTP
+
+SFTP is right for machines and nightly jobs, and wrong for a client who has never seen it. If you need fixed accounts and scripts, look at the SFTPGo template. If you need a link that anyone can click, use this one.
 
 ## Hosting PsiTransfer on Fly.io
 
-PsiTransfer is one Node.js process with no accounts and no database. It keeps each file in one folder, next to a small text file with its name and expiry setting. Without an upload password, anyone who opens the page can upload. A download needs only the link, unless the sender sets a password.
-
-This template runs PsiTransfer on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the files. Uploads need a password, which you choose at launch. The launch generates another one for the admin page.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it. Open the app before you run `fly ssh`, which needs a running Machine.
-
-1. Enter the upload password on the app's page and send a test file.
-2. Open `/admin` to see each upload with its size, expiry and last download. `fly ssh console -C "printenv PSITRANSFER_ADMIN_PASS"` prints its password.
-3. To change the upload password, run `fly secrets set PSITRANSFER_UPLOAD_PASS=<new password>`. Make it long: PsiTransfer doesn't limit guesses.
-4. To make the Volume bigger, run `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID). A Volume can't shrink.
-5. To back up the uploads, run `fly ssh sftp get -R /data/files`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days, so a deleted file can stay in one that long.
-6. To update, do step 5 first. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+An open upload page on the internet fills up with other people's files. This template closes it. You choose the upload password at launch or let one be made for you, and the admin page gets a password of its own. PsiTransfer runs on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the files. The app gets an HTTPS address, and there is no database to look after.
 
 ## Why run PsiTransfer on Fly.io
 
-- **A link works when your laptop is closed.** The next visit starts the Machine.
-- **Between transfers, you pay only for storage.** A stopped Machine isn't billed for CPU or memory.
-- **Files travel over HTTPS and rest on an encrypted disk.** PsiTransfer doesn't encrypt files itself. The Volume does, at rest.
+- **The link works while your laptop is shut.** A visit starts the Machine, and the download begins.
+- **Pay for transfers, not for a plan.** Between them, only the disk is billed.
+- **A bigger disk for a bigger job.** Make the Volume larger before a wedding shoot or a film project.
+- **Your name on the link.** Clients see your own domain, not somebody else's advertising.
+
+## After you deploy
+
+1. Save the upload password and the admin password from the deploy.
+2. Open the app, enter the upload password and drop in a file.
+3. Choose how long it stays, and send yourself the link.
+4. Look at the admin page to see each transfer and its last download.
+
+The deploy notes below cover size limits, a larger disk, updates and backups.
 
 ## Questions
 
-### How big can a file be?
+### Is PsiTransfer free?
 
-By default, only the free space on the Volume limits it. To limit each file, add a size in bytes to `[env]` in `fly.toml`, such as `PSITRANSFER_MAX_FILE_SIZE = "2000000000"`, and deploy. `PSITRANSFER_MAX_BUCKET_SIZE` limits a whole upload.
+Yes. It is free and open source under a BSD license, with no paid version. Fly.io bills for the server and for the data that people download.
 
-### Does a download password encrypt the files?
+### How much does it cost to self-host PsiTransfer?
 
-No. It hides the page that lists them. A direct link to a file works without the password, and anyone who can open a shell on the server can read the files. Encrypt sensitive files before you upload them.
+The software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy, without the downloads. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### When are expired files deleted?
+### What are the alternatives to PsiTransfer?
 
-PsiTransfer looks for them once a minute, but only while the Machine runs. If a visit to an expired link starts the Machine, the file still downloads for about a minute. To delete on time, set `auto_stop_machines` to `off` in `fly.toml` and deploy. A one-time file that nobody downloads goes after 75 days.
+WeTransfer, for no server at all. Google Drive or Dropbox, for files that you go on sharing. PairDrop, for two devices in the same room. SFTPGo, for accounts and scripts.
 
-### Can I delete an upload early?
+### How large a file can I send?
 
-Not from the admin page, which only lists uploads. Copy the upload's SID from there and run `fly ssh console -C "rm -r /data/files/<SID>"`. The files are gone at once, but the link shows their names until the Machine restarts.
+As large as the free space on the Volume. The template starts with a small disk, and you can make it larger at any time. You can also set a limit for each file.
 
-### Does an upload resume after a lost connection?
+### Are the files encrypted?
 
-Yes, while the page stays open. If you close or reload it, the upload starts again.
+They travel over HTTPS and rest on an encrypted disk. PsiTransfer doesn't encrypt them against the person who runs the server, and a download password only locks the page. Encrypt sensitive files yourself before you upload them, for example as a zip with a password.
+
+### Can strangers upload to my server?
+
+Not without the upload password. Make it long, and change it when somebody leaves the team. Downloads only need the link.
+
+### Are the files really deleted?
+
+Yes. PsiTransfer removes expired files while it runs, so after a quiet time the last ones go at the next visit. A daily disk snapshot can hold a deleted file for up to 5 days.
+
+## Deploy PsiTransfer on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the passwords and the HTTPS address. A few minutes later you drop in a large file and send the link.
 
 ## Links
 
 - [PsiTransfer source on GitHub](https://github.com/psi-4ward/psitransfer)
 - [PsiTransfer docs](https://github.com/psi-4ward/psitransfer/tree/master/docs)
-- [PsiTransfer settings and their defaults](https://github.com/psi-4ward/psitransfer/blob/master/config.js)
+- [PsiTransfer settings](https://github.com/psi-4ward/psitransfer/blob/master/config.js)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)
-- [Manage a Volume](https://docs.fly.io/volumes/volume-manage)
+- [Fly.io's Free plan](https://docs.fly.io/about/free-plan)

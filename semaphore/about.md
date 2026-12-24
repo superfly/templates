@@ -42,7 +42,7 @@ In each project, a Task Runner can only start the task templates that exist, and
 
 ### Can it manage servers on a closed network?
 
-Yes, with a runner, a copy of Semaphore that you install inside that network. It connects out to your app to fetch jobs, so the network needs no open port. Set `SEMAPHORE_USE_REMOTE_RUNNER=true` and add the runner under Runners. Every job then runs on a runner.
+Yes, with a runner, a copy of Semaphore that you install inside that network. It connects out to your app to fetch jobs, so the network needs no open port. Set `SEMAPHORE_USE_REMOTE_RUNNER=true` under `[env]` and add the runner under Runners. Every job then runs on a runner.
 
 ### How do I reset a lost admin password?
 

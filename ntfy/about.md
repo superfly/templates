@@ -17,10 +17,10 @@ This template runs ntfy on one VM that stays on, which Fly.io calls a Machine, w
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. If there is no admin yet, run `ntfy user add --role=admin admin` in `fly ssh console` and choose a password.
-2. In `fly ssh console`, give each script a user that can only send: `ntfy user add backup`, `ntfy access backup backups write-only`, then `ntfy token add backup`. A token can do whatever its user can, so keep the admin's out of scripts.
+1. If there is no admin, run `ntfy user add --role=admin admin` in `fly ssh console` and choose a password.
+2. If there is no `backup` user, add one in `fly ssh console` that can only send: `ntfy user add backup`, `ntfy access backup backups write-only`, then `ntfy token add backup`. A token can do whatever its user can, so keep the admin's out of scripts.
 3. Send a test: `curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/backups`.
-4. In the phone app's settings, set your app's address as the default server and add the `admin` user. Then subscribe to `backups`. In a browser, messages show only while an ntfy tab is open.
+4. In the phone app's settings, set your app's address as the default server and add the `admin` user. Subscribe to `backups`. In a browser, messages show only in an open ntfy tab.
 5. A new version can change the databases. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. To copy users and tokens, run `apk add sqlite` and `sqlite3 /var/lib/ntfy/user.db ".backup /tmp/user.db"` in `fly ssh console`, then `fly ssh sftp get /tmp/user.db` on your computer.
 

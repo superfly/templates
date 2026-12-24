@@ -20,7 +20,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Open a shell with `fly ssh console` and run `/opt/healthchecks/manage.py createsuperuser`. Give your email and a password, then sign in.
 2. Select Add Check and set its schedule. Then add its ping URL to the end of your job, such as `curl -fsS -m 10 --retry 5 https://<app>.fly.dev/ping/<uuid>`.
-3. Under Integrations, remove your email address, then add Slack, Microsoft Teams, PagerDuty, ntfy or a webhook. Without a mail server, an alert can fail at your email and never reach the others.
+3. Under Integrations, remove your email address, then add Slack, Microsoft Teams, PagerDuty, ntfy or a webhook. Without a mail server, alerts to your email fail.
 4. For mail, set your own server with `fly secrets set`: `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL`. It uses port 587. Then add your address again.
 5. To back up, run `python3 -c "import sqlite3; sqlite3.connect('/data/hc.sqlite').backup(sqlite3.connect('/tmp/hc.sqlite'))"` in `fly ssh console`. Then run `fly ssh sftp get /tmp/hc.sqlite` on your computer. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database.
@@ -36,7 +36,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### What doesn't work without a mail server?
 
-Email alerts, reports and sign-in links. Turn off Email Reports in each account's settings, because a report that is due stops Healthchecks. Two-factor setup and Set Password in Account Settings fail too: each first emails you a code. An invited teammate joins but gets no email, so set their password under Site Administration.
+Email alerts, reports and sign-in links. The sign-in page's email link never comes: use your password. Turn off Email Reports in each account's settings, because a due report stops Healthchecks. Two-factor setup and Set Password in Account Settings fail too: each first emails you a code. An invited teammate joins but gets no email, so set their password under Site Administration.
 
 ### How do I reset a lost password without email?
 

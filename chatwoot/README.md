@@ -1,6 +1,6 @@
 # Chatwoot
 
-[Chatwoot](https://www.chatwoot.com) is a customer support inbox, with live chat for your website and email. This template runs the official community image, `v4.20.3-ce`, as two processes: the web app and a background worker.
+[Chatwoot](https://www.chatwoot.com) is a customer support inbox, with live chat for your website and email. This template runs the official community image, `v4.21.0-ce`, as two processes: the web app and a background worker.
 
 ## What it creates
 
@@ -29,7 +29,8 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 - **A worker can fail while the deploy is green.** The worker has no port, so it has no health check. Check `fly logs` after a deploy.
 - **One web and one worker.** The Developer plan allows 20 Postgres connections, and the two Machines can open 15. A second worker would reach 25.
 - **Keep the app, Postgres and Redis in one region.** Apart, the deploy took twice as long.
-- Not tested: email, a custom domain, an upgrade, and the chat widget in a browser.
+- **One conversation takes 200 messages a minute.** Chatwoot refuses the rest until the minute ends.
+- Not tested: email, a custom domain, and the chat widget in a browser.
 
 ## Troubleshooting
 
@@ -41,6 +42,7 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 24, 2026 | v0.5.38 | `iad` | 3 min 37 s |
 | Dec 17, 2026 | v0.5.36 | `iad` | 3 min 43 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 3 min 41 s |
 

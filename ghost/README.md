@@ -15,11 +15,12 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/ghost/` right after the deploy and create the owner account. Until you do, anyone who opens that page can.
-2. Set up mail before you invite staff, send a newsletter or need a password reset:
+2. Set up mail before you invite staff, let readers sign up or need a password reset:
    - In `fly.toml`, add `mail__transport = "SMTP"`, `mail__from`, `mail__options__host`, `mail__options__port` and `mail__options__auth__user` to `[env]`.
    - Add `{ "env_var": "mail__options__auth__pass", "name": "MAIL_PASSWORD" }` to the `secrets` of the `ghost` container in `containers.json`.
    - Run `fly secrets set --stage MAIL_PASSWORD=<password>`, then `fly deploy`.
-3. When mail works, remove `security__staffDeviceVerification` from `[env]` and deploy. Ghost then emails a code at each sign-in from a new device.
+3. To send newsletters, also enter a Mailgun domain and API key under **Settings > Membership > Newsletters**. Ghost can't send them over SMTP.
+4. When mail works, remove `security__staffDeviceVerification` from `[env]` and deploy. Ghost then emails a code at each sign-in from a new device.
 
 ## Known limits
 
@@ -28,9 +29,9 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 - **512 MB is tight.** It served 200 requests from 10 clients with about 70 MB to spare. Use 1 GB for a busy site, about $7.15 a month.
 - **MySQL must stay on version 8.** Ghost supports no other database in production.
 - **Never change `MYSQL_PASSWORD`.** MySQL reads it on its first start only, so a new one locks Ghost out.
-- **The social web (ActivityPub) and web analytics are off.** They need extra services.
+- **The social web (ActivityPub) and web analytics don't work.** They need extra services. Ghost still shows a **Network** page, which can't load anything. Turn it off under **Settings > Growth > Network**.
 - **An upgrade changes the database.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: real mail, a custom domain, and an upgrade.
+- Not tested: real mail, a newsletter, a custom domain, and an upgrade.
 
 ## Troubleshooting
 

@@ -1,15 +1,16 @@
 # The template format
 
-A template is a folder. `fly-template.toml` and `README.md` are always in it, the other files only with their target:
+A template is a folder. `fly-template.toml` and `README.md` are always in it, `about.md` is optional for now, and the other files come only with their target:
 
 - `fly-template.toml`: what happens once, at the first launch. It says what to create (Postgres, Redis, a bucket), what to generate (keys, passwords), what to ask the user, and what to tell the user at the end. It also holds the details for the gallery page.
 - `README.md`: what the user reads on the template's page.
+- `about.md`, if the template has one: the page's copy for someone deciding whether to run the app. See [`about.md`](#aboutmd).
 - `fly.toml`, with a Machine target: how the app runs on a Machine. It is an ordinary [app configuration](https://docs.fly.io/reference/configuration), and `fly deploy` reads it as it reads any other.
 - `sprite/setup.sh`, with a Sprite target: the script that installs the app on a Sprite.
 
 A Sprite-only template has no `fly.toml`.
 
-This page is the spec for `fly-template.toml`, `format = 1`.
+This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`.
 
 Nothing reads `fly-template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
@@ -21,7 +22,7 @@ n8n's `fly-template.toml`:
 format = 1
 
 name = "n8n"
-summary = "Automate work between your apps with a visual editor"
+summary = "Workflow automation across your apps and APIs, with code steps and AI agents"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://n8n.io"
@@ -60,7 +61,7 @@ why = "Schedules and webhooks need n8n to keep running."
 |---|---|---|---|---|
 | `format` | integer | yes | The version of this spec. A tool stops on a version newer than it knows. | `1` |
 | `name` | string | yes | The app's name as people know it, for the gallery. | `"Uptime Kuma"` |
-| `summary` | string | yes | One line for the gallery card, at most 80 characters. | `"A wiki where your team writes together"` |
+| `summary` | string | yes | One line, at most 80 characters, for the gallery card, the page's meta description and the agent catalog. Say what the app is in the words people search for, such as "team wiki" or "password manager", and what it does for them. Leave out the app's name, which the page already shows, and words any app could claim, such as "powerful" or "simple". | `"A password manager server that works with the Bitwarden apps"` |
 | `category` | string | yes | One of `agents` (an AI agent that acts for you: it runs tasks and uses tools on its own), `ai` (any other app built around AI models: chat, models, MCP servers, notebooks, labeling, tracing), `data` (a database, or an app to query, browse or edit databases), `self-hosted` (every other app). | `"self-hosted"` |
 | `logo` | string | yes | A file in the folder: SVG, or PNG of at least 256 px. | `"logo.svg"` |
 | `website` | string | yes | The app's own website. | `"https://n8n.io"` |
@@ -287,6 +288,31 @@ link_text = "Open Hermes Agent"
 
 A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.
 
+## `about.md`
+
+`about.md` is the template page's copy, for a person deciding whether to run the app, and for search engines and AI assistants that answer "how do I host it?". The README stays the deploy notes. The page shows the name, summary, cost and services from the catalog, so `about.md` doesn't repeat them. `n8n/about.md` is the example.
+
+A template may have an `about.md`, and every rule below applies when it does. Templates without one get it in a later pass.
+
+It starts with the lead, which has no heading of its own, then has these six headings in this order, with the template's `name` in place of `<Name>`:
+
+| Heading | What goes under it |
+|---|---|
+| None: the lead | What the app is and who uses it, in 2 to 4 sentences. |
+| `## What you can do with <Name>` | 3 to 5 concrete uses, as a list. |
+| `## Hosting <Name> on Fly.io` | What the app needs to run, such as a database, storage, memory, ports or a process that stays on, and what this template sets up for it, in words. |
+| `## After you deploy` | The first steps: the first sign-in or admin, where the main settings are, how to update and how to back up. |
+| `## Why run <Name> on Fly.io` | Reasons that hold for this app, at least one of them not true of every app. |
+| `## Questions` | 3 to 5 questions people ask about hosting the app. Each is a `###` heading that ends in `?`, with the answer in a sentence or two under it. |
+| `## Links` | The app's website, source and docs, and the Fly.io docs that apply. |
+
+- **400 to 700 words,** counting headings and link text, not URLs.
+- **No price and no list of services or sizes.** The page shows those from the catalog, so they stay right when the template changes.
+- **No secrets and no placeholders** such as `${app.url}`.
+- **Nothing that belongs in the README:** what the template creates, its cost, troubleshooting and the test record.
+- **Each claim about the app comes from its own docs or code,** at the version the template runs. Each claim about Fly.io comes from [docs.fly.io](https://docs.fly.io).
+- **Plain and specific.** No words that any app could claim, such as "fast", "powerful" or "seamless".
+
 ## Rules for a template
 
 1. **The image is public and pinned by digest:** `image = "louislam/uptime-kuma:2.5.13@sha256:…"`. That includes every image in `containers.json`.
@@ -296,6 +322,6 @@ A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}
 5. **Every `password` input has `max_bytes`.**
 6. **Anything secret goes in `[secrets]`,** never in `[env]` or in `fly.toml`.
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
-8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
+8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `about.md` if it has one, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
 9. **The README is for users up to `## Last tested`.** The template page shows the README above that heading and nothing below it. "Last tested" and the logo's source come last, and nothing a user needs goes after them.
 10. **A file that `fly.toml` names sits in the folder itself.** Each `[[files]]` `local_path` and the `machine_config` file is a bare name, such as `local_path = "settings.js"`, with no `/` or `..`. The dashboard deploys with no copy of the folder: it sends each file's contents with the config, as the `[[files]]` entry's `raw_value` and as `machine_config` JSON. `[build]` holds only `image`, because nothing is built.

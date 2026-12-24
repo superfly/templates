@@ -3,7 +3,10 @@
 
 [env]
   IS_HTTPS_ENABLED = "true"
-  TRUSTED_PROXIES = "2"
+
+[[files]]
+  guest_path = "/etc/shlink/config/autoload/ip-address.global.php"
+  local_path = "ip-address.global.php"
 
 [[mounts]]
   source = "shlink_data"

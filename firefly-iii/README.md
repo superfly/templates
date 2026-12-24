@@ -1,6 +1,6 @@
 # Firefly III
 
-[Firefly III](https://www.firefly-iii.org) is a personal finance manager: accounts, transactions, budgets, bills, piggy banks, rules and reports. This template runs the official image, version 6.7.21.
+[Firefly III](https://www.firefly-iii.org) is a personal finance manager: accounts, transactions, budgets, bills, piggy banks, rules and reports. This template runs the official image, version 6.7.23.
 
 ## What it creates
 
@@ -21,9 +21,9 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 - **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Set `STATIC_CRON_TOKEN` to 32 characters with `fly secrets set`, add it to `secrets` in `containers.json`, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use.
 - **Visitors share one address.** Firefly III sees Fly.io's edge address in place of each visitor's and counts failed sign-ins per address, so after a few wrong passwords from anyone, sign-in fails for everyone for up to a minute.
 - **The first visit after a stop takes about 15 s.**
-- **512 MB.** Under 10 page loads at a time for a minute, 310 MB stayed free with all answers 2xx. At 256 MB, 63 MB stayed free and a few answers failed.
+- **512 MB.** Under 10 page loads at a time for a minute, 295 MB stayed free with all answers 2xx. At 256 MB, 63 MB stayed free and a few answers failed.
 - **One Machine only.** The data is in SQLite on one volume.
-- Not tested: email, the data importer, the API with personal access tokens, and an upgrade.
+- Not tested: email, the data importer, and the API with personal access tokens.
 
 ## Troubleshooting
 
@@ -36,8 +36,8 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 39 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 40 s |
 
-The first account registered, and a stranger then got "Registration is currently not available". An asset account and the signed-in session survived a restart and a redeploy.
+The first account registered, and a stranger then got "Registration is currently not available". An asset account and its balance survived a restart, a redeploy and an upgrade from 6.7.21.
 
 The logo is [`public/images/logo.png`](https://github.com/firefly-iii/firefly-iii/blob/b9a5f2f5393328d05eec154b2fcbc0754443a9ac/public/images/logo.png) from the Firefly III repo.

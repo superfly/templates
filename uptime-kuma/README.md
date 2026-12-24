@@ -24,7 +24,8 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **A deploy stops the checks for a few seconds.**
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - **Not on a Sprite.** A Sprite sleeps when nobody visits it, and a monitor must keep checking. Kept awake, a Sprite costs about $13.63 a month.
-- Not tested: an upgrade, and alerts by email or chat.
+- **History is kept for 365 days.** To keep less, change it under **Settings > Monitor History**.
+- Not tested: an upgrade, alerts by email or chat, and whether a year of history fits on the 1 GB volume.
 
 ## Troubleshooting
 

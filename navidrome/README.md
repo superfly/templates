@@ -15,16 +15,20 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 ## First sign-in
 
 1. Open `https://<app>.fly.dev` right after the deploy and create the admin account. Until you do, anyone who opens the URL can. Navidrome has no setting that creates it.
-2. Copy your music in. Navidrome has no upload page. You need [flyctl](https://docs.fly.io/flyctl/install):
-   - `fly ssh sftp shell -a <app>`
-   - In it: `mkdir /data/music`, then `put` each file, or a folder with `put -R <folder> /data/music`.
+2. Copy your music in. Navidrome has no upload page. You need [flyctl](https://docs.fly.io/flyctl/install). On your computer, go to the place that holds your music folder, and run this with the folder's name:
+
+   ```sh
+   fly ssh sftp put -R <folder> /data/music/<folder> -a <app>
+   ```
+
+   It makes `/data/music` if it isn't there. It refuses a folder that is already on the volume, so give new music a folder of its own.
 3. In Navidrome, open the **Activity** panel (top right) and start a **Quick** scan. Your albums appear in a few seconds.
 4. In a Subsonic app, the server is `https://<app>.fly.dev`, with the same user and password.
 
 ## Known limits
 
 - **No upload in the browser.** Music goes in through `fly ssh sftp`.
-- **`/data/music` doesn't exist at first.** Navidrome logs a scan error until you make it. After you add files, start a scan by hand.
+- **`/data/music` doesn't exist at first.** Navidrome logs a scan error until you copy music in. After you add files, start a scan by hand.
 - **256 MB is the size.** It served 10 clients streaming a 4.8 MB song for a minute, 593 streams and none failed, with 145 MB free.
 - **The first play after a quiet spell waits a few seconds,** while the Machine starts.
 - **One Machine only.** The data is in SQLite on one volume.
@@ -34,7 +38,7 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 ## Troubleshooting
 
 - **No albums after you copy music.** Start a scan from the **Activity** panel. Check that the files are under `/data/music`.
-- **The log says `stat /data/music: no such file or directory`.** The folder doesn't exist yet. Make it with `fly ssh sftp shell`, then scan.
+- **The log says `stat /data/music: no such file or directory`.** The folder doesn't exist yet. Copy your music in, then scan.
 
 ## Last tested
 
@@ -42,6 +46,6 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 21 s |
 
-The first admin was made, a second one was refused, and a wrong password was refused. A song copied with `fly ssh sftp put -R` showed up after a scan, and it and the admin survived a restart and a redeploy. An app on 0.65.0 upgraded to 0.66.0 with one deploy, and kept its admin, song, star, rating and playlist.
+The first admin was made, a second one was refused, and a wrong password was refused. Two folders copied one after the other with `fly ssh sftp put -R` showed up after a scan. A song and the admin survived a restart and a redeploy. An app on 0.65.0 upgraded to 0.66.0 with one deploy, and kept its admin, song, star, rating and playlist.
 
 The logo is [`ui/public/android-chrome-512x512.png`](https://github.com/navidrome/navidrome/blob/c7544f024686bbcd2f58d0dcd9a821e521a7ffe9/ui/public/android-chrome-512x512.png) from the Navidrome repo.

@@ -15,8 +15,8 @@ link_text = "Create account"
 
 [[steps]]
 title = "Copy your music to the volume"
-text = "Make /data/music and put your files in it with fly ssh sftp. Then start a quick scan from the Activity panel, top right in Navidrome."
-copy = "fly ssh sftp shell -a ${app.name}"
+text = "Put your music folder's name in place of <folder>, both times. Then start a quick scan from the Activity panel, top right in Navidrome."
+copy = "fly ssh sftp put -R <folder> /data/music/<folder> -a ${app.name}"
 
 [targets]
 recommended = "machine"

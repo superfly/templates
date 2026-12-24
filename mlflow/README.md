@@ -30,6 +30,16 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume. Run files go on the same volume: extend it with `fly volumes extend` for large models.
 - Not tested: an upgrade, the model registry, traces and large artifacts.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Do it when no training job is logging.
+- **Back up:** copy `/data` off with `fly ssh sftp get -R /data` when nobody is using the app. It holds the runs (`mlflow.db`), the users (`basic_auth.db`) and the model files. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **A full volume:** `fly volumes extend <volume id> --size <GB>`.
+- **Hide experiments from other users:** `default_permission = READ` in `basic_auth.ini` lets every signed-in user read all of them. Change it to `NO_PERMISSIONS` and run `fly deploy`. After a dashboard launch, the file's text is the `raw_value` under `[[files]]` in the saved `fly.toml`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then add it to `MLFLOW_SERVER_ALLOWED_HOSTS` in `fly.toml` and deploy.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

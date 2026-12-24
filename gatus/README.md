@@ -34,11 +34,23 @@ To add sites and alerts:
       password-bcrypt-base64: "${GATUS_PASSWORD_HASH}"
   ```
 
+- **A password covers the check results only.** Announcements, badges, uptime and response times stay public at their own URLs.
 - **256 MB holds 30 checks.** With 32 checks, 30 of them every 20 seconds, and 10 clients on the status page for 60 seconds, every check passed and at least 145 MB was free.
 - **One Machine only.** The history is in SQLite on one volume.
 - **No alerts until you add them** to `config.yaml`.
 - **The image has no shell,** so `fly ssh console` doesn't work. Read the logs with `fly logs -a <app>`.
 - Not tested: alerts, a password and an upgrade.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Edit the config after a dashboard launch:** in the saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `config.yaml` and replace `raw_value` with `local_path = 'config.yaml'`, then run `fly deploy`.
+- **Add an alert:** put the webhook URL in a secret with `fly secrets set --stage SLACK_WEBHOOK_URL=<url>`, set `webhook-url: ${SLACK_WEBHOOK_URL}` under `alerting.slack` in the config, list `type: slack` under `alerts` on each endpoint, and run `fly deploy`. Gatus waits for 3 failures in a row, sends nothing for an endpoint with no `alerts` list, and skips a provider with wrong settings: `fly logs` then shows `Ignoring provider=slack` and the reason. Email needs your own mail server.
+- **Hide URLs on the public page:** the error of a failed check can show the full URL, with any token in it. Set `hide-url: true` and `hide-hostname: true` under `ui` on that endpoint.
+- **Skip checks while the Machine's network is down:** set `target: 1.1.1.1:53` under `connectivity.checker`. The checks run from the Machine's region.
+- **Back up:** keep `fly.toml` and `config.yaml` in Git. The Volume holds only the check history, in daily snapshots that Fly.io keeps for 5 days.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
 
 ## Troubleshooting
 

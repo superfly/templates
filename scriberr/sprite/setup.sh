@@ -28,7 +28,7 @@ sprite-env services create http --http-port "$PORT" --dir "$APP" \
   --env "PATH=$BIN:$PATH,PORT=$PORT,APP_ENV=production,ALLOWED_ORIGINS=$PUBLIC_URL,UV_PYTHON=3.12" \
   --cmd "$APP/scriberr" --no-stream >/dev/null
 
-echo "Scriberr installs its speech models before it opens. The first start takes about 15 minutes."
+echo "Scriberr installs its speech models before it opens. The first start takes about 19 minutes."
 for _ in $(seq 1800); do
   sleep 1
   if curl -fs -o /dev/null "http://127.0.0.1:$PORT/health"; then

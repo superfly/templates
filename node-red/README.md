@@ -31,6 +31,17 @@ Keep `NODE_RED_CREDENTIAL_SECRET`. Without it, Node-RED can't read the credentia
 - **5 wrong passwords block an address for 10 minutes.** `"trust proxy": 2` in `settings.js` makes Node-RED count each visitor's own address. 50 wrong passwords in 10 minutes, from any addresses, block the sign-in for everyone.
 - Not tested: an upgrade, Projects, and nodes that need build tools.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** copy `flows.json`, `flows_cred.json` and `package.json` with `fly ssh sftp get /data/<file>`. Keep the output of `fly ssh console -C "printenv NODE_RED_CREDENTIAL_SECRET"` with them. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Time zone:** timers follow UTC. For local time, set `TZ = "America/New_York"`, or your own zone, under `[env]` in `fly.toml` and deploy.
+- **Change `settings.js`:** in the saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `settings.js` and replace `raw_value` with `local_path = 'settings.js'`, then run `fly deploy`.
+- **Put a password on webhooks and dashboards:** run `node-red admin hash-pw` in `fly ssh console`, then add `httpNodeAuth: { user: "<name>", pass: "<hash>" },` inside `module.exports` in `settings.js`.
+- **Use an API key in a flow:** run `fly secrets set MY_KEY=<value>`. In a node's field, write `${MY_KEY}`, and in a function node, `env.get("MY_KEY")`. An exported flow then holds only the name.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

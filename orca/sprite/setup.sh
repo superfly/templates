@@ -6,6 +6,7 @@ PORT=8080
 WORK="$HOME/work"
 DATA="$HOME/.orca-data"
 
+PUBLIC_URL="${PUBLIC_URL:-$(sprite-env services get http 2>/dev/null | jq -r '.args[] | select(startswith("wss://")) | sub("^wss:"; "https:")' 2>/dev/null || true)}"
 : "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"
 PUBLIC_URL="${PUBLIC_URL%/}"
 WSS="wss://${PUBLIC_URL#https://}"

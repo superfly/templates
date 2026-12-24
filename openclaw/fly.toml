@@ -1,0 +1,30 @@
+container = "openclaw"
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/openclaw/openclaw:2026.12.20@sha256:d6eae95692e01023b55f08c3e2ef50f3cb57162428fa0bb013a310a98e026284"
+
+[env]
+  OPENCLAW_STATE_DIR = "/data"
+
+[[mounts]]
+  source = "openclaw_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[checks.ready]
+  type = "http"
+  port = 3000
+  method = "GET"
+  path = "/startupz"
+  interval = "15s"
+  timeout = "5s"
+  grace_period = "1m"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

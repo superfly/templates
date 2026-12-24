@@ -1,52 +1,88 @@
-ntfy (said "notify") sends push notifications to your phone or browser from any script. One HTTP request to a topic, such as `/backups`, shows a message on each device subscribed to it. There are apps for Android and iPhone, and the server is open source under the Apache 2.0 and GPLv2 licenses.
+Get a notification on your phone from any script, with one line of code and no account anywhere else. ntfy (said "notify") is a free, open source push notification server that you host yourself, and a self-hosted alternative to Pushover and Pushbullet. A script, a cron job or a server sends one HTTP request to a topic, such as `/backups`, and every phone and browser subscribed to that topic shows the message. There are ntfy apps for Android and iPhone, and a web app for your browser.
+
+This template runs ntfy on Fly.io with a disk for its users and messages and an HTTPS address, locked so that only the users you create can send or read.
 
 ## What you can do with ntfy
 
-- Get a message when a backup or build ends, with one `curl` line in the script.
-- Receive alerts from Uptime Kuma, Home Assistant and other tools.
-- Mark a message urgent, or add buttons that open a link or call an API.
-- Attach a log or camera image, or schedule a message for tomorrow.
+- **Know when the job is done.** Add one `curl` line to a backup, a build or a long download, and your phone tells you when it finishes.
+- **Route alerts from your other tools.** Uptime Kuma, Healthchecks, Home Assistant, GitHub Actions and many more can send to ntfy.
+- **Make urgent things loud.** Set a message's priority, so a failed backup buzzes and a finished one stays quiet.
+- **Act from the notification.** Add buttons that open a link or call an API, such as "Restart service".
+- **Send more than text.** Attach a log file or a camera snapshot, add tags and emoji, or schedule a message for later.
+- **Share a topic with your team.** Everyone who subscribes gets the same alerts on their own phone.
+
+## ntfy compared with other tools
+
+### ntfy vs Pushover
+
+Pushover is a hosted service with its own apps, sold as a one-time purchase on each platform where you receive notifications. ntfy's apps are free on every platform, your messages and topics stay on your own server, and that server is small enough to fit in Fly.io's Free plan. Pick Pushover for a hosted service with nothing to run. Pick ntfy for a server you control, open source apps and no purchase per device.
+
+### ntfy vs Gotify
+
+Gotify is also free and self-hosted, with an Android app and a web page, and it keeps each message until you delete it. ntfy adds an iPhone app, topics that many people can subscribe to, action buttons, attachments and scheduled messages. Pick Gotify for the simplest Android-only setup. Pick ntfy if anyone on your team has an iPhone. Fly.io has a template for each.
+
+## ntfy.sh or self-hosting
+
+ntfy.sh is the public server run by ntfy's maker. You can use it without signing up, where a topic's name works like a password, and its paid plans add reserved topics, more messages and bigger attachments.
+
+Self-hosting is free. You decide who can send and read, how long messages stay and how big attachments can be, and your messages stay on your own server. Running it yourself means a server that stays on, a disk for users and messages, and HTTPS for the phone apps. This template sets them up for you, with sign-in required from the start.
 
 ## Hosting ntfy on Fly.io
 
-ntfy is one Go program with two SQLite databases, one for users and tokens and one for recent messages. Android phones and browsers hold a connection open to it, so it has to keep running.
-
-This template runs ntfy on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the databases and attachments. Anyone can load the web page, but nobody can send or read a message until you add a user.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. If there is no admin, run `ntfy user add --role=admin admin` in `fly ssh console` and choose a password.
-2. If there is no `backup` user, add one in `fly ssh console` that can only send: `ntfy user add backup`, `ntfy access backup backups write-only`, then `ntfy token add backup`. A token can do whatever its user can, so keep the admin's out of scripts.
-3. Send a test: `curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/backups`.
-4. In the phone app's settings, set your app's address as the default server and add the `admin` user. Subscribe to `backups`. In a browser, messages show only in an open ntfy tab.
-5. A new version can change the databases. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. To copy users and tokens, run `apk add sqlite` and `sqlite3 /var/lib/ntfy/user.db ".backup /tmp/user.db"` in `fly ssh console`, then `fly ssh sftp get /tmp/user.db` on your computer.
+ntfy is one small Go program with two SQLite databases, one for users and tokens and one for recent messages and attachments. Android phones and browsers hold a connection open to it, so it has to keep running. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the databases and attachments. Nobody can send or read a message until you create a user, and the template has ntfy read each visitor's real address, so its rate limits slow down a noisy sender without blocking everyone else. The app gets an HTTPS address from the first deploy.
 
 ## Why run ntfy on Fly.io
 
-- **Alerts come from outside your own network.** When your home or office connection fails, ntfy still runs, so a monitor elsewhere can reach your phone.
-- **Rate limits count the real sender.** ntfy limits requests per address, 60 at once and then one every 5 seconds. Fly.io passes each sender's address along and the template has ntfy read it, so one noisy server doesn't block the rest.
-- **Messages and tokens are on an encrypted disk.** The Volume that holds them is encrypted at rest.
+- **Alerts come from outside your own network.** When your home or office connection fails, ntfy still runs, so a monitor somewhere else can still reach your phone.
+- **Private from the start.** The template denies all access until you create users, so a stranger who guesses a topic gets nothing.
+- **Rate limits count the real sender.** Fly.io passes each sender's address to ntfy, so one runaway script doesn't block the rest.
+- **Messages and tokens are protected.** They sit on a Volume that is encrypted at rest.
+
+## After you deploy
+
+1. Create your admin user and a token for your scripts with the commands in the deploy's steps.
+2. Send a test with one `curl` line, using that token.
+3. Install the ntfy app on your phone, add your server's address and subscribe to your topic.
+
+The deploy notes below cover iPhone delivery, backups, updates and your own domain.
 
 ## Questions
 
-### Do notifications work on an iPhone?
+### Is ntfy free?
 
-Yes, but add `NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh"` under `[env]` in `fly.toml` and deploy, or they can arrive hours late. Only the project's own server, ntfy.sh, can wake the app through Apple. It gets a message ID and a hash of the topic's address, and the phone fetches the text from your server. The default server in the app must match your address exactly.
+Yes. ntfy is open source under the Apache 2.0 and GPLv2 licenses, with free apps and no paid edition to self-host. On Fly.io you pay only for the Machine and its Volume.
 
-### What happens to messages while my phone is offline?
+### How much does it cost to self-host ntfy?
 
-ntfy keeps each message for 12 hours, and the Android app fetches the ones it missed when it reconnects. Raise `NTFY_CACHE_DURATION` to keep them longer.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Are attachments private?
+### What are the alternatives to ntfy?
 
-Not fully. A file gets a random link, and anyone with the link can download it without signing in until it expires, after 3 hours by default.
+ntfy.sh, if you want the same service hosted. Pushover, if you want a hosted service with paid apps. Gotify, if everyone uses Android.
+
+### Does it work on an iPhone?
+
+Yes, with one setting in `fly.toml` that lets ntfy.sh wake the iPhone app through Apple's push service. Only a message ID and a hash of the topic pass through ntfy.sh, and the phone fetches the message itself from your server.
+
+### What can send messages to ntfy?
+
+Anything that can make an HTTP request: `curl`, a script in any language, a CI pipeline, or tools such as Uptime Kuma, Healthchecks and Home Assistant that support ntfy directly.
+
+### Can I keep topics private?
+
+Yes. Give each user or token access to the topics it needs, to read, to send, or both. A token for a backup script can send to one topic and nothing else.
+
+### What happens while my phone is offline?
+
+ntfy keeps each message for 12 hours, and the app fetches the ones it missed when it reconnects. You can make that longer.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change `NTFY_BASE_URL` in `fly.toml` and deploy, because attachment links and iPhone delivery depend on it.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and change ntfy's address in `fly.toml`.
+
+## Deploy ntfy on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you create your user, send a test from your terminal and watch it arrive on your phone.
 
 ## Links
 

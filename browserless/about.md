@@ -1,57 +1,94 @@
-Browserless runs headless Chromium, the open source browser behind Google's Chrome, as an API. Your app sends a request and gets back a screenshot, a PDF or a page's HTML, or it drives the browser with Microsoft's Playwright or Google's Puppeteer. The browser runs apart from your app, so your app's own image needs no Chrome or fonts. The source is available under the SSPL or a commercial license.
+Get screenshots, PDFs and scraped pages without fighting Chrome on your own server. Browserless is headless Chrome as an API: your app sends a URL or some HTML, and gets back an image, a PDF or the finished page. It also takes over as the remote browser for scripts written with Microsoft's Playwright or Google's Puppeteer. The browser, its fonts and its memory problems move out of your app and into a service of its own.
+
+This template runs a self-hosted Browserless on Fly.io with a private token and an HTTPS address. It stops when no job is running, so you don't pay for an idle browser.
 
 ## What you can do with Browserless
 
-- Take screenshots of pages for link previews, reports or visual checks.
-- Turn a URL or your own HTML into a PDF, for invoices and tickets.
-- Get the HTML of a page after its JavaScript has run, or only the elements that match your CSS selectors.
-- Point an existing Playwright or Puppeteer script at a remote browser by changing the line that connects.
-- Let an AI agent drive a browser over the `/chromium/agent` WebSocket.
-- Measure a page with Google's Lighthouse at `/performance`.
+- **Make PDFs that look like your web pages.** Turn an invoice, a ticket or a report from HTML into a PDF with one request.
+- **Take screenshots on demand.** Create link previews, thumbnails or a daily picture of a dashboard.
+- **Read pages that need JavaScript.** Get the HTML after the scripts have run, or only the parts that match your CSS selectors.
+- **Shrink your app's image.** Remove Chrome and its fonts from your Dockerfile, and connect to the browser over the network.
+- **Run your end-to-end tests from anywhere.** Change one line in a Playwright script, and it uses the remote browser.
+- **Give an AI agent a browser.** An agent can open pages, click and read through Browserless, away from your own computer.
+
+## Browserless compared with other tools
+
+### Browserless vs Puppeteer or Playwright in your app
+
+Puppeteer and Playwright are the libraries that control a browser, and you can go on using them. The question is where the browser runs. Inside your app, each open page takes memory from your users, and a crash can take the app down. With Browserless, the browser has its own server, with a queue and a time limit for each job. Keep it in the app for one small script. Move it out when jobs run often.
+
+### Browserless vs Gotenberg
+
+Gotenberg is an API made for documents. It turns HTML and Office files into PDFs, and merges, splits and signs them. It isn't made for scraping, and you can't connect a Playwright script to it. Pick Gotenberg if documents are all you need. Pick Browserless for scraping and full control of the browser. Fly.io has a template for each.
+
+### Browserless vs a screenshot service
+
+Hosted screenshot APIs need no setup and charge for each image. They suit a few hundred pictures a month of public pages. Browserless has no price per image, and it can reach pages that only your own network can open.
+
+## Browserless cloud or self-hosting
+
+The makers of Browserless run it as a hosted service, with a free tier and paid plans by browser time. The cloud adds what sites with bot checks call for: stealth, CAPTCHA solving, residential proxies and recorded sessions. If you scrape sites that try to stop you, that is the better pick. See the [Browserless pricing page](https://www.browserless.io/pricing).
+
+The self-hosted image has the screenshot, PDF and scraping API and the Playwright and Puppeteer connections, with no count of units. It suits your own pages, documents, tests and friendly sites. Chrome is hard to size and easy to crash, and this template has already chosen the memory, the number of sessions and the time limit.
 
 ## Hosting Browserless on Fly.io
 
-Browserless is a Node.js server that starts a browser for each request or connection and closes it afterwards. Each open page needs memory, a long one far more.
-
-This template runs Browserless on one VM that stops when nobody uses it, which Fly.io calls a Machine, with no disk of its own. The first call starts the Machine, and that call is slow because Chromium also launches for the first time. Two sessions run at once, and ten more can wait.
-
-The launch generates one token, kept as an encrypted secret, and every API route needs it, as `?token=<token>` or in an `Authorization: Bearer` header. The API reference at `/docs/` opens without it. Whoever has the token can open any page from your Machine and run their own Puppeteer code there. That includes private `.internal` addresses in your Fly.io organization, which nothing blocks by default. Keep the token on your server, and check any URL or HTML that comes from a visitor.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open `https://<app>.fly.dev/docs/`, so the Machine runs. Then print the token with `fly ssh console -C "printenv TOKEN"`.
-2. Post `{"url":"https://example.com"}` as JSON to `/screenshot?token=<token>` and save the reply as a PNG. `/pdf` and `/content` take the same body.
-3. For Playwright, connect with `chromium.connectOverCDP('wss://<app>.fly.dev?token=<token>')`. Close the browser when your script ends, so the next session can start. A session longer than `TIMEOUT` is cut off, unless you add `&timeout=<milliseconds>` to the address.
-4. To run more sessions at once, raise `memory` under `[[vm]]` in `fly.toml` first. Then raise `CONCURRENT` and run `fly deploy`.
-5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Nothing on the Machine needs a backup.
+The template runs Browserless from its official image on one VM with no disk of its own, which Fly.io calls a Machine. The Machine has enough memory for heavy pages, two jobs run at once and more wait in a queue, and a stuck page is cut off. It stops when nobody uses it and starts again on the next request. The launch generates the token that every request needs, keeps it as a Fly.io secret, and gives the API an HTTPS address that WebSocket clients can use too.
 
 ## Why run Browserless on Fly.io
 
-- **A heavy page can't take your app down.** Chromium has its own VM and memory, away from the app that calls it.
-- **You don't pay for CPU and memory between jobs.** The Machine stops when no scripts are connected.
-- **Playwright and Puppeteer connect with no proxy setup.** Both use WebSockets, which work on Fly.io without extra configuration.
+- **Pay for jobs, not for a waiting browser.** Browsers need a lot of memory. Here you pay for it only while the Machine runs.
+- **A bad page can't hurt your app.** The browser has a VM of its own, so a page that eats all the memory stops there.
+- **WebSockets work at once.** Playwright and Puppeteer connect over `wss://` with no proxy to set up.
+- **It can open your internal pages.** Browserless is on your Fly.io organization's private network, so it can turn a private admin report into a PDF.
+
+## After you deploy
+
+1. Copy the token from the deploy.
+2. Send your first request to `/screenshot` with a URL. The deploy notes have a `curl` command to paste.
+3. Open the image it returns.
+4. Connect Playwright or Puppeteer by changing the line that starts the browser.
+
+The deploy notes below cover error codes, more sessions at once and updates.
 
 ## Questions
 
-### Do I need a commercial license for Browserless?
+### Is Browserless free?
 
-Browserless says you need one to build closed-source commercial sites or apps, or to use it in a closed-source continuous integration system. An open source app under a license compatible with the SSPL can use it under the SSPL. Read the license, and ask Browserless if you aren't sure.
+You can host it free of charge for open source projects under its SSPL license. Browserless asks for a commercial license if you use it in a closed-source commercial product or CI system, so check [its license page](https://github.com/browserless/browserless#licensing) before you build a business on it. Fly.io bills for the server.
 
-### Why does Browserless answer with a 408 or a 429 error?
+### How much does it cost to self-host Browserless?
 
-A 408 means that the job ran past the time limit. Raise `TIMEOUT` in `fly.toml`, in milliseconds. A 429 means that every session is busy and the queue is full, so try again later or make room for more sessions.
+The cost is one Machine with plenty of memory, for the time it runs. This page shows the most it costs in a month if it never stops, and a few jobs a day cost a small part of that.
 
-### Does Browserless get past CAPTCHAs and bot checks?
+### What are the alternatives to Browserless?
 
-Mostly no. CAPTCHA solving, stealth routes and managed proxies are in Browserless's paid products. This image has only a basic `stealth` launch option, and takes a proxy of your own.
+Gotenberg, for PDFs only. Browserless's own cloud, for sites with bot checks. Puppeteer or Playwright inside your app, for small jobs. A hosted screenshot API, for a few images a month.
+
+### Does it work with Playwright and Puppeteer?
+
+Yes. Both can connect to a remote browser. You replace the line that launches Chrome with one that connects to your Browserless address, and the rest of the script stays as it is.
+
+### Can Browserless get past CAPTCHAs?
+
+Not the self-hosted version. CAPTCHA solving and stealth browsing are part of the paid cloud and enterprise products.
+
+### Why is the first request slow?
+
+The Machine was stopped, so it has to start, and Chrome opens for the first time. The requests after it are much quicker. If you need every request to be quick, keep the Machine always on.
+
+### Is it safe to expose?
+
+Every API request needs the token, so keep it on your server and out of web pages. Whoever has the token can open any page the browser can reach, private ones included. If your visitors can type a URL, check it before you pass it on.
+
+## Deploy Browserless on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the token and the HTTPS address. A few minutes later one `curl` command gives you your first screenshot.
 
 ## Links
 
 - [Browserless website](https://www.browserless.io)
 - [Browserless source on GitHub](https://github.com/browserless/browserless)
-- [Browserless docs](https://docs.browserless.io)
 - [What the self-hosted image includes](https://docs.browserless.io/enterprise/open-source)
-- [Browserless settings](https://docs.browserless.io/enterprise/docker/config)
+- [Browserless pricing](https://www.browserless.io/pricing)
 - [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)

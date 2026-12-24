@@ -15,7 +15,7 @@ This template runs InvoiceShelf on Fly.io at a private address, with its databas
 
 ### InvoiceShelf vs FreshBooks
 
-FreshBooks is a hosted accounting service with time tracking, card payments, phone apps and support. Its plans limit how many clients you can bill, and the price goes up as you grow. InvoiceShelf does invoicing and expenses without those limits, on your own server. Pick FreshBooks if you want full accounting and someone to call. Pick InvoiceShelf if you need good invoices and would like to stop renting them.
+FreshBooks is a hosted accounting service with time tracking, card payments, phone apps and support. Its lower plans limit how many clients you can bill, and the price goes up as you grow. InvoiceShelf does invoicing and expenses without those limits, on your own server. Pick FreshBooks if you want full accounting and someone to call. Pick InvoiceShelf if you need good invoices and would like to stop renting them.
 
 ### InvoiceShelf vs Invoice Ninja
 

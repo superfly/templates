@@ -29,6 +29,15 @@ The password protects the app from the first start, so there is no account for a
 - **One Machine only.** The data is in files on one volume.
 - Not tested: chats with a real model, image generation, and user accounts (`enableUserAccounts`).
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The first visit after an update takes about a minute.
+- **Back up:** copy `/home/node/app/data` off with `fly ssh sftp get -R /home/node/app/data` when nobody is using the app. It holds your characters, chats, lorebooks, settings and API keys, so keep the copy private. The Machine must be running, so open the app first. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Move in from another computer:** import your character cards and lorebooks in the app. To bring a chat, select its character and import the chat file under **Manage chat files**.
+- **Extensions:** install them for yourself, not for all users. The ones for all users are lost at a deploy.
+
 ## Troubleshooting
 
 - **The browser keeps asking for the password, or the page says 429.** Someone at your address entered 5 wrong passwords in the last minute. Wait a minute. If everyone gets it, the app was made from an older version of this template: add the two `SILLYTAVERN_FORWARDEDHEADERS` lines and the `SILLYTAVERN_RATELIMITING` line from this template's `fly.toml` and deploy.

@@ -7,8 +7,8 @@ machine_config = "containers.json"
 
 [env]
   DB_CONNECTION = "sqlite"
-  # Fly.io's proxy reaches the Machine from 172.16.0.0/12.
-  TRUSTED_PROXIES = "172.16.0.0/12"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
 
 [[mounts]]
   source = "firefly_data"

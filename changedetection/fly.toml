@@ -1,6 +1,11 @@
 [build]
   image = "ghcr.io/dgtlmoon/changedetection.io:0.71.4@sha256:444db9ddda32fbec09b1026d3f9664367209fa1376b7e4f6cb11660fff45eb05"
 
+[env]
+  # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, so the visitor is second from the right.
+  USE_X_SETTINGS = "1"
+  USE_X_SETTINGS_PROXY_COUNT = "2"
+
 [[mounts]]
   source = "changedetection_data"
   destination = "/datastore"

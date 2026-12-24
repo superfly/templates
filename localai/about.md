@@ -36,7 +36,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 Only someone with the API key, but that key is an admin key. Its holder can change settings, delete models and let a chat run commands on the Machine. For separate accounts, set `LOCALAI_AUTH = "true"` and `LOCALAI_REGISTRATION_MODE = "invite"` in `[env]`, deploy, and register at once, because the first account becomes the admin. Without the second setting, anyone who finds the address can register. Accounts don't see earlier chats, and the API key stays an admin key.
 
-LocalAI allows five sign-ins a minute for all visitors together, so a stranger can block the sign-in page, but not the API.
+The sign-in page allows five tries a minute from each address.
 
 ### Do my prompts leave the server?
 

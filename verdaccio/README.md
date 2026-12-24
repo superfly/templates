@@ -29,6 +29,7 @@ To add a teammate, raise `max_users` in `config.yaml`, run `fly deploy -a <app>`
 - **The first request after a pause takes a few seconds,** while the Machine starts.
 - **One Machine only.** The packages are on one volume.
 - **The volume fills with cached packages.** Extend it with `fly volumes extend <volume id> -s 10`.
+- **Sign-in limits are per visitor address:** 1,000 requests in 15 minutes. `trustProxy: 2` in `config.yaml` makes Verdaccio count each visitor's own address.
 - Not tested: an upgrade, unpublish, and scoped packages.
 
 ## Troubleshooting
@@ -45,5 +46,7 @@ To add a teammate, raise `max_users` in `config.yaml`, run `fly deploy -a <app>`
 | Dec 17, 2026 | v0.5.37 | `iad` | 29 s |
 
 The account, a published package and a cached public package survived a restart and a redeploy, the token survived a restart, a second account was refused, and `npm install express react` took 7 seconds.
+
+On Dec 24, one address tried wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`assets/svg/logo-small.svg`](https://github.com/verdaccio/website/blob/1c39ca7783907f271111065445128572b9bd4c8c/assets/svg/logo-small.svg) from the Verdaccio website repo.

@@ -19,7 +19,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Create the account right away with `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the address can. Choose a long password, because Verdaccio accepts one of three characters.
 2. Send only your own packages to it with this line in a project's `.npmrc`: `@my-company:registry=https://<app>.fly.dev/`. To cache public packages too, use `registry=https://<app>.fly.dev/`. If they fill the Volume, run `fly volumes extend <volume id> -s <GB>`.
-3. Verdaccio's settings, `config.yaml`, are the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit them there and run `fly deploy`. Add `trustProxy: 2` under `server`, or a stranger's failed sign-ins block everyone. For packages over 7 MB, add `max_body_size: 50mb`.
+3. Verdaccio's settings, `config.yaml`, are the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit them there and run `fly deploy`. For packages over 7 MB, add `max_body_size: 50mb`.
 4. Under `packages`, copy the `'@*/*'` rule above itself, name the copy `'@my-company/*'` and leave out its `proxy` line. Verdaccio then never looks on npmjs.com, where a stranger could publish the same names.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. Fly.io snapshots the Volume every day and keeps each snapshot for 5 days. For a copy of your own, open the app so the Machine runs, then run `fly ssh sftp get -R /verdaccio/storage`.

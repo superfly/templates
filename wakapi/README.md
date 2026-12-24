@@ -28,7 +28,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 - **512 MB is the size.** Ten clients that each asked for a summary without a pause got 1,362 answers in a minute, with none failed and at least 370 MB free. At 256 MB, the same load left 5 MB free and the Machine stopped answering for more than 5 minutes.
 - **One Machine only.** The data is in SQLite on one volume.
-- **Wrong passwords count for every visitor together.** Wakapi sees Fly.io's proxy as the visitor, so after 10 failed sign-ins in a minute, from anyone, sign-in answers 429 for everyone until the minute ends. Wakapi's only setting for this, `WAKAPI_TRUST_REVERSE_PROXY_IPS`, takes the proxy's address ranges, not a count of proxies.
+- **Sign-in limits are per visitor address.** After 10 tries in a minute, that address gets a 429 until the minute ends. `WAKAPI_TRUST_REVERSE_PROXY_IPS` in `fly.toml` lists Fly.io's addresses, so that Wakapi finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **The image has no shell,** so `fly ssh console` can't run commands in it.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: an upgrade, email, sign-in with OIDC, and imports from WakaTime.
@@ -37,7 +37,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 - **The editor's plugin says 401.** The `api_url` must end in `/api`, and the `api_key` is the one in Wakapi's settings, not a WakaTime key.
 - **Everyone is signed out after a restart.** `WAKAPI_COOKIE_KEY` is missing. Without it, Wakapi makes a new key at each start.
-- **Sign-in says "Too Many Requests".** Someone tried wrong passwords. Wait a minute.
+- **Sign-in says "Too Many Requests".** There were 10 tries from your address in the last minute. Wait a minute. If everyone gets it, the app was made from an older version of this template: add the `WAKAPI_TRUST_REVERSE_PROXY_IPS` line from this template's `fly.toml` and deploy.
 - **The log shows `failed to mark migration as run` on the first start.** It is harmless on a new database.
 
 ## Last tested
@@ -47,5 +47,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 | Dec 17, 2026 | v0.5.37 | `iad` | 25 s |
 
 The admin signed up and signed in, a heartbeat sent with the API key was kept after a restart and a redeploy, and with sign-up turned off a stranger's sign-up got a 403.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`static/assets/images/icon.svg`](https://github.com/muety/wakapi/blob/d7437571287ef0e54f4bd77ef876cf14192f8146/static/assets/images/icon.svg) from the Wakapi repo.

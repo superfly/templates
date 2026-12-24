@@ -9,6 +9,8 @@ const admin = { username: "admin", permissions: "*" };
 
 module.exports = {
   flowFile: "flows.json",
+  // Fly.io adds the visitor and then the app's own address to X-Forwarded-For.
+  httpServerOptions: { "trust proxy": 2 },
   credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET,
   adminAuth: {
     type: "credentials",

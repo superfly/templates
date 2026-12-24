@@ -40,7 +40,7 @@ The plugin keeps your activity and sends it when you're online again, but Wakapi
 
 ### Why does sign-in say "Too Many Requests"?
 
-Wakapi allows 10 sign-in attempts a minute and 5 sign-ups an hour, and here it counts all visitors together. Wait and try again.
+Wakapi allows 10 sign-in attempts a minute and 5 sign-ups an hour from each address. Wait and try again.
 
 ### Can it email me reports or a password reset?
 

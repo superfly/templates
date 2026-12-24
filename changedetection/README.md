@@ -23,7 +23,7 @@ There is no user name and only one password. To remove it, use **Remove password
 ## Known limits
 
 - **Pages that need JavaScript don't render.** The template fetches pages as plain HTML. For JavaScript pages, changedetection.io needs a browser service, such as [sockpuppetbrowser](https://github.com/dgtlmoon/sockpuppetbrowser), which this template doesn't include.
-- **No limit on password guesses.** Behind Fly.io's proxy every visitor has the proxy's address, so the app's login flood protection turns itself off and logs a warning.
+- **Wrong passwords cost a short wait.** After 3 in a row from one address, that address must wait 10 seconds before each new try. `USE_X_SETTINGS_PROXY_COUNT = "2"` in `fly.toml` makes the app count each visitor's own address.
 - **512 MB is the size.** At 256 MB, 15 watches (Wikipedia articles, Hacker News, Lobsters) checked at once left 50 MB free, which leaves little room for more. At 512 MB, 10 clients on the sign-in page for 30 seconds had no failures, with 322 MB free.
 - Not tested: alerts, an upgrade, and hundreds of watches.
 
@@ -34,5 +34,7 @@ There is no user name and only one password. To remove it, use **Remove password
 | Dec 18, 2026 | v0.5.38 | `iad` | 37 s |
 
 Before a password, the home page opened for anyone. After it, the app sent visitors to the sign-in page, and a wrong password was refused. Watches were added and checked. The password and the watches survived a restart and a redeploy.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`android-chrome-256x256.png`](https://github.com/dgtlmoon/changedetection.io/blob/9c3ed979f69d02b4e4d89135a995f0135175a28a/changedetectionio/static/favicons/android-chrome-256x256.png) from the changedetection.io repo.

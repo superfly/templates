@@ -7,6 +7,8 @@
   PHOENIX_USE_SECURE_COOKIES = "true"
   # Not /phoenix: the image keeps its Python environment there.
   PHOENIX_WORKING_DIR = "/data"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  FORWARDED_ALLOW_IPS = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
 
 [[mounts]]
   source = "phoenix_data"

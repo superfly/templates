@@ -9,6 +9,7 @@ machine_config = "containers.json"
   PHOTOPRISM_ADMIN_USER = "admin"
   PHOTOPRISM_AUTH_MODE = "password"
   PHOTOPRISM_DISABLE_TLS = "true"
+  PHOTOPRISM_TRUSTED_PLATFORM = "Fly-Client-IP"
 
 # The image fixes its paths under /photoprism in its own ENV, which wins over [env].
 [[mounts]]

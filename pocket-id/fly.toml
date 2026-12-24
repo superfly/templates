@@ -2,8 +2,7 @@
   image = "ghcr.io/pocket-id/pocket-id:v3.4.0@sha256:a8ea109244b62dec1384f70715ba6a9b1a3a155f86c6bcf8792a08915f85611d"
 
 [env]
-  # Fly.io's proxy sets X-Forwarded-For; without this, every sign-in is logged from the proxy's address.
-  TRUST_PROXY = "true"
+  TRUSTED_PLATFORM = "Fly-Client-IP"
 
 [[mounts]]
   source = "pocket_id_data"

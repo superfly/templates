@@ -37,6 +37,7 @@ security:
 
 server:
   keepAliveTimeout: 60
+  trustProxy: 2
 
 middlewares:
   audit:

@@ -1,6 +1,10 @@
 [build]
   image = "docker.io/neosmemo/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274"
 
+[env]
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  MEMOS_TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+
 [[mounts]]
   source = "memos_data"
   destination = "/var/opt/memos"

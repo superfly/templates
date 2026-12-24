@@ -19,7 +19,7 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 ## Known limits
 
 - **Recurring transactions and bill reminders need a daily call.** Firefly III runs them when something calls its cron URL; this template doesn't. Set `STATIC_CRON_TOKEN` to 32 characters with `fly secrets set`, add it to `secrets` in `containers.json`, and call `https://<app>.fly.dev/api/v1/cron/<token>` once a day from a scheduler you already use.
-- **Visitors share one address.** Firefly III sees Fly.io's edge address in place of each visitor's and counts failed sign-ins per address, so after a few wrong passwords from anyone, sign-in fails for everyone for up to a minute.
+- **Sign-in limits are per visitor address.** A few wrong passwords for an account block that address for up to a minute. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Firefly III finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit. The limit slows guessing but doesn't stop it, so use a long password.
 - **The first visit after a stop takes about 15 s.**
 - **512 MB.** Under 10 page loads at a time for a minute, 295 MB stayed free with all answers 2xx. At 256 MB, 63 MB stayed free and a few answers failed.
 - **One Machine only.** The data is in SQLite on one volume.
@@ -27,8 +27,8 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 
 ## Troubleshooting
 
-- **Pages or forms point to `http://`.** `TRUSTED_PROXIES` is missing, so Firefly III doesn't trust Fly.io's proxy and builds links from its plain HTTP request. Keep `TRUSTED_PROXIES = "172.16.0.0/12"` in `fly.toml`.
-- **Sign-in fails for everyone with the right password.** Someone entered wrong passwords in the last minute. Wait a minute.
+- **Pages or forms point to `http://`.** `TRUSTED_PROXIES` is missing, so Firefly III doesn't trust Fly.io's proxy and builds links from its plain HTTP request. Keep the `TRUSTED_PROXIES` line in `fly.toml`.
+- **Sign-in fails with the right password.** Someone at your address entered wrong passwords in the last minute. Wait a minute. If it happens to everyone, the app was made from an older version of this template: copy the `TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **The app restarts again and again with `s6-overlay-suexec: fatal: can only run as pid 1`.** It isn't running as a container. Keep `machine_config = "containers.json"` in `fly.toml`.
 - **The accounts are gone after a deploy.** The volume isn't mounted at `/var/www/html/storage`. Check `[[mounts]]` and `fly volumes list`.
 
@@ -39,5 +39,7 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 | Dec 24, 2026 | v0.5.38 | `iad` | 40 s |
 
 The first account registered, and a stranger then got "Registration is currently not available". An asset account and its balance survived a restart, a redeploy and an upgrade from 6.7.21.
+
+On Dec 24, one address entered wrong passwords until it was refused, and the right password still worked from another address.
 
 The logo is [`public/images/logo.png`](https://github.com/firefly-iii/firefly-iii/blob/b9a5f2f5393328d05eec154b2fcbc0754443a9ac/public/images/logo.png) from the Firefly III repo.

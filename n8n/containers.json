@@ -1,0 +1,19 @@
+{
+  "containers": [
+    {
+      "name": "n8n",
+      "image": ".",
+      "secrets": [
+        { "env_var": "N8N_ENCRYPTION_KEY", "name": "N8N_ENCRYPTION_KEY" },
+        { "env_var": "DB_POSTGRESDB_PASSWORD", "name": "DB_POSTGRESDB_PASSWORD" },
+        { "env_var": "N8N_RUNNERS_AUTH_TOKEN", "name": "N8N_RUNNERS_AUTH_TOKEN" }
+      ]
+    },
+    {
+      "name": "runners",
+      "image": "docker.io/n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44",
+      "env": { "NODE_OPTIONS": "--max-old-space-size=256" },
+      "secrets": [{ "env_var": "N8N_RUNNERS_AUTH_TOKEN", "name": "N8N_RUNNERS_AUTH_TOKEN" }]
+    }
+  ]
+}

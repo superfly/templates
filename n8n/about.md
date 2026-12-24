@@ -1,4 +1,4 @@
-Automate the work between your apps without paying for every step. [n8n](https://n8n.io) is a workflow automation tool that you host yourself, and a popular alternative to Zapier and Make for technical teams that want control of their data and their bill. You build each workflow on a visual canvas: a trigger such as a schedule, a webhook or a chat message, then any of more than 1,000 integrations, your own APIs and databases, and the AI models you choose. When a step needs logic of its own, you write it in JavaScript in a Code node. The self-hosted Community edition is free, however busy your workflows get.
+Automate the work between your apps without paying for every step. [n8n](https://n8n.io) is a workflow automation tool that you host yourself, and a popular alternative to Zapier and Make for technical teams that want control of their data and their bill. You build each workflow on a visual canvas: a trigger such as a schedule, a webhook or a chat message, then any of more than 1,000 integrations, your own APIs and databases, and the AI models you choose. When a step needs logic of its own, you write it in JavaScript, or a little Python, in a Code node. The self-hosted Community edition is free, however busy your workflows get.
 
 This template runs n8n on Fly.io with its own Postgres database and an HTTPS address, so your first workflow is a few minutes away.
 
@@ -37,7 +37,7 @@ Running n8n yourself usually means a server, a database, HTTPS and secrets to lo
 
 ## Hosting n8n on Fly.io
 
-The template runs n8n from its official Docker image on one VM that stays on, which Fly.io calls a Machine, with the 1 GB of memory n8n needs. It creates a Postgres database on Fly.io's Managed Postgres and connects n8n to it over your organization's private network, and the files your workflows produce go into that database too. The launch generates n8n's encryption key, keeps it as a Fly.io secret, and points n8n's editor and webhook URLs at the app's HTTPS address, so webhooks work from the first run. You choose the region, and there is nothing else to configure.
+The template runs n8n from its official Docker image on one VM that stays on, which Fly.io calls a Machine, with the 1 GB of memory n8n needs. It creates a Postgres database on Fly.io's Managed Postgres and connects n8n to it over your organization's private network, and the files your workflows produce go into that database too. Code nodes run in n8n's own task runner, a second container that never gets the encryption key or the database password. The launch generates n8n's encryption key, keeps it as a Fly.io secret, and points n8n's editor and webhook URLs at the app's HTTPS address, so webhooks work from the first run. You choose the region, and there is nothing else to configure.
 
 ## Why run n8n on Fly.io
 
@@ -80,6 +80,10 @@ Not with this template. Fly.io creates the Machine, the database, the secret and
 ### Does n8n work with AI models?
 
 Yes. Its AI Agent node works with models from OpenAI, Anthropic, Google and others, can call your APIs and other workflows as tools, and can wait for a person to approve a step.
+
+### Can the Code node run Python?
+
+Yes, for occasional runs. It uses much more CPU than JavaScript and can't import modules.
 
 ### Can I use my own domain?
 

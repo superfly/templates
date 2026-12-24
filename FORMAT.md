@@ -288,6 +288,14 @@ link_text = "Open Hermes Agent"
 
 A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.
 
+**A value inside a command.** When a command on the Machine needs a secret or an input, write it as `$NAME` and let the Machine fill it in. HedgeDoc's step makes the first account with a generated password:
+
+```toml
+copy = "fly ssh console -a ${app.name} -C 'sh -c \"bin/manage_users --add you@example.com --pass $HEDGEDOC_FIRST_PASSWORD\"'"
+```
+
+Every secret and input is an environment variable on the Machine, so the command itself never holds the value, and neither does the user's shell history. The single quotes keep the user's own shell from reading `$NAME`, and `sh -c` reads it on the Machine. For a value that only the user has, add an [input](#inputs) and use its name the same way. With several containers, the command runs in the one that `fly.toml` names in `container`, and that container must list the secret. This works only for a command that runs on the Machine, not for one that runs on the user's computer.
+
 ## `about.md`
 
 `about.md` is the template page's copy, for a person deciding whether to run the app, and for search engines and AI assistants that answer "how do I host it?". The README stays the deploy notes. The page shows the name, summary, cost and services from the catalog, so `about.md` doesn't repeat them. `n8n/about.md` is the example.

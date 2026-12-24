@@ -12,7 +12,7 @@ Mailpit is a test inbox for the email your apps send. Point a staging app at it 
 
 Mailpit is one Go program with two doors: a web inbox with an API, and an SMTP server that takes mail. It keeps messages in a SQLite database. It has to be up when your app sends, or the app gets an error.
 
-This template runs Mailpit on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the messages. Fly.io handles HTTPS for the inbox and TLS for SMTP. The launch generates two sign-ins, one to read mail and one to send it.
+This template runs Mailpit on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the messages. Fly.io handles HTTPS for the inbox and TLS for SMTP. The launch generates two sign-ins, one to read mail and one to send it. Mail over 25 MB is refused.
 
 ## After you deploy
 

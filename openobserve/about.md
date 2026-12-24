@@ -22,7 +22,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 2. Set how long to keep data before you send much. The default is 10 years, and the disk can fill long before that. Set `ZO_COMPACT_DATA_RETENTION_DAYS` under `[env]` in `fly.toml` and run `fly deploy`, or set the days for one stream under Data > Streams.
 3. Open Data > Data sources and copy the setup for your app or collector.
 4. Add people under IAM > Users and give each a password. Nobody can sign up. In this edition everyone you add is an admin.
-5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the settings database. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the settings database, and the old one may then not start. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For copies elsewhere, export each dashboard as JSON, and read log records out as JSON with the search API.
 
 ## Why run OpenObserve on Fly.io

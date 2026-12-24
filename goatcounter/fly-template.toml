@@ -1,7 +1,7 @@
 format = 1
 
 name = "GoatCounter"
-summary = "Web analytics without cookies or tracking, for your sites"
+summary = "Web analytics without cookies: pages, referrers and countries for your sites"
 category = "self-hosted"
 logo = "logo.png"
 website = "https://www.goatcounter.com"

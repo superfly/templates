@@ -6,6 +6,7 @@ PORT=5173
 ROOT="$HOME/bolt-diy"
 APP="$ROOT/app-$VERSION"
 
+PUBLIC_URL="${PUBLIC_URL:-$(sed -n 's|^__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=\([^,]*\),.*|https://\1|p' "$ROOT/settings.env" 2>/dev/null || true)}"
 : "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"
 HOST="${PUBLIC_URL#https://}"
 HOST="${HOST%%/*}"

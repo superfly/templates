@@ -1,7 +1,7 @@
 format = 1
 
 name = "Kanboard"
-summary = "A simple kanban board for projects and tasks"
+summary = "A kanban board for small teams, with swimlanes and automatic actions"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://kanboard.org"

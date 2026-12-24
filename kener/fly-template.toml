@@ -24,7 +24,7 @@ link_text = "Create account"
 
 [[steps]]
 title = "Add your first monitor"
-text = "Show it on the Home page under Page Visibility, then delete the two sample monitors."
+text = "Save it, then set its type and URL under Configuration. Show it on the Home page under Page Visibility, and delete the two sample monitors."
 link = "${app.url}/manage/app/monitors"
 link_text = "Open monitors"
 

@@ -22,6 +22,13 @@ CyberChef has no accounts. Open `https://<app>.fly.dev` and start a recipe. Anyo
 - **Three operations call outside services** from the browser: "Show on map", "DNS over HTTPS" and "HTTP request".
 - Not tested: an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. There is nothing on the server to back up.
+- **Share a recipe without its input:** the link in **Save recipe** holds a small input too, so untick **Include input** when the data is private. The link in the address bar holds the input as well.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. A browser keeps saved recipes for each address, so save them again at the new one.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

@@ -1,63 +1,92 @@
-DbGate is a database client that runs in the browser, an alternative to DBeaver and phpMyAdmin. Developers use it to look through tables, fix rows and run SQL on Postgres, MySQL, MariaDB, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse and others, without a desktop app on each computer. The Community edition, which this template runs, is free under the GPL-3.0 license.
+Open your database from any browser, even when it isn't on the internet. DbGate is a free, open source database manager for Postgres, MySQL, MariaDB, SQL Server, MongoDB, Redis, SQLite and more, and a web-based alternative to TablePlus, DBeaver and phpMyAdmin. Look through tables like a spreadsheet, fix a row, write a query or export a report, all in one tab. There is no app to install on each computer, and no license for each device.
+
+This template runs DbGate on Fly.io behind a password, inside your private network, so it can reach the databases that your apps use.
 
 ## What you can do with DbGate
 
-- Edit rows in a grid and read the SQL script of your changes before you save them.
-- Change tables, indexes and foreign keys, and draw a diagram of how tables relate.
-- Write SQL with code completion and keep the queries as files.
-- Import and export CSV, Excel, JSON and XML.
-- Back up and restore Postgres, MySQL, SQL Server and SQLite databases from the menu.
+- **Fix one wrong value.** Edit rows in a grid, read the SQL that DbGate is about to run, then save.
+- **Answer a question in a minute.** Filter, sort and follow foreign keys from an order to its customer without writing a join.
+- **Write SQL with help.** Code completion knows your tables, and you can keep the queries you use often as files.
+- **Move data in and out.** Import and export CSV, Excel, JSON and XML.
+- **Understand an old database.** Draw a diagram of the tables and how they connect.
+- **Use one tool for all of them.** Look at Postgres, then MongoDB, then Redis, in the same window.
+
+## DbGate compared with other tools
+
+### DbGate vs TablePlus
+
+TablePlus is a quick, well-made app for Mac, Windows and Linux, sold with a license for each device. It runs on your computer, so it needs a way in to each private database. DbGate runs in the browser and is free. Pick TablePlus if you spend all day in a database on one computer. Pick DbGate if you want the same view from any computer, next to the database.
+
+### DbGate vs DBeaver
+
+DBeaver's free Community edition knows more kinds of databases than nearly any other tool, in a large desktop app. Its web version is CloudBeaver. DbGate is lighter and easier to learn, and the desktop and web versions look the same. Pick DBeaver for unusual databases and deep features. Pick DbGate for daily work.
+
+### DbGate vs phpMyAdmin and Adminer
+
+phpMyAdmin is only for MySQL and MariaDB. Adminer is one small PHP file that opens several databases. Both do the job on a web host. DbGate is more comfortable for longer work, with tabs, saved queries, diagrams and support for MongoDB and Redis.
+
+### DbGate vs pgAdmin
+
+pgAdmin is the full administration tool for Postgres, with screens for roles, backups and server settings. Pick it if you run Postgres servers for a living. Pick DbGate if you mostly look at data, and not only in Postgres.
 
 ## Hosting DbGate on Fly.io
 
-DbGate is one web process with a data folder for connections, queries and settings. Whoever signs in can use every saved connection, so the login matters.
-
-This template runs DbGate on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. It has one login, `admin`, with the password from the launch.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin`, select **New connection** and enter your database's address.
-2. Decide how each password is kept. By default, DbGate encrypts it with a key that sits in the same data folder, so anyone with a copy of the folder can read it. For a production database, choose **Don't save, ask for password**.
-3. Tick **Is read only** on connections you only look at.
-4. To change the admin password, run `fly secrets set PASSWORD=<new password>`.
-5. For your own backup, open DbGate so the Machine runs, then run `fly ssh sftp get -R /root/.dbgate`. The copy holds the key too, so store it like a password.
-6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+A web database tool is only useful if it can reach your databases, and only safe if strangers can't reach the tool. This template runs DbGate from its official image on one VM, which Fly.io calls a Machine, with a disk of its own, a Volume, for your connections, queries and settings. The Machine stops when nobody uses it and starts again on the next visit. The launch sets the password for the one login, `admin`, keeps it as a Fly.io secret, and gives DbGate an HTTPS address.
 
 ## Why run DbGate on Fly.io
 
-- **It reaches databases that aren't on the internet.** DbGate is on your organization's private network, so your Fly.io databases need no public port for it.
-- **An unused DbGate costs only storage.** Close its tab and the Machine stops, with no bill for CPU or memory. Opening DbGate starts it again.
-- **Saved connections are on a Volume encrypted at rest.** The admin password is in Fly.io's secrets vault.
+- **Reach private databases without a tunnel.** DbGate is on your organization's private network, so it opens Fly.io's Managed Postgres and database apps that have no public address.
+- **Work from any computer.** A borrowed laptop or a tablet needs a browser and your password, nothing else.
+- **Costs little when the tab is closed.** The Machine stops, and only the small disk is billed until you come back.
+- **Your connections are kept safe.** They are on a Volume that is encrypted at rest, with a snapshot every day.
+
+## After you deploy
+
+1. Save the password from the deploy and sign in as `admin`.
+2. Select New connection and enter your database's address. For one on Fly.io, use its private address.
+3. Open a table and look around.
+4. For a production database, turn on the read-only option.
+
+The deploy notes below cover saved passwords, updates, backups and longer sign-ins.
 
 ## Questions
 
-### How do I connect to a Fly.io Postgres database?
+### Is DbGate free?
 
-DbGate and the database must be in the same Fly.io organization. For Managed Postgres, copy the host, user and password from the cluster's **Connect** tab and turn on SSL in DbGate. For a database you run as an app, use `<app>.internal`, which only finds Machines that are running.
+Yes. The Community edition, which this template runs, is free and open source under the GPL-3.0 license, for work too. A paid Premium edition adds charts, a visual query designer, database compare and an AI chat. Fly.io bills for the server.
 
-### Can I open a SQLite file?
+### How much does it cost to host DbGate?
 
-Yes, if the file is on DbGate's own Volume. With DbGate open, run `fly ssh sftp put <file> /root/.dbgate/<file>`, then add a SQLite connection with that path.
+The software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Why do I have to sign in again so often?
+### What are the alternatives to DbGate?
 
-A sign-in lasts one day, which `TOKEN_LIFETIME = "30d"` under `[env]` changes. DbGate also makes a new session key each time it starts, so an idle stop, a restart or a deploy signs you out. To prevent idle stops, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy. The Machine is then billed all the time.
+TablePlus or DBeaver, for a desktop app. pgAdmin, for running Postgres servers. phpMyAdmin or Adminer, for a small web tool. NocoDB, if people who don't know SQL will edit the data.
 
-### Can my team use one DbGate?
+### Which databases does DbGate support?
 
-Yes, but everyone shares the same saved connections. You can add a login with a secret named `LOGIN_PASSWORD_<name>`. Users and roles managed in the app are in the paid Team Premium edition.
+Postgres, MySQL, MariaDB, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse, CockroachDB and others. A few cloud databases, such as Amazon Redshift, need the Premium edition.
 
-### What does the paid Premium edition add?
+### Can I connect it to Postgres on Fly.io?
 
-Charts, a visual query designer, database compare and AI chat, plus engines such as Amazon Redshift and DynamoDB.
+Yes, if both are in the same Fly.io organization. For Managed Postgres, copy the host, user and password from the cluster's Connect tab and turn on SSL. For a Postgres app of your own, use its `.internal` address.
+
+### Is it safe to use with a production database?
+
+Give DbGate a database user with only the rights it needs, and mark the connection as read-only when you only look. You can also have DbGate ask for the database password each time instead of saving it.
+
+### Can my team share one DbGate?
+
+You can add more logins, but everyone sees the same saved connections. Separate users with their own roles are part of the paid Team Premium edition.
+
+## Deploy DbGate on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the password and the HTTPS address. A few minutes later you sign in, add a connection and see your tables.
 
 ## Links
 
 - [DbGate website](https://www.dbgate.io/)
 - [DbGate source on GitHub](https://github.com/dbgate/dbgate)
 - [DbGate docs and editions](https://docs.dbgate.io/dbgate/index.html)
-- [DbGate environment variables](https://docs.dbgate.io/dbgate/customization/env-variables/index.html)
 - [Connect to Managed Postgres](https://docs.fly.io/postgres/client-configuration)
-- [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)
+- [Fly.io's Free plan](https://docs.fly.io/about/free-plan)

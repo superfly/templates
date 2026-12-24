@@ -15,7 +15,7 @@ This template runs AnythingLLM on Fly.io behind a private address and a password
 
 ### AnythingLLM vs ChatGPT
 
-ChatGPT is polished, runs OpenAI's models and needs no setup. Your files live in your OpenAI account, and each person needs a plan of their own. AnythingLLM works with models from many companies, keeps the documents on your server, and charges nothing per person. Pick ChatGPT for a ready-made assistant. Pick AnythingLLM when the documents are the point and you want to choose who sees them.
+ChatGPT is polished, runs OpenAI's models and needs no setup. Your files live in your OpenAI account, and each person needs a plan of their own. AnythingLLM works with models from many companies, keeps the documents on your server, and charges nothing per person. That server can fit in Fly.io's Free plan. Pick ChatGPT for a ready-made assistant. Pick AnythingLLM when the documents are the point and you want to choose who sees them.
 
 ### AnythingLLM vs Open WebUI
 

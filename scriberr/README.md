@@ -28,6 +28,7 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 
 - **Long first start.** The first start downloads about 20 GB. A later start of the setup took 2 min 26 s.
 - **CPU only.** Sprites have no GPU. A 9-second clip took 2 min 35 s with Whisper `tiny`, most of it the first model download.
+- **YouTube links don't work.** Scriberr needs `yt-dlp` for them, and the setup script doesn't install it. Upload the audio or video file.
 - **The NVIDIA Canary model download failed** in the test (5.9 GB, stopped at 51%). The other models installed, and Scriberr still opened.
 - Not tested: the web page through the Sprite's URL in a browser (the test used the API inside the Sprite), speaker labels, summaries, and an upgrade to a later release.
 

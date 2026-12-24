@@ -40,7 +40,7 @@ This template installs all of it on a Linux VM of its own that sleeps when nobod
 
 ## After you deploy
 
-1. Copy the proxy command from this page, run it in a terminal and leave it running.
+1. Copy the proxy command from this page, run it in a terminal on your computer, with the [Fly CLI](https://docs.fly.io/flyctl/install) installed, and leave it running.
 2. Open the web player at `http://localhost:8880/web`, type a sentence, choose a voice and press Generate.
 3. In your own app or script, set the OpenAI base URL to `http://localhost:8880/v1`. Any text works as the API key.
 

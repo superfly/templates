@@ -8,8 +8,8 @@ This template runs Scriberr on Fly.io with its speech models downloaded and an H
 - **Work through interviews.** Jump from a word in the transcript to that moment in the audio, highlight the quotes you want, and add notes as you listen.
 - **Record a thought.** Use the built-in recorder in your browser, and read the idea back later instead of listening for it.
 - **Get the short version.** Connect OpenAI or your own Ollama server, and Scriberr writes a summary or answers questions about the recording.
-- **Transcribe things you can't upload elsewhere.** Patient notes, legal interviews and research recordings stay on a server you control.
-- **Caption a video.** Upload a lecture, or paste a YouTube link, and download the transcript as an SRT subtitle file.
+- **Transcribe things you can't upload elsewhere.** Legal interviews, research recordings and private meetings stay on a server you control.
+- **Caption a video.** Upload a lecture and download the transcript as an SRT subtitle file.
 
 ## Scriberr compared with other tools
 
@@ -40,7 +40,7 @@ This template installs Scriberr on a Linux VM of its own that sleeps when nobody
 
 ## After you deploy
 
-1. Give the first start about 15 minutes. Scriberr downloads its speech models before it opens.
+1. Give the first start about 20 minutes. Scriberr downloads its speech models before it opens.
 2. Open the app and create your account. The first account is the only one, so nobody can register after you.
 3. Upload a short recording and choose a small Whisper model to begin with.
 4. Read the result. If the text needs to be more accurate, run it again with a larger model.

@@ -15,7 +15,7 @@ This template runs Vane on Fly.io with its own private web search, SearXNG, alre
 
 ### Vane vs Perplexity
 
-Perplexity is quick and polished, has phone apps, and needs no setup. Your questions are stored in your Perplexity account, and its stronger models are part of a paid plan. Vane does the same basic job with the model you choose, on your own server, and you pay your AI provider only for the questions you ask. Pick Perplexity for apps and no upkeep. Pick Vane for privacy and your own choice of model.
+Perplexity is quick and polished, has phone apps, and needs no setup. Your questions are stored in your Perplexity account, and its stronger models are part of a paid plan. Vane does the same basic job with the model you choose, on a server small enough to fit in Fly.io's Free plan, and you pay your AI provider only for the questions you ask. Pick Perplexity for apps and no upkeep. Pick Vane for privacy and your own choice of model.
 
 ### Vane vs ChatGPT search
 

@@ -15,7 +15,7 @@ This template runs InvoiceShelf on Fly.io at a private address, with its databas
 
 ### InvoiceShelf vs FreshBooks
 
-FreshBooks is a hosted accounting service with time tracking, card payments, phone apps and support. Its lower plans limit how many clients you can bill, and the price goes up as you grow. InvoiceShelf does invoicing and expenses without those limits, on your own server. Pick FreshBooks if you want full accounting and someone to call. Pick InvoiceShelf if you need good invoices and would like to stop renting them.
+FreshBooks is a hosted accounting service with time tracking, card payments, phone apps and support. Its lower plans limit how many clients you can bill, and the price goes up as you grow. InvoiceShelf does invoicing and expenses without those limits, on a server small enough to fit in Fly.io's Free plan. Pick FreshBooks if you want full accounting and someone to call. Pick InvoiceShelf if you need good invoices and would like to stop renting them.
 
 ### InvoiceShelf vs Invoice Ninja
 
@@ -45,7 +45,7 @@ This template installs it on a Linux VM of its own that sleeps when nobody uses 
 3. Add your company's details and logo.
 4. Create a customer and an invoice, and download the PDF to see how it looks.
 
-To send invoices straight from the app, add your email provider's SMTP details under Settings > Mail Configuration. The deploy notes below cover updates, backups and access for your team.
+To send invoices straight from the app, add your email provider's SMTP details under Settings > Mail Configuration, and turn on Send invoices as attachments under Settings > Customization > Invoices. The deploy notes below cover updates, backups and access for your team.
 
 ## Questions
 
@@ -63,7 +63,7 @@ FreshBooks, if you want hosted accounting. Invoice Ninja, if you need time track
 
 ### Can my customers see their invoices online?
 
-They get a PDF, by email or however you like to send it. InvoiceShelf also has a customer portal, but the address here is private, so customers can't open it unless you make the address public. The deploy notes explain how, and what to check first.
+They get a PDF, by email or however you like to send it. When you email from the app, send the invoice as an attachment, because the address here is private and customers can't open a link to it. InvoiceShelf also has a customer portal, which they can use if you make the address public. The deploy notes explain both.
 
 ### Do recurring invoices work if the server sleeps?
 

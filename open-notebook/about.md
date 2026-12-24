@@ -29,14 +29,18 @@ Obsidian and Notion are where many people keep finished notes, and they're bette
 
 Open Notebook has four parts: the web page, an API, a worker that reads sources and makes podcasts, and a SurrealDB database. Set up by hand, they each need starting, connecting and keeping alive, along with a key that encrypts your saved API keys.
 
-This template installs all four on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The launch creates your password, and the setup makes the encryption key and the database password for you. The database isn't reachable from outside, and the HTTPS address opens only for people in your Fly.io organization.
+This template sets up all four, with your password, the encryption key and an HTTPS address, and keeps the database closed to the outside. You choose one of two places to run it.
+
+The recommended one, and the right one for most people, is a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. It costs the least, and its address opens only for people in your Fly.io organization.
+
+The other is a VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and your files. Long imports finish after you close the page, and a lab or a study group can open it at one public address with the password.
 
 ## Why run Open Notebook on Fly.io
 
-- **Private research stays private.** A visitor needs access to your Fly.io organization, and then the app's own password.
-- **One disk for everything.** The database, your files and your podcasts sit together on the Sprite's disk and survive every sleep.
-- **Four services, nothing to manage.** The Sprite starts them in the right order each time, so you never see a container file.
-- **Made for bursts.** Research comes in sessions. The Sprite sleeps between them, and a sleeping Sprite costs only its stored data.
+- **Private research stays private.** Every visitor needs the app's password. On a Sprite, they need access to your Fly.io organization first.
+- **One disk for everything.** The database, your files and your podcasts sit together on one disk and survive every sleep and restart.
+- **Four services, nothing to manage.** They start in the right order each time, so you never write a container file.
+- **Sleeps or stays on, as you like.** A Sprite sleeps between research sessions, and then it costs only its stored data. A Machine keeps working through a big import while you do something else.
 
 ## After you deploy
 
@@ -45,7 +49,7 @@ This template installs all four on a Linux VM of its own that sleeps when nobody
 3. Create a notebook and add a source, such as a PDF or a link.
 4. Ask a question about it, and save a good answer as a note.
 
-Keep the page open while a long podcast or a big source is in progress. The deploy notes below cover updates, backups and the encryption key.
+On a Sprite, keep the page open while a long podcast or a big source is in progress. A Machine finishes it without you. The deploy notes below cover updates, backups and the encryption key.
 
 ## Questions
 
@@ -55,7 +59,7 @@ Yes. It is open source under the MIT license, with no paid edition. You pay your
 
 ### How much does it cost to self-host Open Notebook?
 
-The software costs nothing, so the cost is the server: a Sprite, billed for the time it's awake. Asleep, it costs only its stored data. This page shows the cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between sessions can fit in it.
+The software costs nothing, so the cost is the server. A Sprite is billed for the time it's awake, and asleep it costs only its stored data. A Machine stays on, so it has a steady monthly cost. This page shows the cost of each choice before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between sessions can fit in it.
 
 ### What are the alternatives to Open Notebook?
 
@@ -75,11 +79,11 @@ Your sources and notes stay on your own server, and your API keys are encrypted 
 
 ### Can I share it with my team?
 
-Open Notebook has one password and no separate accounts, so everyone who signs in sees the same notebooks. That works for a pair or a small lab. The deploy notes have the command that opens the address to your Fly.io organization.
+Open Notebook has one password and no separate accounts, so everyone who signs in sees the same notebooks. That works for a pair or a small lab. Choose the Machine if they aren't in your Fly.io organization, because its address is public and asks only for the password. On a Sprite, one command in the deploy notes opens the address to your organization.
 
 ## Deploy Open Notebook on Fly.io
 
-Choose Deploy, pick a name, and Fly.io creates the Sprite, installs the four services and gives them a private HTTPS address. A few minutes later you sign in, add an API key and ask your first source a question.
+Choose Deploy, pick a name, and Fly.io creates the server, starts the four services and gives them an HTTPS address. A few minutes later you sign in, add an API key and ask your first source a question.
 
 ## Links
 
@@ -88,4 +92,5 @@ Choose Deploy, pick a name, and Fly.io creates the Sprite, installs the four ser
 - [Open Notebook docs](https://github.com/lfnovo/open-notebook/tree/main/docs)
 - [Sprites](https://docs.fly.io/sprites)
 - [How Sprites sleep and wake](https://docs.fly.io/sprites/concepts/lifecycle)
+- [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Fly.io Free plan](https://docs.fly.io/about/free-plan)

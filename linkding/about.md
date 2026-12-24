@@ -22,7 +22,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 2. To bring your bookmarks over, export them from your browser as an HTML file and import it under Settings.
 3. Use a long password, because linkding doesn't limit sign-in attempts. Keep the launch username: if you rename or delete that user, linkding creates it again with the launch password at its next start.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-5. For a backup, open linkding so the Machine runs, then run `cd /etc/linkding && python manage.py full_backup /tmp/linkding.zip` in `fly ssh console`. Copy it off with `fly ssh sftp get /tmp/linkding.zip`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
+5. For a backup, open linkding so the Machine runs, then run `cd /etc/linkding && .venv/bin/python manage.py full_backup /tmp/linkding.zip` in `fly ssh console`. Copy it off with `fly ssh sftp get /tmp/linkding.zip`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 
 ## Why run linkding on Fly.io
 
@@ -46,7 +46,7 @@ Not by itself in this setup. The SingleFile browser extension can upload a copy,
 
 ### How do I reset a forgotten password?
 
-Open linkding so the Machine runs. In `fly ssh console`, run `cd /etc/linkding && python manage.py changepassword <username>`.
+Open linkding so the Machine runs. In `fly ssh console`, run `cd /etc/linkding && .venv/bin/python manage.py changepassword <username>`.
 
 ## Links
 

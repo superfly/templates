@@ -42,7 +42,7 @@ No. Links you shared on the fly.dev address keep working after you change `DEFAU
 
 ### I lost the API key. How do I get a new one?
 
-Run `shlink api-key:generate` in `fly ssh console`, and save the key, because Shlink shows it only once. `shlink api-key:list` shows the names of the others, and `shlink api-key:delete` removes one.
+Run `shlink api-key:generate` in `fly ssh console`, and save it, because Shlink shows it only once. `shlink api-key:list` shows the others, with the launch key in full, and `shlink api-key:delete` removes one.
 
 ### Does Shlink store visitors' IP addresses?
 

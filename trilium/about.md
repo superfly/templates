@@ -21,7 +21,7 @@ For use in a browser only, the template can instead use a Linux VM that sleeps b
 If you launched a Machine from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Open the app right away, choose New knowledge base and set a long password. Until you do, anyone who opens the address can.
-2. If your notes are already in the desktop app, do this in place of step 1: go to Options > Sync there, enter the app's address and select Test now. Your notes and password go to the server.
+2. If your notes are already in the desktop app, do this in place of step 1: set a password there under Options > Password & Auth, then go to Options > Sync, enter the app's address and select Test now. Your notes and password go to the server. Without a password, anyone who opens the address can set one and read your notes.
 3. Turn on two-factor sign-in under Options > Password & Auth.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. An older Trilium can't read an updated database.
 5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Update your desktop apps at the same time, because sync needs matching versions.

@@ -36,7 +36,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Why does the right password say there were too many attempts?
 
-After 5 wrong passwords, Glance blocks the address for 5 minutes. Here that is the address of the Fly.io server that passed on the request, so someone else's wrong passwords can block you too. Wait 5 minutes.
+After 5 wrong passwords, Glance blocks the address for 5 minutes. Here that is your app's own public address, which visitors share, so someone else's wrong passwords can block you too. Wait 5 minutes.
 
 ### How do I change the password or sign everyone out?
 
@@ -44,7 +44,7 @@ Run `fly secrets set GLANCE_ADMIN_PASSWORD=<new password>`. Browsers that are si
 
 ### Why is the Reddit widget empty?
 
-Reddit refuses requests from servers that don't sign in. Ask Reddit to approve API access for you, register an app there, and put its name, ID and secret under `app-auth` in the widget.
+Reddit refuses requests from servers that don't sign in, and it no longer accepts new requests for API access. If you already have an approved Reddit app, put its name, ID and secret under `app-auth`.
 
 ### Can Glance watch my home server?
 

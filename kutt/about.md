@@ -2,7 +2,7 @@ Kutt is a URL shortener you host yourself, on your own domain. It makes short li
 
 ## What you can do with Kutt
 
-- Give a long URL a short address you can say out loud, such as `go.example.com/signup`, and change where it leads later.
+- Give a long URL a short address you can say out loud, such as `go.example.com/spring-sale`, and change where it leads later.
 - Set a link to expire after a few days, or put a password on it before you send it to a client.
 - See which browsers, countries and sites a link's visits came from, over the last day, week, month or year.
 - Make links from a script or a CI job, with an API key from Settings.

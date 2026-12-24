@@ -43,7 +43,7 @@ Not by default: it keeps the readable text and a screenshot. To save a full copy
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then set `NEXTAUTH_URL` in `fly.toml` to the new address and deploy, or sign-in from it fails.
+Yes. Run `fly certs add <domain>` and point its DNS at the app. Then set `NEXTAUTH_URL` in `fly.toml` to the new address and deploy, so shared list and RSS links use it.
 
 ### I lost the admin password. How do I get back in?
 

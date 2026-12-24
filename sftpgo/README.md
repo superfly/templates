@@ -30,6 +30,18 @@ $4.34 in Ashburn (`iad`): $2.19 for the Machine, $2 for the dedicated IPv4 addre
 - **One Machine only.** The data is on one volume.
 - Not tested: the browser client's pages, WebDAV, FTP, two-factor sign-in and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open **Server Manager > Maintenance** and select **Backup your data**. The JSON file holds users, password hashes and settings, but no files and no host keys. Copy those with `fly ssh sftp get -R /var/lib/sftpgo`, and keep both copies private. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Set a quota for each user.** Without one, a single user could fill the Volume that also holds the database.
+- **Public links:** a user can make a link to their files. To stop that, select `shares-disabled` in the user's **Web client/REST API** settings.
+- **What an admin can reach:** every file, by setting a new password or by adding another user on the same folder, which the owner won't notice.
+- **A lost admin password:** if it's still the one from the launch, `fly ssh console -C "printenv SFTPGO_DEFAULT_ADMIN_PASSWORD"` prints it. If you changed it, another admin can set a new one.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app. SFTP and the web pages both work on it.
+
 ## Troubleshooting
 
 - **`sftp` warns that the host key changed.** The keys are on the volume, so they stay the same across restarts and deploys. A new volume makes new keys.

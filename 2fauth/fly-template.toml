@@ -25,6 +25,12 @@ text = "In Admin, Authentication: turn on Disable registration. Then only you ca
 link = "${app.url}/admin/auth"
 link_text = "Open admin settings"
 
+[[steps]]
+title = "Encrypt your saved accounts"
+text = "In Admin, App setup: turn on Protect sensitive data. Until you do, their secrets are plain text in the database."
+link = "${app.url}/admin/app"
+link_text = "Open app setup"
+
 [targets]
 recommended = "machine"
 

@@ -17,13 +17,13 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 ## First sign-in
 
 1. Open the app's URL and sign in with the admin email and password from the deploy.
-2. Create a base, then a table.
-3. To add people, invite them from **Account settings**, then **Users**. Nobody can sign up without an invite.
+2. Create a project, then a table.
+3. To add someone, open **Admin Panel**, then **User Management**, and select **Invite User**. Send them the link it shows, which works for 24 hours, and add them to a project, or they see nothing. Nobody can sign up without an invite.
 
 ## Known limits
 
 - **The admin from the launch is set at each start.** A new `NC_ADMIN_PASSWORD` with `fly secrets set` changes the admin's password at the next start.
-- **Sign-up is by invite only,** because `NC_INVITE_ONLY_SIGNUP = "true"` is in `[env]`. To open it, go to **Account settings**, then **Users**, then **Settings**, and turn off **Allow signup only using invite url**.
+- **Sign-up is by invite only,** because `NC_INVITE_ONLY_SIGNUP = "true"` is in `[env]`. To open it, go to **Admin Panel**, then **Settings**, and turn off **Allow signup only using invite url**.
 - **1 GB is the size.** It took 873 new rows from 10 writers in a minute and answered filtered reads of a 3,000-row table with no errors, with about 240 MB free. Filtered reads were slow, at about 2 a second. At 512 MB the same load ran out of memory and the Machine restarted.
 - **One Machine only.** The data is in SQLite on one volume.
 - **No email.** Invites and password resets by email need SMTP settings (`NC_SMTP_*`).

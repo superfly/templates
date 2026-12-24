@@ -21,7 +21,7 @@ type = "password"
 max_bytes = 512
 link = "https://console.anthropic.com/settings/keys"
 link_text = "Get a key"
-help = "Without a model provider's key, the agent can't answer."
+help = "Optional. Without a key, the agent uses OpenCode's free models, which may keep what you send."
 
 [[steps]]
 title = "Save your password"

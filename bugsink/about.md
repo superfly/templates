@@ -1,51 +1,88 @@
-Bugsink is an error tracker you host yourself. Your apps report errors to it through the Sentry SDKs, and it groups them into issues with the stack trace and the request that failed. Its source code is public under the PolyForm Shield license: you can use it for anything except offering a product that competes with it.
+Catch the crashes in your apps without paying per event. Bugsink is an error tracker that you host yourself, and a lightweight alternative to Sentry that works with the Sentry SDK your app already uses: change one address, the DSN, and your errors start arriving. It groups them into issues with the stack trace and the request that failed, and alerts you on Slack, Discord, Microsoft Teams, Telegram or email when a new error appears or an old one comes back. Its source is public, and it is free to run for yourself and your company.
+
+This template runs Bugsink on Fly.io with a disk for its database and an HTTPS address, ready for your first project a few minutes after you choose Deploy.
 
 ## What you can do with Bugsink
 
-- Keep the Sentry SDK your app already uses, and change only the DSN, the address it reports to.
-- Get a message in Slack, Discord, Microsoft Teams, Telegram or email when a new error appears, or when a resolved one comes back.
-- Upload source maps with the Sentry CLI, and read minified JavaScript errors in your own source code.
-- Let a script or an AI agent read issues and stack traces over the REST API, with a token.
+- **Keep the SDK you have.** Any Sentry SDK works, in Python, JavaScript, Ruby, Go, PHP, Java and more. You change only the DSN.
+- **Hear about new errors and regressions.** Get a message when an error first appears, or when one you resolved comes back.
+- **Read the real line of code.** Upload source maps with the Sentry CLI, and minified JavaScript errors point to your own source.
+- **Triage fast.** Search issues, see how often each one happens, and resolve or mute it.
+- **Let your agent debug.** A script or an AI agent can read issues and stack traces through Bugsink's API with a token.
+- **Bring your team.** Invite people to a team and its projects, and resolve issues together.
+
+## Bugsink compared with other tools
+
+### Bugsink vs Sentry
+
+Sentry is the error tracker most teams know, and it does much more than errors: performance tracing, session replay and logs. Its free plan is for one user with a monthly error quota, and its paid plans grow with your volume. Bugsink does error tracking only, with the same SDKs, and the cost is one server, small enough to fit in Fly.io's Free plan, however many errors you send. Pick Sentry if you want tracing and replay in the same product. Pick Bugsink if errors are what you need, at a flat cost.
+
+### Bugsink vs GlitchTip
+
+GlitchTip is another tracker that works with the Sentry SDKs, open source, with hosted plans priced by events a month. Bugsink keeps to error tracking and runs as one container with a SQLite database, so there is nothing else to set up or look after. Pick GlitchTip if you want an open source license or uptime checks in the same tool. Pick Bugsink for the smallest setup.
+
+## Managed Bugsink or self-hosting
+
+The makers of Bugsink also run it for you as a managed service, with your data in the EU, ready to use with no server to look after. It is the same product, so you can move between the two later. See the [Bugsink website](https://www.bugsink.com) for its plans.
+
+Self-hosting keeps your errors, which often carry user IDs, email addresses and request data, on your own infrastructure, and the cost is the server. Running it yourself usually means a server, a disk for the database, HTTPS and a background worker. This template sets them up for you.
 
 ## Hosting Bugsink on Fly.io
 
-Bugsink is a Python web server and a background worker in one container. It keeps the users, projects and events in SQLite on a local disk, which its docs call ready for production. By default Bugsink keeps up to 10,000 events for each project, and drops old and repetitive ones first. It reports its address, sender email, version and user counts to its maker, unless you set `PHONEHOME = "false"` under `[env]`.
-
-This template runs Bugsink on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in with the email and password from the launch. The email isn't a real mailbox, so change it under Users before you turn on email alerts.
-2. Create a team and a project. Bugsink shows the DSN and the setup code for your SDK.
-3. Nobody can sign up without an invite, but anyone you invite can invite others, unless you set `USER_REGISTRATION = "CB_ADMINS"` under `[env]`. Select Invite Member on the team's member page. With no mail server, Bugsink gives you the link to pass on.
-4. Select the megaphone icon next to the project, add a chat channel and test it. Email needs your own mail server: set `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL` with `fly secrets set`.
-5. A new version changes the database when it starts. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own copy, run `rm -f /tmp/bugsink.db; python -m sqlite3 /data/db.sqlite3 "VACUUM INTO '/tmp/bugsink.db'"` in `fly ssh console`, then `fly ssh sftp get /tmp/bugsink.db` on your computer.
+Bugsink is a Python web server and a background worker in one container, with users, projects and events in a SQLite database that its docs call ready for production. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database. The launch generates the secret key and your admin account, and turns off public sign-up, so only people you invite can join. The app gets an HTTPS address from the first deploy, and that address is the DSN host for every app you connect.
 
 ## Why run Bugsink on Fly.io
 
-- **A crash at night is recorded.** The Machine stays on to receive it.
-- **Error reports hold personal data.** They can carry user IDs, email addresses and session tokens. Their Volume is encrypted at rest.
+- **A crash at 3 a.m. gets recorded.** The Machine stays on, so it receives errors at any hour.
+- **Personal data stays protected.** Error reports can hold user IDs, emails and session tokens, and their Volume is encrypted at rest.
+- **One address for every app.** Apps on any host, phone apps and browsers can all report to its HTTPS address.
+- **Room to grow.** Give the Machine more memory or the Volume more space when your error volume grows.
+
+## After you deploy
+
+1. Sign in with the email and password from the deploy's first step.
+2. Create a team and a project, and copy the DSN that Bugsink shows.
+3. Put the DSN in your app's Sentry SDK and send a test error.
+
+The deploy notes below cover alerts, email, rate limits, backups, updates and your own domain.
 
 ## Questions
 
+### Is Bugsink free?
+
+Yes, to run for yourself and your company. Its source is public under the PolyForm Shield license, which only forbids offering it as a service that competes with Bugsink. On Fly.io you pay only for the Machine and its Volume.
+
+### How much does it cost to self-host Bugsink?
+
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to Bugsink?
+
+Sentry, if you want tracing and replay too. Managed Bugsink, if you want the same tool hosted. GlitchTip, if you want another tracker that works with the Sentry SDKs.
+
+### Does it work with my Sentry SDK?
+
+Yes. Bugsink accepts events from the Sentry SDKs as they are. Point the SDK's DSN at your Bugsink project, and nothing else in your code changes.
+
 ### Does Bugsink do tracing, session replay or logs?
 
-No, it tracks errors only. It tells Sentry SDKs to stop sending traces, and throws away replays and logs.
+No, it tracks errors only. It tells the Sentry SDKs to stop sending traces, and skips replays and logs.
 
-### Why are some of my errors missing?
+### Can I move from Sentry?
 
-Check the rate limit first. By default Bugsink takes 1,000 events in 5 minutes, then answers 429 and drops the rest. That limit applies to each project and to all projects together, so raise both `MAX_EVENTS_PER_PROJECT_PER_5_MINUTES` and `MAX_EVENTS_PER_5_MINUTES` under `[env]`. The hourly and monthly limits work the same way.
+Yes. Create a project in Bugsink and swap the DSN in your app. New errors go to Bugsink from the next deploy, and your past events stay in Sentry.
+
+### Is my data safe?
+
+Your errors stay on your own Volume, encrypted at rest, and only people you invite can sign in. Bugsink sends its maker a short usage report, such as its version and user count, and one setting turns that off.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>`, point its DNS at the app, set `BASE_URL` in `fly.toml` to the new address and run `fly deploy`. Bugsink then refuses errors sent to the old address. To accept both while you update your apps, set `ALLOWED_HOSTS` to `<app>.fly.dev,<domain>`, with no space.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and change Bugsink's address in `fly.toml`. The deploy notes say how to keep both addresses while you update your apps.
 
-### How do I reset a lost password?
+## Deploy Bugsink on Fly.io
 
-In `fly ssh console`, run `cd /app && bugsink-manage create_set_password_link <email>`. It prints a link that sets a new password.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you sign in, create a project and watch your first error arrive.
 
 ## Links
 

@@ -22,7 +22,7 @@ copy = "${secrets.OPENCLAW_GATEWAY_TOKEN}"
 
 [[steps]]
 title = "Open OpenClaw and connect a model"
-text = "Paste the token as the Gateway secret, then connect an AI provider under Models."
+text = "Paste the token as the Gateway secret, then choose Set up a model."
 link = "http://localhost:3000"
 link_text = "Open OpenClaw"
 

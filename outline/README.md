@@ -27,21 +27,24 @@ Other people need a sign-in provider. Create it with the provider, then save its
 
 | Sign-in | Create | Redirect URL | Secrets |
 |---|---|---|---|
-| Google | An OAuth client in Google Cloud | `https://<app>.fly.dev/auth/google.callback` | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
+| Google Workspace | An OAuth client in Google Cloud | `https://<app>.fly.dev/auth/google.callback` | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
 | Slack | A Slack app | `https://<app>.fly.dev/auth/slack.callback` | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET` |
 | OpenID Connect | A client at your provider | `https://<app>.fly.dev/auth/oidc.callback` | `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_ISSUER_URL` |
 | Email link | An account at a mail service | none | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL` |
 
-Only Google was tried, with placeholder values. The other rows come from Outline's source.
+Only Google was tried, with placeholder values. The other rows come from Outline's source. A personal Google account can't sign in, because Outline needs a Google Workspace domain.
+
+**Before you share the address,** open **Settings > Security** and set the allowed domains or require invites. Without them, anyone who can sign in at your provider can join.
 
 ## Known limits
 
 - **Pay-as-you-go Redis costs more here.** Idle, Outline sent about 11 Redis commands a second: about $60 a month at $0.20 per 100,000. The fixed plan is $10.
-- **Never change `SECRET_KEY`.** Outline encrypts data with it.
+- **Never change or lose `SECRET_KEY`.** Outline encrypts data with it. Save a copy: `fly ssh console -a <app> -C "printenv SECRET_KEY"`.
 - **512 MB is the smallest size.** About 180 MB stays free. With 256 MB, Outline wasn't healthy in 4 minutes.
 - **One Machine only** in this template.
-- **For a custom domain,** run `fly certs add <domain>`, change `URL` in `fly.toml`, deploy, and change the redirect URL at the provider. A passkey belongs to one domain, so add a new one.
-- **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
+- **For a custom domain,** run `fly certs add <domain>`, change `URL` in `fly.toml`, deploy, and change the redirect URL at the provider. A passkey belongs to one domain, so set up a sign-in provider or email links first, or you can't get in at the new address.
+- **An upgrade changes the database.** Back up first: run `fly mpg backup create <cluster id>`, and wait until `fly mpg backup list <cluster id>` shows it finished.
+- **A full backup has three parts:** the database, `SECRET_KEY` and the files in the bucket. The Developer plan keeps each daily database backup for one day, so keep a copy of your own.
 - **Each address gets 1,000 requests a minute.** After that, Outline answers 429 until the minute ends.
 - Not tested: a real sign-in through a provider, email, and more than one user at a time.
 

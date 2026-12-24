@@ -1,6 +1,6 @@
 # Etherpad
 
-[Etherpad](https://etherpad.org) is a text editor where several people write in the same document at once, each in their own color, with chat and a full history. This template runs the official image, version 3.3.27.
+[Etherpad](https://etherpad.org) is a text editor where several people write in the same document at once, each in their own color, with chat and a full history. This template runs the official image, version 3.3.30.
 
 ## What it creates
 
@@ -27,7 +27,7 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 - **The first visit after a stop takes a few seconds,** while the Machine starts.
 - **One Machine only.** The pads are in SQLite on one volume.
 - **No Word or PDF import.** The image has no LibreOffice. Plain text, HTML and Etherpad files import.
-- Not tested: an upgrade, plugins and email.
+- Not tested: plugins and email.
 
 ## Troubleshooting
 
@@ -38,8 +38,8 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 54 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 47 s |
 
-The admin signed in with the password from the launch, and a wrong password was refused. A pad's text survived a restart and a redeploy.
+The admin signed in with the password from the launch, and a wrong password was refused. A pad's text survived a restart and a redeploy. An app on 3.3.27 upgraded to 3.3.30 with one deploy, and kept its pad and the admin password.
 
 The logo is [`src/static/img/brand.svg`](https://github.com/ether/etherpad/blob/a7a336a395fc9b180238cab9802d3a10b3b4db5d/src/static/img/brand.svg) from the Etherpad repo, without its animation and with its lines made opaque, so it shows on a white page.

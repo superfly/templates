@@ -1,7 +1,7 @@
 format = 1
 
 name = "Karakeep"
-summary = "Save links, notes and images, with full-page archives of what you bookmark"
+summary = "Save links, notes and images, and keep a readable copy of each page"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://karakeep.app"

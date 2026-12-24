@@ -1,51 +1,46 @@
-Hermes Agent is an AI agent from Nous Research that learns as it works. When it works out a task, it saves what it did as a skill and reuses it next time, and it remembers your preferences and projects across sessions. You talk to it from Telegram, Discord, Slack, WhatsApp, Signal and other chat apps, all through one gateway. It is free and open source under the MIT license, and you pay only your model provider.
+Hermes Agent is an AI agent from Nous Research that learns as it works. When it works out a task, it saves what it did as a skill and reuses it next time, and it remembers your preferences and projects across sessions. You talk to it from Telegram, Discord, Slack, WhatsApp and other chat apps, all through one gateway. It is free and open source under the MIT license.
 
 ## What you can do with Hermes Agent
 
-- Ask it something from your phone in Telegram or Slack, and get an answer from the same agent, with the same memory.
-- Get a daily report or briefing that you describe in plain words, delivered to a chat.
-- Let it turn a task it worked out into a skill, and install more skills from the Skills Hub.
-- Chat with it in the browser, in the dashboard's Chat tab.
-- Share one agent with your team. New people get a pairing code, and you approve it.
+- Ask it something from your phone in Telegram or Slack, with the same memory everywhere.
+- Get a daily briefing, described in plain words, delivered to a chat.
+- Install more skills from the Skills Hub.
+- Chat with it in the browser, in the dashboard.
+- Share one agent with your team through a chat app.
 
 ## Hosting Hermes Agent on Fly.io
 
-Hermes runs a gateway that holds the connections to your chat apps, handles sessions and runs scheduled jobs. If the gateway stops, chats get no answer and scheduled jobs are skipped. All of its state is in one folder: keys, settings, conversations, memories, skills and scheduled jobs. It needs at least one model provider.
+Hermes runs a gateway that holds the connections to your chat apps, handles sessions and runs scheduled jobs. If the gateway stops, chats get no answer and scheduled jobs wait or are skipped. All of its state is in one folder: keys, settings, conversations, memories, skills and scheduled jobs. It needs a model provider, and its docs ask for at least 1 GB of memory, and 2 GB for its browser tools.
 
-This template runs Hermes on one Machine that restarts if the gateway ever exits, with a Volume for the data folder. The app has no public address. The gateway only talks outward to the chat apps, and you reach the dashboard through a tunnel from your computer. The launch asks for an OpenRouter key and generates the dashboard password and its session secret, as secrets.
+This template runs Hermes on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. Hermes' own supervisor restarts the gateway if it crashes, and Fly.io restarts the Machine if it exits. The app has no public address: the gateway only talks outward to the chat apps, and you reach the dashboard through a tunnel. The launch keeps your OpenRouter key and a generated dashboard password as secrets.
 
 ## After you deploy
 
-1. Run `fly proxy 9119` and leave it running. Open `http://localhost:9119` and sign in as `admin` with the saved password. Hermes takes about two minutes to start.
-2. Connect a chat app on the Channels page, restart the gateway there, and use Test to check the connection. For Telegram, Create with QR makes the bot for you and lets only your Telegram account use it.
-3. Approve new chat users on the Pairing page.
-4. Change settings on the Config page, and add keys for other model providers on the API Keys page.
-5. To update, take a snapshot with `fly volumes snapshots create`, then change the image tag in `fly.toml` and run `fly deploy`. When Hermes changes its settings for a new version, it saves a copy of the old settings and keys first.
+1. Run `fly proxy 9119 -a <app>` and leave it running. Open `http://localhost:9119` and sign in as `admin` with the saved password. Hermes is ready a few minutes after the deploy ends.
+2. The first model is Anthropic's Claude Opus through OpenRouter, a costly default. Pick a cheaper one on the Models page.
+3. Connect a chat app on the Channels page, restart the gateway there, and use Test to check it. For Telegram, Create with QR makes the bot and lets only your account use it, so add each other person's Telegram ID to the allowed users there. With no allowlist, new people get a code that you approve on the Pairing page.
+4. Change settings on the Config page. For another provider, add its key on the Keys page, or sign in to Nous Portal there, then pick its model on the Models page.
+5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Newer versions need more memory, so change the version and its `@sha256` digest on the `image` line in `fly.toml`, set `memory` to `2gb` in the same edit, and run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest> --vm-memory 2048`.
 
 ## Why run Hermes Agent on Fly.io
 
-- **The gateway stays on.** It holds the chat connections and checks for scheduled jobs every minute. The Machine's restart policy brings it back if it exits, and never leaves it stopped.
-- **The dashboard never faces the internet.** The app has no public port. `fly proxy` opens a WireGuard tunnel from your computer to the dashboard on your organization's private network.
-- **One Volume holds the whole agent.** Its skills, memory and conversations are in one folder on a Volume that Fly.io snapshots every day.
-- **The launch keys are secrets.** Fly.io keeps the OpenRouter key and the dashboard password encrypted in a vault, and passes them to Hermes as environment variables.
+- **The gateway stays on.** Chat connections stay open, and scheduled jobs run on time.
+- **The dashboard never faces the internet.** `fly proxy` reaches it over a WireGuard tunnel on your organization's private network.
+- **One Volume holds the whole agent.** It is encrypted at rest, and Fly.io snapshots it every day and keeps each snapshot for 5 days.
 
 ## Questions
 
 ### Why is there no public URL?
 
-The dashboard can read and change your API keys, and Hermes says its password sign-in isn't for the public internet. You open it through a tunnel from your computer. The same goes for Hermes' webhooks and its OpenAI-compatible API: nothing on the internet can reach them.
+The dashboard can read and change your API keys, and Hermes says its password sign-in isn't for the public internet. Telegram, Discord, Slack and WhatsApp work without a public URL, but Hermes' webhooks and its OpenAI-compatible API can't be reached.
 
-### Can I use a model other than OpenRouter?
+### Why doesn't my bot answer me?
 
-Yes. Add an Anthropic, OpenAI, Google or other key on the API Keys page, or use Nous Portal.
+Hermes answers only allowed users and people you approved. If it ignores you too, check that the model key works and has credit.
 
-### Can the Machine sleep when nobody writes?
+### What can it do on the Machine?
 
-Not here. The gateway keeps connections open to the chat apps and runs scheduled jobs. Telegram's webhook mode doesn't need an open connection, but it needs a public HTTPS address.
-
-### Can several people use it?
-
-Yes, through a chat app. Allowlists or pairing codes decide who it answers.
+It runs shell commands and edits files there, and asks first before dangerous ones. Every person it answers can ask for that, so let in only people you trust.
 
 ## Links
 

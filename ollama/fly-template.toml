@@ -1,7 +1,7 @@
 format = 1
 
 name = "Ollama"
-summary = "Run open models such as Gemma behind a private, OpenAI-compatible API"
+summary = "An LLM server for open models such as Google's Gemma, with an OpenAI-style API"
 category = "ai"
 logo = "logo.svg"
 website = "https://ollama.com"

@@ -1,7 +1,7 @@
 format = 1
 
 name = "Open WebUI"
-summary = "A private AI chat site for you or your team, using your OpenAI or OpenRouter key"
+summary = "A self-hosted AI chat interface for OpenAI, OpenRouter and other model APIs"
 category = "ai"
 logo = "logo.png"
 website = "https://openwebui.com"

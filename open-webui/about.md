@@ -1,56 +1,58 @@
-Open WebUI is a chat site for AI models that you run yourself. It has no models of its own: you connect OpenAI, OpenRouter, any OpenAI-compatible API or Ollama, and people sign in from a browser. One instance can serve one person or a whole team, with accounts, groups and shared knowledge.
+Open WebUI is a chat site for AI models that you run yourself. It has no models of its own: you connect OpenAI, OpenRouter, any OpenAI-compatible API or Ollama. It serves one person or a team, with accounts, groups and shared knowledge bases.
 
 ## What you can do with Open WebUI
 
-- Chat with any model you connect, and compare two models' answers side by side.
-- Upload files or build a knowledge base, then ask questions and get answers that cite the source.
-- Run a prompt on a schedule, such as a daily summary, or start one from a webhook that a CI job calls.
-- Talk to a model in a hands-free voice call, or install Open WebUI on your phone from the browser.
-- Give models tools from MCP servers, or let them search the web once an admin picks a search engine.
+- Chat with any model you connect, and compare two answers side by side.
+- Ask questions of your files or a knowledge base, and get answers that cite the source.
+- On the Machine, run a prompt on a schedule, such as a daily summary, or from a webhook.
+- Install Open WebUI on your phone from the browser.
+- Give models tools from MCP servers, or web search once an admin picks a search engine.
 
 ## Hosting Open WebUI on Fly.io
 
-Open WebUI is one Python server. It keeps users, chats and settings in SQLite, and uploaded files and their search index in the same data folder. A secret key signs sessions and encrypts the tokens and API keys it saves. Automations run in a background worker, so they need the server to be running.
+Open WebUI is one Python server. It keeps users, chats, settings, uploaded files and their search index in one data folder, with SQLite. A secret key signs sessions and encrypts saved sign-in tokens. The provider's API key is in the database as plain text, so keep backups private.
 
-This template runs Open WebUI on a Machine that stays on, with a Volume for the data folder. The launch generates the secret key once and sets the public address to the app's HTTPS URL. It also creates the admin from the email and password you give, and connects OpenAI or OpenRouter with your key.
+This template runs Open WebUI on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. The launch generates the secret key, sets the HTTPS address, creates the admin and connects your provider key.
 
-For one person, the template can instead install Open WebUI on its own Linux VM that sleeps between uses and keeps its disk. Fly.io calls these Sprites.
+For one person, the template can instead use a Linux VM that sleeps between uses and keeps its disk, which Fly.io calls a Sprite.
 
 ## After you deploy
 
-1. Sign in with the admin email and save the password. Open WebUI then turns sign-up off.
-2. The launch settings count on the first start only. To change the provider or the API key later, use the admin settings, under Connections.
-3. To let others in, turn on new sign-ups in the admin settings. New accounts wait as pending until you approve them.
-4. To update, change the image tag in `fly.toml` and run `fly deploy`. On a Sprite, run the setup script again with the new version. The database changes are one-way, so back up first.
-5. A full backup is the data folder plus the secret key. Fly.io snapshots the Volume every day. For a copy of your own, stop the app first, so the database files match.
+1. Sign in with the admin email right away. If the sign-in fails, destroy the app: no admin was made, and anyone could sign up as one.
+2. Open WebUI reads the launch settings only on its first start. Change the provider or key later under Connections in the admin settings.
+3. To let others in, turn on sign-ups in the admin settings. New accounts wait until you approve them.
+4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. The database changes are one-way.
+5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. On a Sprite, run the setup script again as `VERSION=<version> bash setup.sh`.
+6. A full backup is the data folder plus the secret key. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 
 ## Why run Open WebUI on Fly.io
 
-- **Automations need a server that's on.** The Machine stays on, so a daily summary runs whether or not anyone has a tab open.
-- **HTTPS and the right address from the first deploy.** Open WebUI has no HTTPS of its own, and browsers allow voice calls only over HTTPS. The template sets Open WebUI's address to the app's HTTPS URL.
-- **A Sprite costs almost nothing between chats.** It sleeps when nobody uses it, costs only its stored data while asleep, and wakes on the next request with your chats still on its disk.
+- **Automations need a server that's on.** A daily summary runs whether or not anyone has a tab open.
+- **HTTPS from the first deploy.** Open WebUI has no HTTPS of its own, and the phone install needs it.
+- **Chats and the provider key sit on an encrypted disk.** The Volume is encrypted at rest.
+- **A Sprite costs almost nothing between chats.** Asleep, it costs only its stored data, and it wakes on the next request with your chats on its disk.
 
 ## Questions
 
-### Do I need a GPU?
+### Can I use my own domain?
 
-No. This template sends chats to OpenAI or OpenRouter, and the models run there.
+Yes. Add it with `fly certs add <domain>` and point its DNS at the app. Then set `CORS_ALLOW_ORIGIN` in `fly.toml` to it and deploy, and change the WebUI URL in the admin settings.
 
 ### Can I use Anthropic, Ollama or another provider?
 
-Yes. Add the URL in the admin settings, under Connections: `https://api.anthropic.com/v1` for Anthropic, any OpenAI-compatible URL, or an Ollama URL.
+Yes. Under Connections in the admin settings, add `https://api.anthropic.com/v1` for Anthropic, or any OpenAI-compatible URL. For Ollama, turn on Ollama there first, then add its URL.
 
 ### Why is a large document slow to upload?
 
-The default embedding model runs on the Machine's CPU, and a 1.5 MB text file took over 5 minutes in the template's test. Set the embedding engine to OpenAI under Settings > Documents, and Open WebUI loads no model of its own.
+The default embedding model runs on the Machine's CPU, so a large file can take minutes. Set the embedding engine to OpenAI under Settings > Documents, then reindex your knowledge.
 
-### Can I run more than one Machine?
+### I lost the admin password. How do I get back in?
 
-Not as set up. More copies need PostgreSQL, Redis and shared file storage in place of SQLite on one Volume.
+The launch password does nothing after the first start. Open WebUI's sign-in guide shows how to write a new password hash into the database.
 
 ### Is Open WebUI free?
 
-Yes, under the Open WebUI License: BSD-3 terms plus a branding clause. To change the branding, you need 50 users or fewer in 30 days, written permission or an enterprise license.
+Yes, under the Open WebUI License: BSD-3 terms plus a branding clause. OpenAI or OpenRouter bills your usage, and Fly.io bills the Machine or Sprite.
 
 ## Links
 
@@ -58,5 +60,6 @@ Yes, under the Open WebUI License: BSD-3 terms plus a branding clause. To change
 - [Open WebUI source on GitHub](https://github.com/open-webui/open-webui)
 - [Open WebUI docs](https://docs.openwebui.com)
 - [Back up Open WebUI](https://docs.openwebui.com/tutorials/maintenance/backups)
+- [Reset a lost admin password](https://docs.openwebui.com/troubleshooting/sign-in)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Sprites](https://docs.fly.io/sprites)

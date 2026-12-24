@@ -1,7 +1,7 @@
 format = 1
 
 name = "Gitea"
-summary = "Git hosting for you or your team, with issues, pull requests and CI"
+summary = "Private Git hosting with pull requests, issues, packages and CI"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://about.gitea.com"

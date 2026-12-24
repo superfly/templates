@@ -31,6 +31,13 @@ About 3 cents for each hour awake, and less than a cent a month asleep.
 - **To share it,** run `fly sprites config update <name> --url-auth sprite --private-access org_users` so your organization's members can open it too.
 - Not tested: email, payments, the customer portal, and an upgrade to a later version.
 
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the database, the uploads and the settings, and updates the database. An older version can't use an updated database, so go back only with a checkpoint.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r invoiceshelf/storage ./storage` and `fly sprites file pull -s <sprite> invoiceshelf/.env .`. The first holds the database and the uploads. The second holds the app key: a restored copy needs the same key.
+- **Open the customer portal to customers:** finish the setup wizard and set a strong admin password first. Then `fly sprites config update <sprite> --url-auth public` makes the whole app public, its sign-in page included. `--url-auth sprite` makes it private again.
+
 ## Troubleshooting
 
 - **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`, and InvoiceShelf's own log in `storage/logs/laravel.log`.

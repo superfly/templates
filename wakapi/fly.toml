@@ -4,6 +4,8 @@
 [env]
   # The image turns on insecure cookies for plain HTTP; Fly.io serves HTTPS.
   WAKAPI_INSECURE_COOKIES = "false"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  WAKAPI_TRUST_REVERSE_PROXY_IPS = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
 
 [[mounts]]
   source = "wakapi_data"

@@ -1,15 +1,15 @@
-PrivateBin is a pastebin for text that the server can't read. Your browser encrypts each paste before it sends it, and the key is in the link you share, after the `#`. Developers and support teams use it to pass on logs, code and passwords that don't belong in a chat history. It is open source under the zlib license.
+PrivateBin, a fork of ZeroBin, is a pastebin for text that the server can't read. Your browser encrypts each paste before it sends it, and the key is in the link you share, after the `#`. Developers and support teams use it to pass on logs, code and passwords that don't belong in a chat history. It is open source under the zlib license.
 
 ## What you can do with PrivateBin
 
 - Send a password as a paste that is deleted after one read.
 - Share a log or a config file for 5 minutes, a week or a year, with source code highlighted.
 - Add a password to a paste, so the link alone doesn't open it.
-- Turn on a discussion under a paste. The comments are encrypted too.
+- Turn on a discussion under a paste, with encrypted comments.
 
 ## Hosting PrivateBin on Fly.io
 
-PrivateBin is a PHP app behind nginx and needs no database. It keeps each paste as an encrypted file in one data folder. The project says it has to run over HTTPS, or you would also have to trust your internet provider.
+PrivateBin is a PHP app behind nginx. It keeps each paste as an encrypted file in one data folder. The project says it has to run over HTTPS, or you would also have to trust your internet provider.
 
 This template runs PrivateBin on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. Its settings are in one file, `conf.php`. The template changes one: PrivateBin reads each visitor's address from Fly.io's proxy, so its limit of one new paste every 10 seconds counts for each address.
 
@@ -19,7 +19,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Write a paste, change the expiry if a week isn't right, and select Create. Copy the whole link: without the part after the `#`, nobody can read the paste.
 2. To change settings, edit `conf.php` and run `fly deploy`. In a saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `conf.php` and replace `raw_value` with `local_path = 'conf.php'`.
-3. File uploads are off. Add `fileupload = true` under `[main]` to turn them on. `sizelimit` there sets the most a paste can hold with its files, 10 MB by default.
+3. File uploads are off. Add `fileupload = true` under `[main]` to turn them on. `sizelimit` there caps the encrypted paste and files: 10 MB by default, 15 MB at most.
 4. To back up, open the app so the Machine runs, then run `fly ssh sftp get -R /srv/data`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
@@ -41,7 +41,7 @@ Anyone who has the whole link. If you set a password, they need that too, so sen
 
 ### Can anyone create pastes on my server?
 
-Yes, anyone who has the URL, because PrivateBin has no accounts. To allow only your own network, add `creators = "<your IP address>"` under `[traffic]` in `conf.php` and deploy. Everyone else can still read a paste they have the link to.
+Yes, anyone who has the URL, because PrivateBin has no accounts. To allow only your own network, add `creators = "<your IPv4 address>,<your IPv6 prefix>::/64"` under `[traffic]` in `conf.php` and deploy. Others can still read a paste by its link, but not comment.
 
 ### Are expired pastes deleted while the Machine is stopped?
 

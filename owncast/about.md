@@ -12,7 +12,7 @@ Owncast is a live video server with chat, for one channel that you run yourself.
 
 Owncast is one Go server that converts your video with ffmpeg while you stream. That work takes the CPU, while each viewer adds bandwidth. OBS sends its video over RTMP, a protocol that isn't HTTP, on port 1935. The settings, chat and users are in a SQLite database.
 
-This template runs Owncast on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and the live video. The launch adds a dedicated IPv4 address, which RTMP needs.
+This template runs Owncast on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and the live video. The launch adds a dedicated IPv4 address for RTMP, billed monthly.
 
 ## After you deploy
 
@@ -21,7 +21,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 1. Change both defaults right away. The admin password and the stream key start as `abc123`, which is in Owncast's public docs, so anyone could take over. Open `/admin`, sign in as `admin`, and change both under Configuration > Server Setup.
 2. In OBS, open Settings > Stream and choose Custom. Set the server to `rtmp://<app>.fly.dev/live` and paste your new stream key.
 3. Add your name, logo and Server URL under Configuration > General. Notifications stay off until the Server URL is set.
-4. Owncast saves its database every hour while it runs. Copy the files off with `fly ssh sftp get -R /app/data/backup`. They leave out custom emoji and plugins.
+4. Owncast saves its database every hour while it runs. Copy the files off with `fly ssh sftp get -R /app/data/backup`. They leave out your logo, custom emoji and plugins.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. A deploy cuts off a live stream.
 
 ## Why run Owncast on Fly.io

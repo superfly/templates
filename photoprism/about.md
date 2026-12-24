@@ -6,7 +6,7 @@ PhotoPrism is a photo and video library that you host yourself. It groups your p
 - Name a face once, and find the other pictures of that person.
 - Browse a trip on a map.
 - Send family an album as a secret link with an end date.
-- Import old folders, sorted by date and without duplicates.
+- Import old folders or a Google Photos export, sorted by date.
 
 ## Hosting PhotoPrism on Fly.io
 
@@ -35,7 +35,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Does PhotoPrism send my photos to anyone?
 
-Not with these settings. Faces and labels are found on your server. For maps and place names, it does send photo locations to PhotoPrism's own service. To turn both off, set `PHOTOPRISM_DISABLE_PLACES = "true"` under `[env]` in `fly.toml` and deploy. Pictures go to an outside AI only if you connect one.
+Not with these settings. Faces and labels are found on your server. For maps and place names, it does send photo locations to PhotoPrism's own service. To turn both off, select Settings > Advanced > Disable Places, then run `fly apps restart <app>`. Pictures go to an outside AI only if you connect one.
 
 ### What is free, and what needs a membership?
 
@@ -43,7 +43,7 @@ The library, faces, labels, albums and sharing are free. A paid membership adds 
 
 ### How do I add my existing library or my phone?
 
-Connect a WebDAV app to `https://<app>.fly.dev/originals/` with your PhotoPrism sign-in. Folder names stay, and indexing starts a few minutes after the copy. The PhotoSync app can back up an iPhone or Android phone there.
+Connect a WebDAV app to `https://<app>.fly.dev/originals/` with your PhotoPrism sign-in. Indexing starts a few minutes after the copy. The PhotoSync app can back up an iPhone or Android phone there.
 
 ### Can my family have accounts?
 

@@ -19,10 +19,10 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Enter the upload password on the app's page and send a test file.
 2. Open `/admin` to see each upload with its size, expiry and last download. `fly ssh console -C "printenv PSITRANSFER_ADMIN_PASS"` prints its password.
-3. To change the upload password, run `fly secrets set PSITRANSFER_UPLOAD_PASS=<new password>`.
+3. To change the upload password, run `fly secrets set PSITRANSFER_UPLOAD_PASS=<new password>`. Make it long: PsiTransfer doesn't limit guesses.
 4. To make the Volume bigger, run `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID). A Volume can't shrink.
 5. To back up the uploads, run `fly ssh sftp get -R /data/files`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days, so a deleted file can stay in one that long.
-6. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
+6. To update, do step 5 first. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run PsiTransfer on Fly.io
 
@@ -38,7 +38,7 @@ By default, only the free space on the Volume limits it. To limit each file, add
 
 ### Does a download password encrypt the files?
 
-No. It hides the page that lists them. A direct link to a file, copied from that page, works without the password, and anyone who can open a shell on the server can read the files. Encrypt sensitive files before you upload them.
+No. It hides the page that lists them. A direct link to a file works without the password, and anyone who can open a shell on the server can read the files. Encrypt sensitive files before you upload them.
 
 ### When are expired files deleted?
 
@@ -50,7 +50,7 @@ Not from the admin page, which only lists uploads. Copy the upload's SID from th
 
 ### Does an upload resume after a lost connection?
 
-Yes, while the page stays open. If you close or reload it, the upload starts again. A single file's download can also resume.
+Yes, while the page stays open. If you close or reload it, the upload starts again.
 
 ## Links
 

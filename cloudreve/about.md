@@ -1,4 +1,4 @@
-Cloudreve is a cloud drive you host yourself. People sign in to upload, preview and share files in a browser, and each account has a storage quota. The community edition is open source under the GPL-3.0 license, and a paid Pro edition adds more.
+Cloudreve is a cloud drive you host yourself. People sign in to upload, preview and share files in a browser, and each account has a storage quota. The community edition is open source under the GPL-3.0 license, and a paid Pro edition adds single sign-on and activity logs.
 
 ## What you can do with Cloudreve
 
@@ -22,13 +22,13 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 2. Open the Dashboard. When it asks you to confirm the site URL, select "Set as primary site URL". Until then, download and share links point to `localhost` and don't work.
 3. Sign-up stays open to everyone. To close it, turn off "Accept new signups" under Settings > User session, then add people under Users.
 4. New users get a 1 GB quota and no WebDAV. Change both under Groups, in the User group.
-5. For a backup, first copy the live database: in `fly ssh console`, run `python3 -c "import sqlite3; sqlite3.connect('/cloudreve/data/cloudreve.db').backup(sqlite3.connect('/cloudreve/data/backup.db'))"`. Then, on your computer, run `fly ssh sftp get -R /cloudreve/data` to download that copy, the settings and the files.
+5. For a backup, first copy the live database: in `fly ssh console`, run `python3 -c "import sqlite3; sqlite3.connect('/cloudreve/data/cloudreve.db').backup(sqlite3.connect('/cloudreve/data/backup.db'))"`. Then, on your computer, run `fly ssh sftp get -R /cloudreve/data` to download that copy, the settings and the files. To restore, use `backup.db` as `cloudreve.db`.
 6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run Cloudreve on Fly.io
 
-- **Shared links open at any hour.** The Machine stays on, even when nobody is signed in.
-- **Files sit on an encrypted disk in the region you pick.** The uploads and the database are on a Volume encrypted at rest. Fly.io snapshots it daily and keeps each snapshot for 5 days, so keep your own backup too.
+- **Shared links open at any hour.** The Machine stays on.
+- **Files sit on an encrypted disk in the region you pick.** The uploads and the database are on a Volume encrypted at rest. Fly.io snapshots it daily and keeps each snapshot for 5 days.
 
 ## Questions
 
@@ -38,15 +38,15 @@ Cloudreve sets no limit by default, so the user's quota and the free space on th
 
 ### Can the Cloudreve admin see everyone's files?
 
-Yes. An admin can open any file under Files in the Dashboard. The option to encrypt new uploads doesn't change that, because Cloudreve holds the key.
+Yes. An admin can open any file under Files in the Dashboard.
 
 ### Can I use Cloudreve from my computer or phone?
 
-Yes, in the browser or over WebDAV. WebDAV needs its own password: make a WebDAV account under Connect & Mount. Cloudreve's docs say its Windows sync client needs the Pro edition.
+Yes, in the browser or over WebDAV. An admin first turns on WebDAV for the user's group. Then make a WebDAV account, with its own password, under Connect & Mount. The iPhone app needs a paid subscription, and the Windows sync client the Pro edition.
 
-### What does Cloudreve Pro add?
+### What if I lose the Cloudreve admin password?
 
-Single sign-on, permissions on each file, several storage policies for one group, and activity logs.
+Another admin can set a new one under Users, so put a second account in the Admin group now. The reset email needs a mail server.
 
 ### Can I use my own domain for Cloudreve?
 

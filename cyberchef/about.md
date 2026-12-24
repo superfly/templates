@@ -32,7 +32,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Does my data leave my computer?
 
-CyberChef never sends your input or recipes to its server. Three operations do contact other services from your browser. "DNS over HTTPS" asks Google or Cloudflare, "HTTP request" calls the URL you give it, and "Show on map" loads the map from OpenStreetMap.
+CyberChef never sends your input or recipes to its server. Three operations do send data out, from your browser. "DNS over HTTPS" sends the name to Google or Cloudflare, "HTTP request" can send your input to the URL you give it, and "Show on map" loads that place's map from OpenStreetMap.
 
 ### Can I put a password on it?
 

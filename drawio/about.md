@@ -4,6 +4,7 @@ draw.io, also known as diagrams.net, is a diagram editor that runs in your brows
 
 - Draw a network or cloud diagram and save it on your computer as a `.drawio` file.
 - Turn Mermaid or PlantUML code into a diagram that you can edit.
+- Open a Visio file and edit it.
 - Export a diagram as a PNG or SVG that draw.io can open again.
 - Put a diagram that readers can zoom on your own website.
 - Send someone a link that holds the whole diagram.

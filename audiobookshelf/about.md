@@ -18,9 +18,9 @@ This template runs Audiobookshelf on one VM that stays on, which Fly.io calls a 
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open the app and create the root account right away. Until you do, anyone who opens the URL can. Keep its password safe: an admin can reset other people's passwords, but not this one.
-2. Add a library under Settings > Libraries with a folder under `/data`, such as `/data/audiobooks`. Files outside `/data` are lost at the next deploy.
-3. Select Upload to add books. For a large collection, run `fly ssh sftp put -R <folder> /data/audiobooks/<folder>`, where the second folder is a new one.
+1. Open the app and create the root account right away. Until you do, anyone who opens the URL can. Keep its password safe: no admin can reset it, and a lost one means editing the database.
+2. For a large collection, copy it first, with one folder for each author inside: `fly ssh sftp put -R <folder> /data/audiobooks`. Then add a library under Settings > Libraries with the folder `/data/audiobooks`, and scan it. Files outside `/data` are lost at the next deploy.
+3. Select Upload to add more books.
 4. For more room, run `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID). A Volume can grow but not shrink.
 5. Turn on automatic backups under Settings > Backups, because they are off at first. They hold users, progress, book details and covers, but not your audio. Copy them off with `fly ssh sftp get -R /data/metadata/backups`, and the books with `fly ssh sftp get -R /data/audiobooks`.
 6. Before an update, run `fly volumes snapshots create <volume id>` and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
@@ -35,7 +35,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Are there Audiobookshelf apps for Android and iPhone?
 
-Yes, and both are beta versions. The Android app is on Google Play. The iPhone app comes through Apple's TestFlight, which limits the number of testers and may be full. The web app works on an iPhone too, but not offline. Other developers also make apps for Audiobookshelf.
+Yes, and both are beta versions. The Android app is on Google Play. The iPhone app comes through Apple's TestFlight, which limits the number of testers and may be full. The web app works on an iPhone too, but not offline.
 
 ### Who can sign in and upload?
 
@@ -43,7 +43,7 @@ Only people you give an account to, because there is no sign-up page. Normal use
 
 ### Why does sign-in fail for everyone, even with the right password?
 
-Audiobookshelf counts wrong passwords for the whole server, not for each person. After 40 in 10 minutes it refuses every password, so wait 10 minutes and try again.
+Audiobookshelf counts wrong passwords for the whole server, so one stranger can block everyone. After 40 in 10 minutes it refuses every password, so wait 10 minutes and try again.
 
 ### Does streaming cost extra?
 

@@ -20,14 +20,14 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can. Add other people under Settings > Users.
 2. Copy your music with `fly ssh sftp put -R <folder> /data/music/<folder>`. The second folder must be a new one. Keep Navidrome open in a browser tab until the copy ends: a copy alone doesn't keep the Machine running.
-3. After the first copy, start a quick scan from the Activity panel, top right. Navidrome finds later copies by itself.
+3. After the first copy, run `fly apps restart <app>`. Navidrome then scans the folder, and finds later copies by itself.
 4. For more room, run `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID). A Volume can grow but not shrink.
 5. To back up, open Navidrome, then run `fly ssh console -C "/app/navidrome backup create -d /data/backups"` and `fly ssh sftp get -R /data/backups`. This leaves out the music, so keep your own copy of the files.
 6. Before an update, run `fly volumes snapshots create <volume id>` and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run Navidrome on Fly.io
 
-- **Quiet hours cost only the disk.** A stopped Machine isn't billed for CPU or memory, and the Volume always is. An open Navidrome tab keeps the Machine running.
+- **Quiet hours cost only storage.** A stopped Machine isn't billed for CPU or memory, and the Volume always is.
 - **Your phone reaches it anywhere.** Subsonic apps connect to the app's HTTPS address.
 - **The library sits on an encrypted disk.** Music, accounts and play history are on a Volume encrypted at rest. Fly.io snapshots it every day and keeps each snapshot for 5 days.
 
@@ -43,11 +43,11 @@ For ListenBrainz, each person adds their own token under Personal settings. Last
 
 ### I lost the admin password. How do I reset it?
 
-Open Navidrome so that its Machine starts. Run `fly ssh console`, then `/app/navidrome user edit --user <name> --set-password`, and type a new password twice.
+Open Navidrome so that its Machine starts. Run `fly ssh console`, then `/app/navidrome user edit --user <name> --set-password`, and type a new password twice. If sign-in fails, wait a minute: all visitors share 5 tries in 20 seconds.
 
 ### Can other people hear my music?
 
-Only people with an account, plus anyone who gets a share link. Every user can make these links, which last a year by default. To stop sharing, set `ND_ENABLESHARING = "false"` under `[env]` in `fly.toml` and deploy.
+Only people with an account or a share link. Every user can make these links, which last a year by default. To stop sharing, set `ND_ENABLESHARING = "false"` under `[env]` in `fly.toml` and deploy.
 
 ## Links
 

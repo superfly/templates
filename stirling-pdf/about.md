@@ -26,7 +26,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ## Why run Stirling PDF on Fly.io
 
-- **A tool with no login stays off the internet.** The app has no public address. `fly proxy` reaches it through a WireGuard tunnel, over your organization's private network.
+- **A tool with no login stays off the internet.** The app has no public address. `fly proxy` reaches it through a WireGuard tunnel.
 - **Your other apps can use it.** An app in the same Fly.io organization can call its API at `http://<app>.internal:8080`, and the Machine stays on to answer.
 
 ## Questions
@@ -41,7 +41,7 @@ Don't do it with this image, because anyone who finds the address could use it. 
 
 ### Which tools are missing?
 
-OCR, auto-rotate, PDF to CBR, PDF/UA, the accessibility report, form detection, replace and invert colors, and URL to PDF. The app shows them greyed out.
+OCR, auto-rotate, PDF to CBR, PDF/UA, the accessibility report, form detection, replace and invert colors, and URL to PDF. The app shows them greyed out. PDF to PDF/X is offered but fails, and Office files in Chinese, Japanese or Korean convert without the right fonts.
 
 ### Are my files kept on the server or sent anywhere?
 

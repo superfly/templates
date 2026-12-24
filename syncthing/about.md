@@ -11,13 +11,13 @@ Syncthing keeps folders the same on your computers, phones and servers. The devi
 
 Syncthing is one process with a sync port and a web page for settings. It needs a disk for the synced folders, its index and the keys that identify the device.
 
-This template runs Syncthing on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for all of that. The sync port has a dedicated IPv4 address, because Syncthing does its own encryption. The web page has no public address.
+This template runs Syncthing on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for all of that. The sync port has a dedicated IPv4 address, billed monthly, because Syncthing does its own encryption. The web page has no public address.
 
 ## After you deploy
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Run `fly proxy 8384 -a <app>`, leave it running, and open `http://localhost:8384`. Set a password under Actions > Settings > GUI. Until you do, anyone in your Fly.io organization who can run `fly proxy` can open the page, and so can the organization's other apps.
+1. Run `fly proxy 8384 -a <app>`, leave it running, and open `http://localhost:8384`. Set both a user and a password under Actions > Settings > GUI: a password alone leaves the page open. Until you do, anyone in your Fly.io organization who can run `fly proxy` can open the page, and so can the organization's other apps.
 2. Copy the server's ID from Actions > Show ID. On your computer, select Add Remote Device and paste it. Under Advanced, set Addresses to `tcp://<app>.fly.dev:22000`, because automatic discovery may not find the server.
 3. Accept your computer on the server's page. Share a folder from your computer, then accept it on the server with a path on the Volume, such as `~/Photos`.
 4. To keep old files, edit the folder on the server and pick a type under File Versioning. It is off by default.
@@ -28,7 +28,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 - **There is always a device to sync with.** The Machine stays on, so a change from your phone reaches your laptop later.
 - **The settings page stays off the internet.** Only the sync port is public, and it accepts only devices you added.
-- **The server's copy is on a Volume encrypted at rest,** in the region you pick.
+- **The server's copy is on a Volume encrypted at rest.**
 
 ## Questions
 
@@ -46,7 +46,7 @@ Not from the Syncthing project, which ended its Android app in 2024. Others make
 
 ### What happens when two devices change the same file?
 
-Syncthing keeps both. The older one gets `sync-conflict` in its name, so you can compare them.
+Syncthing keeps both. The older one gets `sync-conflict` in its name.
 
 ### How much can Syncthing store on the server?
 

@@ -24,6 +24,19 @@ Open `https://<app>.fly.dev` right after the deploy, select **Get started** and 
 - **Limits for MCP clients are per visitor address.** Each can register 5 clients a minute. `HOMARR_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Homarr finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: integrations, sign-in through an identity provider, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up:** export a ZIP under **Management > Tools > Backup**. Anyone who has the file can recover your saved service passwords, so keep it private. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Snapshot before an update,** after a new ZIP: `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Keep a copy of the encryption key:** `fly ssh console -C "printenv SECRET_ENCRYPTION_KEY"` prints it. Without it, Homarr can't read the saved service passwords.
+- **Forgotten password:** in `fly ssh console`, run `homarr reset-password --username <name>`. It prints a new password and signs that user out everywhere. The command doesn't return to the prompt, so press Ctrl+C after you copy the password.
+- **Use a long password.** Homarr doesn't limit wrong ones.
+- **Invite people** under **Management > Users > Invitations**. Homarr shows each link once, and you send it yourself.
+- **Turn off analytics:** Homarr sends anonymous product analytics to its developers by default. The switch is in the setup's Essentials step.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Homarr needs no change.
+
 ## Troubleshooting
 
 - **Integrations stop working after a change of secrets.** `SECRET_ENCRYPTION_KEY` changed. Set the old value back, or enter the integrations' passwords and keys again.

@@ -57,7 +57,7 @@ Yes. Langflow is open source under the MIT license, for commercial use too, with
 
 ### How much does it cost to host Langflow?
 
-The software costs nothing, so the cost is one Machine, which stops when idle, and a small Volume. This page shows the most it costs in a month before you deploy. Model usage is separate.
+The software costs nothing, so the cost is one Machine, which stops when idle, and a small Volume. This page shows the most it costs in a month before you deploy. Model usage is separate. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Langflow that runs a few hours a day can fit in it, because it stops when nobody uses it.
 
 ### What are the alternatives to Langflow?
 

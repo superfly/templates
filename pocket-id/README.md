@@ -29,6 +29,17 @@ Sign-up for other people is off. Invite them from **Settings**, **Users**.
 - **Sign-in limits are per visitor address.** `TRUSTED_PLATFORM = "Fly-Client-IP"` in `fly.toml` makes Pocket ID count each visitor's own address.
 - Not tested: a real sign-in with a passkey from another app, email and LDAP. The test made the admin and an OIDC client through Pocket ID's API.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** Fly.io's daily snapshots are kept 5 days. `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. A restored copy starts only with the same `ENCRYPTION_KEY`, so don't change that secret or delete the app.
+- **Let people sign in to an app:** a new client lets nobody in, you included. Open **Administration**, then **Clients**, and choose who can sign in on the client's **Access** tab.
+- **Add a person:** open **Administration**, then **Users**, then **Add user**. Then choose **Login code** and send them the link.
+- **Add a spare passkey:** open **My account**, then **Passkeys**, on another device.
+- **Your own domain, best on the first day:** passkeys belong to one address, so after `APP_URL` changes, everyone needs a new one. Sign in with the link command under Troubleshooting and add yours again.
+
 ## Troubleshooting
 
 - **You lost your passkey, or closed the tab before you added one.** Make a sign-in link: `fly ssh console -a <app> -C "/app/pocket-id one-time-access-token <username>"`.

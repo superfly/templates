@@ -1,4 +1,4 @@
-Open your notebooks from any computer, with your data and packages already there. JupyterLab is the free, open source workspace that data scientists, researchers and students use to write Python, draw charts and keep notes in one document. On your own server it becomes a self-hosted alternative to Google Colab, without sessions that end while you're at lunch.
+Open your notebooks from any computer, with your data and packages already there. JupyterLab is the free, open source workspace that data scientists, researchers and students use to write Python, draw charts and keep notes in one document. On your own server it becomes a self-hosted alternative to Google Colab, and you don't upload your files again for every session.
 
 This template runs JupyterLab on Fly.io with NumPy, pandas, SciPy and Matplotlib installed, an HTTPS address and a token that only you have. Start analyzing a few minutes after you choose Deploy.
 
@@ -15,7 +15,7 @@ This template runs JupyterLab on Fly.io with NumPy, pandas, SciPy and Matplotlib
 
 ### JupyterLab vs Google Colab
 
-Colab is Google's hosted notebook. It's free to start, opens in a second and can lend you a GPU. Its resources aren't guaranteed, and a session's files and packages disappear when it ends, unless you save them to Google Drive. Your own JupyterLab keeps your files where you put them, and nobody ends your session to give the computer to someone else. Pick Colab for a GPU or a quick experiment. Pick JupyterLab for a project that lasts.
+Colab is Google's hosted notebook. It's free to start, opens in a second and can lend you a GPU. Its resources aren't guaranteed, and a session's files and packages disappear when it ends, unless you save them to Google Drive. Your own JupyterLab keeps your files where you put them, on a server small enough to fit in Fly.io's Free plan. Pick Colab for a GPU or a quick experiment. Pick JupyterLab for a project that lasts.
 
 ### JupyterLab vs marimo
 
@@ -47,7 +47,7 @@ The other is a VM that Fly.io calls a Machine, started from the Jupyter project'
 3. Go to the `work` folder and create a notebook there. On a Machine, that's the folder that is kept.
 4. Drag a CSV file into the file browser, load it with pandas and plot a column.
 
-The deploy notes below cover updates, backups, extra packages and changing the token.
+Keep the tab open while a long cell runs, because the server sleeps when nobody is connected. The deploy notes below cover updates, backups, extra packages and changing the token.
 
 ## Questions
 

@@ -1,6 +1,6 @@
 Run several coding agents at once and see all of their work in one window. Orca is a free, open source IDE for coding agents, and a popular alternative to Conductor that isn't tied to a Mac. Anthropic's Claude Code, OpenAI's Codex, Google's Gemini CLI and any other agent that runs in a terminal can work side by side, each on its own copy of your code. You watch them, answer their questions, review their changes and send them back with notes.
 
-This template runs Orca on a computer in the cloud and opens it in your browser. Your agents get a machine of their own, your laptop stays free, and there is nothing to install.
+This template runs Orca on a computer in the cloud and opens it in your browser. Your agents get a machine of their own, your laptop stays free, and Claude Code, Codex and the Gemini CLI are already installed.
 
 ## What you can do with Orca
 
@@ -41,7 +41,7 @@ This template does it for you. It installs Orca on a Linux VM of its own that sl
 
 ## After you deploy
 
-1. Copy the pairing command from this page and run it. It prints a link that works once.
+1. Copy the pairing command from this page and run it in a terminal on your computer, with the [Fly CLI](https://docs.fly.io/flyctl/install) installed. It prints a link that works once.
 2. Open the link in your browser. If Fly.io asks you to sign in first, sign in and open the link again.
 3. Choose Add project and clone a repository into the `work` folder.
 4. Open a terminal in Orca, run `claude` or `codex`, and sign in to the account you already have. Then start a second one.

@@ -15,7 +15,7 @@ This template runs bolt.diy on Fly.io at a private address. Add an API key and s
 
 ### bolt.diy vs Bolt.new
 
-Bolt.new is the hosted product from StackBlitz, the company behind the original code. It includes the AI, hosting, databases and support in one subscription, and it gets new features first. bolt.diy is the community's open source version. You bring your own API key, choose any model and pay no subscription. Pick Bolt.new if you want everything in one place with nothing to manage. Pick bolt.diy if you want your choice of model and a bill that follows your use.
+Bolt.new is the hosted product from StackBlitz, the company behind the original code. It includes the AI, hosting, databases and support in one subscription, and it gets new features first. bolt.diy is the community's open source version. You bring your own API key, choose any model and pay no subscription, on a server small enough to fit in Fly.io's Free plan. Pick Bolt.new if you want everything in one place with nothing to manage. Pick bolt.diy if you want your choice of model and a bill that follows your use.
 
 ### bolt.diy vs Lovable
 

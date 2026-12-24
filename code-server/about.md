@@ -4,7 +4,7 @@ This template runs code-server on Fly.io behind HTTPS and a password. A few minu
 
 ## What you can do with code-server
 
-- **Pick up on any computer.** Close the laptop at work and open the same files, tabs and terminal at home.
+- **Pick up on any computer.** Close the laptop at work and open the same files, extensions and settings at home.
 - **Code from a tablet.** An iPad with a keyboard becomes a real development machine, because the work happens on the server.
 - **Keep your computer clean.** Install the compilers, databases and packages a project needs on its server, and delete them all in one go later.
 - **Stop hearing the fan.** Builds and tests run on the server, and your battery lasts longer.
@@ -15,7 +15,7 @@ This template runs code-server on Fly.io behind HTTPS and a password. A few minu
 
 ### code-server vs GitHub Codespaces
 
-Codespaces starts a fresh development environment from a GitHub repository in a click, and it can use Microsoft's extension marketplace. It's a hosted service that bills for hours and storage past the free allowance, and it's tied to GitHub. code-server is open source, works with any Git host, and keeps one lasting environment that you shape yourself. Pick Codespaces for a team on GitHub that wants the same setup for everyone. Pick code-server for a personal machine that stays yours.
+Codespaces starts a fresh development environment from a GitHub repository in a click, and it can use Microsoft's extension marketplace. It's a hosted service that bills for hours and storage past the free allowance, and it's tied to GitHub. code-server is open source, works with any Git host, and keeps one lasting environment that you shape yourself, on a server small enough to fit in Fly.io's Free plan. Pick Codespaces for a team on GitHub that wants the same setup for everyone. Pick code-server for a personal machine that stays yours.
 
 ### code-server vs VS Code Remote Tunnels
 

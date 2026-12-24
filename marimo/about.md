@@ -49,7 +49,7 @@ This template installs marimo on a Linux VM of its own that sleeps when nobody u
 1. Save the password from the launch page.
 2. Open marimo, sign in and create a notebook.
 3. Type `import pandas` or another library you use. marimo offers to install what's missing.
-4. Add a slider with `mo.ui.slider`, use its value in another cell, and drag it.
+4. Run `import marimo as mo`, add a slider with `mo.ui.slider(1, 10)`, use its value in another cell, and drag it.
 
 The deploy notes below cover updates, backups and changing the password.
 

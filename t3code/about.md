@@ -42,7 +42,7 @@ This template is unofficial. It installs the T3 Code release unchanged, and it i
 
 ## After you deploy
 
-1. Copy the pairing command from this page and run it. It prints a link that works once.
+1. Copy the pairing command from this page and run it in a terminal on your computer, with the [Fly CLI](https://docs.fly.io/flyctl/install) installed. It prints a link that works once.
 2. Open the link in your browser. If Fly.io asks you to sign in first, sign in and open the link again.
 3. On the Welcome page, set up Claude or Codex with the account you already have.
 4. Add a project from the `work` folder, start a thread and describe what you want.

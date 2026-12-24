@@ -1,6 +1,10 @@
 [build]
   image = "docker.io/localdeepresearch/local-deep-research:2.1.1@sha256:baed001d001928304766c7c71f947b8e5024f2b0b6a452176a2b655c9609e429"
 
+[env]
+  # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, so the visitor is second from the right.
+  LDR_SERVER_TRUSTED_PROXY_COUNT = "2"
+
 [[mounts]]
   source = "ldr_data"
   destination = "/data"

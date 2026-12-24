@@ -25,6 +25,17 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: calls to a real model provider, email, payments, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** read the release notes, then run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Safer sign-in cookies:** add `SESSION_COOKIE_SECURE = "true"` and `SESSION_COOKIE_TRUSTED_URL = "https://<app>.fly.dev"` under `[env]` and deploy. New API's docs ask for both on a public address.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Change Server Address under System Settings > Site & Branding, and put the new address in `SESSION_COOKIE_TRUSTED_URL`.
+- **"Quota is insufficient":** each call draws on the key and on its owner's account, the administrator's included, also when the key has Unlimited Quota. Add more under Users, with Edit and then Adjust Quota.
+- **Save the administrator's password.** A reset needs email, which isn't set up.
+- **Copies of the database are private.** New API keeps provider keys in it as plain text.
+
 ## Troubleshooting
 
 - **Sign-in fails with a 429, even with the right password.** There were 20 sign-in requests from your address in the last 20 minutes. Wait, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.

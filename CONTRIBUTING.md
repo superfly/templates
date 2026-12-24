@@ -69,7 +69,7 @@ Take it from the app's own repo or website. Use SVG where one exists, else a PNG
 
 ### Check it
 
-`repo-tools/check.py` checks a folder against FORMAT.md and prints each broken rule with its fix. It warns, without failing, about what FORMAT.md allows but the dashboard can't deploy yet. Pull requests run it too. To run it yourself, with Python 3.11 or later:
+`repo-tools/check.py` checks a folder against FORMAT.md and prints each broken rule with its fix. It warns, without failing, about what FORMAT.md allows but the dashboard can't deploy yet. In `about.md` it checks only for placeholders. Pull requests run it too. To run it yourself, with Python 3.11 or later:
 
 ```
 python3 -m venv .venv

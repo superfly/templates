@@ -372,7 +372,7 @@ class Placeholders(unittest.TestCase):
                 with self.subTest(path=path, value=value):
                     self.assertEqual(rules, [f"{check.where(spec, list(path))}: {start} has no closing }}"] if path in filled else [])
 
-    def test_a_placeholder_in_a_file_the_dashboard_sends_as_it_is_fails_and_shell_text_passes(self):
+    def test_a_placeholder_in_about_md_or_a_file_the_dashboard_sends_as_it_is_fails_and_shell_text_passes(self):
         placeholders = ["${app.url}", "${random:8}", "${secrets.S}", "${postgres.url}", "${storage.bucket}"]
         shell = 'echo "$HOME ${HOME} ${PORT:-8080} ${app} ${random} ${hex:x} ${APP_URL}"\n'
         spec = {"targets": {"machine": {}, "sprite": {"setup": "sprite/setup.sh"}}}
@@ -380,7 +380,7 @@ class Placeholders(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             (folder / "sprite").mkdir()
-            for name in ("containers.json", "app.conf", "sprite/setup.sh"):
+            for name in ("containers.json", "app.conf", "sprite/setup.sh", "about.md"):
                 (folder / name).write_text(shell)
             (folder / "fly.toml").write_text(fly + f"[env]\nSHELL = {json.dumps(shell)}\n")
             result = check.Result()
@@ -389,7 +389,7 @@ class Placeholders(unittest.TestCase):
 
             for placeholder in placeholders:
                 with self.subTest(placeholder):
-                    for name in ("containers.json", "app.conf", "sprite/setup.sh"):
+                    for name in ("containers.json", "app.conf", "sprite/setup.sh", "about.md"):
                         (folder / name).write_text(f"x {placeholder} y\n")
                     (folder / "fly.toml").write_text(fly + f'[env]\nURL = "{placeholder}"\n')
                     result = check.Result()
@@ -399,6 +399,7 @@ class Placeholders(unittest.TestCase):
                         ("containers.json", f"containers.json holds {placeholder}, which isn't filled in there", check.COPIED_FIX),
                         ("app.conf", f"app.conf holds {placeholder}, which isn't filled in there", check.COPIED_FIX),
                         ("sprite/setup.sh", f"sprite/setup.sh holds {placeholder}, which isn't filled in there", check.SETUP_FIX),
+                        ("about.md", f"about.md holds {placeholder}, which isn't filled in there", check.ABOUT_FIX),
                     ])
 
     def test_a_placeholder_anywhere_in_fly_toml_fails_not_only_in_env(self):
@@ -628,7 +629,7 @@ class Files(unittest.TestCase):
                 ])
         fly = {"machine_config": "./containers.json", "files": [{"local_path": "conf/../app.conf"}, {"local_path": "data.json/"}]}
         self.assertEqual(check.allowed_files({"logo": "logo.svg", "targets": {}}, fly), {
-            "fly-template.toml", "README.md", "fly.toml", "logo.svg", "containers.json", "app.conf", "data.json",
+            "fly-template.toml", "README.md", "about.md", "fly.toml", "logo.svg", "containers.json", "app.conf", "data.json",
         })
 
     def test_a_fly_toml_that_isnt_utf8_skips_only_the_unexpected_file_check(self):

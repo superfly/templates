@@ -1259,6 +1259,26 @@ files."NOTES.md" = '''
 Research notes.
 '''
 
+[about]
+passes = true
+files."about.md" = '''
+Demo is an example app for people who write templates.
+
+## What you can do with Demo
+
+- See what a template folder holds.
+'''
+
+[placeholder-in-about]
+script = "about.md: about.md holds ${app.url}, which isn't filled in there. Fix: Remove it, or say it in words: about.md takes no placeholders."
+files."about.md" = '''
+Demo is an example app for people who write templates.
+
+## After you deploy
+
+Open ${app.url} and sign in.
+'''
+
 [setup-missing]
 script = "fly-template.toml: [targets.sprite] setup sprite/setup.sh isn't a file in the folder. Fix: Add the setup script, or fix its path, such as \"sprite/setup.sh\"."
 dashboard = "[targets.sprite] setup must be a script in the folder"

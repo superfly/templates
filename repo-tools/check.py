@@ -462,10 +462,13 @@ def inside(folder: Path, relative) -> bool:
 # The fix for a placeholder in a file the dashboard sends as it is.
 COPIED_FIX = "Set the value in fly-template.toml's [secrets] or [env]: placeholders are filled in only in fly-template.toml."
 SETUP_FIX = "Use $PUBLIC_URL, or an input's variable: the setup script gets those, and its placeholders aren't filled in."
+ABOUT_FIX = "Remove it, or say it in words: about.md takes no placeholders."
 
 
 def check_copied_placeholders(folder: Path, spec: dict, result: Result) -> None:
     """The dashboard sends fly.toml, the files it names and a Sprite's setup script as they are, so a placeholder there reaches the app as written.
+
+    about.md is the template page's copy, for a reader who has no app yet, so FORMAT.md allows no placeholder there either.
 
     Only the dashboard's own placeholders fail. Shell text such as ${HOME} or ${PORT:-8080} isn't one.
     """
@@ -486,6 +489,7 @@ def check_copied_placeholders(folder: Path, spec: dict, result: Result) -> None:
     sprite = spec["targets"].get("sprite")
     if sprite:
         named.append((sprite["setup"], SETUP_FIX))
+    named.append(("about.md", ABOUT_FIX))
     for name, fix in named:
         if not inside(folder, name):
             continue  # The file checks report it.
@@ -639,11 +643,11 @@ def check_logo(folder: Path, logo: str, result: Result) -> None:
 
 
 def allowed_files(spec: dict, fly: dict | None) -> set[str]:
-    """fly-template.toml, the README, the logo, the setup script, fly.toml and what it names.
+    """fly-template.toml, the README, about.md, the logo, the setup script, fly.toml and what it names.
 
     Each is a path as os.walk gives it, so ./sprite/setup.sh and sprite/setup.sh/ are sprite/setup.sh.
     """
-    allowed = {"fly-template.toml", "README.md", "fly.toml", spec["logo"]}
+    allowed = {"fly-template.toml", "README.md", "about.md", "fly.toml", spec["logo"]}
     sprite = spec["targets"].get("sprite")
     if sprite:
         allowed.add(sprite["setup"])

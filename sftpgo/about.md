@@ -3,7 +3,7 @@ SFTPGo is a file server for SFTP, with a web page for the same files. An admin g
 ## What you can do with SFTPGo
 
 - Give a client, a partner or a backup script an SFTP account that sees only its own folder.
-- Share one folder between several users with a virtual folder.
+- Share one folder between several users with a virtual folder, and choose what each of them can do in it.
 - Let people upload and download in the browser, and send share links with a password, an end date or a download limit.
 - Keep a user's files in an S3-compatible bucket, Google Cloud Storage or Azure Blob Storage instead of on the server.
 - Call a webhook when a file arrives, with a rule in the Event Manager.
@@ -18,7 +18,7 @@ This template runs SFTPGo on one VM that stays on, which Fly.io calls a Machine,
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open `/web/admin` on your app and sign in with the admin name and password from the launch. Turn on two-factor sign-in.
+1. Open `/web/admin` on your app and sign in with the admin name and password from the launch. Turn on two-factor sign-in in the top right menu.
 2. Add a user under Users, with a password or a public key. Set a quota too: without one, a single user could fill the Volume that also holds the database.
 3. The user connects with `sftp <user>@<app>.fly.dev`, or signs in to the web page at `/web/client`.
 4. For a backup, open Server Manager > Maintenance and select "Backup your data". The JSON file holds users, password hashes and settings, but no files and no host keys. Copy those with `fly ssh sftp get -R /var/lib/sftpgo`, and keep both copies private.
@@ -26,7 +26,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ## Why run SFTPGo on Fly.io
 
-- **SFTP is on its usual port, 22.** Partners connect with no special settings.
+- **SFTP is on its usual port, 22.**
 - **A nightly upload script finds the server running.** The Machine stays on.
 - **Files and password hashes are on a Volume encrypted at rest.** Fly.io snapshots it daily and keeps each snapshot for 5 days.
 
@@ -38,7 +38,7 @@ Only users that an admin adds. A user can also make a public link to their files
 
 ### How many people can use SFTPGo at once?
 
-SFTPGo allows 20 connections at a time from each IP address, and sets no limit on the total. SFTP and the web pages count together, and people behind one office or home address share the 20. Above that, only that address is refused. To change it, set `SFTPGO_COMMON__MAX_PER_HOST_CONNECTIONS` under `[env]` in `fly.toml` (`0` means no limit) and deploy.
+SFTPGo sets no limit for the whole server. It allows 20 connections at a time from each IP address, SFTP and web together, so people in one office share those 20. To change that, set `SFTPGO_COMMON__MAX_PER_HOST_CONNECTIONS` under `[env]` in `fly.toml` (`0` means no limit) and deploy.
 
 ### How big a file can I send to SFTPGo?
 

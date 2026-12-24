@@ -19,7 +19,7 @@ Bolt.new is the hosted product from StackBlitz, the company behind the original 
 
 ### bolt.diy vs Lovable
 
-Lovable is a hosted builder aimed at people who never want to see the code, with sign-in, a database and publishing built into the flow. bolt.diy shows you the code, the terminal and the preview together, and suits people who are happy to look under the hood. Pick Lovable for the most guided path. Pick bolt.diy for control over the model and the code.
+Lovable is a hosted builder aimed at people who would rather not work with code, with sign-in, a database and publishing built into the flow. bolt.diy shows you the code, the terminal and the preview together, and suits people who are happy to look under the hood. Pick Lovable for the most guided path. Pick bolt.diy for control over the model and the code.
 
 ### bolt.diy vs v0
 

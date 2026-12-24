@@ -1,6 +1,6 @@
 # Kanboard
 
-[Kanboard](https://kanboard.org) is a simple kanban board. Each project has columns and swimlanes of tasks, with subtasks, comments, attached files, due dates and a calendar. It keeps its data in SQLite. This template runs version 1.2.59.
+[Kanboard](https://kanboard.org) is a simple kanban board. Each project has columns and swimlanes of tasks, with subtasks, comments, attached files, due dates and a calendar. It keeps its data in SQLite. This template runs version 1.2.60.
 
 ## What it creates
 
@@ -25,14 +25,14 @@ About $2.34 in Ashburn (`iad`) when it runs all the time: $2.19 for the Machine 
 - **Plugins don't last.** Kanboard keeps plugins outside the volume, so a deploy or a restart removes them. Its plugin installer is off by default.
 - **The sign-in history shows a Fly Proxy address,** not the visitor's. Kanboard reads only `X-Real-IP` and `X-Forwarded-For` from proxies it trusts, and Fly Proxy's own addresses aren't a fixed list. Kanboard's lock after failed sign-ins counts by user name, so it still works.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Kanboard.
-- Not tested: email, an upgrade, and more than one person at once.
+- Not tested: email, and more than one person at once.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 20 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 20 s |
 
-`admin` and `admin` signed in, and after the password changed, `admin` was refused and the new password signed in. The session cookie was marked secure. A project, a task and an attached file survived a restart and a redeploy. Idle, the Machine had 133 MB of memory free.
+`admin` and `admin` signed in, and after the password changed, `admin` was refused and the new password signed in. The session cookie was marked secure. A project, a task and an attached file survived a restart and a redeploy. An app on 1.2.59 upgraded to 1.2.60 with one deploy, and kept its password, project, task and file. With 10 visitors at once on the sign-in page, the Machine had 129 MB of memory free.
 
 The logo is [`assets/img/adaptive-favicon.svg`](https://github.com/kanboard/kanboard/blob/e518e43787de3a9f82b9341f35660dc12b86b22f/assets/img/adaptive-favicon.svg) from the Kanboard repo.

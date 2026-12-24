@@ -1,8 +1,9 @@
 [build]
-  image = "public.ecr.aws/zinclabs/openobserve:v1.2.0@sha256:896361d533cac56ef346d940b1ddd6664e04d5f9606bd80b4a2e28069a33020e"
+  image = "public.ecr.aws/zinclabs/openobserve:v1.3.0@sha256:8a7a4e2ea1b7e5ca8b38291e16921ac6c141c2f7370ce45b00e0eb8225c048b9"
 
 [env]
   ZO_DATA_DIR = "/data"
+  ZO_MEMORY_BUDGET_PERCENT = "90"
 
 [[mounts]]
   source = "openobserve_data"
@@ -25,4 +26,4 @@
 
 [[vm]]
   size = "shared-cpu-1x"
-  memory = "512mb"
+  memory = "1gb"

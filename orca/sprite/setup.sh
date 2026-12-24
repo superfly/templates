@@ -26,13 +26,14 @@ fi
 
 # The desktop package, not the server-only tarball: only the package has the browser client.
 # apt also installs what Orca's browser panes need on a server: GTK, X11 and Xvfb.
-if [ "$(dpkg-query -W -f='${Version}' orca-ide 2>/dev/null || true)" != "$VERSION" ]; then
+if [ "$(dpkg-query -W -f='${Status} ${Version}' orca-ide 2>/dev/null || true)" != "install ok installed $VERSION" ]; then
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
   curl -fsSL -o "$TMP/$DEB" "$BASE/$DEB"
   [ -n "$SHA512" ] && [ "$(openssl dgst -sha512 -binary "$TMP/$DEB" | base64 -w0)" = "$SHA512" ] \
     || { echo "$DEB does not match its SHA-512." >&2; exit 1; }
   chmod 644 "$TMP/$DEB"; chmod 755 "$TMP"
+  sudo env DEBIAN_FRONTEND=noninteractive dpkg --configure -a >/dev/null
   sudo env DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null
   sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$TMP/$DEB" >/dev/null
 fi
@@ -51,6 +52,7 @@ chmod 755 "$HOME/.local/bin/orca-ide"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$WORK" --cmd "$HOME/.local/bin/orca-ide" \
   --args "serve,--supervise,--port,$PORT,--bind,127.0.0.1,--pairing-address,$WSS" >/dev/null
+rm -f "$DATA/serve-supervisor-brake.json"
 sprite-env services restart http >/dev/null
 
 for _ in $(seq 120); do

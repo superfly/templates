@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${VERSION:-0.14.0}"
+VERSION="${VERSION:-0.14.3}"
 PORT=8080
 DATA="$HOME/open-webui-data"
 

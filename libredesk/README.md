@@ -30,6 +30,18 @@ About $6.19 in Ashburn (`iad`): $2.19 for the Machine and $4 for Postgres, plus 
 - **256 MB held a light load:** 1,000 signed-in requests, 10 at a time, with 100 MB free. Email polling, websockets and live chat weren't part of it.
 - Not tested: email inboxes, the live chat widget, a WhatsApp inbox, an upgrade, a custom domain, and a Postgres plan above Developer.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Your own copy:** run `fly mpg proxy <cluster id>`, then `pg_dump` on your computer. Attachments stay in Tigris. Save the encryption key too, with `fly ssh console -C "printenv LIBREDESK_APP__ENCRYPTION_KEY"`: with another key, Libredesk can't read its saved mailbox passwords.
+- **Timezone and business hours:** set both under **Admin > General**. The timezone starts as Asia/Kolkata, and response targets need the business hours.
+- **Mail for invitations and password resets:** save a mail server under **Admin > Notifications > Email**, then run `fly apps restart <app>`. Without one, add the agent, then edit them and use **Set password**.
+- **Mailboxes:** Libredesk checks each one every 5 minutes, unless you change it on the inbox.
+- **Lost System password:** open `fly ssh console`, run `cd /libredesk && ./libredesk --set-system-user-password`, and type a new one.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then change **Root URL** under **Admin > General**, and paste the live chat script into your website again, because it holds the address.
+
 ## Troubleshooting
 
 - **The release command stops with a password error.** The admin password breaks the rule above.

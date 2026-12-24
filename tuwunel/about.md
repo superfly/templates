@@ -2,8 +2,8 @@ Tuwunel is a chat server for Matrix, an open network where people on different s
 
 ## What you can do with Tuwunel
 
-- Give a family, a team or a community its own chat, where only people with a token can sign up.
-- Join rooms and message people on other Matrix servers from the same account.
+- Give a family or a team its own chat, where only people with a token can sign up.
+- Join rooms and message people on other Matrix servers.
 - Send private messages that the apps encrypt end to end.
 - Connect Discord, Telegram or Slack through a bridge you run separately.
 
@@ -18,7 +18,7 @@ This template runs Tuwunel on one VM that stays on, which Fly.io calls a Machine
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. To use your own domain, set it up first, as described under Questions.
-2. In [Element](https://app.element.io/#/register), on a computer or phone, choose Create account, change the homeserver to `<app>.fly.dev`, or your domain, and enter the token that the launch showed. The first account becomes the admin and joins the admin room.
+2. On a computer, open [Element](https://app.element.io/#/register), choose Create account, change the homeserver to `<app>.fly.dev`, or your domain, and enter the token that the launch showed. The first account becomes the admin and joins the admin room. Element's phone app can sign in, but not sign up.
 3. Invite each person with a token that works once: send `!admin token issue --once` in the admin room. The launch token has no limit.
 4. Tuwunel refuses uploads when the Volume is nearly full. For more room, run `fly volumes extend <volume id> -s <GB>`; `fly volumes list` shows the ID. `!admin media delete-range 30d --older-than` deletes files from other servers older than 30 days.
 5. Before an update, run `fly volumes snapshots create <volume id>` and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
@@ -33,11 +33,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Can I use my own domain?
 
-Yes, before anyone signs up: accounts don't move. Run `fly certs add <domain>` and point its DNS at the app. In `fly.toml`, set `TUWUNEL_SERVER_NAME` to the domain, `TUWUNEL_WELL_KNOWN__CLIENT` to `https://<domain>`, `TUWUNEL_WELL_KNOWN__SERVER` to `<domain>:443` and `TUWUNEL_DATABASE_PATH` to `/var/lib/tuwunel/chat`, then deploy. Without the new folder, Tuwunel won't start, because its database has the old name.
+Yes, before anyone signs up: accounts don't move. Run `fly certs add <domain>` and point its DNS at the app. In `fly.toml`, set `TUWUNEL_SERVER_NAME` to the domain, `TUWUNEL_WELL_KNOWN__CLIENT` to `https://<domain>`, `TUWUNEL_WELL_KNOWN__SERVER` to `<domain>:443` and `TUWUNEL_DATABASE_PATH` to `/var/lib/tuwunel/chat`, then deploy. Without the new folder, Tuwunel won't start.
 
 ### Can the server's owner read messages?
 
-Not in encrypted rooms, where only the members' apps can decrypt them. The server still sees each room's name, members and message times. Without encryption, it stores the text too.
+Not in encrypted rooms, where only the members' apps can decrypt them. The server sees each room's name, members and message times. Without encryption, it stores the text.
 
 ### Who can contact the people on my server?
 
@@ -45,7 +45,7 @@ Anyone on another Matrix server can invite them to a chat. For a closed server, 
 
 ### What if someone forgets their password?
 
-In the admin room, send `!admin users reset-password <name>`. For your own, add `TUWUNEL_ADMIN__EXECUTE = '["users reset-password <name> <new password>"]'` under `[env]` in `fly.toml`, deploy, sign in, then remove the line and deploy again.
+In the admin room, send `!admin users reset-password <name>`. For your own, add `TUWUNEL_ADMIN__EXECUTE = '["users reset-password <name> <new password>"]'` under `[env]` in `fly.toml`, deploy, sign in, then remove the line and deploy again. Tuwunel logs that password, so change it in Element.
 
 ### How do I back it up?
 

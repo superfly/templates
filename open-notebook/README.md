@@ -1,51 +1,77 @@
 # Open Notebook
 
-[Open Notebook](https://www.open-notebook.ai) is a research notebook in the browser. You add sources such as PDFs, web pages, videos and notes, then chat with them, search them, write notes and make podcasts from them, with the AI models you pick. This template installs version 1.16.0 on a Sprite.
+[Open Notebook](https://www.open-notebook.ai) is a research notebook in the browser. You add sources such as PDFs, web pages, videos and notes, then chat with them, search them, write notes and make podcasts from them, with the AI models you pick. This template runs version 1.16.0, on a Sprite or on a Machine.
 
-## Why a Sprite
+## Which target
 
-Open Notebook keeps its data in two fixed folders: the app's `data` folder and the folder of its SurrealDB database. No setting moves both to one place. A Machine can mount only one volume, and its root disk resets on every stop, so one of the two would not last. A Sprite keeps its whole disk, so this template runs on a Sprite.
+| | Sprite (recommended) | Machine |
+|---|---|---|
+| Good for | One person | A group, and long imports |
+| When nobody uses it | Sleeps | Stays on |
+| Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` | Public, behind the password page |
 
 ## What it creates
 
-One Sprite that runs Open Notebook as four services: `http`, the web page; `api`; `worker`, which processes sources and podcasts; and `surrealdb`, the database. The app, the database and your sources are in `~/open-notebook`, about 1.7 GB after the install. Only your organization's admins can open the Sprite's address, and Open Notebook asks for its own password too.
+- **Sprite:** one Sprite that runs Open Notebook as four services: `http`, the web page; `api`; `worker`, which processes sources and podcasts; and `surrealdb`, the database. `sprite/setup.sh` installs SurrealDB 2.7.0 and `ffmpeg`. The app, the database and your sources are in `~/open-notebook`, about 1.7 GB after the install, and the generated secrets are in its `.env`.
+- **Machine:** one `shared-cpu-2x` with 2 GB, always on, with two containers from official images: `app`, which is Open Notebook, and `surrealdb`, its database. One 3 GB volume at `/app/data` holds your sources, with the database in its `surrealdb` folder. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **Two generated secrets:** `OPEN_NOTEBOOK_ENCRYPTION_KEY`, which encrypts the API keys you save, and SurrealDB's password. SurrealDB listens only inside the Sprite or the Machine.
 
-The setup script installs SurrealDB 2.7.0 and `ffmpeg`. It makes `OPEN_NOTEBOOK_ENCRYPTION_KEY`, which encrypts the API keys you save, and a SurrealDB password, and keeps them in `~/open-notebook/.env`. SurrealDB listens only inside the Sprite. It asks for the password of the site, `OPEN_NOTEBOOK_PASSWORD`.
+It asks for the password of the site, `OPEN_NOTEBOOK_PASSWORD`.
 
 ## Monthly cost
 
-A few cents for each hour awake, and less than a cent a month asleep. Idle, Open Notebook uses about 600 MB of memory. Your AI provider bills its own usage.
+- **Sprite:** a few cents for each hour awake, and less than a cent a month asleep. Idle, Open Notebook uses about 600 MB of memory.
+- **Machine:** about $13.84 in Ashburn (`iad`): $13.39 for the Machine and $0.45 for the volume.
+
+Your AI provider bills its own usage.
 
 ## First sign-in
 
-1. Open the Sprite's address.
-2. Sign in with the password from the launch.
+1. Open the address from the launch.
+2. Sign in with the password from the launch. On a Machine, read it later with `fly ssh console -a <app> -C "printenv OPEN_NOTEBOOK_PASSWORD"`.
 3. Open **Models**, add your AI provider's API key, then pick a language model and an embedding model.
 4. Create a notebook and add a source.
 
 ## Known limits
 
-- **One password for everyone.** Open Notebook has no user accounts.
-- Not tested: adding sources, a real answer from a model, podcasts, and an upgrade.
+- **One password for everyone.** Open Notebook has no user accounts. Anyone with the password can also add a web page from your organization's private network as a source. Nothing limits wrong guesses, so keep the generated password.
+- **On a Machine, 2 GB is the size.** Five PDFs of 40 pages were read in about 35 seconds while 10 clients read the notebook, with about 800 MB free. At 1 GB the same load used all the memory, and the site stopped answering.
+- **On a Machine, two background jobs run at a time** (`OPEN_NOTEBOOK_WORKER_MAX_TASKS`), such as reading a source or making a podcast, and the rest wait. With the default of five, the same PDFs left only about 200 MB free.
+- **A source that is being read when the Machine restarts stays on "Processing".** Delete it and add it again.
+- **One Machine only.** The database is on one volume.
+- **Never change `OPEN_NOTEBOOK_ENCRYPTION_KEY` or `SURREAL_PASSWORD`.** The saved API keys need the first, and SurrealDB reads the second on its first start only.
+- Not tested: a real answer from a model, podcasts, an upgrade, moving data between a Sprite and a Machine, and adding sources on a Sprite.
 
 ## Update and back up
+
+**On a Sprite**
 
 - **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
 - **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It checks out that release in place and keeps the data and settings.
 - **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r open-notebook/data ./data` and `fly sprites file pull -s <sprite> open-notebook/.env .`. The first holds the database and your files. The second holds `OPEN_NOTEBOOK_ENCRYPTION_KEY`: without it, the API keys that you saved can't be read.
 - **Change the password:** edit `OPEN_NOTEBOOK_PASSWORD` in `~/open-notebook/.env` on the Sprite, then run `sprite-env services restart api`.
-- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+
+**On a Machine**
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows the snapshot. An older version may not read the updated data.
+- **Update:** change Open Notebook's version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** the volume's daily snapshots, kept 5 days, hold the database and your files. Keep a private copy of the encryption key too: `fly ssh console -a <app> -C "printenv OPEN_NOTEBOOK_ENCRYPTION_KEY"` shows it.
+- **Change the password:** run `fly secrets set OPEN_NOTEBOOK_PASSWORD=<new password> -a <app>`.
 
 ## Troubleshooting
 
-- **The page doesn't load.** On the Sprite, `sprite-env services list` shows the four services and their state, and their logs are in `/.sprite/logs/services/`.
+- **On a Sprite, the page doesn't load.** `sprite-env services list` shows the four services and their state, and their logs are in `/.sprite/logs/services/`.
 
 ## Last tested
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 24, 2026 | v0.5.34 | Machine | `iad` | 65 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 2 min 56 s |
 
-The API answered 401 without the password and with a wrong one, and 200 with it. A notebook was still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted all four services. A second run took 57 s.
+On the Machine, the API refused a wrong password, and the page signed in with the right one. A notebook, five PDFs and a saved API key survived a restart and a redeploy.
+
+On the Sprite, the API answered 401 without the password and with a wrong one, and 200 with it. A notebook was still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted all four services. A second run took 57 s.
 
 The logo is [`frontend/public/logo.svg`](https://github.com/lfnovo/open-notebook/blob/556f25b4ee6b84352105ab22d2cef45077a442db/frontend/public/logo.svg) from the Open Notebook repo.

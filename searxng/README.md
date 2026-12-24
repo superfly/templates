@@ -26,6 +26,16 @@ SearXNG has no accounts. Anyone in your Fly.io organization can open it the same
 - **Wikipedia, Wikidata and OpenStreetMap are off until you give a contact address.** Wikimedia and OpenStreetMap ask every client for one. Run `fly secrets set SEARXNG_CONTACT_URL=mailto:you@example.com -a <app>`. The address shows on the instance's About page. The test turned them on this way, and Wikipedia answered while Google and DuckDuckGo still refused.
 - **512 MB is the size.** 10 clients at once on the home page for a minute had no errors and left 306 MB free. At 256 MB the same load left 60 MB free.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. There is no data to back up: keep `fly.toml` and `settings.yml`, if you made one.
+- **Search from the address bar:** in your browser's settings, add a search engine with the URL `http://localhost:8080/search?q=%s`. It works while `fly proxy` runs.
+- **Change settings:** make a `settings.yml` next to `fly.toml` that starts with the lines `use_default_settings: true` and `server: {image_proxy: true}`, and add your own below. In `fly.toml`, add a `[[files]]` section with `guest_path = "/etc/searxng/settings.yml"` and `local_path = "settings.yml"`, then run `fly deploy`.
+- **Open WebUI and other apps:** add the line `search: {formats: [html, json]}` to `settings.yml` and deploy. Without it, SearXNG answers 403. In Open WebUI's web search settings, choose `searxng` and enter `http://<app>.internal:8080/search`. Open WebUI must run in the same Fly.io organization.
+- **On a phone:** run `fly wireguard create <org> <region> <name> <file>` and import the file into the WireGuard app. While it is connected, open `http://<app>.internal:8080`.
+- **Suggestions as you type** come from DuckDuckGo. Turn them off in Preferences, or for everyone by setting `autocomplete` to `""` under `search` in `settings.yml`.
+
 ## Troubleshooting
 
 - **`fly proxy` says the port is in use.** Another program has port 8080. Use `fly proxy 18080:8080 -a <app>` and open `http://localhost:18080`.

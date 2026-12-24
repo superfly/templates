@@ -21,12 +21,21 @@
 
 ## Known limits
 
-- **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > Advanced**.
-- **Bank sync isn't set up.** Actual can pull transactions through GoCardless or SimpleFIN, each with its own account and keys. Without one, you enter or import transactions yourself.
+- **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > General**.
+- **Bank sync isn't set up.** Actual can pull transactions through SimpleFIN (North America), Enable Banking (Europe), Akahu (New Zealand) or Pluggy.ai (Brazil), each with its own account and keys. Its GoCardless option takes no new accounts. Without a provider, you enter or import transactions yourself.
 - **On a Machine, limits are per visitor address:** 500 requests a minute, and 5 wrong passwords in 15 minutes. `ACTUAL_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Actual finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **One Machine only.** The files are on one volume, so a second Machine would be a separate server.
 - **An upgrade changes the server's files.** Take a snapshot first: `fly volumes snapshots create <volume id>`. On a Sprite, run the setup script again with `VERSION` set to the new version.
 - Not tested: bank sync, end-to-end encryption, OpenID, an upgrade, and a custom domain.
+
+## Update and back up
+
+- **After you launch a Machine from the dashboard,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open a budget, then **Settings**, **General**, **Export data**. The ZIP is the whole budget and is never encrypted. **Import file** in the list of files reads it back. On a Machine, Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Encrypt a budget:** **Settings**, **General**, **Enable encryption** locks it with a second password before it leaves your device. If you lose that password and every device's copy, the budget is gone. Bank sync keys stay outside this encryption.
+- **Forgotten server password:** on a Machine, run `fly ssh console`, then `node /app/src/scripts/reset-password.js`, and type a new password twice. Your budgets stay, and each device signs in again.
 
 ## Troubleshooting
 

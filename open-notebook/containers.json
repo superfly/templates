@@ -1,0 +1,31 @@
+{
+  "containers": [
+    {
+      "name": "app",
+      "image": ".",
+      "secrets": [
+        { "env_var": "OPEN_NOTEBOOK_PASSWORD", "name": "OPEN_NOTEBOOK_PASSWORD" },
+        { "env_var": "OPEN_NOTEBOOK_ENCRYPTION_KEY", "name": "OPEN_NOTEBOOK_ENCRYPTION_KEY" },
+        { "env_var": "SURREAL_PASSWORD", "name": "SURREAL_PASSWORD" }
+      ],
+      "depends_on": [{ "name": "surrealdb", "condition": "healthy" }]
+    },
+    {
+      "name": "surrealdb",
+      "image": "docker.io/surrealdb/surrealdb:v2.7.0@sha256:e5d7387e3727bbe2f7cd6d869e48cd34777272258572ead37c9656b25f745723",
+      "user": "root",
+      "cmd": ["start", "--log", "info", "--bind", "127.0.0.1:8000", "rocksdb:/app/data/surrealdb"],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [{ "env_var": "SURREAL_PASS", "name": "SURREAL_PASSWORD" }],
+      "healthchecks": [
+        {
+          "exec": { "command": ["/surreal", "is-ready", "--endpoint", "http://127.0.0.1:8000"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

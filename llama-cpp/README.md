@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | Apps that call the API | One person chatting |
 | When nobody uses it | Stops, and starts on the next request | Sleeps, and keeps the model on its disk |
-| Address | Public, every request needs the API key | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users` |
+| Address | Public, every request needs the API key | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` |
 
 ## What it creates
 

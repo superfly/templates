@@ -12,7 +12,7 @@ The agent works in the folder the server starts in, and OpenCode has no setting 
 
 It asks for the password (leave it empty to get a generated one) and an Anthropic API key. The key is optional at launch, but the agent needs a model provider's key to do anything.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 

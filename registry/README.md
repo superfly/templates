@@ -44,7 +44,7 @@ fly logs -a <app> --no-tail | grep 'default user'
 ## Known limits
 
 - **One user.** To add more, write your own `htpasswd` file with bcrypt passwords on the volume.
-- **Deleting images is off.** The registry keeps every layer pushed to it, so the volume only grows.
+- **Every user can delete every image,** and a deleted image still takes space. To free it, run `fly ssh console -a <app> -C "registry garbage-collect --delete-untagged /etc/distribution/config.yml"` while nobody pushes, then `fly apps restart <app>`. This also removes images with no tag.
 - **After a stop, the first request waits about 3 s.**
 - **Each request checks the password with bcrypt.** With 10 clients at once, a manifest took about 0.7 s.
 - **256 MB is the size,** the smallest there is. With 10 clients pulling a 31 MB layer for 30 seconds (87 pulls, 2.7 GB) and then 10 clients reading a manifest for 20 seconds (268 requests), no request failed, and 142 MB stayed free.

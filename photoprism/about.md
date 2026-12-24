@@ -1,57 +1,91 @@
-PhotoPrism is a photo and video library that you host yourself. It groups your pictures by face, labels what they show, and puts them on a map. The AI for faces and labels runs on your own server.
+Find any photo from the last twenty years by typing "beach" or a name, without giving your family album to Google. PhotoPrism is a self-hosted alternative to Google Photos and iCloud Photos. It recognizes faces, labels what is in the picture and puts your trips on a map, and that work happens on your own server. Your originals stay ordinary files that you can copy away whenever you like.
+
+This template runs PhotoPrism on Fly.io, always on, with a sign-in, a disk for your photos and an HTTPS address for every phone in the family.
 
 ## What you can do with PhotoPrism
 
-- Search for "beach" and get photos that you never tagged.
-- Name a face once, and find the other pictures of that person.
-- Browse a trip on a map.
-- Send family an album as a secret link with an end date.
-- Import old folders or a Google Photos export, sorted by date.
+- **Search without tagging.** Type "dog", "snow" or "birthday cake", and see the pictures.
+- **Put a name to a face.** Name a person once, and PhotoPrism gathers the other photos of them.
+- **Travel back on a map.** Pictures with a location appear where you took them.
+- **Bring order to old folders.** Import years of camera cards, and they are sorted by date with duplicates left out.
+- **Leave Google Photos.** Unpack a Google Takeout export, and PhotoPrism reads its dates and album data.
+- **Share one album.** Send the grandparents a secret link that ends on a date you choose.
+
+## PhotoPrism compared with other tools
+
+### PhotoPrism vs Google Photos
+
+Google Photos backs up your phone without a thought, and its search and editing are very good. Its free space is shared with Gmail and Drive, and after that you pay every month. Your pictures are with a company that knows a lot about you already. Pick Google Photos for comfort. Pick PhotoPrism if the photos should be yours alone, in files you can open without any app.
+
+### PhotoPrism vs Immich
+
+Immich is the other big self-hosted choice, and feels very close to Google Photos. It has its own phone apps with automatic backup. It is also made of several services, and its docs ask for at least 6 GB of memory. PhotoPrism has no backup app of its own and starts on a much smaller server. Pick Immich if phone backup is the main point. Pick PhotoPrism for a large archive from cameras, folders and old disks.
+
+### PhotoPrism vs iCloud Photos
+
+iCloud Photos is the natural choice if everyone has an iPhone and a Mac. It gets harder when one person uses Android or Windows. PhotoPrism is a web page, and works the same for all of them.
+
+### PhotoPrism vs a folder on Dropbox
+
+A folder keeps files safe but tells you nothing about them. You scroll. PhotoPrism adds the search, the faces, the map and the albums, and leaves the files as they are.
 
 ## Hosting PhotoPrism on Fly.io
 
-PhotoPrism is a Go server with a database, a folder for your originals and a folder for thumbnails. Its docs ask for at least 2 CPU cores and 3 GB of memory, and more for RAW files and large collections. They call SQLite enough for a few thousand files.
-
-This template runs PhotoPrism on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the photos and a SQLite database. It starts with less CPU and memory than the docs ask for, so begin with a small library.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the password from the launch. `fly ssh console -C "printenv PHOTOPRISM_ADMIN_PASSWORD"` shows it again.
-2. Before a large import, raise `size` and `memory` under `[[vm]]` in `fly.toml` and deploy. Make room with `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID). A Volume can't shrink.
-3. Select Upload and drop in photos or folders, up to 5 GB at a time.
-4. For a backup, run `fly ssh console -C "photoprism backup -i -f"` to dump the database. Copy it off with `fly ssh sftp get -R /photoprism/storage/backup`, and the photos with `fly ssh sftp get -R /photoprism/originals`.
-5. Before an update, run `fly volumes snapshots create <volume id>` and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. For your own domain, run `fly certs add <domain>`, point its DNS at the app, then set `PHOTOPRISM_SITE_URL` in `fly.toml` to `https://<domain>/` and deploy.
+A photo library needs more than a web page. It needs memory for the AI models, a disk that can grow, and HTTPS, because you will open it from a phone. This template runs PhotoPrism on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the originals, the previews and the database. The launch makes the admin password. The Machine is a good size to start with, and you can give it more before a large import.
 
 ## Why run PhotoPrism on Fly.io
 
-- **Indexing goes on after you close the tab.** The Machine stays on.
-- **You can size it up for the first import,** then change `[[vm]]` back.
-- **Family photos sit on an encrypted disk.** Originals and face data are on a Volume encrypted at rest. Fly.io snapshots it every day and keeps each snapshot for 5 days.
+- **The work goes on without you.** Start an import, close the laptop, and the Machine goes on finding faces and labels.
+- **Rent power for one weekend.** Move to a larger Machine for the first import, then back to the small one.
+- **Open it at the dinner table.** The HTTPS address works on any phone, on any network.
+- **Safe from a broken disk at home.** Photos are on an encrypted Volume with a snapshot every day, kept for 5 days. Keep one more copy of your own, as with all photos that matter.
+
+## After you deploy
+
+1. Save the admin password from the deploy and sign in as `admin`.
+2. Upload a few hundred photos and look around while PhotoPrism works on them.
+3. Open People and name the first faces.
+4. Make the disk and the Machine larger before you bring in the whole archive.
+
+The deploy notes below cover large imports, phone backup, updates and backups.
 
 ## Questions
 
+### Is PhotoPrism free?
+
+Yes, for the features most people need. The source code is open under the AGPL license, and a paid membership adds extras such as more maps and account roles. Fly.io bills for the server and the disk.
+
+### What does a PhotoPrism membership add?
+
+PhotoPrism is made by a small independent team and paid for by its members. A membership adds more map styles, more account roles and other extras, and you can turn it on later in the same installation. The [editions page](https://www.photoprism.app/editions/) compares them.
+
+### How much does it cost to self-host PhotoPrism?
+
+The cost is one Machine and a Volume the size of your photo collection, whatever the number of people who look at it. This page shows the monthly cost to start with before you deploy, and each added gigabyte costs a little more.
+
+### What are the alternatives to PhotoPrism?
+
+Google Photos or iCloud Photos, for automatic phone backup with nothing to run. Immich, for a self-hosted server with its own phone apps. A synced folder, if you never search.
+
+### How do I back up my phone to PhotoPrism?
+
+With an app such as PhotoSync, for iPhone and Android, which sends new pictures to PhotoPrism over WebDAV. PhotoPrism itself has no backup app. Its web page can be added to the home screen for looking at photos.
+
 ### Does PhotoPrism send my photos to anyone?
 
-Not with these settings. Faces and labels are found on your server. For maps and place names, it does send photo locations to PhotoPrism's own service. To turn both off, select Settings > Advanced > Disable Places, then run `fly apps restart <app>`. Pictures go to an outside AI only if you connect one.
-
-### What is free, and what needs a membership?
-
-The library, faces, labels, albums and sharing are free. A paid membership adds satellite and 3D maps and more account roles. PhotoPrism's code is open source under the AGPL, but this image uses the company's own Plus License. Fly.io bills the Machine, the Volume and the data sent out.
-
-### How do I add my existing library or my phone?
-
-Connect a WebDAV app to `https://<app>.fly.dev/originals/` with your PhotoPrism sign-in. Indexing starts a few minutes after the copy. The PhotoSync app can back up an iPhone or Android phone there.
+No. Faces and labels are found on your server. To show maps and place names, it asks PhotoPrism's own service about the locations, and you can turn that off.
 
 ### Can my family have accounts?
 
-Yes. Without a membership, an account is an admin, who can see and delete everything, or a guest, who sees only what you share. Add a guest with `photoprism users add -r guest -p <password> <name>` in `fly ssh console`.
+Yes. In the free edition a person is either an admin, who sees everything, or a guest, who sees what you share. For many families, share links are enough.
 
-### How do I reset the admin password?
+### How many photos can it hold?
 
-Run `fly ssh console`, then `photoprism passwd admin`. The secret sets only the first password.
+As many as the disk can. For more than a few thousand, give the Machine more memory. For a huge archive, PhotoPrism's docs suggest a MariaDB database instead of the built-in one.
+
+## Deploy PhotoPrism on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the password and the HTTPS address. A few minutes later you sign in, upload a holiday and search for "beach".
 
 ## Links
 
@@ -59,4 +93,4 @@ Run `fly ssh console`, then `photoprism passwd admin`. The secret sets only the 
 - [PhotoPrism source on GitHub](https://github.com/photoprism/photoprism)
 - [PhotoPrism docs](https://docs.photoprism.app)
 - [Compare the PhotoPrism editions](https://www.photoprism.app/editions/)
-- [Resize a Volume on Fly.io](https://docs.fly.io/volumes/volume-manage)
+- [Fly Volumes](https://docs.fly.io/volumes/overview)

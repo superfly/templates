@@ -30,6 +30,19 @@ About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB 
 - **10 wrong passwords block an address,** which then gets one more try a minute. `PHOTOPRISM_TRUSTED_PLATFORM = "Fly-Client-IP"` in `fly.toml` makes PhotoPrism count each visitor's own address.
 - Not tested: video, RAW files, the mobile web app, and WebDAV.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** run `fly ssh console -C "photoprism backup -i -f"` to dump the database. Copy it off with `fly ssh sftp get -R /photoprism/storage/backup`, and the photos with `fly ssh sftp get -R /photoprism/originals`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Before a large import:** raise `size` and `memory` under `[[vm]]` in `fly.toml` and deploy, and extend the Volume. PhotoPrism's docs ask for at least 2 CPU cores and 3 GB, and more for RAW files. The upload page takes up to 5 GB at a time.
+- **Copy a library or back up a phone:** connect a WebDAV app to `https://<app>.fly.dev/originals/` with your PhotoPrism sign-in. Indexing starts a few minutes after the copy. The PhotoSync app can send an iPhone's or Android phone's pictures there.
+- **Add a guest:** in `fly ssh console`, run `photoprism users add -r guest -p <password> <name>`. Without a membership, an account is an admin, who can see and delete everything, or a guest, who sees only what you share.
+- **Maps and place names** send photo locations to PhotoPrism's own service. To turn both off, select **Settings > Advanced > Disable Places**, then run `fly apps restart <app>`.
+- **License:** PhotoPrism's code is open source under the AGPL, but this image uses the company's own Plus License.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `PHOTOPRISM_SITE_URL` in `fly.toml` to `https://<domain>/` and deploy.
+
 ## Troubleshooting
 
 - **The Machine stops at once, and the log says `s6-overlay-suexec: fatal: can only run as pid 1`.** PhotoPrism must run as a container. Keep `machine_config = "containers.json"` in `fly.toml`.

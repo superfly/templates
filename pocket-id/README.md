@@ -1,6 +1,6 @@
 # Pocket ID
 
-[Pocket ID](https://pocket-id.org) lets you sign in to your self-hosted apps with a passkey. It is an OpenID Connect provider: apps such as Grafana, Immich or Outline send people to it to sign in, and nobody has a password. This template runs the official image, version 3.2.0.
+[Pocket ID](https://pocket-id.org) lets you sign in to your self-hosted apps with a passkey. It is an OpenID Connect provider: apps such as Grafana, Immich or Outline send people to it to sign in, and nobody has a password. This template runs the official image, version 3.4.0.
 
 ## What it creates
 
@@ -23,10 +23,10 @@ Sign-up for other people is off. Invite them from **Settings**, **Users**.
 ## Known limits
 
 - **The address is part of every token.** `APP_URL` is set to `https://<app>.fly.dev`. To use your own domain, add it with `fly certs add`, change `APP_URL` in `fly.toml` and deploy, then update the apps that use Pocket ID.
-- **256 MB is the size.** Ten clients that each read the list of OIDC clients without a pause got 1,376 answers in a minute, with none failed and 139 MB free.
+- **256 MB is the size.** Ten clients that each read the list of OIDC clients without a pause got 1,572 answers in a minute, with none failed and 139 MB free.
 - **One Machine only.** The data is in SQLite on one volume.
 - **The image has no shell,** so `fly ssh console` can run only `/app/pocket-id` and its commands.
-- Not tested: a real sign-in with a passkey from another app, email, LDAP and an upgrade. The test made the admin and an OIDC client through Pocket ID's API.
+- Not tested: a real sign-in with a passkey from another app, email and LDAP. The test made the admin and an OIDC client through Pocket ID's API.
 
 ## Troubleshooting
 
@@ -37,8 +37,8 @@ Sign-up for other people is off. Invite them from **Settings**, **Users**.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 30 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 23 s |
 
-The setup made the first user an admin and then closed: a second setup got a 409 and a public sign-up a 403. An OIDC client and the admin's session survived a restart and a redeploy.
+The setup made the first user an admin and then closed: a second setup got a 409 and a public sign-up a 403. An OIDC client, the signing key and the admin's session survived a restart, a redeploy and an upgrade from 3.2.0.
 
 The logo is [`frontend/static/img/static-logo.svg`](https://github.com/pocket-id/pocket-id/blob/8747fce106914b1fd9bed746779390685b25de6d/frontend/static/img/static-logo.svg) from the Pocket ID repo.

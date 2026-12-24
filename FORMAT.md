@@ -10,9 +10,11 @@ A template is a folder. `fly-template.toml` and `README.md` are always in it, `a
 
 A Sprite-only template has no `fly.toml`.
 
-This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`.
+The repository holds no symlinks.
 
-Nothing reads `fly-template.toml` yet. The plan is that Fly.io's side reads it: it creates the app and its services, makes the generated values, sets the secrets and deploys. Until then, a person does each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
+This page is the spec for `fly-template.toml`, `format = 1`, and for `about.md`. The JSON Schema in [`repo-tools/fly-template.schema.json`](repo-tools/fly-template.schema.json) follows it; where the two differ, this page is right.
+
+The Fly.io dashboard reads each template's `fly-template.toml` when the dashboard is built. Its templates gallery and each template's deploy page show what it reads. A person can also do each step by hand with flyctl, as [CONTRIBUTING.md](CONTRIBUTING.md) shows.
 
 ## An example
 
@@ -123,9 +125,9 @@ Pick the plan by measuring. Pay-as-you-go costs $0.20 per 100,000 commands. An a
 
 ## Addresses
 
-When `fly.toml` has a public service (`[http_service]` or `[[services]]`), the launch gives the app an IPv6 address and a shared IPv4 address, both free. `fly deploy` alone doesn't add them when `fly.toml` has a `[[services]]` block.
+When `fly.toml` has a public service (`[http_service]`, or `[[services]]` with `ports`), the launch gives the app an IPv6 address and a shared IPv4 address, both free. `fly deploy` alone doesn't add them when `fly.toml` has a `[[services]]` block.
 
-The shared IPv4 address carries HTTP, and TLS with the `tls` handler, such as SMTP on port 465. UDP and raw TCP, such as a game server, need `ipv4 = "dedicated"`: the app gets a dedicated IPv4 address in place of the shared one, since `<app>.fly.dev` points to the shared one while both exist. Put its $2 a month in the README's cost.
+The shared IPv4 address carries HTTP, and TLS with the `tls` handler, such as SMTP on port 465. UDP and raw TCP, such as a game server, need `ipv4 = "dedicated"`: the app gets a dedicated IPv4 address in place of the shared one, since `<app>.fly.dev` points to the shared one while both exist. Put its $2 a month in the README's cost. A dedicated IPv4 address needs a public service.
 
 ## Several images
 
@@ -163,7 +165,11 @@ An app that needs more than one Machine and a database that Fly.io doesn't run n
 
 ## Values
 
-A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. The list is closed: anything else is an error.
+A value in `[secrets]`, `[env]` or a step's `copy` or `link` can hold text and these placeholders. The list is closed: anything else is an error.
+
+Every other field, except an input's `default`, is shown exactly as written.
+
+Placeholders are filled in only in `fly-template.toml`. `fly.toml`, the files it names and a Sprite's setup script reach the app as written.
 
 | Placeholder | Gives | Secret |
 |---|---|---|
@@ -218,7 +224,7 @@ default = "https://api.openai.com/v1"
 | `options` | list of tables | for `select` | Each has a `label` that the user sees and a `value` that the app gets. |
 | `max_bytes` | integer | for `password` | The longest value the app accepts. The launch refuses a longer one. Open WebUI starts with no admin when the password is over 72 bytes, and the first stranger to sign up becomes the admin. |
 | `help` | string | no | One or two lines under the input. |
-| `link` | string | no | The page where the user gets the value, such as the provider's API keys page. The form shows it beside the label. |
+| `link` | string | no | The page where the user gets the value, such as the provider's API keys page, as an `https://` or `http://` URL. The form shows it beside the label. |
 | `link_text` | string | with `link` | The link's text. Name the provider, since it also shows away from the input: `"Get an OpenRouter key"`, not `"Get a key"`. |
 
 Not covered yet: inputs that go together, such as the two or three values of one sign-in provider, a choice between services (such as Managed Postgres or Postgres in the app's own Machine), and a link to a blueprint.
@@ -283,7 +289,7 @@ link_text = "Open Hermes Agent"
 | `title` | string | yes | What to do, in a few words. |
 | `text` | string | no | One line under the title. |
 | `copy` | string | no | A command or a value, in a box with a copy button. |
-| `link` | string | no | The URL that the step's button opens. |
+| `link` | string | no | The URL that the step's button opens: an `https://` or `http://` URL, or one that starts with `${app.url}`. |
 | `link_text` | string | with `link` | The button's text, such as `"Create account"`. |
 
 A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.
@@ -324,4 +330,6 @@ It starts with the lead, which has no heading of its own, then has these six hea
 7. **Generated values are made once, at the first launch, and kept.** No later deploy, upgrade or redeploy makes a new one. Apps such as n8n and Metabase encrypt saved data with them.
 8. **The folder holds only what the template needs:** `fly.toml`, `fly-template.toml`, `README.md`, the logo, `about.md` if it has one, `containers.json` if the app has several images, and the Sprite's setup script if it has one. A file that `fly.toml` reads, such as one in `[[files]]`, is allowed when the app can't run from its public image without it.
 9. **The README is for users up to `## Last tested`.** The template page shows the README above that heading and nothing below it. "Last tested" and the logo's source come last, and nothing a user needs goes after them.
-10. **A file that `fly.toml` names sits in the folder itself.** Each `[[files]]` `local_path` and the `machine_config` file is a bare name, such as `local_path = "settings.js"`, with no `/` or `..`. The dashboard deploys with no copy of the folder: it sends each file's contents with the config, as the `[[files]]` entry's `raw_value` and as `machine_config` JSON. `[build]` holds only `image`, because nothing is built.
+10. **A file that `fly.toml` names sits in the folder itself.** Each `[[files]]` `local_path` and the `machine_config` file is a bare name, such as `local_path = "settings.js"`, with no `/` or `..`. The dashboard deploys with no copy of the folder: it sends each file's contents with the config, as the `[[files]]` entry's `raw_value` and as `machine_config` JSON. `[build]` holds only `image`, because nothing is built. `[env]` is one table, not `[[env]]`: the dashboard adds the template's `[env]` to it.
+11. **A Machine template has a `[[vm]]`, and each `[[vm]]` sets its Machine with `size` and `memory` only,** such as `size = "shared-cpu-1x"` and `memory = "512mb"`. That includes a `[[vm]]` for a second process group, and `[deploy] release_command_vm`, which sizes the Machine that runs the release command. The size is `shared-cpu-1x`, `2x`, `4x`, `6x` or `8x`, or `performance-1x`, `2x`, `4x`, `6x`, `8x`, `10x`, `12x`, `14x` or `16x`. Memory is 256 to 2048 MB for each shared CPU, in steps of 256 MB, and 2048 to 8192 MB for each performance CPU, in steps of 1024 MB: `shared-cpu-2x` takes 512 to 4096 MB. A GPU size, such as `a10`, is refused, because the dashboard can't price it. So are `cpus`, `cpu_kind`, `memory_mb`, `gpus` and `gpu_kind`, because flyctl puts them over the size and memory, and the dashboard prices the Machine from those two. Write the table as `[vm]` or `[[vm]]`: flyctl also reads `[compute]` and `[computes]` as `[vm]`, and the dashboard doesn't.
+12. **A volume's `initial_size` is a string in GB,** such as `initial_size = "3gb"`. The dashboard prices the volume in GB. Write the table as `[[mounts]]`: flyctl also reads `[mount]` as `[mounts]`, and the dashboard doesn't.

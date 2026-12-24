@@ -32,12 +32,11 @@ Prices are for Ashburn (`iad`), always on, without outbound data or the AI provi
 
 ## Deploy one today
 
-Nothing reads `fly-template.toml` yet, so a template is deployed by hand: [CONTRIBUTING.md](CONTRIBUTING.md#test-it-by-hand) maps each field to the flyctl commands that do the same.
+The Fly.io dashboard reads each `fly-template.toml` and shows the template in its gallery and on its deploy page. To deploy one by hand, [CONTRIBUTING.md](CONTRIBUTING.md#test-it-by-hand) maps each field to the flyctl commands that do the same.
 
 ## Where this is going
 
-- A deploy page on the Fly.io dashboard for each template, at `/templates/<name>`.
-- CI that deploys every template on each change and on a schedule, and checks each `fly-template.toml` against this spec.
+- CI that deploys every template on each change and on a schedule. Pull requests already run `repo-tools/check.py`, which checks each template against this spec.
 
 ## Add a template
 

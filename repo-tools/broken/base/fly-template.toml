@@ -1,0 +1,15 @@
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."

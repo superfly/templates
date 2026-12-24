@@ -1,0 +1,74 @@
+# Checks templates against FORMAT.md with repo-tools/check.py. A pull request checks the
+# template folders it changes, or every folder when it changes the checks themselves.
+# A push to main and the weekly run check every folder, which catches an image that
+# has gone from its registry. The job needs no secrets, so it works for forks.
+name: Check templates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  script-tests:
+    name: Script tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install --require-hashes -r repo-tools/requirements.txt
+      - name: Build the broken examples
+        run: python repo-tools/build_cases.py "$RUNNER_TEMP/broken"
+      - name: Test the script on them
+        env:
+          BROKEN_EXAMPLES: ${{ runner.temp }}/broken
+        run: python -m unittest discover -s repo-tools -v
+
+  templates:
+    name: Templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FLYCTL_VERSION: 0.5.38
+      FLYCTL_SHA256: 14803c114f6fa127b84040e674bb59c59a0b02a6c4b028de522a6a7530ed3940
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install --require-hashes -r repo-tools/requirements.txt
+      - name: Install flyctl
+        run: |
+          archive="$RUNNER_TEMP/flyctl.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/superfly/flyctl/releases/download/v${FLYCTL_VERSION}/flyctl_${FLYCTL_VERSION}_Linux_x86_64.tar.gz"
+          echo "${FLYCTL_SHA256}  $archive" | sha256sum --check --strict -
+          mkdir -p "$RUNNER_TEMP/flyctl"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/flyctl" flyctl
+          echo "$RUNNER_TEMP/flyctl" >> "$GITHUB_PATH"
+      - name: Check templates
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          flyctl version
+          if [ -n "$BASE_SHA" ]; then
+            python repo-tools/check.py --external --base "$BASE_SHA"
+          else
+            python repo-tools/check.py --external
+          fi

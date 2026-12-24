@@ -44,6 +44,8 @@ Start from the app's own Docker docs, then follow the [rules in FORMAT.md](FORMA
 
 Write it by [FORMAT.md](FORMAT.md). Copy a template close to yours: `uptime-kuma` (nothing but a volume), `n8n` (Postgres), `open-webui` (inputs and a Sprite), `outline` (Postgres, Redis and a bucket).
 
+Open the repository's root folder in VS Code with the Even Better TOML extension, or another Taplo-based editor: it completes and checks `fly-template.toml`.
+
 ### `README.md`
 
 Use these sections, in this order. Add a section only when the app needs one. Keep each one short, and write for someone who has never used the app.
@@ -63,7 +65,19 @@ Optional for now. If you write one, follow [FORMAT.md](FORMAT.md#aboutmd), write
 
 ### The logo
 
-Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href` or `url(…)`. Check that it shows on a white page.
+Take it from the app's own repo or website. Use SVG where one exists, else a PNG of at least 256 px. Download it into a new, empty folder first. An SVG must hold no `<script>`, no `on…` attributes, and no links to outside files, in `href`, `src` or `url(…)`. Check that it shows on a white page.
+
+### Check it
+
+`repo-tools/check.py` checks a folder against FORMAT.md and prints each broken rule with its fix. It warns, without failing, about what FORMAT.md allows but the dashboard can't deploy yet. In `about.md` it checks only for placeholders. Pull requests run it too. To run it yourself, with Python 3.11 or later:
+
+```
+python3 -m venv .venv
+.venv/bin/pip install --require-hashes -r repo-tools/requirements.txt
+.venv/bin/python repo-tools/check.py <id>
+```
+
+Add `--external` to also run `fly config validate --strict` and look up each image. It needs flyctl and `docker buildx` on your PATH. It looks images up with no registry login, as CI does.
 
 ## Test it by hand
 

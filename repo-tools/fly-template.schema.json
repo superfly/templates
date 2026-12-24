@@ -1,0 +1,403 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/superfly/templates/main/repo-tools/fly-template.schema.json",
+  "title": "fly-template.toml",
+  "description": "A Fly.io template's launch spec, format 1. FORMAT.md is the spec; this schema follows it.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-fix": "Remove the field or fix its spelling. FORMAT.md lists every field.",
+  "required": ["format", "name", "summary", "category", "logo", "website", "source", "targets"],
+  "properties": {
+    "format": {
+      "description": "The version of the spec. Always 1. A tool stops on a version newer than it knows.",
+      "const": 1,
+      "x-fix": "Set format = 1."
+    },
+    "name": {
+      "description": "The app's name as people know it, for the gallery. Example: \"Uptime Kuma\".",
+      "type": "string",
+      "minLength": 1,
+      "x-fix": "Write the app's name, such as name = \"Uptime Kuma\"."
+    },
+    "summary": {
+      "description": "One line for the gallery card, at most 80 characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "x-fix": "Write one line of at most 80 characters."
+    },
+    "category": {
+      "description": "agents: an AI agent that acts for you, running tasks and using tools on its own. ai: any other app built around AI models. data: a database, or an app to query, browse or edit databases. self-hosted: every other app.",
+      "enum": ["agents", "ai", "data", "self-hosted"],
+      "x-fix": "Use one of agents, ai, data or self-hosted."
+    },
+    "logo": {
+      "description": "A file in the template folder: SVG, or PNG of at least 256 px. Example: \"logo.svg\".",
+      "type": "string",
+      "pattern": "^[^/\\\\]+\\.(svg|png)$",
+      "x-rule": "logo must name an .svg or .png file in the folder itself",
+      "x-fix": "Name an .svg or .png file next to fly-template.toml, such as logo = \"logo.svg\"."
+    },
+    "website": {
+      "description": "The app's own website, as an https:// URL.",
+      "type": "string",
+      "pattern": "^https://",
+      "x-rule": "website must be an https:// URL",
+      "x-fix": "Use the full https:// URL."
+    },
+    "source": {
+      "description": "The app's source code, as an https:// URL.",
+      "type": "string",
+      "pattern": "^https://",
+      "x-rule": "source must be an https:// URL",
+      "x-fix": "Use the full https:// URL."
+    },
+    "ha": {
+      "description": "true gives two Machines for each process. Default false: one Machine for each process.",
+      "type": "boolean"
+    },
+    "ipv4": {
+      "description": "The app's public IPv4 address: shared (the default, free) or dedicated ($2 a month). UDP and raw TCP need dedicated.",
+      "enum": ["shared", "dedicated"],
+      "x-fix": "Use \"shared\" or \"dedicated\"."
+    },
+    "postgres": {
+      "description": "A Managed Postgres cluster: a plan from `fly mpg plans`, such as \"dev-256\", or a table { plan, extensions }.",
+      "oneOf": [
+        {
+          "description": "A plan key from `fly mpg plans`, such as \"dev-256\".",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        {
+          "description": "A plan, and the extensions to turn on before the first deploy.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plan"],
+          "properties": {
+            "plan": {
+              "description": "A plan key from `fly mpg plans`, such as \"dev-256\".",
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "extensions": {
+              "description": "Extensions turned on before the first deploy, for those the app's own database user can't turn on.",
+              "type": "array",
+              "items": {
+                "description": "An extension name, such as \"vector\".",
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              }
+            }
+          }
+        }
+      ],
+      "x-rule": "postgres is a plan, or a table with plan and extensions",
+      "x-fix": "Write a plan, such as postgres = \"dev-256\", or postgres = { plan = \"dev-256\", extensions = [\"vector\"] }."
+    },
+    "redis": {
+      "description": "An Upstash Redis database: a plan from `fly redis plans` in lowercase with hyphens, such as \"fixed-250mb\", or a table { plan, eviction }.",
+      "oneOf": [
+        {
+          "description": "A plan in lowercase with hyphens, such as \"fixed-250mb\" or \"pay-as-you-go\".",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        {
+          "description": "A plan, and whether Redis may drop keys when it is full.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "plan": {
+              "description": "A plan in lowercase with hyphens. Default \"fixed-250mb\".",
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "eviction": {
+              "description": "Whether Redis may drop keys when it is full. Default false, because a dropped key can be a lost job.",
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "x-rule": "redis is a plan, or a table with plan and eviction",
+      "x-fix": "Write a plan, such as redis = \"fixed-250mb\", or redis = { plan = \"pay-as-you-go\", eviction = false }."
+    },
+    "storage": {
+      "description": "A private Tigris bucket. The one value is \"tigris\".",
+      "const": "tigris",
+      "x-fix": "Set storage = \"tigris\", or remove it."
+    },
+    "secrets": {
+      "description": "App secrets, set before the first deploy and never written to a file. Values can hold the placeholders in FORMAT.md.",
+      "type": "object",
+      "propertyNames": {
+        "description": "A secret's name: letters, digits and underscores, not starting with a digit.",
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "x-rule": "a name must be letters, digits and underscores, not starting with a digit",
+        "x-fix": "Rename it, such as SECRET_KEY."
+      },
+      "additionalProperties": {
+        "description": "The secret's value: text and placeholders, such as \"${random:32}\".",
+        "type": "string",
+        "x-fix": "Quote the value: every value is a string."
+      }
+    },
+    "env": {
+      "description": "Settings added to [env] in the app's fly.toml at launch, once their values are filled in. No secret placeholders here.",
+      "type": "object",
+      "propertyNames": {
+        "description": "A setting's name: letters, digits and underscores, not starting with a digit.",
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "x-rule": "a name must be letters, digits and underscores, not starting with a digit",
+        "x-fix": "Rename it, such as APP_URL."
+      },
+      "additionalProperties": {
+        "description": "The setting's value: text and placeholders that aren't secret, such as \"${app.url}\".",
+        "type": "string",
+        "x-fix": "Quote the value: every value is a string."
+      }
+    },
+    "inputs": {
+      "description": "Values the user types at launch, as [inputs.NAME] tables. Each becomes an app secret called NAME.",
+      "type": "object",
+      "propertyNames": {
+        "description": "The input's name, which is also its secret's name: letters, digits and underscores, not starting with a digit.",
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "x-rule": "a name must be letters, digits and underscores, not starting with a digit",
+        "x-fix": "Rename it, such as [inputs.ADMIN_EMAIL]."
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/input"
+      }
+    },
+    "steps": {
+      "description": "What the user does when the launch ends, in order, as [[steps]] tables.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/step"
+      }
+    },
+    "targets": {
+      "description": "Where the template runs. List only the targets that were tested, and recommend one.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-fix": "[targets] holds only recommended, [targets.machine] and [targets.sprite].",
+      "required": ["recommended"],
+      "properties": {
+        "recommended": {
+          "description": "machine or sprite. It must be one of the listed targets.",
+          "enum": ["machine", "sprite"],
+          "x-fix": "Set recommended = \"machine\" or \"sprite\"."
+        },
+        "machine": {
+          "description": "Runs on a Machine, from fly.toml.",
+          "type": "object",
+          "additionalProperties": false,
+          "x-fix": "[targets.machine] holds only why.",
+          "required": ["why"],
+          "properties": {
+            "why": {
+              "description": "One line for the gallery: why a Machine fits. fly.toml holds the rest.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sprite": {
+          "description": "Runs on a Sprite, from a setup script.",
+          "type": "object",
+          "additionalProperties": false,
+          "x-fix": "[targets.sprite] holds only why, setup and auto_idle.",
+          "required": ["why", "setup"],
+          "properties": {
+            "why": {
+              "description": "One line: why a Sprite fits.",
+              "type": "string",
+              "minLength": 1
+            },
+            "setup": {
+              "description": "A script in the folder that installs the app on a plain Sprite and starts it as a service, such as \"sprite/setup.sh\".",
+              "type": "string",
+              "minLength": 1
+            },
+            "auto_idle": {
+              "description": "Default true: the Sprite sleeps when nobody uses it.",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "recommended": { "const": "machine" } }
+          },
+          "then": {
+            "required": ["machine"]
+          },
+          "x-rule": "recommended = \"machine\" names a target that isn't listed",
+          "x-fix": "Add [targets.machine], or recommend a target you list."
+        },
+        {
+          "if": {
+            "properties": { "recommended": { "const": "sprite" } }
+          },
+          "then": {
+            "required": ["sprite"]
+          },
+          "x-rule": "recommended = \"sprite\" names a target that isn't listed",
+          "x-fix": "Add [targets.sprite], or recommend a target you list."
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "input": {
+      "description": "A value the user types at launch. It becomes an app secret with the input's name.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-fix": "An input holds only label, type, required, default, options, max_bytes, help, link and link_text.",
+      "required": ["label", "type"],
+      "properties": {
+        "label": {
+          "description": "What the form shows.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "text, email, password or select.",
+          "enum": ["text", "email", "password", "select"],
+          "x-fix": "Use text, email, password or select."
+        },
+        "required": {
+          "description": "Default false. The launch stops, before it creates anything, when a required input has no value.",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "Used when the user leaves the input empty. Plain text, ${random:N} or ${hex:N}, with text around it if the app needs one. For select, one of the option values.",
+          "type": "string"
+        },
+        "options": {
+          "description": "For select only: each has a label that the user sees and a value that the app gets.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "One choice: { label = \"OpenAI\", value = \"https://api.openai.com/v1\" }.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": {
+                "description": "What the user sees.",
+                "type": "string"
+              },
+              "value": {
+                "description": "What the app gets.",
+                "type": "string"
+              }
+            },
+            "x-fix": "Write each option as { label = \"…\", value = \"…\" }."
+          }
+        },
+        "max_bytes": {
+          "description": "For password: the longest value the app accepts. The launch refuses a longer one.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "help": {
+          "description": "One or two lines under the input.",
+          "type": "string"
+        },
+        "link": {
+          "description": "The page where the user gets the value, such as the provider's API keys page. An https:// or http:// URL.",
+          "type": "string",
+          "pattern": "^(https://|http://)",
+          "x-rule": "link must be an https:// or http:// URL",
+          "x-fix": "Write the whole URL, starting with https://."
+        },
+        "link_text": {
+          "description": "The link's text. Name the provider: \"Get an OpenRouter key\", not \"Get a key\".",
+          "type": "string"
+        }
+      },
+      "dependencies": {
+        "link": ["link_text"],
+        "link_text": ["link"]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "password" } }
+          },
+          "then": {
+            "required": ["max_bytes"]
+          },
+          "x-rule": "a password input needs max_bytes",
+          "x-fix": "Add max_bytes: the longest password the app accepts."
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "select" } }
+          },
+          "then": {
+            "required": ["options"]
+          },
+          "else": {
+            "not": { "required": ["options"] }
+          },
+          "x-rule": "options go with type = \"select\", and a select input needs them",
+          "x-fix": "Give a select input options, and remove options from any other input."
+        }
+      ]
+    },
+    "step": {
+      "description": "One thing the user does when the launch ends.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-fix": "A step holds only title, text, copy, link and link_text.",
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "description": "What to do, in a few words.",
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "description": "One line under the title.",
+          "type": "string"
+        },
+        "copy": {
+          "description": "A command or a value, in a box with a copy button. It can hold ${app.name}, ${app.host} and ${app.url}, or be one ${secrets.NAME} with nothing around it.",
+          "type": "string"
+        },
+        "link": {
+          "description": "The URL that the step's button opens: an https:// or http:// URL, or one that starts with ${app.url}. It can hold ${app.name}, ${app.host} and ${app.url}.",
+          "type": "string",
+          "pattern": "^(https://|http://|\\$\\{app\\.url\\})",
+          "x-rule": "link must be an https:// or http:// URL, or start with ${app.url}",
+          "x-fix": "Write the whole URL, starting with https://."
+        },
+        "link_text": {
+          "description": "The button's text, such as \"Create account\".",
+          "type": "string"
+        }
+      },
+      "dependencies": {
+        "link": ["link_text"],
+        "link_text": ["link"]
+      },
+      "allOf": [
+        {
+          "if": { "required": ["copy"] },
+          "then": { "properties": { "link": false } },
+          "x-rule": "a step has copy or link, not both",
+          "x-fix": "Split it into two steps: one with copy, one with link."
+        }
+      ]
+    }
+  }
+}

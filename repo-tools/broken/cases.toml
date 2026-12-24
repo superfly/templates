@@ -1,0 +1,2214 @@
+# Each table here is an example template that breaks one rule, that passes with a warning,
+# or that passes. It holds what the example changes in base/, a whole template that passes.
+# `python repo-tools/build_cases.py <out-dir>` writes every example out as a whole folder.
+#
+# script: the one line repo-tools/check.py prints for it, with paths relative to the
+#   folder. An example with no script key passes the script.
+# warning: the one line the script prints after "warning: " for an example that passes,
+#   with paths relative to the folder. An example with no warning key gets no warning.
+# dashboard: part of the reason Fly.io's dashboard gives when it refuses the
+#   template. An example with no dashboard key is one the dashboard accepts,
+#   unless a comment above it says otherwise.
+# passes: true for an example that the script and the dashboard both accept, with no
+#   warning. It has none of the keys above.
+# files: the full text of each file that isn't as in base/. A file that isn't UTF-8 text
+#   has a table instead: its text and encoding, or its bytes as base64.
+# remove: the files in base/ that the example leaves out.
+# symlinks: the links the example holds, each with its target.
+
+# The schema
+
+[unknown-field]
+script = "fly-template.toml: unknown field regions. Fix: Remove the field or fix its spelling. FORMAT.md lists every field."
+dashboard = "unsupported [\"regions\"]"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+regions = ["iad"]
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[format-is-1]
+script = "fly-template.toml: format = 2 isn't allowed. Fix: Set format = 1."
+dashboard = "format must be 1"
+files."fly-template.toml" = '''
+format = 2
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[required-field]
+script = "fly-template.toml: website is required. Fix: Add website. FORMAT.md describes it."
+dashboard = "a gallery field is missing or long"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[summary-too-long]
+script = "fly-template.toml: summary is 91 characters, over 80. Fix: Write one line of at most 80 characters."
+dashboard = "a gallery field is missing or long"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule, with a summary that goes on far past the eighty characters"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[category-enum]
+script = "fly-template.toml: category = \"database\" isn't allowed. Fix: Use one of agents, ai, data or self-hosted."
+dashboard = "unknown category"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "database"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[logo-name]
+script = "fly-template.toml: logo must name an .svg or .png file in the folder itself. Fix: Name an .svg or .png file next to fly-template.toml, such as logo = \"logo.svg\"."
+dashboard = "the logo isn't an SVG or PNG in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "images/logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."images/logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/></svg>
+'''
+
+[website-https]
+script = "fly-template.toml: website must be an https:// URL. Fix: Use the full https:// URL."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "http://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[ipv4-enum]
+script = "fly-template.toml: ipv4 = \"static\" isn't allowed. Fix: Use \"shared\" or \"dedicated\"."
+dashboard = "ipv4 is shared or dedicated"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ipv4 = "static"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[storage-tigris]
+script = "fly-template.toml: storage = \"s3\" isn't allowed. Fix: Set storage = \"tigris\", or remove it."
+dashboard = "storage is \"tigris\""
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+storage = "s3"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[postgres-shape]
+script = "fly-template.toml: postgres is a plan, or a table with plan and extensions. Fix: Write a plan, such as postgres = \"dev-256\", or postgres = { plan = \"dev-256\", extensions = [\"vector\"] }."
+dashboard = "postgres is a plan, or a table with plan and extensions"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = { plan = "dev-256", version = 17 }
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[postgres-plan-newline]
+script = "fly-template.toml: postgres is a plan, or a table with plan and extensions. Fix: Write a plan, such as postgres = \"dev-256\", or postgres = { plan = \"dev-256\", extensions = [\"vector\"] }."
+dashboard = "postgres is a plan, or a table with plan and extensions"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = "dev-256\n"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[redis-shape]
+script = "fly-template.toml: redis is a plan, or a table with plan and eviction. Fix: Write a plan, such as redis = \"fixed-250mb\", or redis = { plan = \"pay-as-you-go\", eviction = false }."
+dashboard = "redis is a plan, or a table with plan and eviction"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+redis = { plan = "fixed-250mb", replicas = 2 }
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[value-not-string]
+script = "fly-template.toml: [env] PORT must be a string, not an integer. Fix: Quote the value: every value is a string."
+dashboard = "[env] PORT: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+PORT = 8080
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[value-name]
+script = "fly-template.toml: [env] 1URL: a name must be letters, digits and underscores, not starting with a digit. Fix: Rename it, such as APP_URL."
+dashboard = "[env] 1URL: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+1URL = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secret-name-newline]
+script = "fly-template.toml: [secrets] \"EXTRA\\n\": a name must be letters, digits and underscores, not starting with a digit. Fix: Rename it, such as SECRET_KEY."
+dashboard = "[secrets] EXTRA\n: must be a string"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+"EXTRA\n" = "${random:32}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-unknown-key]
+script = "fly-template.toml: [inputs.ADMIN_EMAIL] has an unknown key placeholder. Fix: An input holds only label, type, required, default, options, max_bytes, help, link and link_text."
+dashboard = "[inputs.ADMIN_EMAIL]: bad name or unknown key"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+placeholder = "you@example.com"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-type-enum]
+script = "fly-template.toml: [inputs.SITE_URL] type = \"url\" isn't allowed. Fix: Use text, email, password or select."
+dashboard = "[inputs.SITE_URL]: unknown type"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.SITE_URL]
+label = "Site URL"
+type = "url"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[password-needs-max-bytes]
+script = "fly-template.toml: [inputs.ADMIN_PASSWORD]: a password input needs max_bytes. Fix: Add max_bytes: the longest password the app accepts."
+dashboard = "[inputs.ADMIN_PASSWORD]: needs max_bytes"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[options-only-with-select]
+script = "fly-template.toml: [inputs.MODE]: options go with type = \"select\", and a select input needs them. Fix: Give a select input options, and remove options from any other input."
+dashboard = "[inputs.MODE]: options go with type select"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.MODE]
+label = "Mode"
+type = "text"
+options = [{ label = "Fast", value = "fast" }]
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-needs-link-text]
+script = "fly-template.toml: [inputs.API_KEY]: link needs link_text. Fix: Add link_text, or remove link."
+dashboard = "[inputs.API_KEY]: link needs link_text"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "https://example.com/keys"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-scheme]
+script = "fly-template.toml: [inputs.API_KEY]: link must be an https:// or http:// URL. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "javascript:alert(document.cookie)"
+link_text = "Get an Example key"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[input-link-app-url]
+script = "fly-template.toml: [inputs.API_KEY]: link must be an https:// or http:// URL. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+link = "${app.url}/settings/keys"
+link_text = "Get an Example key"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-needs-title]
+script = "fly-template.toml: [[steps]] 1 needs title. Fix: Add title. FORMAT.md describes it."
+dashboard = "[[steps]] 1: title and known keys"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+text = "Open the app."
+link = "${app.url}"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-unknown-key]
+script = "fly-template.toml: [[steps]] 1 has an unknown key url. Fix: A step holds only title, text, copy, link and link_text."
+dashboard = "[[steps]] 1: title and known keys"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+url = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-link-needs-link-text]
+script = "fly-template.toml: [[steps]] 1: link needs link_text. Fix: Add link_text, or remove link."
+dashboard = "[[steps]] 1: link needs link_text"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+link = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-link-scheme]
+script = "fly-template.toml: [[steps]] 1: link must be an https:// or http:// URL, or start with ${app.url}. Fix: Write the whole URL, starting with https://."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Open the app"
+link = "javascript:alert(document.cookie)"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[step-copy-or-link]
+script = "fly-template.toml: [[steps]] 1: a step has copy or link, not both. Fix: Split it into two steps: one with copy, one with link."
+dashboard = "[[steps]] 1: a step has copy or link, not both"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Sign in"
+copy = "${secrets.ADMIN_PASSWORD}"
+link = "${app.url}"
+link_text = "Open Demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[targets-unknown-key]
+script = "fly-template.toml: [targets] has an unknown key kubernetes. Fix: [targets] holds only recommended, [targets.machine] and [targets.sprite]."
+dashboard = "unknown target"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.kubernetes]
+why = "Scales."
+'''
+
+[recommended-is-listed]
+script = "fly-template.toml: recommended = \"sprite\" names a target that isn't listed. Fix: Add [targets.sprite], or recommend a target you list."
+dashboard = "recommended must be a listed target"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "sprite"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[sprite-needs-setup]
+script = "fly-template.toml: [targets.sprite] needs setup. Fix: Add setup. FORMAT.md describes it."
+dashboard = "[targets.sprite] setup must be a script in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+'''
+
+# fly-template.toml, past the schema
+
+[invalid-toml]
+script = "fly-template.toml: fly-template.toml isn't valid TOML at line 3, column 13. Fix: Fix the syntax there; `taplo check` or an editor with Even Better TOML shows it."
+dashboard = "Newline in basic string at line 3, column 13"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[folder_id]
+script = "fly-template.toml: the folder name folder_id isn't a template ID. Fix: Rename the folder with lowercase letters, digits and single hyphens. \"deploy\" is reserved."
+dashboard = "the folder isn't a valid ID"
+
+[inputs-as-tables]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs]
+ADMIN_EMAIL = { label = "Admin email", type = "email" }
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-indented]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+  [inputs.ADMIN_EMAIL]
+  label = "Admin email"
+  type = "email"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-spaced]
+script = "fly-template.toml: input ADMIN_EMAIL isn't written as an [inputs.ADMIN_EMAIL] table. Fix: Give it its own [inputs.ADMIN_EMAIL] header at the start of a line, with no spaces inside the brackets."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[ inputs.ADMIN_EMAIL ]
+label = "Admin email"
+type = "email"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[inputs-header-in-string]
+script = "fly-template.toml: a line inside a string starts with [inputs.MODEL]. Fix: Reword it: only the input's own header may start a line with [inputs.MODEL]."
+dashboard = "use [inputs.NAME] tables"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.API_KEY]
+label = "API key"
+type = "text"
+help = """
+The key for the model you set in
+[inputs.MODEL] of the app config.
+"""
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[unknown-placeholder]
+script = "fly-template.toml: [env] REGION: ${app.region} isn't a placeholder. Fix: Use one from the list in FORMAT.md's Values section."
+dashboard = "[env] REGION: ${app.region} isn't a placeholder the page fills"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+REGION = "${app.region}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-not-allowed]
+script = "fly-template.toml: [inputs.SITE_URL] default: ${app.url} can't go here. Fix: An input's default can hold only ${random:N} and ${hex:N}."
+dashboard = "[inputs.SITE_URL]: ${app.url} can't go here"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.SITE_URL]
+label = "Site URL"
+type = "text"
+default = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-unterminated]
+script = "fly-template.toml: [secrets] SECRET_KEY_BASE: ${random:64 has no closing }. Fix: End the placeholder with }, or write the value out."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+SECRET_KEY_BASE = "${random:64"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-step-text]
+script = "fly-template.toml: [[steps]] 1 text: ${app.host} isn't filled in here. Fix: Move the value into the step's copy, or into a new step's copy if this one has a link."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[[steps]]
+title = "Point your apps at Demo"
+text = "Send to ${app.host}, port 465."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-name]
+script = "fly-template.toml: name: ${app.name} isn't filled in here. Fix: Write the value out: only [secrets], [env], an input's default and a step's copy and link are filled in."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo on ${app.name}"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-why]
+script = "fly-template.toml: [targets.machine] why: ${app.url} isn't filled in here. Fix: Write the value out: only [secrets], [env], an input's default and a step's copy and link are filled in."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on at ${app.url}."
+'''
+
+[placeholder-in-input-help]
+script = "fly-template.toml: [inputs.WEBHOOK_SECRET] help: ${app.url} isn't filled in here. Fix: Only an input's default is filled in. Write the value out, or move it into a step's copy."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.WEBHOOK_SECRET]
+label = "Webhook secret"
+type = "text"
+help = "Paste it into the webhook settings for ${app.url}."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[placeholder-in-fly-toml]
+script = "fly.toml: [env] SITE_URL: ${app.url} isn't filled in here. Fix: Set the value in fly-template.toml's [secrets] or [env]: placeholders are filled in only in fly-template.toml."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[env]
+  SITE_URL = "${app.url}"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[secret-placeholder-in-env]
+script = "fly-template.toml: [env] SECRET_KEY: ${random:32} is secret, so it can't go in [env]. Fix: Move SECRET_KEY to [secrets]."
+dashboard = "[env] SECRET_KEY: ${random:32} can't go here"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[env]
+SECRET_KEY = "${random:32}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secrets-placeholder-whole-copy]
+script = "fly-template.toml: [[steps]] 1 copy: ${secrets.NAME} must be the whole copy. Fix: Put the placeholder alone in copy, and any words in text."
+dashboard = "[[steps]] 1: ${secrets.NAME} must be the whole copy"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Save your password"
+copy = "Password: ${secrets.ADMIN_PASSWORD}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secrets-placeholder-unknown-name]
+script = "fly-template.toml: [[steps]] 1 copy: ${secrets.ADMIN_PASSWORD_TYPO} names no secret or input. Fix: Add ADMIN_PASSWORD_TYPO to [secrets] or [inputs], or fix the name."
+dashboard = "[[steps]] 1: names an unset ADMIN_PASSWORD_TYPO"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.ADMIN_PASSWORD_TYPO}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[secret-and-input-same-name]
+script = "fly-template.toml: ADMIN_PASSWORD is both a secret and an input. Fix: Remove the secret or rename one: an input already becomes a secret with its name."
+dashboard = "a secret and an input have the same name"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+ADMIN_PASSWORD = "${random:24}"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+max_bytes = 72
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[select-default-not-option]
+script = "fly-template.toml: [inputs.MODE] default \"slow\" isn't one of its options. Fix: Set default to one of the option values, or remove it."
+dashboard = "[inputs.MODE]: bad default"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.MODE]
+label = "Mode"
+type = "select"
+options = [{ label = "Fast", value = "fast" }, { label = "Safe", value = "safe" }]
+default = "slow"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[service-placeholder-needs-service]
+script = "fly-template.toml: ${redis.*} needs redis. Fix: Add redis = \"fixed-250mb\", or remove the placeholders."
+dashboard = "${redis.*} needs redis"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[secrets]
+REDIS_URL = "${redis.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+# Files
+
+[logo-missing]
+script = "fly-template.toml: logo logo.svg isn't a file in the folder. Fix: Add the logo next to fly-template.toml, or fix its name."
+dashboard = "the logo isn't an SVG or PNG in the folder"
+remove = ["logo.svg"]
+
+[png-too-small]
+script = "logo.png: logo.png is 64x64 px, under 256 px. Fix: Use a PNG at least 256 px wide and high, or an SVG."
+remove = ["logo.svg"]
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."logo.png" = { base64 = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwNfLaLY1iSH8OITBAtxmr/N1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWPHYBzcOBePtQSUIAAAAASUVORK5CYII=" }
+
+[svg-script]
+script = "logo.svg: logo.svg holds a <script> element. Fix: Remove the script, or take the logo from another source."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><script>alert(1)</script></svg>
+'''
+
+[svg-script-prefix]
+script = "logo.svg: logo.svg holds a <script> element. Fix: Remove the script, or take the logo from another source."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:a-b="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><a-b:script>alert(1)</a-b:script></svg>
+'''
+
+[svg-not-utf8]
+script = "logo.svg: logo.svg isn't UTF-8 text. Fix: Save it as UTF-8."
+files."logo.svg" = { encoding = "utf-16", text = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><script>alert(1)</script></svg>
+''' }
+
+[svg-event-attribute]
+script = "logo.svg: logo.svg has an on… event attribute. Fix: Remove each on… attribute, such as onload."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect onclick="alert(1)" width="16" height="16" fill="#7b3be2"/></svg>
+'''
+
+[svg-outside-href]
+script = "logo.svg: logo.svg loads https://example.com/logo.png, outside the file. Fix: Remove the link, or embed the image as a PNG or JPEG data: URL."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/><image href="https://example.com/logo.png" width="16" height="16"/></svg>
+'''
+
+[svg-outside-url]
+script = "logo.svg: logo.svg loads https://example.com/paint.svg#p, outside the file. Fix: Remove the link, or embed the image as a PNG or JPEG data: URL."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" style="fill: url(https://example.com/paint.svg#p)"/></svg>
+'''
+
+[svg-character-reference]
+script = "logo.svg: logo.svg has a numeric character reference, such as &#117;. Fix: Write the character itself."
+files."logo.svg" = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" style="fill:&#117;rl(https://example.com/paint.svg#p)"/></svg>
+'''
+
+[svg-1-0-doctype]
+passes = true
+files."logo.svg" = '''
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+ "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#7b3be2"/></svg>
+'''
+
+[symlink]
+script = "logo.svg: logo.svg is a symlink. Fix: Replace the link with a copy of what it points to: a template holds no symlinks."
+dashboard = "symlinks aren't allowed: symlink/logo.svg"
+symlinks = { "logo.svg" = "../ha-true/logo.svg" }
+
+[extra-file]
+script = "NOTES.md: NOTES.md isn't a file a template holds. Fix: Remove it. Rule 8 in FORMAT.md lists what a template folder holds."
+files."NOTES.md" = '''
+Research notes.
+'''
+
+[about]
+passes = true
+files."about.md" = '''
+Demo is an example app for people who write templates.
+
+## What you can do with Demo
+
+- See what a template folder holds.
+'''
+
+[placeholder-in-about]
+script = "about.md: about.md holds ${app.url}, which isn't filled in there. Fix: Remove it, or say it in words: about.md takes no placeholders."
+files."about.md" = '''
+Demo is an example app for people who write templates.
+
+## After you deploy
+
+Open ${app.url} and sign in.
+'''
+
+[setup-missing]
+script = "fly-template.toml: [targets.sprite] setup sprite/setup.sh isn't a file in the folder. Fix: Add the setup script, or fix its path, such as \"sprite/setup.sh\"."
+dashboard = "[targets.sprite] setup must be a script in the folder"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+
+[readme-missing]
+script = "README.md: README.md is missing. Fix: Add README.md, with the sections CONTRIBUTING.md lists."
+dashboard = "README.md is missing"
+remove = ["README.md"]
+
+[readme-last-tested]
+script = "README.md: README.md has no \"## Last tested\" heading. Fix: Add a \"## Last tested\" section, as CONTRIBUTING.md describes."
+dashboard = "README.md needs a ## Last tested section"
+files."README.md" = '''
+# Demo
+
+The template that each example in `repo-tools/broken/cases.toml` starts from.
+
+## Tested
+
+Never deployed.
+'''
+
+[readme-crlf]
+script = "README.md: README.md has no \"## Last tested\" heading. Fix: Add a \"## Last tested\" section, as CONTRIBUTING.md describes."
+dashboard = "README.md needs a ## Last tested section"
+files."README.md" = """
+# Demo\r
+\r
+The template that each example in `repo-tools/broken/cases.toml` starts from.\r
+\r
+## Last tested\r
+\r
+Never deployed.\r
+"""
+
+[machine-without-fly-toml]
+script = "fly-template.toml: [targets.machine] needs fly.toml in the folder. Fix: Add fly.toml, or remove [targets.machine]."
+dashboard = "no such file or directory"
+remove = ["fly.toml"]
+
+[fly-toml-without-machine]
+script = "fly.toml: fly.toml is here, but there's no [targets.machine]. Fix: Add [targets.machine], or remove fly.toml."
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''
+
+[fly-toml-invalid]
+script = "fly.toml: fly.toml isn't valid TOML at line 2, column 114. Fix: Fix the syntax there; `taplo check` or an editor with Even Better TOML shows it."
+dashboard = "Newline in basic string at line 2, column 114"
+files."config.yaml" = '''
+listen: 80
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[files]]
+  guest_path = "/etc/demo/config.yaml"
+  local_path = "config.yaml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# fly.toml and containers.json
+
+[image-not-pinned]
+script = "fly.toml: [build] image docker.io/library/nginx:1.29.4 isn't pinned by digest. Fix: Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it."
+dashboard = "[build] image must be pinned by digest"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[containers-image-not-pinned]
+script = "containers.json: container worker image docker.io/library/busybox:1.37 isn't pinned by digest. Fix: Add @sha256:<digest> after the tag: `docker buildx imagetools inspect <image>` prints it."
+dashboard = "docker.io/library/busybox:1.37 must be pinned"
+files."containers.json" = '''
+{
+  "containers": [
+    { "name": "web", "image": "." },
+    { "name": "worker", "image": "docker.io/library/busybox:1.37" }
+  ]
+}
+'''
+files."fly.toml" = '''
+container = "web"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[fly-toml-app]
+script = "fly.toml: fly.toml sets app. Fix: Remove app: the launch sets it."
+dashboard = "app is set by the deploy"
+files."fly.toml" = '''
+app = "demo"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[fly-toml-primary-region]
+script = "fly.toml: fly.toml sets primary_region. Fix: Remove primary_region: the launch sets it."
+dashboard = "primary_region is set by the deploy"
+files."fly.toml" = '''
+primary_region = "iad"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[build-holds-only-image]
+script = "fly.toml: [build] holds dockerfile. Fix: Remove dockerfile: nothing is built, so [build] holds only image."
+dashboard = "[build] holds only image"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[build-without-image]
+script = "fly.toml: [build] has no image. Fix: Add image = \"<name>:<tag>@sha256:<digest>\" to [build]."
+dashboard = "[build] image must be pinned by digest"
+files."fly.toml" = '''
+[build]
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[machine-config-name]
+script = "fly.toml: machine_config config/containers.json isn't a file name in the folder. Fix: Put the file next to fly.toml and give its name alone, such as machine_config = \"containers.json\"."
+dashboard = "no config/containers.json"
+files."config/containers.json" = '''
+{
+  "containers": [{ "name": "web", "image": "." }]
+}
+'''
+files."fly.toml" = '''
+machine_config = "config/containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[files-local-path]
+script = "fly.toml: [[files]] local_path conf/demo.yml isn't a file name in the folder. Fix: Put the file next to fly.toml and give its name alone, such as local_path = \"config.yaml\"."
+dashboard = "no conf/demo.yml"
+files."conf/demo.yml" = '''
+greeting: hello
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[files]]
+  guest_path = "/etc/demo.yml"
+  local_path = "conf/demo.yml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[files-in-volume]
+script = "fly.toml: [[files]] guest_path /data/demo.yml is inside the volume at /data. Fix: Write the file to a path outside the volume."
+files."demo.yml" = '''
+greeting: hello
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[files]]
+  guest_path = "/data/demo.yml"
+  local_path = "demo.yml"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[experimental-entrypoint]
+script = "fly.toml: fly.toml sets [experimental] entrypoint. Fix: Remove it, and run the image's own entrypoint."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[experimental]
+  entrypoint = ["nginx", "-g", "daemon off;"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[processes-shell]
+script = "fly.toml: [processes] app runs a shell. Fix: Run the program directly with its arguments, and put settings in [env]."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[processes]
+  app = "sh -c 'nginx -g \"daemon off;\"'"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[vm-size-memory]
+script = "fly.toml: [vm] or [[vm]] needs a size and memory. Fix: Add [[vm]] with a size and memory, such as size = \"shared-cpu-1x\" and memory = \"512mb\"."
+dashboard = "[[vm]] needs a size and memory"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+'''
+
+[volume-size-gb]
+script = "fly.toml: a volume's initial_size is in GB, not \"500mb\". Fix: Write it in whole GB, such as initial_size = \"1gb\"."
+dashboard = "a volume's initial_size is in GB"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "500mb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[dedicated-ipv4-without-public-service]
+script = "fly-template.toml: a dedicated ipv4 needs a public service. Fix: Add an [http_service], or a [[services]] with ports, to fly.toml, or remove ipv4."
+dashboard = "a dedicated ipv4 needs a public service"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ipv4 = "dedicated"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Dashboard versions word this reason differently; each names the size.
+[vm-size-gpu]
+script = "fly.toml: [vm] size \"a10\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+dashboard = "size"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "a10"
+  memory = "32gb"
+'''
+
+# Older dashboard versions take any size named like shared-cpu-<n>x, any memory and any other
+# [vm] key, check only the first [vm] table, take an env that isn't a table, and don't read
+# [compute], [mount] or [deploy] release_command_vm. Newer ones refuse these, with the script's
+# reason before "Fix:". `fly config validate --strict` takes [[env]] too.
+
+[vm-size-name]
+script = "fly.toml: [vm] size \"shared-cpu-3x\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-3x"
+  memory = "512mb"
+'''
+
+[vm-memory-too-low]
+script = "fly.toml: [vm] memory \"128mb\" doesn't fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"256mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "128mb"
+'''
+
+[vm-memory-too-high]
+script = "fly.toml: [vm] memory \"8GB\" doesn't fit shared-cpu-2x, which takes 512 to 4096 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"4096mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "8GB"
+'''
+
+[vm-memory-off-step]
+script = "fly.toml: [vm] memory \"1000mb\" doesn't fit shared-cpu-1x, which takes 256 to 2048 MB in steps of 256 MB. Fix: Set memory in that range, such as memory = \"1024mb\", or pick a size that takes it."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1000mb"
+'''
+
+[vm-override-cpus]
+script = "fly.toml: [vm] sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 2
+'''
+
+[vm-override-memory-mb]
+script = "fly.toml: [vm] sets memory_mb, which overrides memory. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  memory_mb = 1024
+'''
+
+[vm-override-gpu]
+script = "fly.toml: [vm] sets gpu_kind, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  gpu_kind = "a100-pcie-40gb"
+'''
+
+[vm-second-override]
+script = "fly.toml: [[vm]] 2 (worker) sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[processes]
+  app = "nginx -g 'daemon off;'"
+  worker = "nginx -g 'daemon off;'"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 16
+'''
+
+[vm-second-size]
+script = "fly.toml: [[vm]] 2 (worker) size \"a10\" isn't a shared-cpu or performance size flyctl takes. Fix: Use one of shared-cpu-1x, shared-cpu-2x, shared-cpu-4x, shared-cpu-6x, shared-cpu-8x, performance-1x, performance-2x, performance-4x, performance-6x, performance-8x, performance-10x, performance-12x, performance-14x, performance-16x."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[processes]
+  app = "nginx -g 'daemon off;'"
+  worker = "nginx -g 'daemon off;'"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "a10"
+  memory = "32gb"
+'''
+
+[vm-compute]
+script = "fly.toml: fly.toml sets [compute], flyctl's other name for [vm]. Fix: Write it as [[vm]] instead."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[compute]
+  size = "performance-16x"
+  memory = "32gb"
+'''
+
+[mounts-mount]
+script = "fly.toml: fly.toml sets [mount], flyctl's other name for [mounts]. Fix: Write it as [[mounts]] instead."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[mount]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = "1gb"
+'''
+
+[release-command-vm-cpus]
+script = "fly.toml: [deploy] release_command_vm sets cpus, which overrides size. Fix: Set the Machine with size and memory only."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[deploy]
+  release_command = "nginx -t"
+
+  [deploy.release_command_vm]
+    size = "shared-cpu-1x"
+    memory = "512mb"
+    cpus = 8
+'''
+
+[env-not-table]
+script = "fly.toml: env must be an [env] table. Fix: Write it as one [env] table, with a NAME = \"value\" line for each variable."
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[[env]]
+  GREETING = "hello"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Older dashboard versions crash on these, with the message in dashboard. Newer ones refuse
+# them with the script's reason before "Fix:".
+
+[containers-json-list]
+script = "containers.json: containers.json must be a JSON object with a \"containers\" list. Fix: Write it as { \"containers\": [ … ] }, with an object for each container."
+dashboard = "the Access module supports only keyword lists (with atom keys), got: \"containers\""
+files."containers.json" = '''
+[]
+'''
+files."fly.toml" = '''
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[containers-json-shape]
+script = "containers.json: containers.json must be a JSON object with a \"containers\" list. Fix: Write it as { \"containers\": [ … ] }, with an object for each container."
+dashboard = "protocol Enumerable not implemented for BitString"
+files."containers.json" = '''
+{
+  "containers": "web"
+}
+'''
+files."fly.toml" = '''
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+[volume-size-string]
+script = "fly.toml: a volume's initial_size must be a string. Fix: Quote it, in whole GB, such as initial_size = \"1gb\"."
+dashboard = "no function clause matching in Kernel.=~/2"
+files."fly.toml" = '''
+[build]
+  image = "docker.io/library/nginx:1.29.4@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+  initial_size = 500
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+'''
+
+# Older dashboard versions refuse this with "[inputs.ADMIN_PASSWORD]: needs max_bytes".
+# Newer ones give the reason in dashboard.
+
+[max-bytes-integer]
+script = "fly-template.toml: [inputs.ADMIN_PASSWORD] max_bytes must be an integer, not a number. Fix: Write it as an integer."
+dashboard = "[inputs.ADMIN_PASSWORD]: max_bytes must be an integer"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+[inputs.ADMIN_PASSWORD]
+label = "Admin password"
+type = "password"
+max_bytes = 72.0
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+# The dashboard can't deploy these yet: the script passes them with a warning
+
+[ha-true]
+warning = "fly-template.toml: ha = true asks for two Machines, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Remove ha, or keep it if the template is meant for flyctl only."
+dashboard = "ha = true needs two Machines"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+ha = true
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+'''
+
+[auto-idle-false]
+warning = "fly-template.toml: [targets.sprite] auto_idle = false keeps the Sprite awake, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Remove auto_idle, or keep it if the template isn't meant for the dashboard."
+dashboard = "auto_idle = false isn't supported"
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on."
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+auto_idle = false
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''
+
+[service-without-machine]
+warning = "fly-template.toml: the template sets postgres with no Machine target, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Add [targets.machine] and a fly.toml, or leave them out if the template isn't meant for the dashboard."
+dashboard = "a service needs a Machine target"
+remove = ["fly.toml"]
+files."fly-template.toml" = '''
+format = 1
+
+name = "Demo"
+summary = "An example that breaks one rule"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://example.com"
+source = "https://github.com/example/demo"
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "For one person."
+setup = "sprite/setup.sh"
+'''
+files."sprite/setup.sh" = '''
+#!/bin/bash
+set -euo pipefail
+echo ready
+'''

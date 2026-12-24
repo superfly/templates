@@ -1,7 +1,7 @@
 format = 1
 
 name = "n8n"
-summary = "Automate work between your apps with a visual editor"
+summary = "Workflow automation across your apps and APIs, with code steps and AI agents"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://n8n.io"

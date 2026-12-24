@@ -34,7 +34,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Does n8n need a database?
 
-This template uses Managed Postgres, so workflows and run history live outside the Machine and survive every deploy.
+Yes. n8n's default is SQLite. This template uses Managed Postgres, so workflows and run history survive every deploy.
 
 ### Can I use my own domain?
 

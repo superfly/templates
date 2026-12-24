@@ -33,7 +33,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Why is there no public URL?
 
-The dashboard can read and change your API keys, and Hermes says its password sign-in isn't for the public internet. The chat apps work without one, but Hermes' webhooks and its OpenAI-compatible API can't be reached.
+The dashboard can read and change your API keys, and Hermes says its password sign-in isn't for the public internet. The chat apps work without a public URL, but Hermes' webhooks and its OpenAI-compatible API can't be reached.
 
 ### Why doesn't my bot answer me?
 

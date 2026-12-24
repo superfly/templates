@@ -18,8 +18,8 @@ This template installs Ollama on a Linux VM of its own that sleeps when nobody u
 
 1. Start the tunnel with `fly sprites proxy -s <sprite> 11434` and leave it running. Ollama clients then use `http://localhost:11434`, and OpenAI clients use `http://localhost:11434/v1`.
 2. For a quick chat, open a shell with `fly sprites console -s <sprite>` and run `ollama run gemma3:1b`. `ollama pull <model>` adds a model, `ollama ls` lists them and `ollama rm` deletes one.
-3. Copy the setup script from this page into the Sprite as `setup.sh`. Ollama reads its settings from environment variables: put them in the line that creates the service, and run `bash setup.sh`.
-4. To update, run `VERSION=<version> bash setup.sh`.
+3. Copy the setup script from this page into the Sprite as `setup.sh`. Ollama reads its settings from environment variables: put them in the line that creates the service.
+4. To apply that change, or to update, run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script.
 5. Everything Ollama keeps is under `~/.ollama`. A model from the library downloads again, and your own models rebuild from their Modelfiles, so keep those. A Sprite checkpoint saves the whole disk.
 
 ## Why run Ollama on Fly.io

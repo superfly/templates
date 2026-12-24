@@ -18,7 +18,7 @@ For one person, the template can instead use a Linux VM that sleeps between uses
 
 ## After you deploy
 
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+If you launched a Machine from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Sign in with the admin email right away. If the sign-in fails, destroy the app: no admin was made, and anyone could sign up as one.
 2. Open WebUI reads the launch settings only on its first start. Change the provider or key later under Connections in the admin settings.
@@ -32,7 +32,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 - **Automations need a server that's on.** A daily summary runs with no tab open.
 - **HTTPS from the first deploy.** Open WebUI has no HTTPS of its own, and the phone install needs it.
 - **Chats and the provider key sit on an encrypted disk.** The Volume is encrypted at rest.
-- **A Sprite costs almost nothing between chats.** Asleep, it costs only its stored data, and it wakes on the next request with your chats on its disk.
+- **A Sprite costs almost nothing between chats.** Asleep, it costs only its stored data, and it wakes on the next request with your chats.
 
 ## Questions
 

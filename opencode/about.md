@@ -19,8 +19,8 @@ This template installs OpenCode on a Linux VM of its own that sleeps when nobody
 1. Save the password. Open the app's URL and sign in to Fly.io if the browser asks.
 2. On "Connect to a server", choose Use password and type the password. The web app needs a recent Chrome, Edge, Firefox or Safari, so an older iPhone or iPad can't open it.
 3. To use another provider, connect it in the web app or with `/connect`. A saved account takes the place of the launch key for that provider.
-4. Settings for providers, permissions, MCP servers and agents go in `~/.config/opencode/opencode.json`. To change the password or the launch key, edit `~/.config/opencode-sprite/settings.env`, copy the setup script from this page into the Sprite as `setup.sh`, and run `bash setup.sh`.
-5. To update, run `VERSION=<version> bash setup.sh` with that copy. It keeps your work and settings. Push anything important to Git, and take a checkpoint before a big change.
+4. Settings for providers, permissions, MCP servers and agents go in `~/.config/opencode/opencode.json`. To change the password or the launch key, edit `~/.config/opencode-sprite/settings.env` and run `sprite-env services restart http` in the Sprite.
+5. To update, copy the setup script from this page into the Sprite as `setup.sh` and run `VERSION=<version> bash setup.sh`. It keeps your work and settings. Push anything important to Git, and take a checkpoint before a big change.
 
 ## Why run OpenCode on Fly.io
 

@@ -32,10 +32,10 @@ title = "Save your admin password"
 copy = "${secrets.NC_ADMIN_PASSWORD}"
 
 [[steps]]
-title = "Sign in and turn off open sign-up"
-text = "Do this now. Until you do, anyone who opens the URL can make an account. Turn on \"Allow signup only using invite url\"."
-link = "${app.url}/#/account/users/settings"
-link_text = "Open sign-up settings"
+title = "Sign in with your admin email"
+text = "Only people you invite can make an account."
+link = "${app.url}"
+link_text = "Open NocoDB"
 
 [targets]
 recommended = "machine"

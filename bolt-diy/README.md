@@ -36,8 +36,8 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 1 min 14 s, most of it the build |
+| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | 1 min 14 s, most of it the build |
 
-In Chrome through the Sprite's address, the page loaded with cross-origin isolation on, which bolt.diy's in-browser runtime needs, and showed its first-run steps. A second run of the setup script took 24 s and reused the build.
+On Dec 18, in Chrome through the Sprite's address, the page loaded with cross-origin isolation on, which bolt.diy's in-browser runtime needs, and showed its first-run steps. On Dec 24, a second run of the setup script with no inputs took 16 s, reused the build and kept the address.
 
 The logo is [`public/logo.svg`](https://github.com/stackblitz-labs/bolt.diy/blob/55801025819399b5616056474fb4190df555f128/public/logo.svg) from the bolt.diy repo.

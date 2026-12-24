@@ -33,6 +33,16 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 - **Sign-in limits are per visitor address.** Each gets about 12 tries a minute. `FORWARDED_ALLOW_IPS` in `fly.toml` lists Fly.io's addresses, so that Phoenix finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: evaluations, and the playground with a real model.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Apps that send traces during the restart can lose a few.
+- **Back up:** copy `/data` off with `fly ssh sftp get -R /data` when nobody is using the app. It holds the database with the traces, data sets, prompts and users. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Keep the secret with the backup:** `fly ssh console -a <app> -C "printenv PHOENIX_SECRET"`. Without it, a restored database can't read the saved provider keys.
+- **A full volume:** set a retention policy in Phoenix, or run `fly volumes extend <volume id> --size <GB>`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `PHOENIX_ROOT_URL` in `fly.toml` to the new address and deploy.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

@@ -33,6 +33,19 @@ About $3.84 in Ashburn (`iad`) when it runs all the time: $3.69 for the Machine 
 - **HedgeDoc has no admin.** Each account owns its own notes, and accounts are managed with `bin/manage_users`.
 - Not tested: an upgrade, live editing by two people at once, and sign-in through other providers.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the app while nobody is writing. Run `tar czf /tmp/hedgedoc.tgz -C /hedgedoc/public uploads` in `fly ssh console`, then `fly ssh sftp get /tmp/hedgedoc.tgz`. It holds the database and the images.
+- **Reset a password:** in `fly ssh console`, run `cd /hedgedoc && bin/manage_users --reset <email> --pass <password>`. HedgeDoc has no reset by email.
+- **Who can read a note:** a new note is Editable. Anyone with the link can read it, and anyone with an account can edit it. Anyone with an image's link can open the image, whatever the note's permission.
+- **Private by default:** set `CMD_DEFAULT_PERMISSION = "private"` under `[env]` and deploy, or `"limited"` to let everyone with an account read and edit. Existing notes keep their permission.
+- **Sign-in with GitHub, GitLab or LDAP** uses HedgeDoc's `CMD_` settings. With GitHub, anyone who has a GitHub account can sign in, so set the default permission to `private` first.
+- **"Too many requests" at sign-in:** set `CMD_RATE_LIMIT_USER = "50"` under `[env]` and deploy to raise the limit that all visitors share.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, change `CMD_DOMAIN` in `fly.toml` and deploy.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

@@ -7,6 +7,9 @@ logo = "logo.png"
 website = "https://langbot.app"
 source = "https://github.com/langbot-app/LangBot"
 
+[env]
+API__WEBHOOK_PREFIX = "${app.url}"
+
 [[steps]]
 title = "Create your admin account now"
 text = "The first person to open the app creates the admin. Do it before you share the address."

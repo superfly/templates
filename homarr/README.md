@@ -21,6 +21,7 @@ Open `https://<app>.fly.dev` right after the deploy, select **Get started** and 
 - **512 MB.** Under 10 board loads at a time for a minute, about 100 MB stayed free, with no failures. 256 MB is too small: Homarr used about 400 MB under that load.
 - **Integrations must be reachable from the internet.** Homarr runs on Fly.io, so it can't reach services on your home network unless they have a public address.
 - **One Machine only.** The data is in SQLite on one volume.
+- **Limits for MCP clients are per visitor address.** Each can register 5 clients a minute. `HOMARR_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Homarr finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: integrations, sign-in through an identity provider, and an upgrade.
 
 ## Troubleshooting
@@ -35,5 +36,7 @@ Open `https://<app>.fly.dev` right after the deploy, select **Get started** and 
 | Dec 18, 2026 | v0.5.38 | `iad` | 33 s |
 
 The administrator was created in the onboarding, and the board and the signed-in session survived a restart and a redeploy. A stranger who opens the URL afterward gets the sign-in page, and `/auth/register` returns 404.
+
+On Dec 24, one address registered MCP clients until it was refused. Another address could still register one, and a faked address header didn't get around the limit.
 
 The logo is [`apps/docs/public/img/logo.svg`](https://github.com/homarr-labs/homarr/blob/16fd7e4614ccca72c86b0110d35a2008b9da57ff/apps/docs/public/img/logo.svg) from the Homarr repo.

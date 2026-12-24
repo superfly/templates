@@ -29,6 +29,12 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The API keys are in `~/vane/data/config.json`** in the Sprite, as Vane keeps them.
 - Not tested: a real answer from a model (the test used a placeholder key), and an upgrade.
 
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It builds the new version and keeps the providers, the search history and the uploads. The old version stays in `~/vane/app-<old version>`: delete it when the new one works.
+- **Back up:** copy both folders to your computer: `fly sprites file pull -s <sprite> -r vane/data ./data` and `fly sprites file pull -s <sprite> -r vane/uploads ./uploads`. `data` holds the search history and your API keys, so keep the copy private.
+
 ## Troubleshooting
 
 - **The page doesn't load.** Read the logs in the Sprite: `/.sprite/logs/services/http.log` and `/.sprite/logs/services/searxng.log`.

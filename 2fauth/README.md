@@ -1,6 +1,6 @@
 # 2FAuth
 
-[2FAuth](https://docs.2fauth.app) keeps your two-factor accounts in a site of your own and shows their codes, like an authenticator app you can open from any device. This template runs the official image, version 9.1.0.
+[2FAuth](https://docs.2fauth.app) keeps your two-factor accounts in a site of your own and shows their codes, like an authenticator app you can open from any device. This template runs the official image, version 10.0.0.
 
 ## What it creates
 
@@ -25,7 +25,8 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **2FAuth limits each account to 60 API requests a minute,** and answers 429 after that.
 - **One Machine only.** The data is in SQLite on one volume.
 - **Keep a backup of `APP_KEY`:** `fly ssh console -a <app> -C "printenv APP_KEY"`. A new key makes the saved accounts unreadable.
-- Not tested: an upgrade, email, passkeys and SSO.
+- **No email.** 2FAuth makes new accounts confirm their email address by default. This template sends no email, so `ENFORCE_EMAIL_VERIFICATION = "false"` in `fly.toml` turns that off. Without that line, a new account can't add anything. To use it, set up email with [2FAuth's `MAIL_*` settings](https://docs.2fauth.app/getting-started/config/env-vars/#email-setting) first.
+- Not tested: email, passkeys and SSO.
 
 ## Troubleshooting
 
@@ -35,8 +36,8 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 33 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 33 s |
 
-The first account was the admin. An account and its code survived a restart and a redeploy, and so did the sign-in. With registration turned off, a stranger's sign-up got a 403.
+The first account was the admin. An account and its code survived a restart and a redeploy, and so did the sign-in. With registration turned off, a stranger's sign-up got a 403. An app on 9.1.0 upgraded to 10.0.0 with one deploy and kept its account and codes. People who were signed in had to sign in again.
 
 The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo, with its white fill made black, so it shows on a white page.

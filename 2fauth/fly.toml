@@ -1,10 +1,12 @@
 [build]
-  image = "docker.io/2fauth/2fauth:9.1.0@sha256:7560d3d5e7a35c2d1b7751b52ee7d10df8e53961cd5f6a1f72e2fdf41eeb57a2"
+  image = "docker.io/2fauth/2fauth:10.0.0@sha256:b32d2096ea02496bd90d152e2f05f57fff8a048a363589823c554a9e07b55795"
 
 [env]
   APP_ENV = "production"
   # Fly.io's proxy ends TLS; without this, 2FAuth builds http:// links.
   TRUSTED_PROXIES = "*"
+  # New accounts must confirm their email by default, and this template sends none.
+  ENFORCE_EMAIL_VERIFICATION = "false"
 
 [[mounts]]
   source = "twofauth_data"

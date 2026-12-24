@@ -1,4 +1,4 @@
-See what your AI agent really did, step by step, and find out why the answer was wrong. Arize Phoenix is a free tool to trace, evaluate and debug LLM apps, and a self-hosted alternative to LangSmith. It records each prompt, answer, document lookup and tool call, with the time and the cost of each one. Then it helps you prove that a change made things better before your users see it. All its features are in the version you host yourself, with no charge for traces or seats.
+See what your AI agent really did, step by step, and find out why the answer was wrong. Arize Phoenix is a free LLM observability tool to trace, evaluate and debug AI apps, and a self-hosted alternative to LangSmith and Langfuse. It records each prompt, answer, document lookup and tool call, with the time and the cost of each one. Then it helps you prove that a change made things better before your users see it. All its features are in the version you host yourself, with no charge for traces or seats.
 
 This template runs Phoenix on Fly.io with sign-in turned on, a disk for your traces and an HTTPS address that your apps can send to from anywhere.
 

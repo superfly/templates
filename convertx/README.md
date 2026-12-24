@@ -26,6 +26,18 @@ At most $4.14 in Ashburn (`iad`): $3.69 for the Machine if it runs all month, an
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: video, LibreOffice and ebook conversions, the time to wake a stopped Machine, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up:** only the accounts need it. Open the app so the Machine runs, and while nobody converts, run `fly ssh sftp get -R /app/data`.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Make the backup first.
+- **Add people:** set `ACCOUNT_REGISTRATION` to `"true"` in `fly.toml` and deploy. Anyone with the URL can then sign up at `/register`, so set it back to `"false"` and deploy again when they have. ConvertX has no page to list or remove accounts.
+- **A lost password:** ConvertX has no reset. Open sign-up the same way, make a new account with another email address, and close it again.
+- **Long conversions:** keep the results page open. After several minutes without a request, Fly.io stops the Machine, even in the middle of a job, and ConvertX doesn't resume it. To convert with the page closed, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy.
+- **Large files:** ConvertX holds each upload in memory, so a file larger than the Machine's memory crashes it. Raise `memory` in `fly.toml` well above your largest file and deploy. For more disk space, run `fly volumes extend <volume id> -s <size in GB>` (`fly volumes list` shows the ID).
+- **When files go:** ConvertX deletes files older than 24 hours when it starts, then checks once a day while it runs. A stopped Machine deletes nothing until the next visit, and a daily snapshot can keep a deleted file up to 5 days longer. The Delete button on the results page removes a job's files at once.
+- **Audio to Markdown leaves the server.** When you turn a WAV or MP3 file, or a ZIP with audio or MP4 video in it, into Markdown, the MarkItDown tool sends the sound to Google to transcribe it.
+
 ## Troubleshooting
 
 - **You can't sign in and the page keeps asking.** Open the app over `https`. ConvertX refuses sign-in cookies over plain HTTP.

@@ -1,6 +1,10 @@
 [build]
   image = "docker.io/triliumnext/trilium:v0.108.1@sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce"
 
+[env]
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  TRILIUM_NETWORK_TRUSTEDREVERSEPROXY = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+
 [[mounts]]
   source = "trilium_data"
   destination = "/home/node/trilium-data"

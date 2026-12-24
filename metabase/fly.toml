@@ -3,6 +3,7 @@
 
 [env]
   JAVA_OPTS = "-XX:MaxRAMPercentage=50"
+  MB_SOURCE_ADDRESS_HEADER = "Fly-Client-IP"
 
 [deploy]
   wait_timeout = "10m"

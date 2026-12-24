@@ -31,7 +31,7 @@
 
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Memos.
 - **256 MB is enough.** Under 10 requests at a time for a minute, 143 MB stayed free and the health check kept passing. Memos answers some requests with its own 429 when one address sends too many.
-- **Visitors share one address.** Behind Fly.io's proxy, Memos sees the address of Fly.io's edge in place of each visitor's, and it counts its limits per address, so visitors share them: 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. After 30 wrong passwords from anyone, nobody can sign in for up to 15 minutes. Memos can't read the visitor's address from Fly.io's `Fly-Client-IP` header.
+- **On a Machine, limits are per visitor address:** 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. 10 wrong passwords for one username, from any address, also block that account for up to 15 minutes. `MEMOS_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Memos finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **Public memos are public.** Anyone can read a memo that you mark public. To hide them all, turn off **Allow public access** in the same settings.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: an upgrade, email, and sign-in through an identity provider.
@@ -39,7 +39,7 @@
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you turn on **Disallow user registration**. Turn it on, then delete their accounts in **Settings**, **Member**.
-- **Sign-in fails for everyone, even with the right password.** There were 30 wrong passwords in the last 15 minutes, from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **Sign-in fails with the right password.** In the last 15 minutes there were 30 wrong passwords from your address, or 10 for your account from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `MEMOS_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **The switch doesn't stick.** Select **Save** at the bottom of the section after you change it.
 - **The memos are gone after a deploy.** The volume isn't mounted at `/var/opt/memos`. Check `[[mounts]]` and `fly volumes list`.
 - **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
@@ -52,5 +52,7 @@
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 2 s to create, then 14 s |
 
 On both targets, the first visitor became the admin, and a memo survived a restart and a redeploy. On the Machine, a stranger's sign-up was refused once **Disallow user registration** was on.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`web/public/logo.svg`](https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/public/logo.svg) from the Memos repo.

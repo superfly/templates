@@ -30,7 +30,7 @@
 ## Known limits
 
 - **One user.** Trilium has no accounts: whoever has the password has every note.
-- **Failed sign-ins share one limit.** Fly.io's proxy is the only address Trilium sees, so 10 wrong passwords in 15 minutes, from anyone, block sign-in for 15 minutes. Trilium's own setting for a trusted proxy doesn't fit Fly.io: the address it would read is Fly.io's edge, not the visitor's.
+- **On a Machine, sign-in limits are per visitor address:** 10 wrong passwords in 15 minutes. `TRILIUM_NETWORK_TRUSTEDREVERSEPROXY` in `fly.toml` lists Fly.io's addresses, so that Trilium finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **512 MB is the size.** 10 note reads at a time for a minute held at 512 MB with 348 MB free, and at 256 MB with 97 MB free. 512 MB leaves room for imports, image text recognition and sync, which the test didn't load.
 - **One Machine only.** The data is in SQLite on one volume.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
@@ -38,7 +38,7 @@
 
 ## Troubleshooting
 
-- **Sign-in says to wait.** 10 wrong passwords in 15 minutes block sign-in for everyone. Wait 15 minutes.
+- **Sign-in says to wait.** There were 10 wrong passwords from your address in the last 15 minutes. Wait 15 minutes. If everyone gets it, the app was made from an older version of this template: add the `TRILIUM_NETWORK_TRUSTEDREVERSEPROXY` line from this template's `fly.toml` and deploy.
 - **The notes are gone after a deploy.** The volume isn't mounted at `/home/node/trilium-data`. Check `[[mounts]]` and `fly volumes list`.
 - **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
@@ -50,5 +50,7 @@
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 1 s to create, then 20 s |
 
 On both targets, the first visitor set the password and signed in, and a note survived a restart and a redeploy.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`apps/client/src/assets/icon-color.svg`](https://github.com/TriliumNext/Trilium/blob/5335b281087ee961708efe06882686796f3f8226/apps/client/src/assets/icon-color.svg) from the Trilium repo.

@@ -41,7 +41,7 @@ The account ran out, even if the key is set to Unlimited Quota. Each call also d
 
 ### Why does sign-in fail with a 429 error?
 
-New API allows 20 sign-ins and page loads in 20 minutes from each address, and here all visitors share one. To count each visitor separately, add `TRUSTED_PROXIES = "172.16.0.0/12,<address>,<address>"` to `[env]`, with every address that `fly ips list` shows, and run `fly deploy`. That also clears the count.
+New API allows 20 sign-ins and page loads in 20 minutes from each address. Wait, or run `fly apps restart <app>`, which clears the count.
 
 ### Can I use my own domain with New API?
 

@@ -27,6 +27,7 @@ About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB 
 - **One Machine only.** The database is SQLite on one volume.
 - **Some features need a PhotoPrism membership.** The library, AI labels and faces don't.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
+- **10 wrong passwords block an address,** which then gets one more try a minute. `PHOTOPRISM_TRUSTED_PLATFORM = "Fly-Client-IP"` in `fly.toml` makes PhotoPrism count each visitor's own address.
 - Not tested: video, RAW files, the mobile web app, and WebDAV.
 
 ## Troubleshooting
@@ -42,5 +43,7 @@ About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB 
 | Dec 24, 2026 | v0.5.38 | `iad` | 66 s |
 
 The generated password signed in as admin and a wrong one was refused. Uploaded photos were indexed and survived a restart, a redeploy and an upgrade from the October 29 release. 10 clients browsing for a minute gave no errors, with about 1.6 GB free.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`assets/static/icons/logo.svg`](https://github.com/photoprism/photoprism/blob/57fd77f28290c2959f168ae3eb2de22019630eb3/assets/static/icons/logo.svg) from the PhotoPrism repo.

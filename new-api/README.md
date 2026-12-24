@@ -20,14 +20,14 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Known limits
 
 - **512 MB, not 256 MB.** Each sign-in hashes the password. At 256 MB, 8 sign-ins at the same time ran out of memory and Fly.io restarted New API. At 512 MB, 10 at once passed with 185 MB free. Under 10 requests at a time for a minute on `/v1/models`, about 130 MB of 256 MB stayed free.
-- **Visitors share one address.** New API sees Fly.io's edge address in place of each visitor's, and it counts its limits per address, so all visitors share them: 20 sign-in requests in 20 minutes, right or wrong, and 360 dashboard API requests in 3 minutes. Calls to the model API with a New API key don't count. New API can't read the visitor's address from Fly.io's `Fly-Client-IP` header.
+- **Limits are per visitor address:** 20 sign-in requests in 20 minutes, right or wrong, and 360 dashboard API requests in 3 minutes. Calls to the model API with a New API key don't count. `TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that New API finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **A release candidate.** The v1 line has only `-rc` tags so far.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: calls to a real model provider, email, payments, and an upgrade.
 
 ## Troubleshooting
 
-- **Sign-in fails with a 429 for everyone, even with the right password.** There were 20 sign-in requests in the last 20 minutes, from anyone. Wait, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **Sign-in fails with a 429, even with the right password.** There were 20 sign-in requests from your address in the last 20 minutes. Wait, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **Strangers have accounts.** Sign-up is open until you turn off **Registration Enabled**. Turn it off, then disable their accounts in **Users**.
 - **The app restarts when several people sign in at once.** The Machine is out of memory. Keep it at 512 MB or more.
 - **The keys and logs are gone after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
@@ -39,5 +39,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 | Dec 18, 2026 | v0.5.38 | `iad` | 21 s |
 
 The setup wizard made the administrator, and the account and settings survived a restart and a redeploy. A stranger's sign-up worked before **Registration Enabled** was turned off and was refused after it. An API key issued by New API listed models on `/v1/models`.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`electron/icon.png`](https://github.com/QuantumNous/new-api/blob/0143253591179419b6a1a374ee8e350018dd6c66/electron/icon.png) from the New API repo.

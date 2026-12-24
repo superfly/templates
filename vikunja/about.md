@@ -18,8 +18,8 @@ This template runs Vikunja on one VM that stays on, which Fly.io calls a Machine
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open `https://<app>.fly.dev/register` and create your account. Anyone with the URL can sign up until you close sign-up.
-2. When everyone has an account, run `fly secrets set VIKUNJA_SERVICE_ENABLEREGISTRATION=false -a <app>`.
+1. Sign-up is closed, so create your account from your terminal: `fly machine exec '/app/vikunja/vikunja user create -u admin -e you@example.com -p <password>' -a <app>`.
+2. Open `https://<app>.fly.dev` and sign in as `admin`. Run the same command with another name and email for each person you want to add.
 3. To back up, each person opens Settings > Export your Vikunja data, requests a copy, and reloads the page to download a ZIP of their projects, tasks and attachments. Import from other services > Vikunja Export reads it back. For a ZIP over 20 MB, first set `VIKUNJA_FILES_MAXSIZE = "200MB"` under `[env]` in `fly.toml` and deploy. The Volume's daily snapshots cover the whole server, kept for 5 days unless you raise it, up to 60.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
@@ -31,9 +31,13 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ## Questions
 
-### How do I add someone after I close sign-up?
+### Can people sign up on their own?
 
-Run `fly machine exec <machine id> "/app/vikunja/vikunja user create -u <name> -e <email> -p <password>" -a <app>`. `fly machine list` shows the ID. `fly ssh console` doesn't work with Vikunja's image.
+Not as launched. To let them, set `VIKUNJA_SERVICE_ENABLEREGISTRATION = "true"` in `fly.toml` and deploy. Until you set it back, anyone with the URL can make an account.
+
+### Why is my right password refused?
+
+After 10 wrong passwords, from anyone, Vikunja locks the account. Run `fly machine exec <machine id> "/app/vikunja/vikunja user change-status <username> --enable" -a <app>`. `fly machine list` shows the machine ID.
 
 ### What if I forget my password?
 

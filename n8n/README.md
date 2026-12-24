@@ -29,6 +29,7 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 - **Code nodes run JavaScript only.** Python needs a separate runner.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
 - **No email.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password until you add n8n's SMTP settings.
+- **Some requests are limited per visitor address,** such as 20 password resets in 5 minutes. `N8N_PROXY_HOPS = "2"` in `fly.toml` makes n8n count each visitor's own address.
 - Not tested: a custom domain.
 
 ## Update and back up
@@ -54,5 +55,7 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 | Dec 15, 2026 | v0.5.34 | `sjc` | 3 min 14 s |
 
 A webhook workflow with a Code node ran. The owner account, the workflow, its history and a saved credential survived a restart, a redeploy and an upgrade from 3.6.4. 10 callers at once on the webhook for a minute gave no errors, with about 270 MB free.
+
+On Dec 24, one address asked for password resets until it was refused. Another address was still answered, and a faked address header didn't get around the limit.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

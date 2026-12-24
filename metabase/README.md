@@ -26,6 +26,7 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 - **Each deploy takes Metabase down for about 2 minutes.** A restart right after a deploy can take 6 minutes.
 - **One Machine.** Two could use more than the 20 connections that the Developer plan allows.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
+- **Too many wrong passwords block an address for a while.** `MB_SOURCE_ADDRESS_HEADER = "Fly-Client-IP"` in `fly.toml` makes Metabase count each visitor's own address.
 - Not tested: an upgrade, a custom domain, email, a real data source, and many users.
 
 ## Troubleshooting
@@ -43,5 +44,7 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 | Dec 15, 2026 | v0.5.34 | `sjc` | 4 min 37 s |
 
 Setup, sign-in and 24 dashboard queries worked, and the sign-in still worked after a restart.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`metabase-logo.svg`](https://github.com/metabase/metabase/blob/29a53ee01a8bc8ccbe16112fd2531da0c02817c6/resources/frontend_client/app/instance-loading-page/img/metabase-logo.svg) from the Metabase repo.

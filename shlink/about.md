@@ -46,7 +46,7 @@ Run `shlink api-key:generate` in `fly ssh console`, and save it, because Shlink 
 
 ### Does Shlink store visitors' IP addresses?
 
-Only in part. By default, it removes the last part of each address before it saves the visit. A visitor can fake the address, so don't rely on it.
+Only in part. By default, it removes the last part of each address before it saves the visit.
 
 ## Links
 

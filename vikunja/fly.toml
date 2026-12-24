@@ -4,6 +4,11 @@
 [env]
   VIKUNJA_DATABASE_PATH = "/data/vikunja.db"
   VIKUNJA_FILES_BASEPATH = "/data/files"
+  VIKUNJA_SERVICE_ENABLEREGISTRATION = "false"
+  VIKUNJA_RATELIMIT_NOAUTHLIMIT = "100"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  VIKUNJA_SERVICE_IPEXTRACTIONMETHOD = "xff"
+  VIKUNJA_SERVICE_TRUSTEDPROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
 
 [[mounts]]
   source = "vikunja_data"

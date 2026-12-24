@@ -41,7 +41,7 @@ Yes. In Memos, an admin can open every note, private ones included. Join someone
 
 ### Why does Memos say "too many requests" when I sign in?
 
-Ten wrong passwords for one account, or 30 across all accounts, block sign-in for up to 15 minutes. Behind Fly.io's proxy, visitors share the second limit, so a stranger can trigger either. `fly apps restart <app>` clears both.
+Ten wrong passwords for one account, or 30 from one address, block sign-in for up to 15 minutes. A stranger who knows your username can cause the first. `fly apps restart <app>` clears both.
 
 ### I lost the admin password. How do I get back in?
 

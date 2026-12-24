@@ -20,6 +20,7 @@ Choosing is your call. Look for an app that meets most of these:
 <id>/
   fly-template.toml
   README.md
+  about.md
   logo.svg            or logo.png
   fly.toml            only with a Machine target
   sprite/setup.sh     only with a Sprite target
@@ -55,6 +56,10 @@ Use these sections, in this order. Add a section only when the app needs one. Ke
 6. **Troubleshooting:** each problem you hit, as the symptom first, then the cause and the fix.
 7. **Last tested:** a table with the date, the flyctl version, the region and the time to healthy, then one line on what you checked. If the template changed after the test, one line on what changed.
 8. **The logo's source,** as a link to the file at a fixed commit.
+
+### `about.md`
+
+Write it by [FORMAT.md](FORMAT.md#aboutmd) for someone deciding whether to run the app, and check each claim in the app's own docs at the version the template runs.
 
 ### The logo
 

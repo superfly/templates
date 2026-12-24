@@ -1,9 +1,10 @@
 # Fly.io app templates
 
-Each folder here is a template: an open-source app, set up to run on Fly.io with its database, secrets and storage. A template is a folder. `fly-template.toml` and `README.md` are always in it, the other files only with their target:
+Each folder here is a template: an open-source app, set up to run on Fly.io with its database, secrets and storage. A template is a folder. `fly-template.toml`, `README.md` and `about.md` are always in it, the other files only with their target:
 
 - `fly-template.toml`, what happens once, at the first launch: the services to create, the values to generate, what to ask the user, and what to tell the user at the end. [FORMAT.md](FORMAT.md) is its spec.
 - `README.md`, with what the template creates, its cost, the first sign-in, its limits and its last test.
+- `about.md`, the page's copy for someone deciding whether to run the app.
 - `fly.toml`, with a Machine target: the app's ordinary configuration: image, size, ports, health check.
 - `sprite/setup.sh`, with a Sprite target: the script that installs the app on a Sprite.
 

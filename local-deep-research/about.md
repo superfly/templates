@@ -8,7 +8,7 @@ This template runs Local Deep Research on Fly.io, always on, with an HTTPS addre
 - **Turn a question into a report.** Ask for a detailed report on a market, a law or a medical topic, and get sections, a table of contents and references.
 - **Read the literature faster.** Search arXiv, PubMed and Semantic Scholar together, and let the journal checks flag weak sources.
 - **Build a library that grows.** Save the papers and pages a run finds, add your own documents, and ask questions across all of them.
-- **Follow a topic.** Subscribe to a subject and get a fresh digest every day or every week.
+- **Follow a topic.** Subscribe to a subject, and a fresh digest is ready when you sign in each morning.
 - **Take it with you.** Export a report as PDF or Markdown, or start research from your own code over the API.
 
 ## Local Deep Research compared with other tools
@@ -27,7 +27,7 @@ GPT Researcher is another open source project that writes research reports, and 
 
 ### Local Deep Research vs Vane
 
-Vane is a self-hosted answer engine. You type a question, it searches the web, and you get a short answer with sources. It is quicker and simpler. Local Deep Research goes further, with long reports, academic sources and a library. Fly.io has a template for both.
+Vane, once known as Perplexica, is a self-hosted answer engine. You type a question, it searches the web, and you get a short answer with sources. It is quicker and simpler. Local Deep Research goes further, with long reports, academic sources and a library. Fly.io has a template for both.
 
 ## Hosting Local Deep Research on Fly.io
 
@@ -37,7 +37,7 @@ The usual install is a set of containers on your own computer, and the research 
 
 - **Close the laptop, keep the research.** Runs take minutes and go on in the background, because the Machine stays on.
 - **Your library is encrypted twice.** Each account has its own database, encrypted with that account's password, on a Volume that is encrypted at rest too.
-- **Digests arrive on schedule.** Topic subscriptions only work while the server is running, and this one always is.
+- **Digests are ready when you are.** The server never sleeps, so topic subscriptions run in the background for up to two days after each sign-in.
 - **Connect a private model server.** Apps in one Fly.io organization share a private network, so a model you run there doesn't need a public address.
 
 ## After you deploy

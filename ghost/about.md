@@ -2,7 +2,7 @@ Ghost is an open source publishing platform for blogs, newsletters and paid memb
 
 ## What you can do with Ghost
 
-- Send each post as an email newsletter, to all members or to a segment, and run more than one newsletter.
+- Send each post as an email newsletter, to all members or a segment, and run several newsletters.
 - Sell monthly and yearly paid tiers, and run offers such as a launch discount.
 - Make a post public, for members, for paid members or for chosen tiers.
 - Let contributors write drafts and editors publish them, with five staff roles.
@@ -19,7 +19,7 @@ This template runs Ghost and MySQL as two containers on one VM that stays on, wh
 1. Open `/ghost/` on your site and create the owner account right away.
 2. Set up mail: a few `mail__` settings and a password secret, which the README lists. Then remove `security__staffDeviceVerification` from `fly.toml` and deploy.
 3. Ghost's Network page (the social web) doesn't work here, so turn it off under Settings > Growth > Network. Connect Stripe for paid tiers, and pick a theme under Settings > Site > Theme.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it, because Ghost changes its database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. Move to the latest minor version before a new major one.
+4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it, because Ghost changes its database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. With no `fly.toml`, run `fly machine update <machine id> --image <image>:<version>@sha256:<digest>`. Move to the latest minor version before a new major one. Each deploy briefly takes the site down.
 5. A full backup is the MySQL database plus the content folder. Ghost's own export leaves out comments, member activity and media. For a dump, run `fly ssh console --container mysql`, then `mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" ghost > /data/ghost.sql`, and copy it off with `fly ssh sftp get /data/ghost.sql`.
 
 ## Why run Ghost on Fly.io

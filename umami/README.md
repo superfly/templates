@@ -29,6 +29,18 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Outbo
 - **For a busy site,** move the database to the Basic plan, $38 a month.
 - Not tested: an upgrade, and Umami's optional Redis.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Add people:** under **Admin > Users**. Nobody can sign up.
+- **Back up before an update:** run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) and wait until `fly mpg backup list <cluster id>` shows it finished. Umami updates its database when a new version starts.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Your own copy:** the Developer plan keeps its daily backup for one day. Run `fly mpg proxy <cluster id>`, then in a second terminal `pg_dump "postgresql://<user>:<password>@127.0.0.1:16380/<database>" -f umami.sql`. `fly ssh console -C "printenv DATABASE_URL"` shows all three. `pg_dump` can't be older than the database's Postgres.
+- **Ad blockers:** EasyPrivacy blocks `script.js` on any address that starts with `umami.`, so pick another name for your domain. You can also set `TRACKER_SCRIPT_NAME` to a name such as `x.js` and `COLLECT_API_ENDPOINT` to a path such as `/api/x` under `[env]`, deploy, and copy the new tracking code.
+- **MCP server:** set `MCP_ENABLED=1` under `[env]`, deploy, and make an API key.
+- **Forgotten password:** Umami sends no reset email. Another admin can set a new password under **Admin > Users**, so make a second admin now. With no other admin, put a new bcrypt hash in the `user` table through `fly mpg connect <cluster id>`.
+- **Own domain:** run `fly certs add <domain>`, point its DNS at the app, and open Umami there. It has no address setting. Copy the tracking code again and replace the old one on your sites.
+
 ## Troubleshooting
 
 - **The Machine stops at start with `ERR_INVALID_URL` in the logs.** `DATABASE_URL` isn't set.

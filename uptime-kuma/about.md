@@ -1,4 +1,4 @@
-Uptime Kuma is a free, open source uptime monitor that you host yourself, and a popular self-hosted alternative to UptimeRobot and Better Stack. It checks your websites, APIs, servers and cron jobs on a schedule, alerts you on Slack, Telegram, Discord, email and more than 90 other services when one stops answering, and publishes status pages for your users. There are no plans, no per-monitor fees and no monitor limits: add as many as you need.
+Find out that your site is down before your customers tell you. Uptime Kuma is a free, open source uptime monitor that you host yourself, and a popular self-hosted alternative to UptimeRobot and Better Stack. It checks your websites, APIs, servers and cron jobs on a schedule, alerts you on Slack, Telegram, Discord, email and more than 90 other services when one stops answering, and publishes status pages for your users. There are no plans, no per-monitor fees and no monitor limits: add as many as you need.
 
 This template runs Uptime Kuma on Fly.io with a disk for its data and an HTTPS address, ready for your first monitor a few minutes after you choose Deploy.
 
@@ -28,21 +28,21 @@ Gatus is another self-hosted monitor. You describe its checks in a YAML file and
 
 Uptime Kuma is one Node.js server that keeps its SQLite database and uploads in one data folder, and it has to stay running to check anything. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. It chooses SQLite for you, so the first page you see is the one that creates your admin account. The app gets an HTTPS address from the first deploy, and Uptime Kuma's live dashboard works over it with no proxy to set up.
 
-## After you deploy
-
-1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
-2. Select Add New Monitor, enter a URL and save. The first check runs at once.
-3. Add your alert channels under Settings > Notifications, and turn on "Default enabled" so new monitors use them.
-4. Create a status page and add the monitors you want your users to see.
-
-The deploy notes below cover updates, backups and password resets.
-
 ## Why run Uptime Kuma on Fly.io
 
 - **The monitor never sleeps.** The Machine stays on, so checks run on schedule with no browser tab open.
 - **Watch apps that aren't public.** Apps in one Fly.io organization share a private network, so Uptime Kuma can check internal services that have no public address.
 - **Keep the monitor apart from what it watches.** Run it in a different region from your apps, and a problem in one region doesn't silence your alerts.
 - **Your data is safe on disk.** The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
+
+## After you deploy
+
+1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
+2. Add an alert channel, such as Slack or email, under Settings > Notifications. Turn on "Default enabled", so every monitor you add uses it.
+3. Select Add New Monitor, enter a URL and save. The first check runs at once.
+4. Create a status page and add the monitors you want your users to see.
+
+The deploy notes below cover updates, backups and password resets.
 
 ## Questions
 
@@ -52,7 +52,7 @@ Yes. It is open source under the MIT license, with no paid edition and no limits
 
 ### How much does it cost to self-host Uptime Kuma?
 
-The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Uptime Kuma?
 

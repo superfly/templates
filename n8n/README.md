@@ -28,6 +28,7 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 - **Postgres can fill up.** The Developer plan holds up to 5 GB, and files from workflows count. A full disk takes the database down.
 - **Code nodes run JavaScript only.** Python needs a separate runner.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
+- **No email.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password until you add n8n's SMTP settings.
 - Not tested: a custom domain.
 
 ## Update and back up

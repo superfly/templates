@@ -1,4 +1,4 @@
-Vaultwarden is a free, open source password manager server that works with the official Bitwarden apps: a Bitwarden server you host yourself. Your family or team keeps using Bitwarden's browser extensions, phone apps and desktop apps, pointed at your server in place of Bitwarden's cloud. It is one small process, not the official server's set of containers, and it gives every account features that Bitwarden sells with its paid plans, such as the built-in authenticator, file attachments and emergency access.
+Give your family or team the Bitwarden apps, with the paid features included, on a server you own. Vaultwarden is a free, open source password manager server that works with the official Bitwarden apps: a Bitwarden server you host yourself. Everyone uses Bitwarden's browser extensions, phone apps and desktop apps, pointed at your server in place of Bitwarden's cloud. Every account gets features that Bitwarden sells with its paid plans, such as the built-in authenticator, file attachments and emergency access.
 
 This template runs Vaultwarden on Fly.io with HTTPS and an encrypted disk for your vaults, ready for your first account a few minutes after you choose Deploy.
 
@@ -19,7 +19,7 @@ Bitwarden's own cloud runs everything for you, and its free plan covers a basic 
 
 ### Vaultwarden vs Bitwarden's self-hosted server
 
-Bitwarden publishes its own self-hosted server: a set of Docker containers with Microsoft SQL Server, at least 2 GB of memory, and an installation key from Bitwarden. Vaultwarden does the same job as one Rust program in a fraction of that memory, with no key to request. It is a community project, not a Bitwarden, Inc. product, so pick Bitwarden's server if you need the vendor's support behind it.
+Bitwarden's standard self-hosted server is a set of Docker containers with Microsoft SQL Server, and needs at least 2 GB of memory. Its lighter version, Bitwarden lite, is a single container meant for personal use and home labs. Both need an installation key from Bitwarden. Vaultwarden is one small Rust program with no key to request, for a family or a team. It is a community project, not a Bitwarden, Inc. product. Pick Bitwarden's server if you need the vendor's support behind it. Pick Vaultwarden if you want the paid features and a small server.
 
 ### Vaultwarden vs KeePassXC
 
@@ -28,6 +28,14 @@ KeePassXC keeps your passwords in an encrypted file on your own computer, with n
 ## Hosting Vaultwarden on Fly.io
 
 Vaultwarden keeps everything in one data folder: a SQLite database with the encrypted vaults, attachments, Sends and its keys. The Bitwarden apps only connect over HTTPS. This template runs Vaultwarden on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. The launch sets the HTTPS address, generates an admin token as a Fly.io secret, and turns public sign-up off, so new accounts join by invitation only. Desktop and browser apps get live sync over a WebSocket that Fly.io keeps open.
+
+## Why run Vaultwarden on Fly.io
+
+- **Every device syncs at any hour.** The Machine stays on, so each app syncs whenever it opens, and desktop and browser apps get changes live.
+- **HTTPS with no setup.** The Bitwarden apps need HTTPS, and the app has an HTTPS address from the first deploy, with no reverse proxy to run.
+- **Two layers of encryption.** Your master password encrypts each vault on your device before it reaches the server, and the Volume under it is encrypted at rest too.
+- **A copy every day.** Fly.io takes a snapshot of the Volume every day and keeps each one for 5 days.
+- **Private from the start.** Sign-up is off, so only the people you invite can create an account.
 
 ## After you deploy
 
@@ -38,14 +46,6 @@ Vaultwarden keeps everything in one data folder: a SQLite database with the encr
 
 The deploy notes below cover backups, updates and email.
 
-## Why run Vaultwarden on Fly.io
-
-- **Every device syncs at any hour.** The Machine stays on, so each app syncs whenever it opens, and desktop and browser apps get changes live.
-- **HTTPS with no setup.** The Bitwarden apps need HTTPS, and the app has an HTTPS address from the first deploy, with no reverse proxy to run.
-- **Two layers of encryption.** Your master password encrypts each vault on your device before it reaches the server, and the Volume under it is encrypted at rest too.
-- **A copy every day.** Fly.io takes a snapshot of the Volume every day and keeps each one for 5 days.
-- **Private from the start.** Sign-up is off, so only the people you invite can create an account.
-
 ## Questions
 
 ### Is Vaultwarden free?
@@ -54,11 +54,11 @@ Yes. It is open source under the AGPL-3.0, with no paid tier, license key or sea
 
 ### How much does it cost to self-host Vaultwarden?
 
-The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### Is Vaultwarden safe to use?
 
-Your vault is encrypted on your device with your master password, so the server only ever stores encrypted data. Vaultwarden was checked twice in 2024: a code audit for Germany's IT security office, BSI, and a penetration test by ERNW, and Vaultwarden released fixes for what they found the same year.
+Yes. Your vault is encrypted on your device with your master password, so your server never sees your passwords. Vaultwarden was checked twice in 2024: a code audit for Germany's IT security office, BSI, and a penetration test by ERNW, and Vaultwarden released fixes for what they found the same year.
 
 ### Does it work with the Bitwarden apps?
 

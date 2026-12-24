@@ -306,13 +306,13 @@ It starts with the lead, which has no heading of its own, then has these heading
 
 | Heading | What goes under it |
 |---|---|
-| None: the lead | What the app does for the reader and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. |
+| None: the lead | The win for the reader in one sentence, then what the app is and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. |
 | `## What you can do with <Name>` | 4 to 6 uses, as a list, each with a bold lead-in that names the benefit. |
 | `## <Name> compared with other tools` | The 2 to 4 tools people weigh it against, hosted and self-hosted, each under a `### <Name> vs <Tool>` heading: one real difference and when to pick which. |
 | `## <Hosted plan> or self-hosting` | Only when the app's makers sell a hosted plan, such as `## n8n Cloud or self-hosting`. What each gives, with a link to their pricing page. |
 | `## Hosting <Name> on Fly.io` | What the template sets up so the reader has nothing to configure: the Machine or Sprite, its database or Volume, its address and its secrets. |
-| `## After you deploy` | The 2 to 4 first steps that show how quick the start is, then one line that the deploy notes below, the README, cover updates and backups. |
 | `## Why run <Name> on Fly.io` | 3 to 5 reasons that hold for this app, at least one of them not true of every app. |
+| `## After you deploy` | The 2 to 4 first steps that show how quick the start is, then one line that the deploy notes below, the README, cover updates and backups. |
 | `## Questions` | 5 to 8 questions people search for: is it free, what does it cost to self-host, the alternatives, moving from the hosted version, their own domain, whether their data is safe. Each is a `###` heading that ends in `?`, with the answer in two or three sentences under it. |
 | `## Deploy <Name> on Fly.io` | A short close: what happens when the reader chooses Deploy, and what they do first. |
 | `## Links` | The app's website, source and docs, the hosted plan's pricing page if there is one, and the Fly.io docs that apply. |
@@ -320,7 +320,7 @@ It starts with the lead, which has no heading of its own, then has these heading
 - **1,000 to 1,500 words,** counting headings and link text, not URLs.
 - **No price and no list of services or sizes.** The page shows those from the catalog, so they stay right when the template changes. Link a vendor's pricing page instead of typing its prices.
 - **No secrets and no placeholders** such as `${app.url}`.
-- **Steps, caveats and test numbers go in the README.** The page keeps one command at most, for a custom domain.
+- **Steps, caveats and test numbers go in the README.** Its `## Update and back up` section holds the steps for updates, backups, keys and lost passwords, so nothing is lost when a page moves to v2. The page keeps one command at most, for a custom domain.
 - **True, and easy to check.** No invented feature, wrong price or claim a reader could disprove in a minute on the app's site, a rival's site or [docs.fly.io](https://docs.fly.io). Compare tools fairly: say when the other one is the better pick.
 - **Plain words.** Say what the app does for the reader, not words that any app could claim, such as "powerful" or "seamless".
 

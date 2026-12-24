@@ -1,5 +1,5 @@
 [build]
-  image = "docker.io/diygod/rsshub:2026-12-17@sha256:15bfeee22313849946810d7e8a7da0f827728351af7e168a5929c0a89a6d9991"
+  image = "docker.io/diygod/rsshub:2026-12-24@sha256:5ed6cd4411b88458c32e9278b239c04489687d15b62a0a2c948357f9efb66900"
 
 [env]
   CACHE_TYPE = "memory"

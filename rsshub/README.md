@@ -1,6 +1,6 @@
 # RSSHub
 
-[RSSHub](https://docs.rsshub.app) makes RSS feeds for sites and accounts that have none: GitHub repos, Hacker News, Bilibili, V2EX and thousands more. Point your feed reader at it. This template runs the official image of December 17, 2026 (RSSHub tags each day's build with its date).
+[RSSHub](https://docs.rsshub.app) makes RSS feeds for sites and accounts that have none: GitHub repos, Hacker News, Bilibili, V2EX and thousands more. Point your feed reader at it. This template runs the official image of December 24, 2026 (RSSHub tags each day's build with its date).
 
 ## What it creates
 
@@ -37,8 +37,8 @@ RSSHub has no accounts.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 25 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 37 s |
 
-Feeds from Hacker News, GitHub, Bilibili, V2EX, npm and Docker Hub worked with the key and got 403 without it, before and after a restart and a redeploy. Ten readers at once for a minute on one feed got 919 answers, none failed, and 20 different feeds at once left 212 MB free.
+Feeds from Hacker News, GitHub, Bilibili, V2EX, npm and Docker Hub worked with the key and got 403 without it, after a restart and a redeploy. Ten readers at once for a minute on one feed got 1,314 answers, none failed, with 210 MB free.
 
 The logo is [`public/logo.svg`](https://github.com/DIYgod/RSSHub/blob/376cb8383c93854a0d5faf4215800136f58f2fb2/public/logo.svg) from the RSSHub repo.

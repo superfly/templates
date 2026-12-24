@@ -10,19 +10,19 @@ Kener is a status page you host yourself. It checks your websites, APIs, DNS and
 
 ## Hosting Kener on Fly.io
 
-Kener is one Node.js process on port 3000. It keeps monitors, results, incidents and accounts in a database, and it passes each check through a queue in Redis. It doesn't start without Redis. Kener's docs give 512 MB of memory as the minimum and advise 1 GB for a small production site.
+Kener is one Node.js process on port 3000. It keeps monitors, results, incidents and accounts in a database, and it passes each check through a queue in Redis. When Redis is down, checks stop. Kener's docs give 512 MB of memory as the minimum and advise 1 GB for a small production site.
 
-This template runs Kener on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database. It also creates the Redis database, from Upstash, and connects the two.
+This template runs Kener on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database. It also creates the Redis database, from Upstash.
 
 ## After you deploy
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Open `/account/signin` and create your admin account right away. The first person there becomes the admin, and then sign-up closes.
-2. Under Monitors, select New Monitor and save it, then pick its page under Page Visibility. Delete the two sample monitors.
+2. Under Monitors, select New Monitor and save it. Then set its type and URL under Configuration, or it checks nothing, and pick its page under Page Visibility. Delete the two sample monitors.
 3. For alerts, add a webhook, Slack or Discord under Triggers, then an alert that uses it under Alerts. Without both, Kener stays silent.
 4. Invitations, password resets and subscriber emails need your own mail server: set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM_EMAIL` with `fly secrets set`. For port 465, also set `SMTP_SECURE=1`.
-5. To back up, open `fly ssh console` and run `sqlite3 /data/kener.sqlite.db ".backup /tmp/kener.db"`. Then run `fly ssh sftp get /tmp/kener.db` on your computer. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
+5. To back up, open `fly ssh console` and run `sqlite3 /data/kener.sqlite.db ".backup /tmp/kener.db"`. Then run `fly ssh sftp get /tmp/kener.db` on your computer. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
 6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database.
 7. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
 
@@ -40,7 +40,7 @@ Yes. Run `fly certs add <domain>`, point its DNS at the app, change `ORIGIN` in 
 
 ### Can I keep a monitor private?
 
-Yes. Turn off its Visible switch under Monitors. Leaving it off every page isn't enough: its own page and badges stay public. Checks and alerts keep running while it is hidden.
+Yes. Turn off its Visible switch under Monitors. Leaving it off every page isn't enough: its own page and badges stay public. Its checks and alerts keep running.
 
 ### Why does one failed check show as downtime?
 

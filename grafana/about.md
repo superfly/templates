@@ -1,4 +1,4 @@
-Grafana turns metrics, logs and database queries into dashboards, and sends an alert when a number crosses a limit you set. Teams use it to watch servers, apps and business data. This template runs the open source edition, under the AGPL.
+Grafana turns metrics, logs and database queries into dashboards, and sends an alert when a number crosses a limit you set. This template runs the open source edition, under the AGPL.
 
 ## What you can do with Grafana
 
@@ -10,9 +10,9 @@ Grafana turns metrics, logs and database queries into dashboards, and sends an a
 
 ## Hosting Grafana on Fly.io
 
-Grafana stores none of your metrics or logs. It asks each data source for them when a dashboard loads or an alert rule runs, so bring a database or metrics store for it to read. Its own database holds the users, dashboards, alert rules and data source settings.
+Grafana stores none of your metrics or logs. It asks each data source for them when a dashboard loads or an alert rule runs, so bring a database or metrics store. Its own database holds the users, dashboards, alert rules and data source settings.
 
-This template runs Grafana on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for that database and the plugins. The database is SQLite, which Grafana's docs suggest for small trials. For production they recommend Postgres or MySQL. Switch before you build much: moving the data later is up to you.
+This template runs Grafana on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for that database and the plugins. The database is SQLite. Grafana's docs call that, and 512 MB of memory, enough for a trial. For production they recommend Postgres or MySQL (`GF_DATABASE_URL`) and at least 2 GB (`memory` under `[[vm]]` in `fly.toml`). Switch the database before you build much: moving the data later is up to you.
 
 ## After you deploy
 
@@ -29,7 +29,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 - **It can chart the apps you already run here.** Fly.io collects metrics for your apps in a managed Prometheus. Add it as a data source with a Fly.io token, and you can alert on them too.
 - **Databases can stay private.** Apps in one organization reach each other over a private network, so Grafana can query a Postgres there that has no public address.
-- **Alert rules run with every tab closed.** The Machine stays on to evaluate them.
+- **Alert rules always run.** The Machine stays on to evaluate them.
 
 ## Questions
 

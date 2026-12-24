@@ -3,7 +3,7 @@ Semaphore UI is a web page for running Red Hat's Ansible, HashiCorp's Terraform,
 ## What you can do with Semaphore UI
 
 - Give a teammate a button that runs a playbook, without the SSH key behind it.
-- Patch servers or run backups on a cron schedule, and read each run's output in the morning.
+- Patch servers or run backups on a cron schedule.
 - Start a job from a GitHub or Bitbucket webhook.
 - Ask for a value before a run, such as the version to install.
 
@@ -22,11 +22,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 3. Give Terraform and OpenTofu a remote backend for their state, such as an S3 bucket. Without one, a restart deletes the state file, which sits in `/tmp`.
 4. Schedules use UTC. To change that, set `SEMAPHORE_SCHEDULE_TIMEZONE` under `[env]` in `fly.toml` and deploy.
 5. An update changes the database. Before one, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own backup, run `apk add sqlite` and then `sqlite3 /var/lib/semaphore/database.sqlite ".backup /tmp/semaphore.db"` in `fly ssh console`. Copy off `/tmp/semaphore.db` and `/var/lib/semaphore/config/config.json` with `fly ssh sftp get`. Together they unlock every saved key, so keep the copies private.
+6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own backup, run `apk add sqlite` and then `sqlite3 /var/lib/semaphore/database.sqlite ".backup /tmp/semaphore.db"` in `fly ssh console`. Copy off `/tmp/semaphore.db` and `/var/lib/semaphore/config/config.json` with `fly ssh sftp get`. Keep both private: together they unlock every saved key.
 
 ## Why run Semaphore UI on Fly.io
 
-- **Nightly jobs don't need a laptop.** The Machine stays on, so a playbook starts on schedule with nobody signed in.
+- **Nightly jobs don't need a laptop.** The Machine stays on, so schedules run.
 - **Saved SSH keys are encrypted twice.** Semaphore encrypts them in its database, and the Volume under it is encrypted at rest.
 - **Jobs can reach your other Fly.io apps privately.** A playbook can call an app in the same organization at its `.internal` address.
 
@@ -34,15 +34,15 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### What happens if I lose the encryption key?
 
-Semaphore can't read the SSH keys and passwords in Key Store, and you enter each one again. The encryption key is in `config.json` on the Volume, so back that file up with the database.
+Semaphore can't read the SSH keys and passwords in Key Store, and you enter each one again. The key is in `config.json`: back that file up with the database.
 
 ### Who can run commands on my servers?
 
-In each project, a Task Runner can only start the task templates that exist, and a Guest can only read. A Manager or an Owner can change what a template runs, so they can run any command on the servers that project has keys for, and on the Machine.
+In each project, a Task Runner can only start the task templates that exist, and a Guest can only read. A Manager or an Owner can change what a template runs, so they can run any command on that project's servers and on the Machine. A job there can read `config.json` and the database, which unlock every project's keys.
 
 ### Can it manage servers on a closed network?
 
-Yes, with a runner, a copy of Semaphore that you install inside that network. It connects out to your app to fetch jobs, so the network needs no open port.
+Yes, with a runner, a copy of Semaphore that you install inside that network. It connects out to your app to fetch jobs, so the network needs no open port. Set `SEMAPHORE_USE_REMOTE_RUNNER=true` and add the runner under Runners. Every job then runs on a runner.
 
 ### How do I reset a lost admin password?
 

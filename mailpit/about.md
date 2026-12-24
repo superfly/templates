@@ -10,9 +10,9 @@ Mailpit is a test inbox for the email your apps send. Point a staging app at it 
 
 ## Hosting Mailpit on Fly.io
 
-Mailpit is one Go program with two doors: a web inbox with an API, and an SMTP server that takes mail. It keeps messages in a SQLite database. It has to be up when your app sends, or the app gets an error.
+Mailpit is one Go program: a web inbox with an API, and an SMTP server. It keeps messages in a SQLite database. It has to be up when your app sends, or the app gets an error.
 
-This template runs Mailpit on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the messages. Fly.io handles HTTPS for the inbox and TLS for SMTP. The launch generates two sign-ins, one to read mail and one to send it. Mail over 25 MB is refused.
+This template runs Mailpit on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the messages. Fly.io handles HTTPS for the inbox and TLS for SMTP. The launch generates two sign-ins, one to read mail and one to send it. Mail over 25 MB is refused, so keep attachments under 18 MB.
 
 ## After you deploy
 
@@ -23,11 +23,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 3. To see a sign-in again, run `fly ssh console -C "printenv MP_SMTP_AUTH"`, or the same with `MP_UI_AUTH`.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database.
 5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
-6. Fly.io snapshots the Volume every day and keeps each snapshot for 5 days. To keep the messages, run `fly ssh console -C "/mailpit dump --database /data/mailpit.db /tmp/mail"`, then `fly ssh sftp get -R /tmp/mail`. Each one is saved as an `.eml` file.
+6. Fly.io snapshots the Volume every day and keeps each snapshot for 5 days. To keep the messages, run `fly ssh console -C "/mailpit dump --database /data/mailpit.db /tmp/mail"`, then `fly ssh sftp get -R /tmp/mail`. Each is an `.eml` file.
 
 ## Why run Mailpit on Fly.io
 
-- **Staging, CI and laptops share one inbox.** They all send to the same public address, each with the SMTP sign-in.
+- **Staging, CI and laptops share one inbox.** Each sends to the same public address with the SMTP sign-in.
 - **TLS on SMTP with no certificate to make.** Fly.io ends the TLS, so passwords and messages don't cross the internet in the clear.
 - **Reset links and codes are encrypted at rest.** Test mail is full of them, and Mailpit keeps it on a Volume that Fly.io encrypts.
 
@@ -39,15 +39,15 @@ Not as the template sets it up. It can pass mail on only after you give it anoth
 
 ### Why can't my app connect to Mailpit?
 
-Most often it is using STARTTLS or port 587. Mailpit here takes only port 465, with TLS from the start. In Django that is `EMAIL_USE_SSL`, and in Nodemailer `secure: true`. If it says the credentials are invalid, check that you used the SMTP sign-in and not the inbox one.
+Most often it uses STARTTLS or port 587. Mailpit here takes only port 465, with TLS from the start. In Django that is `use_ssl` (`EMAIL_USE_SSL` before 6.1), and in Nodemailer `secure: true`. If the credentials are refused, use the SMTP sign-in, not the inbox one.
 
 ### Can automated tests read the messages?
 
-Yes. Call the API at `/api/v1/messages` or `/api/v1/search` with the inbox sign-in as basic auth.
+Yes. Call `/api/v1/message/latest` for the newest message in full, or `/api/v1/search?query=to:<address>` to find one, with the inbox sign-in as basic auth.
 
 ### How long does Mailpit keep messages?
 
-It keeps the newest 500 and deletes older ones. Set `MP_MAX_MESSAGES` under `[env]` to change that, or `MP_MAX_AGE` to delete by age, such as `7d`.
+It keeps the newest 500 and deletes older ones. To change that, set `MP_MAX_MESSAGES` under `[env]` in `fly.toml` and deploy, or `MP_MAX_AGE` to delete by age, such as `7d`.
 
 ### Can each person have their own inbox?
 

@@ -4,7 +4,7 @@ LibreSpeed is a speed test you host yourself. It measures download, upload, ping
 
 - Send the link to a customer who says your app is slow, and see their speed to your region.
 - Compare office Wi-Fi with a phone connection, or a VPN with no VPN.
-- Leave the stability page at `/stability.html` open to chart ping over time and count failed requests, then export a CSV.
+- Run the stability test at `/stability.html` for up to 5 minutes to chart ping and count failed requests, then export a CSV.
 - Show the visitor their IP address and internet provider, looked up in a file on the server.
 - Put your own name on it with `TITLE`, or switch to the newer look with `USE_NEW_DESIGN`.
 
@@ -21,7 +21,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 1. Open the app and select Start. There is no account to make.
 2. Share the URL only with people who need it. LibreSpeed has no sign-in, so anyone with the link can run a test, and each test adds to the outbound data Fly.io bills.
 3. To change the look, add settings such as `TITLE = "Office speed test"` or `USE_NEW_DESIGN = "true"` under `[env]` in `fly.toml`, then run `fly deploy`.
-4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. The template stores nothing, so there is nothing to back up first.
+4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Unless you keep results, there is nothing to back up first.
 
 ## Why run LibreSpeed on Fly.io
 
@@ -45,11 +45,11 @@ Yes. Launch one app in each region and open them in turn.
 
 ### Are results saved?
 
-No, telemetry is off. To keep results:
+No, telemetry is off, although the app's Privacy link says it's on. To keep results:
 
-1. Run `fly secrets set PASSWORD=<password>`, with letters and numbers only. Fly.io keeps it encrypted. Do this first, because the image's default password is `password`.
-2. Under `[env]`, set `TELEMETRY = "true"`, `REDACT_IP_ADDRESSES = "true"` to leave out visitors' addresses, and `GDPR_EMAIL` to the contact for the privacy notice.
-3. Create a Volume with `fly volumes create speedtest_data -r <region>`, in the region `fly status` shows. Mount it at `/database` under `[[mounts]]`, then run `fly deploy`.
+1. Run `fly secrets set PASSWORD=<password> OBFUSCATION_SALT=0x$(openssl rand -hex 4)`. Use only letters and numbers in the password. Do this first, because the image's default password is `password`.
+2. Under `[env]`, set `TELEMETRY = "true"`, `ENABLE_ID_OBFUSCATION = "true"` so nobody can open results by counting up from 1, `REDACT_IP_ADDRESSES = "true"` to leave out visitors' addresses, and `GDPR_EMAIL` to the contact for the privacy notice.
+3. Create a disk, a Volume, with `fly volumes create speedtest_data -r <region>`, in the region `fly status` shows. Under `[[mounts]]`, set `source = "speedtest_data"` and `destination = "/database"`, then run `fly deploy`.
 
 The results are then at `/results/stats.php`.
 

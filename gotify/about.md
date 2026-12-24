@@ -17,12 +17,12 @@ This template runs Gotify on one VM that stops when nobody uses it, which Fly.io
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Sign in as `admin` with the password from the launch. Nobody can sign up: the admin adds people under Users.
+1. Sign in as `admin` with the password from the launch. Nobody can sign up: the admin adds people under Users, and each person sees only messages from their own applications.
 2. Under Apps, create an application and set its default priority to 5. Copy the token, which Gotify shows once.
 3. Send a test: `curl "https://<app>.fly.dev/message?token=<token>" -F "message=Backup done"`.
 4. Sign in to the Android app with your app's address, and turn off battery optimization for Gotify, or Android can stop it.
 5. A new version can change the database. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own copy, keep Gotify open in a browser tab so the Machine runs. In `fly ssh console`, run `apt-get update && apt-get install -y sqlite3`, then `sqlite3 /app/data/gotify.db ".backup /tmp/gotify.db"`. Copy it off with `fly ssh sftp get /tmp/gotify.db`.
+6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own copy, stay signed in to Gotify in a browser tab so the Machine runs. In `fly ssh console`, run `apt-get update && apt-get install -y sqlite3`, then `sqlite3 /app/data/gotify.db ".backup /tmp/gotify.db"`. Copy it off with `fly ssh sftp get /tmp/gotify.db`.
 
 ## Why run Gotify on Fly.io
 
@@ -34,7 +34,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Why does my phone show no notification?
 
-Check the priority first. A new application's default priority is 0, and the Android app shows no notification for that. Priority 1 to 3 shows an icon, 4 to 7 adds a sound, and 8 to 10 also vibrates.
+A new application's default priority is 0, and the Android app shows no notification for that. Raise it under Apps. Priority 1 to 3 shows an icon, 4 to 7 adds a sound, and 8 to 10 also vibrates.
 
 ### Is there an iPhone app?
 
@@ -46,7 +46,7 @@ No. Gotify stores each message even with no phone connected, and the Android app
 
 ### How do I reset a lost admin password?
 
-Open Gotify in a browser so the Machine runs. In `fly ssh console`, run `cd /app && ./gotify-app user set-password admin` and type a new one. Then run `fly apps restart <app>`, because Gotify's docs warn against changing users under a running server.
+Load Gotify's page to start the Machine, which stops again within minutes if nobody is signed in. In `fly ssh console`, run `cd /app && ./gotify-app user set-password admin` and type a new one. Then run `fly apps restart <app>`, because Gotify's docs warn against changing users under a running server.
 
 ## Links
 

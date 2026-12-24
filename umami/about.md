@@ -3,14 +3,14 @@ Umami is web analytics you host yourself, without cookies. One script on your si
 ## What you can do with Umami
 
 - See which campaign brought visitors, from the UTM tags in your links.
-- Track a button or a form by adding a `data-umami-event` attribute to it.
+- Count clicks on a button or link by adding a `data-umami-event` attribute to it.
 - Build a funnel from landing page to checkout and see where people leave.
 - Send a client a share link to one site's stats, with no account.
 - Ask Anthropic's Claude Code about your traffic through Umami's read-only MCP server, once you set `MCP_ENABLED=1` and make an API key.
 
 ## Hosting Umami on Fly.io
 
-Umami is a Node.js app that keeps everything in PostgreSQL. It has to answer whenever someone opens a page on your site.
+Umami is a Node.js app that keeps everything in PostgreSQL.
 
 This template runs Umami on one VM that stays on, which Fly.io calls a Machine, with no disk of its own. The launch creates a Managed Postgres database, connects Umami to it, and generates the keys for sessions and two-factor sign-in.
 
@@ -24,7 +24,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 2. Under Websites, add your site. Then select Edit, copy the tracking code, and paste it into the `<head>` of every page.
 3. Before an update, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) and wait until `fly mpg backup list <cluster id>` shows it finished. Umami updates its database when a new version starts.
 4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
-5. The Developer plan keeps its daily backup for one day, so keep a copy of your own. Run `fly mpg proxy <cluster id>`, then `pg_dump` against `127.0.0.1:16380` with the user, password and database name from `fly ssh console -C "printenv DATABASE_URL"`.
+5. The Developer plan keeps its daily backup for one day, so keep your own copy. Run `fly mpg proxy <cluster id>`, then in a second terminal `pg_dump "postgresql://<user>:<password>@127.0.0.1:16380/<database>" -f umami.sql`. `fly ssh console -C "printenv DATABASE_URL"` shows all three. `pg_dump` can't be older than the database's Postgres.
 
 ## Why run Umami on Fly.io
 
@@ -48,11 +48,11 @@ Run `fly certs add <domain>`, point its DNS at the app, and open Umami there. It
 
 ### What if I lose the admin password?
 
-Umami sends no email, so there is no reset link. Another admin can set a new password under Admin > Users, so make a second admin now.
+Umami sends no reset email. Another admin can set a new password under Admin > Users, so make a second admin now. With no other admin, put a new bcrypt hash in the `user` table through `fly mpg connect <cluster id>`.
 
 ### How long does Umami keep data?
 
-Until you delete it. The Developer plan's storage grows only up to a limit, so move a busy site to a larger plan before it fills.
+Until you delete it. Move a busy site to a larger plan before the Developer plan's storage fills.
 
 ## Links
 

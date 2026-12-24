@@ -2,10 +2,10 @@ ntfy (said "notify") sends push notifications to your phone or browser from any 
 
 ## What you can do with ntfy
 
-- Get a message when a backup or a build ends, with one `curl` line in the script.
+- Get a message when a backup or build ends, with one `curl` line in the script.
 - Receive alerts from Uptime Kuma, Home Assistant and other tools.
 - Mark a message urgent, or add buttons that open a link or call an API.
-- Attach a log or a camera image, or schedule a message for tomorrow morning.
+- Attach a log or camera image, or schedule a message for tomorrow.
 
 ## Hosting ntfy on Fly.io
 
@@ -17,17 +17,17 @@ This template runs ntfy on one VM that stays on, which Fly.io calls a Machine, w
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. In `fly ssh console`, run `ntfy user add --role=admin admin` and choose a password for the web page.
-2. In the same shell, give each script a user that can only send: `ntfy user add backup`, `ntfy access backup backups write-only`, then `ntfy token add backup`. A token can do whatever its user can, so keep the admin's out of scripts.
+1. If there is no admin yet, run `ntfy user add --role=admin admin` in `fly ssh console` and choose a password.
+2. In `fly ssh console`, give each script a user that can only send: `ntfy user add backup`, `ntfy access backup backups write-only`, then `ntfy token add backup`. A token can do whatever its user can, so keep the admin's out of scripts.
 3. Send a test: `curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/backups`.
-4. In the phone app's settings, set your app's address as the default server and add your user. Then subscribe to `backups`. In a browser, messages show only while an ntfy tab is open.
+4. In the phone app's settings, set your app's address as the default server and add the `admin` user. Then subscribe to `backups`. In a browser, messages show only while an ntfy tab is open.
 5. A new version can change the databases. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 6. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. To copy users and tokens, run `apk add sqlite` and `sqlite3 /var/lib/ntfy/user.db ".backup /tmp/user.db"` in `fly ssh console`, then `fly ssh sftp get /tmp/user.db` on your computer.
 
 ## Why run ntfy on Fly.io
 
 - **Alerts come from outside your own network.** When your home or office connection fails, ntfy still runs, so a monitor elsewhere can reach your phone.
-- **Rate limits count the real sender.** ntfy limits requests per address, 60 at once and then one every 5 seconds. Fly.io passes each sender's address along and the template has ntfy read it, so one noisy script doesn't block the rest.
+- **Rate limits count the real sender.** ntfy limits requests per address, 60 at once and then one every 5 seconds. Fly.io passes each sender's address along and the template has ntfy read it, so one noisy server doesn't block the rest.
 - **Messages and tokens are on an encrypted disk.** The Volume that holds them is encrypted at rest.
 
 ## Questions

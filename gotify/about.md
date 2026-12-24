@@ -1,4 +1,4 @@
-Send yourself a push notification from any script with one REST call, on a server that costs almost nothing while it waits. Gotify is a free, open source notification server that you host yourself, and a simple self-hosted alternative to Pushover for Android users. Your scripts and services send it messages over HTTP, and they show up at once in the Gotify Android app and on its web page, where they stay until you delete them. The Android app gets messages over its own connection, with no Google push service in between.
+Send yourself a push notification from any script with one REST call, on a small server of your own. Gotify is a free, open source notification server that you host yourself, and a simple self-hosted alternative to Pushover for Android users. Your scripts and services send it messages over HTTP, and they show up at once in the Gotify Android app and on its web page, where they stay until you delete them. The Android app gets messages over its own connection, with no Google push service in between.
 
 This template runs Gotify on Fly.io with a disk for its messages and an HTTPS address, and creates your admin account with a generated password.
 
@@ -15,7 +15,7 @@ This template runs Gotify on Fly.io with a disk for its messages and an HTTPS ad
 
 ### Gotify vs Pushover
 
-Pushover is a hosted service with apps for Android, iPhone and desktop, sold as a one-time purchase on each platform. Gotify is free, keeps your messages on your own server, and needs no account with anyone. Pick Pushover if you use an iPhone or want nothing to run. Pick Gotify for a free, private server for your Android phone and browser.
+Pushover is a hosted service with apps for Android, iPhone and desktop, sold as a one-time purchase on each platform. Gotify and its app are free, your messages stay on your own server, and that server is small enough to fit in Fly.io's Free plan. Pick Pushover if you use an iPhone or want nothing to run. Pick Gotify for a free, private server for your Android phone and browser.
 
 ### Gotify vs ntfy
 
@@ -35,7 +35,7 @@ Gotify is one small Go program that keeps users, tokens and messages in a SQLite
 ## After you deploy
 
 1. Save the admin password from the deploy's first step and sign in as `admin`.
-2. Under Apps, create an app, set its default priority to 5 and copy its token.
+2. Under Apps, create an app, set its default priority to 5 and copy its token, which Gotify shows once.
 3. Send a test with one `curl` line, then sign in to the Android app with your server's address.
 
 The deploy notes below cover backups, updates and a lost password.

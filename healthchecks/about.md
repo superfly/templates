@@ -15,7 +15,7 @@ This template runs Healthchecks on Fly.io with a disk for its database and an HT
 
 ### Healthchecks vs Cronitor
 
-Cronitor, now called Monitor.io, is a hosted monitor for cron jobs, websites and APIs in one place. Its free plan covers a handful of monitors, and paid plans are billed per monitor. Self-hosted Healthchecks has no charge per check, so a hundred jobs cost the same as one. Pick Cronitor for one hosted tool that also watches your websites. Pick Healthchecks for many jobs at a flat cost, with the data on your own server.
+Cronitor, now called Monitor.io, is a hosted monitor for cron jobs, websites and APIs in one place. Its free plan covers a handful of monitors, and paid plans are billed per monitor. Self-hosted Healthchecks has no charge per check, so a hundred jobs cost the same as one, on a server small enough to fit in Fly.io's Free plan. Pick Cronitor for one hosted tool that also watches your websites. Pick Healthchecks for many jobs at a flat cost, with the data on your own server.
 
 ### Healthchecks vs Uptime Kuma
 

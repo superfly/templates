@@ -15,7 +15,7 @@ This template runs Kener on Fly.io with its database, the Redis queue it needs a
 
 ### Kener vs Atlassian Statuspage
 
-Statuspage is the hosted status page many large companies use, with plans priced by subscribers and team members. It shows what you or your tools tell it, so it needs monitoring from somewhere else. Kener checks your services itself and puts the results on the page, with incidents and maintenance on top, for the cost of a small server. Pick Statuspage for a large subscriber list and a formal incident process. Pick Kener for a branded page that monitors itself.
+Statuspage is the hosted status page many large companies use, with plans priced by subscribers and team members. It shows what you or your tools tell it, so it needs monitoring from somewhere else. Kener checks your services itself and puts the results on the page, with incidents and maintenance on top, for the cost of a small server and its Redis. Pick Statuspage for a large subscriber list and a formal incident process. Pick Kener for a branded page that monitors itself.
 
 ### Kener vs Instatus
 

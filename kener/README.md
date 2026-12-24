@@ -26,7 +26,7 @@ About $13.84 in Ashburn (`iad`): $3.69 for the Machine, $0.15 for the volume and
 
 - **Pay-as-you-go Redis costs more here.** With only the two sample monitors, Kener sent about 24 Redis commands a second, which is about $120 a month at $0.20 per 100,000. With 30 monitors it sent more. The fixed plan is $10.
 - **512 MB is the size.** With 30 monitors that check each minute, 10 visitors at once for 30 seconds got no errors, and 245 MB stayed free. At 256 MB the health check failed under the same load.
-- **No email until you add a mail server.** Invitations, password resets and subscriber emails need SMTP or Resend: `fly secrets set -a <app> SMTP_HOST=… SMTP_PORT=… SMTP_USER=… SMTP_PASSWORD=… SMTP_SENDER=…`.
+- **No email until you add a mail server.** Invitations, password resets and subscriber emails need SMTP or Resend: `fly secrets set -a <app> SMTP_HOST=… SMTP_PORT=… SMTP_USER=… SMTP_PASSWORD=… SMTP_SENDER=…`. For port 465, also set `SMTP_SECURE=1`.
 - **Never change `KENER_SECRET_KEY`.** A new one signs everyone out and stops every API key.
 - **For a custom domain,** run `fly certs add <domain>`, change `ORIGIN` in `fly.toml`, deploy, and change the site URL under **Site Configurations**. Forms work only at the address in `ORIGIN`.
 - **One Machine only.** The data is in SQLite on one volume.

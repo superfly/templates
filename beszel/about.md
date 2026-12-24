@@ -15,7 +15,7 @@ This template runs the Beszel hub on Fly.io with a disk for its history and an H
 
 ### Beszel vs Datadog
 
-Datadog is a hosted platform for metrics, logs, traces and much more, billed per host and per product. Beszel covers the basics most small teams check every day: resources, containers and alerts, with no charge per server. Pick Datadog for full observability across a large fleet. Pick Beszel for a clear view of your servers at the cost of one small app.
+Datadog is a hosted platform for metrics, logs, traces and much more, billed per host and per product. Beszel covers the basics most small teams check every day: resources, containers and alerts, with no charge per server, on a hub small enough to fit in Fly.io's Free plan. Pick Datadog for full observability across a large fleet. Pick Beszel for a clear view of your servers at the cost of one small app.
 
 ### Beszel vs Netdata
 
@@ -39,7 +39,7 @@ Beszel has two parts: the agent, which you install on each server you watch, on 
 ## After you deploy
 
 1. Sign in with the email and password from the launch, and turn on the trusted proxy setting that the deploy's steps show.
-2. Select Add System, copy the install command for Docker or Linux, and run it on your server.
+2. Select Add System, enter your server's name and address, and copy the install command for Docker or Linux. Save the system, then run the command on your server.
 3. Turn on alerts with the bell next to each system, and add where they go under Settings.
 
 The deploy notes below cover backups, updates and your own domain.

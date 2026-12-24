@@ -20,7 +20,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 1. Save the admin password that the launch shows.
 2. Open the app and sign in with the admin email and password. Beszel creates this account on its first start, so there is no sign-up page to close.
 3. Open `https://<app>.fly.dev/_/#/settings`, sign in with the same email and password, add `Fly-Client-IP` as a trusted proxy header, and save. Until you do, Beszel sees Fly.io's proxy as the address of every visitor, so its limit of 10 sign-ins a minute is shared by everyone, and a stranger's wrong passwords lock you out too.
-4. Select **Add System**, then copy the install command for Docker or the binary and run it on your server. The command sets `HUB_URL` and `TOKEN`, so the agent connects out to the hub over HTTPS and your server needs no open port.
+4. Select **Add System**, enter a name and your server's address, and copy the install command for Docker or the binary. Select **Add System** in that window to save, or the hub refuses the agent. Then run the command on your server. The command sets `HUB_URL` and `TOKEN`, so the agent connects out to the hub over HTTPS and your server needs no open port.
 
 ## Known limits
 
@@ -36,6 +36,7 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Alerts:** none is on at first. Turn them on with the bell next to each system. For chat, add a [Shoutrrr URL](https://beszel.dev/guide/notifications/) under **Settings > Notifications**, such as `discord://<token>@<webhook id>`. A plain `https://` webhook URL fails. Email needs your own mail server, set in `/_/#/settings/mail`.
+- **Add people:** there is no sign-up. Add each person in the admin area at `/_/`, under **Users**. They see their own systems and the ones shared with them.
 - **Back up:** open `/_/#/settings/backups`, create a backup and download it. The zip holds the database and the hub's key. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.

@@ -15,7 +15,7 @@ This template runs Gatus on Fly.io with a disk for its history and an HTTPS addr
 
 ### Gatus vs UptimeRobot
 
-UptimeRobot is a hosted monitor with a point-and-click dashboard, and its paid plans check from several regions. Its free plan checks every five minutes and caps the number of monitors. Gatus checks as often as you set, with no cap, and tests each answer against conditions you write. Pick UptimeRobot for checks from around the world with nothing to run. Pick Gatus for detailed checks, short intervals and monitoring you keep in Git.
+UptimeRobot is a hosted monitor with a point-and-click dashboard, and its paid plans check from several regions. Its free plan checks every five minutes and caps the number of monitors. Gatus checks as often as you set, with no cap, and tests each answer against conditions you write, on a server small enough to fit in Fly.io's Free plan. Pick UptimeRobot for checks from around the world with nothing to run. Pick Gatus for detailed checks, short intervals and monitoring you keep in Git.
 
 ### Gatus vs Atlassian Statuspage
 

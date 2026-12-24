@@ -15,7 +15,7 @@ This template runs ntfy on Fly.io with a disk for its users and messages and an 
 
 ### ntfy vs Pushover
 
-Pushover is a hosted service with its own apps, sold as a one-time purchase on each platform where you receive notifications. ntfy is free on every platform, and with your own server, your messages and topics stay on it. Pick Pushover for a hosted service with nothing to run. Pick ntfy for a server you control, open source apps and no purchase per device.
+Pushover is a hosted service with its own apps, sold as a one-time purchase on each platform where you receive notifications. ntfy's apps are free on every platform, your messages and topics stay on your own server, and that server is small enough to fit in Fly.io's Free plan. Pick Pushover for a hosted service with nothing to run. Pick ntfy for a server you control, open source apps and no purchase per device.
 
 ### ntfy vs Gotify
 

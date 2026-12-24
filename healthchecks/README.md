@@ -24,7 +24,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 ## Known limits
 
-- **No email until you add a mail server.** Email alerts, reports and sign-in links need SMTP: `fly secrets set -a <app> EMAIL_HOST=… EMAIL_HOST_USER=… EMAIL_HOST_PASSWORD=… DEFAULT_FROM_EMAIL=…`. Webhook and chat integrations work without it. Until then, `EMAIL_HOST` is `127.0.0.1`, where no mail server runs: an email integration shows "SMTP connection error", and the sign-in page offers a link by email that never comes. Sign in with the password.
+- **No email until you add a mail server.** Email alerts, reports and sign-in links need SMTP: `fly secrets set -a <app> EMAIL_HOST=… EMAIL_HOST_USER=… EMAIL_HOST_PASSWORD=… DEFAULT_FROM_EMAIL=…`. It uses port 587. Then add your address again under **Integrations**. Webhook and chat integrations work without it. Until then, `EMAIL_HOST` is `127.0.0.1`, where no mail server runs: an email integration shows "SMTP connection error", and the sign-in page offers a link by email that never comes. Sign in with the password.
 - **Two-factor setup and Set Password also need email.** Each first emails you a code. An invited teammate joins but gets no email, so set their password under **Site Administration**.
 - **Without a mail server, turn off Email Reports.** They are on for every new account, and a monthly report that comes due stops Healthchecks. Fly.io starts it again, but for a few seconds pings and pages fail. Turn them off in **Account Settings**, **Email Reports**.
 - **Sign-up is closed.** `REGISTRATION_OPEN = "False"` in `fly.toml`. Invite people to a project from its **Settings**, which needs email, or create their accounts the same way as the admin.

@@ -1,6 +1,6 @@
 # Grafana
 
-[Grafana](https://grafana.com/oss/grafana/) shows your metrics, logs and database queries as dashboards, and sends alerts when a value crosses a line. It reads from Prometheus, Loki, Postgres, MySQL and many other data sources. This template runs the official image, version 13.4.0.
+[Grafana](https://grafana.com/oss/grafana/) shows your metrics, logs and database queries as dashboards, and sends alerts when a value crosses a line. It reads from Prometheus, Loki, Postgres, MySQL and many other data sources. This template runs the official image, version 13.4.1.
 
 ## What it creates
 
@@ -27,7 +27,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **512 MB is the size.** It answered 10 users at once for a minute with no errors and about 160 MB free. At 256 MB the health check failed and Grafana didn't answer.
 - **One Machine only.** The data is in SQLite on one volume.
 - **No email.** Invites and alerts by email need SMTP settings (`GF_SMTP_*`). Alerts to Slack and other chat apps work without them.
-- Not tested: an upgrade, and alerts.
+- Not tested: alerts.
 
 ## Troubleshooting
 
@@ -39,8 +39,8 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 1 min 53 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 58 s |
 
-The admin signed in with the password from the launch, a wrong password and a stranger's sign-up were refused, and a dashboard survived a restart and a redeploy.
+The admin signed in with the password from the launch, a wrong password and a stranger's sign-up were refused, and a dashboard and a data source's saved password survived a restart, a redeploy and an upgrade from 13.4.0.
 
 The logo is [`public/img/grafana_icon.svg`](https://github.com/grafana/grafana/blob/4382f47d9e675888cc1d547a3c6dd559b255a358/public/img/grafana_icon.svg) from the Grafana repo, at v13.4.0.

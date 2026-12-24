@@ -1,0 +1,28 @@
+[build]
+  image = "ghcr.io/browserless/chromium:v2.67.0@sha256:33a1c40c9da0801c2ef9a8c360c20289081c245e1e23ed585f2d14205e87c7d9"
+
+[env]
+  # Two long pages at once fit in 4 GB. Browserless's default is 10.
+  CONCURRENT = "2"
+  # Chrome's first launch after a start can take over 30 seconds, Browserless's default.
+  TIMEOUT = "60000"
+  # Browserless's default filter prints TOKEN in the logs.
+  DEBUG = "browserless*,-**:verbose,-**:trace,-**:debug"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/docs/"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "4gb"

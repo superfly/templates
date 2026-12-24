@@ -1,0 +1,27 @@
+format = 1
+
+name = "Browserless"
+summary = "Headless Chrome as an API, for screenshots, PDFs, scraping and Playwright"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.browserless.io"
+source = "https://github.com/browserless/browserless"
+
+[secrets]
+TOKEN = "${random:32}"
+
+[[steps]]
+title = "Save your API token"
+text = "Every request needs it. Anyone who has it can use your browser."
+copy = "${secrets.TOKEN}"
+
+[[steps]]
+title = "Take your first screenshot"
+text = "Put your token in place of <token>. The first request after a start takes about 30 seconds."
+copy = "curl -X POST '${app.url}/screenshot?token=<token>' -H 'Content-Type: application/json' -d '{\"url\":\"https://example.com\"}' -o page.png"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "An API that stops when idle and starts again on the next request."

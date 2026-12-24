@@ -25,6 +25,7 @@ A Sprite-only template has no `fly.toml`.
 | [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 17, 2026 |
 | [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
 | [pg_pinecone](pg-pinecone) | Postgres with Pinecone's vector search, reached through a tunnel | Machine | $4.14 | Dec 17, 2026 |
+| [Browserless](browserless) | Headless Chrome behind an API, for screenshots, PDFs and Playwright | Machine | at most $25.39 | Dec 24, 2026 |
 
 Prices are for Ashburn (`iad`), always on, without outbound data or the AI provider's own bill. "Last tested" is the last real deploy. A template that changed after it says so in its README.
 

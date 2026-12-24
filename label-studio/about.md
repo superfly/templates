@@ -1,4 +1,4 @@
-Better training data makes a better model, and Label Studio is where your team makes it. It is a free, open source data labeling tool for text, images, audio, video and time series, and a self-hosted alternative to services such as Labelbox. Mark the objects in a photo, the names in a contract or the speakers in a call, from a web page that anyone on the team can use. Then export the result in the format your training code reads. There is no charge for each label or each person.
+Better training data makes a better model, and Label Studio is where your team makes it. It is a free, open source data labeling and annotation tool for text, images, audio, video and time series, and a self-hosted alternative to services such as Labelbox. Mark the objects in a photo, the names in a contract or the speakers in a call, from a web page that anyone on the team can use. Then export the result in the format your training code reads. There is no charge for each label or each person.
 
 This template runs Label Studio on Fly.io with an admin account, a disk for your projects and an HTTPS address, so a team in different places can label the same data set today.
 

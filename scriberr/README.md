@@ -18,7 +18,7 @@ About 3 cents for each hour awake. The speech models take about 21 GB of the Spr
 
 ## First sign-in
 
-1. Wait for the setup to finish. **The first start takes about 15 minutes**, because Scriberr downloads and installs its speech models before it opens.
+1. Wait for the setup to finish. **The first start takes about 19 minutes**, because Scriberr downloads and installs its speech models before it opens.
 2. Open the Sprite's URL and create your account. Scriberr lets only one account register: after the first one, the register page refuses everyone.
 3. Upload a recording, pick a model (start with Whisper `small` on the CPU) and start the transcription.
 

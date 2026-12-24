@@ -1,6 +1,6 @@
 # Docker Registry
 
-[Docker Registry](https://github.com/distribution/distribution) stores your container images, so you can push and pull them like on Docker Hub, but private. A password keeps strangers out. This template runs the official `registry` image, version 3.1.4.
+[Docker Registry](https://github.com/distribution/distribution) stores your container images, so you can push and pull them like on Docker Hub, but private. A password keeps strangers out. This template runs the official `registry` image, version 3.1.5.
 
 ## What it creates
 
@@ -48,14 +48,14 @@ fly logs -a <app> --no-tail | grep 'default user'
 - **After a stop, the first request waits about 3 s.**
 - **Each request checks the password with bcrypt.** With 10 clients at once, a manifest took about 0.7 s.
 - **256 MB is the size,** the smallest there is. With 10 clients pulling a 31 MB layer for 30 seconds (87 pulls, 2.7 GB) and then 10 clients reading a manifest for 20 seconds (268 requests), no request failed, and 142 MB stayed free.
-- Not tested: an upgrade, a full volume and its growth, and images for other platforms.
+- Not tested: a full volume and its growth, and images for other platforms.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 20 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 21 s |
 
-With no password and with a wrong one, the registry answered 401. With the logged password, `docker login` worked, and an image was pushed and pulled back. The images and the password survived a restart and a redeploy. The lost-password steps above gave a new password, the old one stopped working, and the images stayed.
+With no password and with a wrong one, the registry answered 401. With the logged password, `docker login` worked, and an image was pushed and pulled back. The images and the password survived a restart and a redeploy. An app on 3.1.4 upgraded to 3.1.5 with one deploy, and kept its images and password. The lost-password steps above were last tested on 3.1.4: they gave a new password, the old one stopped working, and the images stayed.
 
 The logo is [`distribution-logo.svg`](https://github.com/distribution/distribution/blob/fc2200e74c2adf7378c96147770e1c13f1fb286f/distribution-logo.svg) from the distribution repo.

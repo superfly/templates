@@ -9,19 +9,21 @@ A dedicated server for [Factorio](https://factorio.com), so you and your friends
 - **A dedicated IPv4 address.** Factorio uses UDP on port 34197, which Fly.io's shared IPv4 can't carry. The server binds to `fly-global-services`, the address where Fly.io delivers UDP.
 - **A new map** on the first start, saved as `_autosave1`.
 
+It asks for your Factorio username, for the whitelist.
+
 ## Monthly cost
 
 About $15.69 in Ashburn (`iad`): $13.39 for the Machine, $0.30 for the volume and $2 for the IPv4 address.
 
 ## First sign-in
 
-1. **Close the server to strangers.** Run this right after the launch, with your Factorio username in place of `NAME`:
+1. **Close the server to strangers.** Run this right after the launch. It puts the username you gave at the launch on the whitelist:
 
    ```
-   fly ssh console -a <app> -C "rcon '/whitelist add NAME'"
+   fly ssh console -a <app> -C 'sh -c "rcon /whitelist add $FACTORIO_PLAYER"'
    ```
 
-   Run it again for each friend. `rcon '/whitelist get'` lists them.
+   For each friend, run it again with their name in place of `$FACTORIO_PLAYER`. `fly ssh console -a <app> -C "rcon '/whitelist get'"` lists everyone.
 2. In Factorio, choose **Multiplayer**, **Connect to address**, and enter `<app>.fly.dev`.
 
 ## Known limits
@@ -40,8 +42,9 @@ About $15.69 in Ashburn (`iad`): $13.39 for the Machine, $0.30 for the volume an
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 24, 2026 | v0.5.34 | `iad` | 35 s |
 | Dec 18, 2026 | v0.5.38 | `iad` | 31 s |
 
-The server bound to `fly-global-services` and answered a Factorio connection request over UDP at the dedicated IPv4 and at `<app>.fly.dev`. A player added with `rcon` stayed on the whitelist, and the saved map loaded again, after a restart and a redeploy. With nobody on, the Machine kept 1,357 MB of 1,971 MB free.
+On Dec 24, the first step's command put the username from the launch on the whitelist, and it stayed there after a restart and a redeploy. On Dec 18, the server bound to `fly-global-services` and answered a Factorio connection request over UDP at the dedicated IPv4 and at `<app>.fly.dev`. A player added with `rcon` stayed on the whitelist, and the saved map loaded again, after a restart and a redeploy. With nobody on, the Machine kept 1,357 MB of 1,971 MB free.
 
 The logo is a plain gear drawn for this template.

@@ -1,60 +1,100 @@
-Ollama downloads and runs open models, such as Google's Gemma, with one command each, and serves them through an API that also speaks a subset of OpenAI's. Developers use it to put open models behind their own apps and scripts. It is open source under the MIT license, and when a model runs locally, Ollama doesn't see your prompts. This template suits one developer, who reaches it through a tunnel.
+Run open AI models on a server of your own, and stop counting tokens. Ollama downloads models such as Google's Gemma or Alibaba's Qwen with one command and answers on an API, so your code can use a private model in place of OpenAI's or Anthropic's. Developers pick it because it is free, works with almost every AI tool, and sends no prompt to a model company.
+
+This template gives you Ollama on a computer in the cloud that isn't your laptop: installed, running, private to you, and with a first small model ready to answer.
 
 ## What you can do with Ollama
 
-- Chat with an open model from any Ollama client, or call its API from a script with `curl`.
-- Point code that already uses an OpenAI client library at Ollama by changing the base URL.
-- Make embeddings for semantic search with an embedding model such as `nomic-embed-text`.
-- Get JSON that follows a schema you give, or let a model that supports tools, such as `qwen3`, call functions you define.
-- Build your own model from a Modelfile, with a base model, a system prompt and settings.
+- **Build an AI feature without a bill per call.** Point the OpenAI library at Ollama's address and test all day against a small model.
+- **Keep sensitive text to yourself.** Summarize support tickets or sort private notes with a model that runs on your own server.
+- **Make embeddings for search.** Turn your documents into vectors with an embedding model, and build semantic search on top.
+- **Get clean data out of text.** Give Ollama a JSON schema, such as name, date and total, and it returns answers in that shape.
+- **Try new open models quickly.** Pull one, ask it ten questions, and delete it if you don't like it. Your laptop's disk and fan stay out of it.
+- **Make a model your own.** Save a system prompt and settings as a named model, and use it from every script.
+
+## Ollama compared with other tools
+
+### Ollama vs ChatGPT
+
+OpenAI's ChatGPT is a finished app with very large models behind it. Ollama is an engine for open models that you call from your own tools, and the small models that suit a CPU know less and reason less. Pick ChatGPT for hard questions and everyday help. Pick Ollama for private text, for experiments, and for simple jobs you run many times.
+
+### Ollama vs LM Studio
+
+LM Studio is a polished desktop app: you browse models, download one and chat, all on the computer in front of you. Ollama is a server with a command line, made to be called by other programs. Pick LM Studio if you want a chat window on a strong laptop. Pick Ollama if you want an API that your code and your other apps can use.
+
+### Ollama vs LocalAI
+
+LocalAI, which has a Fly.io template too, covers more kinds of model behind one API, such as speech and images, and has a web page and an API key. Ollama does less and is quicker to learn, and more tools support it by name. Pick LocalAI if you want one server for text, sound and pictures, or an address your apps can call from anywhere. Pick Ollama for text models and the shortest path to a first answer.
+
+### Ollama vs vLLM
+
+vLLM is built to serve one model to many people at once, usually on strong graphics cards. Ollama is built for one person or a small job. Pick vLLM for a product with heavy traffic. Pick Ollama to develop, test and automate.
+
+## Ollama's cloud or self-hosting
+
+Ollama also sells a cloud that runs large open models for you, billed by usage or by subscription ([plans](https://ollama.com/pricing)). It is the way to use a model far too big for your own computer. Running Ollama yourself means no charge per token and prompts that stay on your server, with smaller models. Doing that well usually means a spare computer, an install, a service that restarts, and a way to keep strangers out. This template sets them up.
 
 ## Hosting Ollama on Fly.io
 
-Ollama is one server on port 11434. Each model must fit in memory, and on a CPU that means the computer's own memory. Models live on disk, from hundreds of megabytes to many gigabytes each. The API has no sign-in, so anyone who can reach the port can use it. The server has no chat page: you use a client, a script or the terminal.
+Ollama has no password. Anyone who can reach its port can use it, so a server set up in a hurry can end up open to the whole internet. This template avoids that from the start. It installs Ollama on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The address is private, and you reach Ollama through a tunnel from your own computer, so to your code it looks like Ollama runs on `localhost`.
 
-This template installs Ollama on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The setup script starts Ollama as a service and pulls Google's small `gemma3:1b`, so the first question works right away. Ollama runs on the CPU. The Sprite's address stays private, and you reach Ollama through a tunnel from your own computer.
-
-## After you deploy
-
-1. Start the tunnel with `fly sprites proxy -s <sprite> 11434` and leave it running. Ollama clients then use `http://localhost:11434`, and OpenAI clients use `http://localhost:11434/v1`.
-2. For a quick chat, open a shell with `fly sprites console -s <sprite>` and run `ollama run gemma3:1b`. `ollama pull <model>` adds a model, `ollama ls` lists them and `ollama rm` deletes one.
-3. Copy the setup script from this page into the Sprite as `setup.sh`. Ollama reads its settings from environment variables: put them in the line that creates the service.
-4. To apply that change, or to update, run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script.
-5. Everything Ollama keeps is under `~/.ollama`. A model from the library downloads again, and your own models rebuild from their Modelfiles, so keep those. A Sprite checkpoint saves the whole disk.
+The template also downloads Gemma, a small model from Google that runs well without a graphics card. There is nothing to fill in before you choose Deploy.
 
 ## Why run Ollama on Fly.io
 
-- **An API with no sign-in stays private.** A Sprite's URL is private until you make it public, so Ollama isn't open to the internet unless you open it.
-- **Models stay downloaded.** The Sprite keeps them on its disk through every sleep, so a wake doesn't mean downloading gigabytes again.
-- **Idle time costs almost nothing.** The Sprite sleeps when nobody uses it, and a sleeping Sprite costs only its stored data.
+- **Private by default.** Only the admins of your Fly.io organization can reach it, so an API with no password isn't a problem.
+- **It costs almost nothing while you sleep.** The Sprite sleeps when you stop using it and wakes when you come back.
+- **Models stay downloaded.** The disk keeps them through every sleep, so you download each one once.
+- **Your laptop stays cool.** The model uses the Sprite's memory and processors, and your battery lasts.
+- **Nothing to undo.** Break something, and you delete the Sprite and deploy another. Your own computer never changed.
+
+## After you deploy
+
+1. Start the tunnel with the one command from the deploy notes, and leave it running.
+2. Send a first question to `http://localhost:11434` from a script or any Ollama app.
+3. Change the base URL in code that uses the OpenAI library to `http://localhost:11434/v1`.
+4. Pull a second model from the [Ollama library](https://ollama.com/library) and compare the two.
+
+The deploy notes below cover the tunnel, updates, adding models and settings.
 
 ## Questions
 
-### Why can't my app call the Sprite's URL?
+### Is Ollama free?
 
-The URL is private and asks for a Fly.io sign-in, because Ollama's API has none. Connect through `fly sprites proxy` from the computer that runs your app.
+Yes. It is open source under the MIT license, and the models you run yourself have no charge per token. Each model has its own license, so check it before you sell something built on one. No model company sends you a bill, and Fly.io bills the server.
 
-### Which models can I run?
+### How much does it cost to self-host Ollama?
 
-Models that fit in the Sprite's memory. It runs on the CPU, so it suits small models such as `gemma3:1b`, and larger ones are slower. `gemma3:4b` runs too.
+The software costs nothing, so the cost is the server: here, one Sprite, billed by Fly.io for the time it is awake and the data it keeps. This page shows the cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### How do I raise the context length?
+### What are the alternatives to Ollama?
 
-On a CPU, Ollama gives a model a 4k-token context. Set `num_ctx` in one request, or `OLLAMA_CONTEXT_LENGTH` in the service line for every request. A longer context uses more memory.
+LM Studio and Jan, for a desktop app. LocalAI and llama.cpp, for a server you run yourself, and both have a Fly.io template. vLLM, for heavy traffic on graphics cards. OpenRouter, if you want open models without running any.
 
-### Can several people use it at once?
+### Can Ollama run without a GPU?
 
-By default Ollama answers one request at a time for each model and queues the rest. `OLLAMA_NUM_PARALLEL` raises that, and each extra request uses more memory.
+Yes. Here it runs on the CPU, which suits small models such as Gemma's smaller sizes. Larger models work as long as they fit in memory, but they answer more slowly.
 
-### Does Ollama send my prompts to ollama.com?
+### Does Ollama have an API?
 
-Not for local models. Only models with `cloud` in the tag run on Ollama's servers. To turn them off, set `disable_ollama_cloud` to `true` in `~/.ollama/server.json`.
+Yes, and that is its strong point. It has its own API and one in OpenAI's format, so most AI libraries and apps work with it after you change the address.
+
+### Is Ollama private?
+
+Yes, for models that run on your server: the prompts and answers stay there. Models with `cloud` in their name are the exception, because they run on Ollama's servers. The deploy notes show how to turn those off.
+
+### Can I use Ollama from a website or a phone app?
+
+Not with this template directly, because the address is private on purpose. It is made for one developer and the tools on that developer's computer. For an API that a website can call with a key, use the LocalAI or llama.cpp template.
+
+## Deploy Ollama on Fly.io
+
+Choose Deploy, and Fly.io creates the Sprite, installs Ollama and downloads the first model. There are no fields to fill in. Start the tunnel, ask why the sky is blue, and you have a model of your own.
 
 ## Links
 
 - [Ollama website](https://ollama.com)
-- [Ollama source on GitHub](https://github.com/ollama/ollama)
 - [Ollama docs](https://docs.ollama.com)
+- [Ollama model library](https://ollama.com/library)
 - [OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility)
-- [Ollama FAQ](https://docs.ollama.com/faq)
+- [Ollama source on GitHub](https://github.com/ollama/ollama)
 - [Sprites](https://docs.fly.io/sprites)

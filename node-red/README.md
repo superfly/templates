@@ -28,6 +28,7 @@ Keep `NODE_RED_CREDENTIAL_SECRET`. Without it, Node-RED can't read the credentia
 - **One user.** To add more, change `users` and `authenticate` in `settings.js`.
 - **512 MB is the size.** At 256 MB, flows answered under load, but installing a node from the palette ran out of memory and hung for more than 5 minutes. At 512 MB, the same install took 18 seconds with 221 MB free, and 10 clients on a webhook, the editor and the node list for 70 seconds had no failed requests, with 330 MB free.
 - **A sign-in lasts 7 days.**
+- **5 wrong passwords block an address for 10 minutes.** `"trust proxy": 2` in `settings.js` makes Node-RED count each visitor's own address. 50 wrong passwords in 10 minutes, from any addresses, block the sign-in for everyone.
 - Not tested: an upgrade, Projects, and nodes that need build tools.
 
 ## Last tested
@@ -37,5 +38,7 @@ Keep `NODE_RED_CREDENTIAL_SECRET`. Without it, Node-RED can't read the credentia
 | Dec 18, 2026 | v0.5.38 | `iad` | 31 s |
 
 With no password and with a wrong one, the editor's API refused access. With the admin password, a flow with a webhook, a repeating timer and saved credentials was deployed and ran. The flows, the sign-in and the credentials survived a restart and a redeploy, and the credentials file on the volume was encrypted.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`node-red-256.svg`](https://github.com/node-red/node-red/blob/da85f1cf05a581560f0571ad24332903c7804bfc/packages/node_modules/@node-red/editor-client/src/images/node-red-256.svg) from the Node-RED repo.

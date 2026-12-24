@@ -1,6 +1,6 @@
 # Local Deep Research
 
-[Local Deep Research](https://github.com/LearningCircuit/local-deep-research) is an AI research assistant. You ask a question, and it searches the web and sources such as arXiv, PubMed and GitHub, reads the results with your AI model, and writes a report with citations. This template runs the official image, version 2.0.8.
+[Local Deep Research](https://github.com/LearningCircuit/local-deep-research) is an AI research assistant. You ask a question, and it searches the web and sources such as arXiv, PubMed and GitHub, reads the results with your AI model, and writes a report with citations. This template runs the official image, version 2.1.1.
 
 ## What it creates
 
@@ -24,15 +24,15 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 
 - **Each account's data is encrypted with its password.** A lost password can't be reset: the account's research is gone with it.
 - **One Machine only.** The data is in SQLite files on one volume, so a second Machine would be a separate site.
-- **1 GB was measured without research running.** With 10 signed-in visitors at once, 400 MB stayed free. If long research runs out of memory, run `fly scale memory 2048 -a <app>`.
-- Not tested: a research run (it needs a model API key), local embedding models, and an upgrade to a later version.
+- **1 GB was measured without research running.** With 10 signed-in visitors at once, about 360 MB stayed free. If long research runs out of memory, run `fly scale memory 2048 -a <app>`.
+- Not tested: a research run (it needs a model API key), and local embedding models.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 1 min 16 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 25 s |
 
-The first account registered and signed in, a wrong password was refused, and pages redirected visitors who weren't signed in. After `LDR_APP_ALLOW_REGISTRATIONS=false`, a new registration got 403. The account still signed in after a restart and a redeploy. At `shared-cpu-1x` with 1 GB, 10 signed-in visitors at once on the home page for a minute got 1,028 pages with no errors, and 403 MB stayed free.
+The first account registered and signed in, a wrong password was refused, and pages redirected visitors who weren't signed in. After `LDR_APP_ALLOW_REGISTRATIONS=false`, a new registration was sent to the sign-in page and made no account. The account and a saved setting survived a restart, a redeploy and an upgrade from 2.0.8. At `shared-cpu-1x` with 1 GB, 10 signed-in visitors at once on the home page for a minute got 925 pages with no errors, and 367 MB stayed free.
 
 The logo is [`src/local_deep_research/web/static/favicon.png`](https://github.com/LearningCircuit/local-deep-research/blob/f1037dc686ac4e5e43f0bf0ab558cca9071ca646/src/local_deep_research/web/static/favicon.png) from the Local Deep Research repo.

@@ -4,7 +4,7 @@
 
 ## Why only a Sprite
 
-Vane has no sign-in: anyone who reaches it can use it and spend your API key. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users`.
+Vane has no sign-in: anyone who reaches it can use it and spend your API key. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
 ## What it creates
 

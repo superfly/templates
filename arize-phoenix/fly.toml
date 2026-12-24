@@ -1,8 +1,9 @@
 [build]
-  image = "docker.io/arizephoenix/phoenix:version-23.0.0@sha256:e45e02e58beb664c52af2f251cd808c5ee5326caa5ee2868fc9bf01e72ae41ed"
+  image = "docker.io/arizephoenix/phoenix:version-23.3.0@sha256:73fa68ce4f8351c7dd51a94c0bae78ddad7ee9a8808c26041e7c6a8a3f489bfc"
 
 [env]
   PHOENIX_ENABLE_AUTH = "true"
+  PHOENIX_TELEMETRY_ENABLED = "false"
   PHOENIX_USE_SECURE_COOKIES = "true"
   # Not /phoenix: the image keeps its Python environment there.
   PHOENIX_WORKING_DIR = "/data"

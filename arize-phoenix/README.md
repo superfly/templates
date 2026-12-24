@@ -1,6 +1,6 @@
 # Arize Phoenix
 
-[Arize Phoenix](https://phoenix.arize.com) collects traces from your LLM apps and agents, so you can see each prompt, answer, tool call and cost. It also runs evaluations, keeps datasets and versions your prompts. It takes OpenTelemetry traces and works with OpenAI, Anthropic, LangChain, LlamaIndex and many other libraries. This template runs the official image, version 23.0.0, with its data in SQLite.
+[Arize Phoenix](https://phoenix.arize.com) collects traces from your LLM apps and agents, so you can see each prompt, answer, tool call and cost. It also runs evaluations, keeps datasets and versions your prompts. It takes OpenTelemetry traces and works with OpenAI, Anthropic, LangChain, LlamaIndex and many other libraries. This template runs the official image, version 23.3.0, with its data in SQLite.
 
 ## What it creates
 
@@ -25,18 +25,19 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 
 - **The admin password from the launch counts on the first start only.** After that, change it in Phoenix.
 - **Keep `PHOENIX_SECRET`.** With a new one, everyone is signed out, the API keys stop working, and saved provider keys can't be read.
-- **1 GB is the size.** 10 senders of 20 spans each took 2,820 spans in a minute with no errors and about 290 MB free. At 512 MB the Machine didn't pass its health check.
+- **1 GB is the size.** 10 senders of 20 spans each sent 16,500 spans in a minute with no errors and about 270 MB free. At 512 MB the Machine didn't pass its health check.
 - **Traces over HTTP only.** The OTLP gRPC port (4317) isn't open. Send to `https://<app>.fly.dev/v1/traces`.
+- **Usage tracking is off.** Without `PHOENIX_TELEMETRY_ENABLED = "false"` in `[env]`, each page also loads trackers from Reo.dev and Scarf.
 - **One Machine only.** The data is in SQLite on one volume. The volume fills with traces: extend it with `fly volumes extend`, or set a retention policy in Phoenix.
 - **The license is the Elastic License 2.0.** You may run it for yourself and your company, but not sell it as a hosted service.
-- Not tested: an upgrade, evaluations, and the playground with a real model.
+- Not tested: evaluations, and the playground with a real model.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 1 min 10 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 9 s |
 
-The admin signed in with the password from the launch, a wrong password got 401, and the API refused a request with no sign-in. A dataset survived a restart and a redeploy.
+The admin signed in with the password from the launch, a wrong password got 401, and the API refused a request with no sign-in. A dataset and a trace survived a restart, a redeploy and an upgrade from 23.0.0.
 
 The logo is [`.cursor-plugin/logo.svg`](https://github.com/Arize-ai/phoenix/blob/c6430a4c5c862c5d5e2813394c3dce1c2c90ecaa/.cursor-plugin/logo.svg) from the Phoenix repo, at v23.0.0.

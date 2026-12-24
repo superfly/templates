@@ -1,6 +1,6 @@
 # Open WebUI
 
-[Open WebUI](https://openwebui.com) is a chat site for AI models that you run yourself. It works with any provider that has an OpenAI-style API. This template runs v0.14.0, on a Machine or on a Sprite.
+[Open WebUI](https://openwebui.com) is a chat site for AI models that you run yourself. It works with any provider that has an OpenAI-style API. This template runs v0.14.3, on a Machine or on a Sprite.
 
 ## Which target
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | A group, or scheduled automations | One person |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users` |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` |
 
 ## What it creates
 
@@ -38,7 +38,8 @@ The AI provider bills its own usage.
 - **Large documents are slow.** A 1.5 MB text file took more than 5 minutes on the Machine. A `shared-cpu-2x` with 2 GB costs $13.54 a month with the volume, and restarts faster after a large file.
 - **One Machine only.** The data is in SQLite on one volume.
 - **The `slim` image doesn't fit.** Its document search needs a separate vector database.
-- Not tested: a real answer from a model, and an upgrade. The tests used a placeholder key.
+- **A script that signs in must not look like a browser.** Open WebUI gives a browser cookies in place of a token, and refuses a sign-in that sends `Sec-Fetch` headers with no matching `Origin`, as `fetch` in Node.js does. `curl` gets a token.
+- Not tested: a real answer from a model. The tests used a placeholder key.
 
 ## Troubleshooting
 
@@ -51,10 +52,12 @@ The AI provider bills its own usage.
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Machine | Dec 24, 2026 | v0.5.38 | `iad` | 1 min 57 s |
+| Sprite | Dec 24, 2026 | v0.5.38 | chosen by Sprites | 2 s to create, then 5 min 27 s |
 | Machine | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 49 s |
 | Sprite (Sprites 1) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 1 s to create, then 99 s and 170 s (two runs) |
 | Sprite (Sprites 2) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 5 s to create, then 73 s |
 
-On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. On the Sprite, the first page after sleep took 0.35 s.
+On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. A chat survived a restart, a redeploy and an upgrade from v0.14.0. On the Machine, an uploaded file did too, and 10 readers at once for a minute gave no errors, with about 170 MB free. On the Sprite, the first page after sleep took 0.35 s.
 
 The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

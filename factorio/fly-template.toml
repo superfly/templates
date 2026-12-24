@@ -8,10 +8,16 @@ website = "https://factorio.com"
 source = "https://github.com/factoriotools/factorio-docker"
 ipv4 = "dedicated"
 
+[inputs.FACTORIO_PLAYER]
+label = "Your Factorio username"
+type = "text"
+required = true
+help = "The first name on the server's whitelist. You add friends after the launch."
+
 [[steps]]
 title = "Close the server to strangers"
-text = "Put your Factorio username in place of NAME and run it. After it, only players on the whitelist can join. Run it again for each friend."
-copy = "fly ssh console -a ${app.name} -C \"rcon '/whitelist add NAME'\""
+text = "After it, only players on the whitelist can join. For each friend, run it again with their name in place of $FACTORIO_PLAYER."
+copy = "fly ssh console -a ${app.name} -C 'sh -c \"rcon /whitelist add $FACTORIO_PLAYER\"'"
 
 [[steps]]
 title = "Join the server"

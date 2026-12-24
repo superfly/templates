@@ -1,5 +1,5 @@
 [build]
-  image = "docker.io/jgraph/drawio:32.8.8@sha256:2501a8a47aa0e4900dffb47803baccc2695d10d62d6ebc1180a6f8c18c0d3eb8"
+  image = "docker.io/jgraph/drawio:33.0.9@sha256:81fd604e330b2c96fd057a7225361e2032b95a9bdafaeb19c84906fccd9a112d"
 
 [http_service]
   internal_port = 8080

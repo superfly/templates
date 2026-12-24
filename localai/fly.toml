@@ -1,5 +1,5 @@
 [build]
-  image = "localai/localai:v5.2.0@sha256:a1d7e168f81f4da1ebaf065933c862b0a4377a16cfa5c3e8642c46cafea28a2c"
+  image = "localai/localai:v5.3.1@sha256:f0f8ec6b36a5987277f6c063210f9d52dc08bc8896f124254b8fff00b7885c42"
 
 [env]
   LOCALAI_MODELS_PATH = "/data/models"

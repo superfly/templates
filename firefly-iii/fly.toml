@@ -3,7 +3,7 @@
 machine_config = "containers.json"
 
 [build]
-  image = "docker.io/fireflyiii/core:version-6.7.21@sha256:61f9a3ea1555ffa5335e4c2c40eb650a7a501e3609f056552bdef2157732d929"
+  image = "docker.io/fireflyiii/core:version-6.7.23@sha256:7dcdf25e2cbed5370c4e42ddd641835f04e30fd11818befc88a3831b08214613"
 
 [env]
   DB_CONNECTION = "sqlite"

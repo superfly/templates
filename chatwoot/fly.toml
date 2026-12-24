@@ -2,7 +2,7 @@
 kill_timeout = "30s"
 
 [build]
-  image = "chatwoot/chatwoot:v4.20.3-ce@sha256:eda5a2836db540b421d9f6ab16b89d6d7efe60e8ebf9e8c7331cc13190a29013"
+  image = "chatwoot/chatwoot:v4.21.0-ce@sha256:e27f75dd02652da0da511d5f19cf025272ef883937be5e6da145b4e136232a95"
 
 [deploy]
   release_command = "env POSTGRES_STATEMENT_TIMEOUT=600s bundle exec rails db:chatwoot_prepare"

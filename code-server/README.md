@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | One person, on a full Linux computer | One person, from the official image |
 | When nobody uses it | Sleeps, and wakes when you open the page | Stops, and starts again when you open the page |
-| Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users` | Public, behind the password page |
+| Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` | Public, behind the password page |
 | Size | The Sprite's default: 8 GB of memory | `shared-cpu-1x` with 1 GB |
 
 ## What it creates

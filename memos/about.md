@@ -1,62 +1,100 @@
-Memos is a note-taking app for short notes, which land on a timeline like posts in a private feed. You write in Markdown, add tags or photos, and find a note again by search or by date. People use it as a journal, a work log or a small public microblog, for one person or a group. It is open source under the MIT license.
+Write the thought down before it's gone. Memos is a free, open source app for quick notes that land on a timeline, like a private feed only you can post to: a self-hosted alternative to Google Keep and to messages you send yourself. There's no title to invent and no folder to choose. People use it as a journal, a work log or a tiny blog, and pick it because it opens fast, speaks Markdown and keeps the notes on their own server.
+
+This template gives you Memos at an address of your own, with HTTPS, ready for the first note a few minutes from now.
 
 ## What you can do with Memos
 
-- Jot down a thought from your phone's browser, with no title or folder to pick.
-- Keep a daily log, and look back through it on a calendar.
-- Publish chosen notes as a public page, or send one private note as a link that expires.
-- Write with others in a shared space.
-- Let an AI assistant read and add notes through the built-in MCP server.
+- **Catch ideas on the go.** Open it on your phone, type one line and save.
+- **Keep a journal.** Look back on a calendar and see what you were doing last March.
+- **Log your work.** Write what you finished each day, and the weekly report writes itself.
+- **Sort later.** Add a tag such as `#books` anywhere in the text, and find all of them with one tap.
+- **Share one note.** Make it public, or send a link that stops working after a while.
+- **Connect other tools.** Send notes in from a script through the API, or let an AI assistant read and add them.
+
+## Memos compared with other tools
+
+### Memos vs Google Keep
+
+Google Keep is free, has phone apps and reminders, and your notes are in your Google account. Memos has Markdown, a timeline and public pages, and the notes are on your own server. Pick Keep for shopping lists and reminders. Pick Memos for thoughts that you want to keep for years.
+
+### Memos vs Notion
+
+Notion can do nearly everything, and that is why a quick thought gets lost while you look for the right page. Memos has one box at the top. Pick Notion for projects and shared documents. Pick Memos for the notes you would otherwise not write.
+
+### Memos vs Obsidian
+
+Obsidian is for building a web of long notes, saved as files on your devices. Memos is for short ones, and opens in any browser with no sync to set up. Pick Obsidian to develop ideas. Pick Memos to catch them. Plenty of people use both.
+
+### Memos vs Trilium Notes
+
+Trilium Notes, which has a Fly.io template too, is a deep tree for a large knowledge base. Memos is a stream. Pick Trilium if you like to file things. Pick Memos if you like to search.
 
 ## Hosting Memos on Fly.io
 
-Memos is a single Go program. It keeps notes and accounts in SQLite and uploads in a folder next to it, so it needs no database server.
+Memos is one small program with a small database in a single file, so it needs very little. What it does need is an address that works from your phone, HTTPS, and a disk that isn't wiped with each update. This template sets those up, with nothing to fill in.
 
-This template runs Memos on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the notes and uploads. The launch sets the HTTPS address. You create the admin yourself.
-
-For one person, the template can instead use a Linux VM that sleeps between uses and keeps its disk, which Fly.io calls a Sprite. Only admins of your Fly.io organization can open it, after a Fly.io sign-in, and the web clipper can't. To let the whole organization in, run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
-
-## After you deploy
-
-If you launched a Machine from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and create the admin account right away. Until you do, anyone who opens the address can.
-2. Under Settings > System, turn on Disallow user registration and save. You can still add people under Settings > Member.
-3. New notes are private. To hide public notes from visitors too, turn off Allow public access on the same page.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Memos can't go back to an older version.
-5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
-6. For your own copy, use Settings > Export & Import. It gives a ZIP of one account's notes as Markdown, with the files. Fly.io also snapshots the whole Volume every day and keeps each snapshot for 5 days.
+Memos runs on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for notes and photos. If the notes are for you alone, you can choose a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. Only the admins of your Fly.io organization can open a Sprite's address, so pick the Machine for public notes and the web clipper.
 
 ## Why run Memos on Fly.io
 
-- **Public notes and shared links stay up.** The Machine doesn't sleep, so a link opens at any hour.
-- **A private journal gets an encrypted disk.** The Volume is encrypted at rest.
-- **A Sprite puts a second door in front.** Strangers meet the Fly.io sign-in before they reach Memos. Asleep, it costs only its stored data.
+- **Ready when the idea is.** The Machine doesn't sleep, so the page opens at once.
+- **Tiny app, tiny server.** Memos runs well on the smallest Machine that Fly.io has.
+- **Your journal isn't on somebody's ad network.** The notes are on an encrypted disk that belongs to your app.
+- **Public notes stay up.** A link that you send today still opens next year.
+- **Close to you.** Pick a region nearby, and saving a note feels instant.
+
+## After you deploy
+
+1. Open the app right away and create your admin account.
+2. Turn off sign-up in the settings, unless you want others to join.
+3. Add the page to your phone's home screen.
+4. Write something. One line is enough.
+
+The deploy notes below cover sign-up, public notes, updates, backups and your own domain.
 
 ## Questions
 
-### Can the admin read my private notes?
+### Is Memos free?
 
-Yes. In Memos, an admin can open every note, private ones included. Join someone else's Memos only if you trust its admin.
+Yes. It is open source under the MIT license, with no paid edition and no limit on notes. Fly.io bills the server.
 
-### Why does Memos say "too many requests" when I sign in?
+### How much does it cost to self-host Memos?
 
-Ten wrong passwords for one account, or 30 from one address, block sign-in for up to 15 minutes. A stranger who knows your username can cause the first. `fly apps restart <app>` clears both.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### I lost the admin password. How do I get back in?
+### What are the alternatives to Memos?
 
-In `fly ssh console`, run `apk add sqlite apache2-utils`, then `H=$(htpasswd -nbB x '<new password>' | cut -d: -f2)`. Then run `sqlite3 /var/opt/memos/memos_prod.db "UPDATE user SET password_hash='$H' WHERE username='<username>'"`.
+Google Keep and Apple Notes, for free apps from big companies. Joplin and Obsidian, for longer notes on your devices. Trilium Notes and SiYuan, for a full knowledge base on your own server, and both have a Fly.io template.
 
-### Can I use my own domain?
+### Is there a Memos app for the phone?
 
-Yes, on a Machine. Run `fly certs add <domain>`, point its DNS at the app, then set `MEMOS_INSTANCE_URL` in `fly.toml` and deploy, or copied links keep the old address.
+The web page works well on a phone and can sit on the home screen like an app. There are also phone apps made by other people that connect to your server.
+
+### Are my Memos notes private?
+
+Each new note is private until you change it. Other people with an account on your server can't read a private note, but an admin can. On your own server, that admin is you.
+
+### Can I share Memos with my family?
+
+Yes. Create an account for each person, and choose for each note whether it is private, for members or public. A shared timeline of small notes works well for a couple or a family.
+
+### Can I get my notes out of Memos?
+
+Yes. You can export your notes as Markdown files in a ZIP, along with the pictures. The deploy notes show where.
+
+### Can I use Memos as a blog?
+
+Yes, for short posts. Public notes appear on a page that anyone can open without an account. For long articles, newsletters and paid members, look at Ghost, which has a Fly.io template too.
+
+## Deploy Memos on Fly.io
+
+Choose Deploy, pick a name and a region near you, and wait a minute or two. Then create your account, and write down whatever you were trying not to forget.
 
 ## Links
 
 - [Memos website](https://usememos.com)
-- [Memos source on GitHub](https://github.com/usememos/memos)
 - [Memos docs](https://usememos.com/docs)
-- [Back up and restore Memos](https://usememos.com/docs/operations/backup-restore)
 - [Memos web clipper](https://usememos.com/web-clipper)
-- [Volume snapshots on Fly.io](https://docs.fly.io/volumes/snapshots)
+- [Memos source on GitHub](https://github.com/usememos/memos)
+- [Volumes on Fly.io](https://docs.fly.io/volumes/overview)
 - [Sprites](https://docs.fly.io/sprites)

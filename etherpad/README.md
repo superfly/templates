@@ -21,12 +21,12 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 
 ## Known limits
 
-- **Pads are open to anyone with the link.** Anyone who guesses or gets a pad's name can read and edit it. To require a sign-in for every pad, set `REQUIRE_AUTHENTICATION = "true"` in `[env]` and add users under `users` in the admin settings.
+- **Pads are open to anyone with the link.** Anyone who guesses or gets a pad's name can read and edit it. To require a sign-in for every pad, run `fly secrets set USER_PASSWORD=<password> -a <app>`, set `REQUIRE_AUTHENTICATION = "true"` in `[env]` and deploy. Everyone then signs in as `user` with that password. Users added in the admin settings are lost when the Machine stops.
 - **512 MB is the size.** It held 10 people typing in one pad at once for 45 seconds, with 190 MB free. At 256 MB the Machine started, but its health check never passed.
 - **Export and import have a limit of 10 requests in 90 seconds** for each address. A busier user gets an error 429 from Etherpad.
 - **The first visit after a stop takes a few seconds,** while the Machine starts.
 - **One Machine only.** The pads are in SQLite on one volume.
-- **No Word or PDF import.** The image has no LibreOffice. Plain text, HTML and Etherpad files import.
+- **No PDF or old Word (`.doc`) import.** The image has no LibreOffice. Plain text, HTML, `.docx` and Etherpad files import.
 - Not tested: plugins and email.
 
 ## Troubleshooting

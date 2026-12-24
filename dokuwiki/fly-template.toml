@@ -1,7 +1,7 @@
 format = 1
 
 name = "DokuWiki"
-summary = "A simple wiki that keeps its pages in plain files, with no database"
+summary = "A wiki for teams that keeps its pages in plain text files, with no database"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://www.dokuwiki.org"

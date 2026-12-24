@@ -18,7 +18,7 @@ This template runs changedetection.io on one VM that stays on, which Fly.io call
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open Settings and set a long password right away: wrong guesses aren't limited here. Until you do, anyone who opens the address can change your watches and read the API key. If you waited, also select Regenerate API key on the API tab, because the old key still works after you set a password. So does the RSS link, and the app can't renew it.
+1. Open Settings and set a long password right away: wrong guesses cost only a 10-second wait. Until you do, anyone who opens the address can change your watches and read the API key. If you waited, also select Regenerate API key on the API tab, because the old key still works after you set a password. So does the RSS link, and the app can't renew it.
 2. On the home page, delete the two example watches and add your own page.
 3. Open Notifications, add a service such as Slack, Telegram or Discord, and send a test. Email needs your own mail server.
 4. A new version can rewrite the saved files. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.

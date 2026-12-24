@@ -21,7 +21,7 @@ copy = "${secrets.OPEN_NOTEBOOK_PASSWORD}"
 
 [[steps]]
 title = "Sign in and add your AI provider"
-text = "Add an API key under Settings, then pick the models."
+text = "Add an API key under Models, then pick the models."
 link = "${app.url}"
 link_text = "Open Open Notebook"
 

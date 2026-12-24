@@ -1,6 +1,9 @@
 [build]
   image = "docker.io/nocodb/nocodb:2026.12.0@sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11"
 
+[env]
+  NC_INVITE_ONLY_SIGNUP = "true"
+
 [[mounts]]
   source = "nocodb_data"
   destination = "/usr/app/data"

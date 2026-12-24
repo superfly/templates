@@ -1,7 +1,7 @@
 format = 1
 
 name = "Etherpad"
-summary = "Write documents together in real time"
+summary = "A real-time collaborative text editor with author colors, chat and history"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://etherpad.org"

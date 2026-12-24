@@ -35,8 +35,8 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 
 | Date | flyctl | Target | Time to ready |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | Sprite | about 15 min (first start) |
+| Dec 24, 2026 | v0.5.41 | Sprite | 18 min 42 s (first start) |
 
-The first account registered and signed in. A second registration got "Registration is not allowed. Admin user already exists", a wrong password got "Invalid credentials", and the API refused requests without a token (401). A 9-second spoken clip uploaded and transcribed with Whisper `tiny`: "Hello from Fly! This is a short test of script or transcription…". A second setup run kept the account and the transcript. A visitor who wasn't signed in to Sprites was sent to the Sprites sign-in page.
+On Dec 18, the first account registered and signed in. A second registration got "Registration is not allowed. Admin user already exists", a wrong password got "Invalid credentials", and the API refused requests without a token (401). A 9-second spoken clip uploaded and transcribed with Whisper `tiny`: "Hello from Fly! This is a short test of script or transcription…". A second setup run kept the account and the transcript. On Dec 24, a second run with no inputs took 2 min 9 s and kept the account and the address. A visitor who wasn't signed in to Sprites was sent to the Sprites sign-in page.
 
 The logo is [`web/frontend/public/icon512_rounded.png`](https://github.com/rishikanthc/Scriberr/blob/becfd0ad0f6cc4fdcf373a026653fd7df4a5642f/web/frontend/public/icon512_rounded.png) from the Scriberr repo.

@@ -20,7 +20,7 @@ About $3.84 in Ashburn (`iad`) when it runs all the time: $3.69 for the Machine 
 ## Known limits
 
 - **Per-address limits need the right address.** CTFd limits sign-in attempts and records addresses by visitor. `REVERSE_PROXY = "2,1,1,1,0"` makes it read the visitor's address. With `true`, every visitor looks like Fly Proxy, and they share one sign-in limit.
-- **A deploy signs everyone out.** Without Redis, CTFd keeps sessions in a cache inside the Machine, and a deploy replaces it. A restart keeps them. The data stays.
+- **A deploy or a stop signs everyone out.** So does a restart. Without Redis, CTFd keeps sessions in a cache inside the Machine, which starts empty each time. The data stays.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate contest.
 - **512 MB is the size.** With 10 clients on the scoreboard for 60 seconds, 256 MB also held, with no failed requests, but only 55 MB of memory stayed free. A contest's first minutes bring the most players at once.
 - **The first visit after a quiet time waits** a few seconds while the Machine starts. For a contest, set `auto_stop_machines = "off"` and `min_machines_running = 1` in `fly.toml` before it starts.

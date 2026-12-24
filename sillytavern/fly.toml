@@ -4,6 +4,11 @@
 [env]
   SILLYTAVERN_WHITELISTMODE = "false"
   SILLYTAVERN_BASICAUTHMODE = "true"
+  # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
+  SILLYTAVERN_FORWARDEDHEADERS_TRUSTEDPROXIES = '["172.16.0.0/12", "66.241.124.0/23", "2a09:8280:1::/48"]'
+  # A visitor can write X-Real-IP.
+  SILLYTAVERN_FORWARDEDHEADERS_XREALIP = "false"
+  SILLYTAVERN_RATELIMITING_PREFERREALIPHEADER = "true"
 
 [[mounts]]
   source = "sillytavern_data"

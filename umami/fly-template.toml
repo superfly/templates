@@ -1,7 +1,7 @@
 format = 1
 
 name = "Umami"
-summary = "See who visits your website, without cookies"
+summary = "Web analytics without cookies: page views, visitors and events for your sites"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://umami.is"

@@ -1,7 +1,7 @@
 format = 1
 
 name = "Bugsink"
-summary = "Catch your apps' errors with any Sentry SDK, on your own server"
+summary = "Error tracking that works with any Sentry SDK, on your own server"
 category = "self-hosted"
 logo = "logo.png"
 website = "https://www.bugsink.com"

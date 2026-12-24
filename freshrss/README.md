@@ -1,6 +1,6 @@
 # FreshRSS
 
-[FreshRSS](https://freshrss.org) is a feed reader that you run yourself. It follows websites, blogs, podcasts and YouTube channels by RSS or Atom, and fetches new articles on a schedule. Mobile apps connect to it through its API. This template runs the official image, version 1.31.0.
+[FreshRSS](https://freshrss.org) is a feed reader that you run yourself. It follows websites, blogs, podcasts and YouTube channels by RSS or Atom, and fetches new articles on a schedule. Mobile apps connect to it through its API. This template runs the official image, version 1.31.1.
 
 ## What it creates
 
@@ -25,9 +25,9 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **The install settings count on the first start only.** After that, FreshRSS skips the install and the user. Change the password in **Profile**. `fly secrets set` has no effect on it.
 - **The password can't hold spaces.** The image's start script splits `FRESHRSS_USER` at spaces. Letters and digits are safe, and the password has a limit of 72 bytes.
 - **Feeds refresh every 20 minutes.** `CRON_MIN` in `[env]` sets the minutes of each hour, as in cron, such as `"*/30"` or `"5,35"`.
-- **256 MB is the size.** It held 10 people at once loading the article list for a minute (810 pages) with no errors, with 115 MB free. It is the smallest size.
+- **256 MB is the size.** It held 10 people at once loading the article list for a minute (840 pages) with no errors, with 115 MB free. It is the smallest size.
 - **One Machine only.** The data is in SQLite on one volume.
-- Not tested: an upgrade, the API with a mobile app, and email.
+- Not tested: the API with a mobile app, and email.
 
 ## Troubleshooting
 
@@ -38,8 +38,8 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 22 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 23 s |
 
-`admin` signed in with the password from the launch, and a wrong password was refused. A feed survived a restart and a redeploy, and the redeploy left the user and its password as they were.
+`admin` signed in with the password from the launch, and a wrong password was refused. A feed and its articles survived a restart, a redeploy and an upgrade from 1.31.0, and the redeploy left the user and its password as they were.
 
 The logo is [`p/themes/icons/icon.svg`](https://github.com/FreshRSS/FreshRSS/blob/09f4b078c8b93117f284072f345d56379250f51e/p/themes/icons/icon.svg) from the FreshRSS repo.

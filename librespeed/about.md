@@ -1,61 +1,88 @@
-LibreSpeed is a speed test you host yourself. It measures download, upload, ping and jitter in the browser, between the person who runs it and your own server, with nothing to install. People use it to check the route to the place their apps run, which a public speed test doesn't show. It is open source under the LGPL.
+Find out whether it's the connection or the app. LibreSpeed is a free, open source internet speed test that you host yourself. It measures download, upload, ping and jitter from any browser to a server you chose, with nothing to install and no ads. A public speed test tells you about the nearest test server. This one tells you about the road to yours, which is the one your users take.
+
+This template runs LibreSpeed on Fly.io in the region you pick, with an HTTPS address you can send to anyone. A few minutes after you choose Deploy, you run the first test.
 
 ## What you can do with LibreSpeed
 
-- Send the link to a customer who says your app is slow, and see their speed to your region.
-- Compare office Wi-Fi with a phone connection, or a VPN with no VPN.
-- Run the stability test at `/stability.html` for up to 5 minutes to chart ping and count failed requests, then export a CSV.
-- Show the visitor their IP address and internet provider, looked up in a file on the server.
-- Put your own name on it with `TITLE`, or switch to the newer look with `USE_NEW_DESIGN`.
+- **Settle "your app is slow".** Send a customer the link, and see how fast they really reach your region.
+- **Compare two connections.** Test office Wi-Fi against a phone, or a VPN against no VPN, with the same server each time.
+- **Pick a region with evidence.** Put a copy in two places, and ask people where the test is faster.
+- **Catch a connection that drops.** The stability test charts ping over a few minutes, counts failed requests and exports a CSV file.
+- **Offer it under your own name.** Change the title, use the newer design, and give clients or tenants a clean page with no advertising.
+
+## LibreSpeed compared with other tools
+
+### LibreSpeed vs Speedtest by Ookla
+
+Speedtest is the name most people know, with apps for every device and test servers all over the world. It picks a server near you, which is right for checking what your internet provider sells you. It also shows ads, and Ookla collects the results. LibreSpeed always tests to your server and shows no ads, on a Machine small enough to fit in Fly.io's Free plan. Pick Speedtest to check your provider. Pick LibreSpeed to check the way to your own apps.
+
+### LibreSpeed vs Fast.com
+
+Fast.com is Netflix's speed test: open the page and it shows one big number, measured to Netflix's servers. Nothing is simpler for a quick look. LibreSpeed shows upload, ping and jitter from the start, and measures to a place you choose. Pick Fast.com for a quick look at home. Pick LibreSpeed when it matters where the other end is.
+
+### LibreSpeed vs OpenSpeedTest
+
+OpenSpeedTest is another open source test, popular for checking the speed of a home network. LibreSpeed adds a stability test with a chart, and shows the visitor's internet provider next to the result. Pick OpenSpeedTest for Wi-Fi inside the house. Pick LibreSpeed for connections across the internet.
 
 ## Hosting LibreSpeed on Fly.io
 
-LibreSpeed is a small PHP app on Apache, with the test itself in JavaScript in the visitor's browser. It needs no database unless you want to keep results. What it does need is bandwidth: a test sends and receives as much as the connection allows for several seconds.
+A speed test needs bandwidth and a good location, and very little else. This template runs LibreSpeed on one small VM that stops when nobody uses it, which Fly.io calls a Machine, in a region of your choice. The next visit starts it again in a few seconds. It has no database and no disk, because results aren't kept unless you turn that on.
 
-This template runs LibreSpeed on one VM that stops when nobody uses it, which Fly.io calls a Machine, with no disk of its own. The next visit starts it again, so the first page takes a moment to load.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and select Start. There is no account to make.
-2. Share the URL only with people who need it. LibreSpeed has no sign-in, so anyone with the link can run a test, and each test adds to the outbound data Fly.io bills.
-3. To change the look, add settings such as `TITLE = "Office speed test"` or `USE_NEW_DESIGN = "true"` under `[env]` in `fly.toml`, then run `fly deploy`.
-4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Unless you keep results, there is nothing to back up first.
+Each test moves real data, and Fly.io bills outbound data. For a few people that's cents. Share the link with those who need it, not with the whole internet.
 
 ## Why run LibreSpeed on Fly.io
 
-- **Test the region your apps use.** Launch it where they run, and the result covers the path your users take.
-- **Idle between tests.** A speed test is used now and then, and a stopped Machine isn't billed for CPU or memory.
-- **A link anyone can open.** The app has an HTTPS address from the first deploy, so a customer in another city can run the test from a browser.
+- **Test where your apps live.** Pick the same region as your app, and the result covers the path your users take.
+- **Try the world from one account.** Put one copy in Frankfurt and one in Singapore, and compare them in two browser tabs.
+- **No bill for waiting.** A speed test is idle nearly all the time, and a stopped Machine isn't billed for CPU or memory.
+- **A link that anyone can open.** The HTTPS address works on any phone or laptop, with no app and no account.
+
+## After you deploy
+
+1. Open the app and select Start.
+2. Run the test again on another connection, and compare.
+3. Send the link to a person whose connection you'd like to check.
+4. Add your own title or the newer design, if clients will see the page.
+
+The deploy notes below cover the look, keeping results, updates and more than one region.
 
 ## Questions
 
+### Is LibreSpeed free?
+
+Yes. It's open source under the LGPL, with no ads and no paid edition. On Fly.io you pay for the server while it runs and for the data that tests send.
+
+### How much does it cost to host a speed test?
+
+One very small Machine that stops between tests, plus outbound data, which grows with each test. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to LibreSpeed?
+
+Speedtest by Ookla and Fast.com, if you want to check your internet provider. OpenSpeedTest, if you want another open source test to host.
+
 ### What does the result measure?
 
-The path from the browser to the nearest Fly.io edge server, and from there to the region your Machine runs in. Someone far from that region sees a higher ping.
+The path from the browser to Fly.io's nearest edge, and from there to the region your Machine is in. Someone far from that region sees a higher ping.
 
-### Why is it different from other speed tests?
+### Why is my result lower than on Speedtest?
 
-Most of them pick a server close to you. This one always uses yours, so distance and the route to that region count too. A slower result can still mean your local connection is fine.
+Speedtest picks a server close to you, and this test uses yours. The longer the road, the more it slows down. Your own internet connection can still be fine.
 
 ### Can I test more than one region?
 
-Yes. Launch one app in each region and open them in turn.
+Yes. Deploy one app in each region and open them one after the other. Each copy stops when nobody uses it.
 
 ### Are results saved?
 
-No, telemetry is off, although the app's Privacy link says it's on. To keep results:
+No, not at first. You can turn on saved results with a password and a disk, and the deploy notes show how.
 
-1. Run `fly secrets set PASSWORD=<password> OBFUSCATION_SALT=0x$(openssl rand -hex 4)`. Use only letters and numbers in the password. Do this first, because the image's default password is `password`.
-2. Under `[env]`, set `TELEMETRY = "true"`, `ENABLE_ID_OBFUSCATION = "true"` so nobody can open results by counting up from 1, `REDACT_IP_ADDRESSES = "true"` to leave out visitors' addresses, and `GDPR_EMAIL` to the contact for the privacy notice.
-3. Create a disk, a Volume, with `fly volumes create speedtest_data -r <region>`, in the region `fly status` shows. Under `[[mounts]]`, set `source = "speedtest_data"` and `destination = "/database"`, then run `fly deploy`.
+### Can I use my own domain?
 
-The results are then at `/results/stats.php`.
+Yes. Run `fly certs add <domain>` and point its DNS at the app. An address such as `speed.example.com` is easy to give to a customer on the phone.
 
-### How do I use my own domain?
+## Deploy LibreSpeed on Fly.io
 
-Run `fly certs add <domain>` and point its DNS at the app. LibreSpeed has no address setting to change.
+Choose Deploy, pick the region you want to test, and Fly.io creates the Machine and the HTTPS address. The next time somebody says it's slow, you'll have a link to send and a number to talk about.
 
 ## Links
 

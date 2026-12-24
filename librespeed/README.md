@@ -23,6 +23,19 @@ LibreSpeed has no accounts. Open `https://<app>.fly.dev` and select **Start**. A
 - **Results aren't saved.** Telemetry needs a database, which this template doesn't set up.
 - Not tested: an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Unless you keep results, there is nothing to back up.
+- **Change the look:** add settings such as `TITLE = "Office speed test"` or `USE_NEW_DESIGN = "true"` under `[env]` in `fly.toml`, then run `fly deploy`.
+- **Test another region:** launch one more app there.
+- **Keep results,** in this order:
+  1. Run `fly secrets set PASSWORD=<password> OBFUSCATION_SALT=0x$(openssl rand -hex 4)`. Use only letters and numbers in the password. Do this first, because the image's default password is `password`.
+  2. Under `[env]` in `fly.toml`, set `TELEMETRY = "true"`, `ENABLE_ID_OBFUSCATION = "true"` so nobody can open results by counting up from 1, `REDACT_IP_ADDRESSES = "true"` to leave out visitors' addresses, and `GDPR_EMAIL` to the contact for the privacy notice.
+  3. Create a volume with `fly volumes create speedtest_data -r <region>`, in the region that `fly status` shows. Add `[[mounts]]` with `source = "speedtest_data"` and `destination = "/database"`, then run `fly deploy`.
+  4. Open `/results/stats.php` and enter the password.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. LibreSpeed needs no change.
+
 ## Troubleshooting
 
 - **Every page answers 503 after the deploy.** The health check fails, so Fly's proxy sends no traffic. In standalone mode the backend is under `/backend/`: the check path is `/backend/empty.php`, not `/empty.php`.

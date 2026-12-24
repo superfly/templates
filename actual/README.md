@@ -23,7 +23,7 @@
 
 - **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > Advanced**.
 - **Bank sync isn't set up.** Actual can pull transactions through GoCardless or SimpleFIN, each with its own account and keys. Without one, you enter or import transactions yourself.
-- **On a Machine, visitors share one address.** Behind Fly Proxy, Actual sees the app's own IP address in place of each visitor's: one for everyone on IPv4, another for everyone on IPv6. Its limits are per address, so visitors share them: 500 requests a minute, and 5 wrong passwords in 15 minutes. After 5 wrong passwords from anyone, nobody on the same IP version can sign in for 15 minutes.
+- **On a Machine, limits are per visitor address:** 500 requests a minute, and 5 wrong passwords in 15 minutes. `ACTUAL_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Actual finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **One Machine only.** The files are on one volume, so a second Machine would be a separate server.
 - **An upgrade changes the server's files.** Take a snapshot first: `fly volumes snapshots create <volume id>`. On a Sprite, run the setup script again with `VERSION` set to the new version.
 - Not tested: bank sync, end-to-end encryption, OpenID, an upgrade, and a custom domain.
@@ -31,8 +31,8 @@
 ## Troubleshooting
 
 - **The budget list is empty after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
-- **"Too many requests" when you open the app.** All visitors together sent more than 500 requests in a minute. Wait a minute.
-- **Sign-in fails with `too-many-requests` and the right password.** Someone entered 5 wrong passwords in the last 15 minutes. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **"Too many requests" when you open the app.** Your address sent more than 500 requests in a minute. Wait a minute.
+- **Sign-in fails with `too-many-requests` and the right password.** Someone at your address entered 5 wrong passwords in the last 15 minutes. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `ACTUAL_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **On a Sprite, the service starts and stops at once.** `actual-server` isn't on the Sprite's `PATH`. The setup script runs it by its full path in `npm prefix --global`; run the script again.
 
 ## Last tested
@@ -43,5 +43,7 @@
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 23 s, then 19 s for a second run |
 
 On both targets, the server password was set, a budget file was uploaded through the sync API, and it survived a restart and a redeploy (on the Sprite, a second run of the setup script). A second password setup and a wrong password were refused.
+
+On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
 The logo is [`android-chrome-512x512.png`](https://github.com/actualbudget/actual/blob/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237/packages/desktop-client/public/android-chrome-512x512.png) from the Actual repo.

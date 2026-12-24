@@ -1,4 +1,4 @@
-Give your family or team a chat page like OpenAI's ChatGPT, on one API key, without a subscription for each person. NextChat, once known as ChatGPT Next Web, is a popular open source chat app for OpenAI's models. It is light and quick, looks good on a phone, and asks for an access code, so strangers can't spend your credit. Each person's chats stay in their own browser.
+Give your family or team a chat page like OpenAI's ChatGPT, on one API key, without a subscription for each person. NextChat, once known as ChatGPT Next Web, is a popular open source chat app for OpenAI's models, and a self-hosted ChatGPT alternative. It is light and quick, looks good on a phone, and asks for an access code, so strangers can't spend your credit. Each person's chats stay in their own browser.
 
 This template puts NextChat on Fly.io with your OpenAI key, a generated access code and an HTTPS address, ready to share a few minutes after you choose Deploy.
 
@@ -15,7 +15,7 @@ This template puts NextChat on Fly.io with your OpenAI key, a generated access c
 
 ### NextChat vs ChatGPT
 
-OpenAI's own ChatGPT has more features, such as memory, agents and deep research, and a price for each person. NextChat is a simple chat page on top of the same company's API: you pay by usage, and one deployment serves everyone who has the code. Pick ChatGPT if you use its extra tools every day. Pick NextChat if several people chat now and then and you want one small bill.
+OpenAI's own ChatGPT has more features, such as memory, agents and deep research. It has a free plan, and the paid plans are charged for each person. NextChat is a simple chat page on top of the same company's API: you pay by usage, and one deployment serves everyone who has the code. Pick ChatGPT if you use its extra tools every day. Pick NextChat if several people chat now and then and you want one small bill.
 
 ### NextChat vs Open WebUI
 

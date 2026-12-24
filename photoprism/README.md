@@ -1,6 +1,6 @@
 # PhotoPrism
 
-[PhotoPrism](https://www.photoprism.app) is your own photo library in a browser. It indexes your photos and videos, and its built-in AI tags what's in them, finds faces, and puts photos on a map. Its AI models run on your own Machine. This template runs the official community image, build 261029, with SQLite.
+[PhotoPrism](https://www.photoprism.app) is your own photo library in a browser. It indexes your photos and videos, and its built-in AI tags what's in them, finds faces, and puts photos on a map. Its AI models run on your own Machine. This template runs the official community image, build 261223, with SQLite.
 
 ## What it creates
 
@@ -27,7 +27,7 @@ About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB 
 - **One Machine only.** The database is SQLite on one volume.
 - **Some features need a PhotoPrism membership.** The library, AI labels and faces don't.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: video, RAW files, the mobile web app, WebDAV, and an upgrade.
+- Not tested: video, RAW files, the mobile web app, and WebDAV.
 
 ## Troubleshooting
 
@@ -39,8 +39,8 @@ About $14.20 in Ashburn (`iad`): $12.70 for the Machine and $1.50 for the 10 GB 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 61 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 66 s |
 
-The generated password signed in as admin and a wrong one was refused. Uploaded photos were indexed and survived a restart and a redeploy.
+The generated password signed in as admin and a wrong one was refused. Uploaded photos were indexed and survived a restart, a redeploy and an upgrade from the October 29 release. 10 clients browsing for a minute gave no errors, with about 1.6 GB free.
 
 The logo is [`assets/static/icons/logo.svg`](https://github.com/photoprism/photoprism/blob/57fd77f28290c2959f168ae3eb2de22019630eb3/assets/static/icons/logo.svg) from the PhotoPrism repo.

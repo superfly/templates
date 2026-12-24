@@ -1,0 +1,35 @@
+format = 1
+
+name = "Kener"
+summary = "A status page that checks your sites and shows uptime and incidents"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://kener.ing"
+source = "https://github.com/rajnandan1/kener"
+
+redis = "fixed-250mb"
+
+[secrets]
+KENER_SECRET_KEY = "${random:48}"
+REDIS_URL = "${redis.url}"
+
+[env]
+ORIGIN = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/account/signin"
+link_text = "Create account"
+
+[[steps]]
+title = "Add your first monitor"
+text = "Show it on the Home page under Page Visibility, then delete the two sample monitors."
+link = "${app.url}/manage/app/monitors"
+link_text = "Open monitors"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A status page must stay awake to check your sites."

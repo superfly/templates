@@ -6,7 +6,7 @@
 
 | | Sprite (recommended) | Machine |
 |---|---|---|
-| Good for | One person | A group, and long podcasts and imports |
+| Good for | One person | A group, and long imports |
 | When nobody uses it | Sleeps | Stays on |
 | Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` | Public, behind the password page |
 
@@ -34,13 +34,14 @@ Your AI provider bills its own usage.
 
 ## Known limits
 
-- **One password for everyone.** Open Notebook has no user accounts.
+- **One password for everyone.** Open Notebook has no user accounts. Anyone with the password can also add a web page from your organization's private network as a source. Nothing limits wrong guesses, so keep the generated password.
 - **On a Machine, 2 GB is the size.** Five PDFs of 40 pages were read in about 35 seconds while 10 clients read the notebook, with about 800 MB free. At 1 GB the same load used all the memory, and the site stopped answering.
-- **On a Machine, two sources are processed at a time** (`OPEN_NOTEBOOK_WORKER_MAX_TASKS`), and the rest wait. With the default of five, the same PDFs left only about 200 MB free.
-- **A source that is being read when the Machine restarts stays "running".** Delete it and add it again.
+- **On a Machine, two background jobs run at a time** (`OPEN_NOTEBOOK_WORKER_MAX_TASKS`), such as reading a source or making a podcast, and the rest wait. With the default of five, the same PDFs left only about 200 MB free.
+- **A source that is being read when the Machine restarts stays on "Processing".** Delete it and add it again.
 - **One Machine only.** The database is on one volume.
 - **Never change `OPEN_NOTEBOOK_ENCRYPTION_KEY` or `SURREAL_PASSWORD`.** The saved API keys need the first, and SurrealDB reads the second on its first start only.
 - **To upgrade a Sprite,** run the setup script again with `VERSION=<new version>`. It checks out that release in place and keeps the data and settings.
+- **To upgrade a Machine,** first run `fly volumes snapshots create <volume id>`, and wait until `fly volumes snapshots list <volume id>` shows the snapshot. An older version may not read the upgraded data. Then change Open Notebook's version and digest in `fly.toml`, and run `fly deploy`.
 - Not tested: a real answer from a model, podcasts, an upgrade, moving data between a Sprite and a Machine, and adding sources on a Sprite.
 
 ## Troubleshooting

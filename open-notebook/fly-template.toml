@@ -36,7 +36,7 @@ link_text = "Open Open Notebook"
 recommended = "sprite"
 
 [targets.machine]
-why = "Stays on, so long podcasts and imports finish after you close the page, and a group can open it at one public address."
+why = "Stays on, so long imports finish after you close the page, and a group can open it at one public address."
 
 [targets.sprite]
 why = "For one person: it costs cents, because it sleeps when nobody uses it, and it keeps its whole disk."

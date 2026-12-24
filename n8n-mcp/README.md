@@ -36,6 +36,16 @@ At most $2.19 in Ashburn (`iad`), for the Machine if it never stops. A Machine t
 - **The first request after a stop takes a few seconds,** while the Machine starts. An assistant that keeps a session open reconnects.
 - Not tested: a real n8n API key, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. A new version also brings the documentation for newer n8n nodes.
+- **Nothing to back up.** The server keeps no data. Your workflows are in n8n.
+- **Add or change the n8n key:** `fly secrets set N8N_API_URL=https://<your n8n> N8N_API_KEY=<key> -a <app>`, then reconnect your assistant.
+- **Replace the access token:** `fly secrets set AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`, then update each assistant.
+- **Read-only setup:** set `DISABLED_TOOLS` under `[env]` in `fly.toml` to the list in [n8n-MCP's README](https://github.com/czlonkowski/n8n-mcp#read-only-deployment), then run `fly deploy`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `BASE_URL` in `fly.toml` to the new address and deploy.
+
 ## Troubleshooting
 
 - **Every request gets "Too many authentication attempts".** More than 20 requests from one address failed in 15 minutes. Wait, then check the token. If every user gets it at once, `TRUST_PROXY` isn't `"2"`.

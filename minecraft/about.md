@@ -2,7 +2,7 @@ Give your friends a world that is there when they want to play, not only when yo
 
 This template runs the server on Fly.io with an address of its own and a disk for the world, so you can be punching trees a few minutes after you choose Deploy.
 
-## What you can do with Minecraft server
+## What you can do with a Minecraft server
 
 - **Keep one world for the group.** Family and friends build in the same survival world, and it is still up when you log off.
 - **Play with mods and plugins.** Name the Fabric mods or Paper plugins you want from Modrinth, and the server downloads them.
@@ -30,11 +30,11 @@ Mojang sells a hosted version, Minecraft Realms. It is the easiest way to play t
 
 Your own server has mods, plugins, every setting and direct access to the world files, and its size decides how many people can play. Running one yourself usually means Java, a computer that is always on, and an open port. This template takes care of all three on Fly.io.
 
-## Hosting Minecraft server on Fly.io
+## Hosting a Minecraft server on Fly.io
 
 This template runs Minecraft on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the world and its settings. The launch gives the server an IPv4 address of its own, so it answers on Minecraft's usual port and players type a name with no number after it. You choose a region and enter your player name. The server starts with the whitelist on and you as its operator.
 
-## Why run Minecraft server on Fly.io
+## Why run a Minecraft server on Fly.io
 
 - **Up when you're not.** The Machine stays on, so nobody has to message you to start the world.
 - **An address people can remember.** Friends type `<app>.fly.dev`, or your own domain, with no port number.
@@ -78,13 +78,13 @@ Yes. Zip the world's folder, upload it and tell the server to use it. The deploy
 
 ### How much memory does a Minecraft server need?
 
-The Minecraft Wiki suggests about 2 GB for five to ten players, and 4 GB for more. Mods and far exploring need extra. You can raise the memory at any time without touching the world.
+This template starts with 2 GB, which suits a few players. Go to 4 GB for a bigger group, for mods, or for friends who explore in different directions at once. You can raise it at any time without touching the world, and the deploy notes show how.
 
 ### Can I use my own domain?
 
 Yes. Point an A record at the server's IPv4 address, and players can join with that name. A game server needs no certificate, so there is nothing else to set up.
 
-## Deploy Minecraft server on Fly.io
+## Deploy a Minecraft server on Fly.io
 
 Choose Deploy, pick a name and a region near your friends, and enter your Minecraft player name. Fly.io creates the Machine, the Volume and the server's address. A few minutes later you join, add your friends and look for a place to build.
 

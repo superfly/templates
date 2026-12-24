@@ -15,7 +15,7 @@ This template runs Firefly III on Fly.io with HTTPS, a database and an encrypted
 
 ### Firefly III vs Monarch
 
-Monarch links to your banks, adds investments and gives you a polished dashboard and phone apps, for a yearly or monthly subscription. Firefly III costs nothing, and you own the database. You bring the data in yourself, by hand or with its importer. Pick Monarch if automatic bank connections matter most. Pick Firefly III if you want full control of your records, with no company holding them.
+Monarch links to your banks, adds investments and gives you a polished dashboard and phone apps, for a yearly or monthly subscription. Firefly III costs nothing, you own the database, and its small server can fit in Fly.io's Free plan. You bring the data in yourself, by hand or with its importer. Pick Monarch if automatic bank connections matter most. Pick Firefly III if you want full control of your records, with no company holding them.
 
 ### Firefly III vs YNAB
 

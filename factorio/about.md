@@ -2,7 +2,7 @@ Keep the factory growing even when the friend who hosts it goes to bed. This is 
 
 This template runs the server on Fly.io with an address of its own and a disk for your saves, ready to join a few minutes after you choose Deploy.
 
-## What you can do with Factorio server
+## What you can do with a Factorio server
 
 - **Play on your own schedule.** Friends in three time zones work on one base, and nobody waits for the host to start the game.
 - **Carry on from the map you have.** Upload a save you started alone, and invite people into it.
@@ -15,17 +15,17 @@ This template runs the server on Fly.io with an address of its own and a disk fo
 
 ### Factorio server vs hosting from your own game
 
-Factorio lets you host a multiplayer game from its menu, which is free and fine for an evening. But the map is there only while your computer is, and it has to be reachable from outside your home. A dedicated server is there all the time, and it leaves your computer free to play. Pick your own game for a one-off session. Pick a server for a base you plan to keep for months.
+Factorio lets you host a multiplayer game from its menu, which is free and fine for an evening. But the map is there only while you have the game open, and when you quit, everyone does. A dedicated server is there all the time, and it leaves your computer free to play. Pick your own game for a one-off session. Pick a server for a base you plan to keep for months.
 
 ### Factorio server vs GPORTAL and other game hosts
 
 Game hosts such as GPORTAL and Nitrado rent servers with a control panel, and usually sell them by player slots. You manage the server from a web page. With this template there are no slots to buy: you pay for a small server, whoever joins, and you manage it with commands. Pick a game host if you want buttons for everything. Pick this if you're comfortable with a command line and want the whole server, files included.
 
-## Hosting Factorio server on Fly.io
+## Hosting a Factorio server on Fly.io
 
 Factorio talks to players over UDP on one port, which many app platforms don't carry. Fly.io does, so players connect straight to the server with nothing to install. This template runs Factorio on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for saves, mods and settings. The launch gives it an IPv4 address of its own and creates a new Space Age map. You choose a name, a region near your group and your Factorio username.
 
-## Why run Factorio server on Fly.io
+## Why run a Factorio server on Fly.io
 
 - **Straight in, with no tunnel.** Fly.io carries UDP to the game's usual port. Players type an address, and nobody opens a port on a home router.
 - **Close to your friends.** You choose the region, and a server near the group makes building and fighting feel quicker.
@@ -76,7 +76,7 @@ The game and the server must be the same version, and Steam often updates the ga
 
 No, it pauses when the last player leaves and carries on when someone joins. If you want research to finish overnight, you can turn auto-pause off in the server's settings.
 
-## Deploy Factorio server on Fly.io
+## Deploy a Factorio server on Fly.io
 
 Choose Deploy, pick a name and a region near your friends, and enter your Factorio username. Fly.io creates the Machine, the Volume and the server's address. A few minutes later you connect, invite your friends and place the first miner.
 

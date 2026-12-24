@@ -23,7 +23,7 @@ Tandoor is the other favorite for self-hosting, made for power users, with detai
 
 ### Mealie vs Plan to Eat
 
-Plan to Eat is a paid service for saving recipes, dragging them to a calendar and building a shopping list. Mealie covers the same three jobs on your own server, with no subscription. Pick Plan to Eat if you want someone else to run it. Pick Mealie if you'd rather keep your recipes at home, so to speak. It imports your Plan to Eat recipes.
+Plan to Eat is a paid service for saving recipes, dragging them to a calendar and building a shopping list. Mealie covers the same three jobs with no subscription, on a server small enough to fit in Fly.io's Free plan. Pick Plan to Eat if you want someone else to run it. Pick Mealie if you'd rather own the collection. It imports your Plan to Eat recipes.
 
 ## Hosting Mealie on Fly.io
 

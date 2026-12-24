@@ -15,7 +15,7 @@ This template gives you that server on Fly.io, with HTTPS and an encrypted disk,
 
 ### Actual Budget vs YNAB
 
-YNAB made envelope budgeting popular, and it comes with bank connections, polished phone apps and a lot of teaching. It is a yearly or monthly subscription. Actual Budget uses the same idea of giving each dollar a job, costs nothing, and keeps the data with you. Pick YNAB if you want bank connections working on day one and classes to go with them. Pick Actual Budget if you know the method and would rather not pay a subscription to use it.
+YNAB made envelope budgeting popular, and it comes with bank connections, polished phone apps and a lot of teaching. It is a yearly or monthly subscription. Actual Budget uses the same idea of giving each dollar a job, costs nothing, and keeps the data with you, on a server small enough to fit in Fly.io's Free plan. Pick YNAB if you want bank connections working on day one and classes to go with them. Pick Actual Budget if you know the method and would rather not pay a subscription to use it.
 
 ### Actual Budget vs Monarch
 
@@ -27,7 +27,7 @@ Firefly III is the other well-known self-hosted money app. It keeps double-entry
 
 ## Hosting Actual Budget on Fly.io
 
-The app needs a server for one job: to keep your devices in step. Browsers also insist on HTTPS before they will run it. This template covers both. It runs Actual Budget on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your budget files. If only you use it, you can choose a Sprite instead: a Linux VM that sleeps between uses and keeps its disk, which Fly.io calls a Sprite. There is no database to set up and no configuration to write.
+The app needs a server for one job: to keep your devices in step. Browsers also insist on HTTPS before they will run it. This template covers both. It runs Actual Budget on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your budget files. If only you use it, you can choose a Sprite instead: a Linux VM that sleeps between uses and keeps its disk. There is no database to set up and no configuration to write.
 
 ## Why run Actual Budget on Fly.io
 

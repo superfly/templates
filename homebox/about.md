@@ -15,7 +15,7 @@ This template runs Homebox on Fly.io with HTTPS and its own encrypted disk, so y
 
 ### Homebox vs Sortly
 
-Sortly is a polished hosted app with phone apps and barcode scanning, aimed mostly at businesses. Its free plan is for one user and has a limit on how many items you can list, and bigger plans are a subscription. Homebox has no limit on items or users. Pick Sortly if you count stock for a business and want a native app. Pick Homebox if you want to list the whole house without counting items.
+Sortly is a polished hosted app with phone apps and barcode scanning, aimed mostly at businesses. Its free plan is for one user and has a limit on how many items you can list, and bigger plans are a subscription. Homebox has no limit on items or users, and its small server can fit in Fly.io's Free plan. Pick Sortly if you count stock for a business and want a native app. Pick Homebox if you want to list the whole house without counting items.
 
 ### Homebox vs Snipe-IT
 

@@ -30,6 +30,14 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
 - Not tested: a custom domain.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. n8n changes its database when the new version starts, and the old image doesn't undo that, so read the release notes first.
+- **Keep the encryption key:** `fly ssh console -C "printenv N8N_ENCRYPTION_KEY"`. A restored database can't decrypt its credentials without it.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app, then set `N8N_EDITOR_BASE_URL` and `N8N_WEBHOOK_URL` in `fly.toml` to the new address and deploy.
+
 ## Troubleshooting
 
 - **`JavaScript heap out of memory` in the logs.** The Machine has less than 1 GB.

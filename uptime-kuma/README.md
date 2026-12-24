@@ -26,6 +26,14 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **Not on a Sprite.** A Sprite sleeps when nobody visits it, and a monitor must keep checking. Kept awake, a Sprite costs about $13.63 a month.
 - Not tested: an upgrade, and alerts by email or chat.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. A deploy stops the checks for a few seconds.
+- **Back up:** Uptime Kuma's one supported backup is a copy of its data folder, `/app/data`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Forgotten password:** run `npm run reset-password` in `fly ssh console`.
+
 ## Troubleshooting
 
 - **The first page asks which database to use.** `UPTIME_KUMA_DB_TYPE = "sqlite"` is missing from `[env]` in `fly.toml`.

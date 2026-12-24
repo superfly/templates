@@ -298,28 +298,33 @@ Every secret and input is an environment variable on the Machine, so the command
 
 ## `about.md`
 
-`about.md` is the template page's copy, for a person deciding whether to run the app, and for search engines and AI assistants that answer "how do I host it?". The README stays the deploy notes. The page shows the name, summary, cost and services from the catalog, so `about.md` doesn't repeat them. `n8n/about.md` is the example.
+`about.md` is the template page's marketing copy. It draws in a person who is looking for the app or for an alternative to a hosted service, answers the questions they search for, and leads them to the Deploy button. The README stays the deploy notes: setup, updates, backups, limits and the test record. The page shows the name, summary, cost and services from the catalog, so `about.md` doesn't repeat them. `n8n/about.md` is the example.
 
 A template may have an `about.md`, and every rule below applies when it does. Templates without one get it in a later pass.
 
-It starts with the lead, which has no heading of its own, then has these six headings in this order, with the template's `name` in place of `<Name>`:
+It starts with the lead, which has no heading of its own, then has these headings in this order, with the template's `name` in place of `<Name>`:
 
 | Heading | What goes under it |
 |---|---|
-| None: the lead | What the app is and who uses it, in 2 to 4 sentences. |
-| `## What you can do with <Name>` | 3 to 5 concrete uses, as a list. |
-| `## Hosting <Name> on Fly.io` | What the app needs to run, such as a database, storage, memory, ports or a process that stays on, and what this template sets up for it, in words. |
-| `## After you deploy` | The first steps: the first sign-in or admin, where the main settings are, how to update and how to back up. |
-| `## Why run <Name> on Fly.io` | Reasons that hold for this app, at least one of them not true of every app. |
-| `## Questions` | 3 to 5 questions people ask about hosting the app. Each is a `###` heading that ends in `?`, with the answer in a sentence or two under it. |
-| `## Links` | The app's website, source and docs, and the Fly.io docs that apply. |
+| None: the lead | What the app does for the reader and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. |
+| `## What you can do with <Name>` | 4 to 6 uses, as a list, each with a bold lead-in that names the benefit. |
+| `## <Name> compared with other tools` | The 2 to 4 tools people weigh it against, hosted and self-hosted, each under a `### <Name> vs <Tool>` heading: one real difference and when to pick which. |
+| `## <Hosted plan> or self-hosting` | Only when the app's makers sell a hosted plan, such as `## n8n Cloud or self-hosting`. What each gives, with a link to their pricing page. |
+| `## Hosting <Name> on Fly.io` | What the template sets up so the reader has nothing to configure: the Machine or Sprite, its database or Volume, its address and its secrets. |
+| `## After you deploy` | The 2 to 4 first steps that show how quick the start is, then one line that the deploy notes below, the README, cover updates and backups. |
+| `## Why run <Name> on Fly.io` | 3 to 5 reasons that hold for this app, at least one of them not true of every app. |
+| `## Questions` | 5 to 8 questions people search for: is it free, what does it cost to self-host, the alternatives, moving from the hosted version, their own domain, whether their data is safe. Each is a `###` heading that ends in `?`, with the answer in two or three sentences under it. |
+| `## Deploy <Name> on Fly.io` | A short close: what happens when the reader chooses Deploy, and what they do first. |
+| `## Links` | The app's website, source and docs, the hosted plan's pricing page if there is one, and the Fly.io docs that apply. |
 
-- **400 to 700 words,** counting headings and link text, not URLs.
-- **No price and no list of services or sizes.** The page shows those from the catalog, so they stay right when the template changes.
+- **1,000 to 1,500 words,** counting headings and link text, not URLs.
+- **No price and no list of services or sizes.** The page shows those from the catalog, so they stay right when the template changes. Link a vendor's pricing page instead of typing its prices.
 - **No secrets and no placeholders** such as `${app.url}`.
-- **Nothing that belongs in the README:** what the template creates, its cost, troubleshooting and the test record.
-- **Each claim about the app comes from its own docs or code,** at the version the template runs. Each claim about Fly.io comes from [docs.fly.io](https://docs.fly.io).
-- **Plain and specific.** No words that any app could claim, such as "fast", "powerful" or "seamless".
+- **Steps, caveats and test numbers go in the README.** The page keeps one command at most, for a custom domain.
+- **True, and easy to check.** No invented feature, wrong price or claim a reader could disprove in a minute on the app's site, a rival's site or [docs.fly.io](https://docs.fly.io). Compare tools fairly: say when the other one is the better pick.
+- **Plain words.** Say what the app does for the reader, not words that any app could claim, such as "powerful" or "seamless".
+
+A v1 page, with the six headings `What you can do with <Name>`, `Hosting <Name> on Fly.io`, `After you deploy`, `Why run <Name> on Fly.io`, `Questions` and `Links`, 3 to 5 questions and 400 to 700 words, stays valid until its template gets a v2 page.
 
 ## Rules for a template
 

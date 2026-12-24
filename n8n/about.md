@@ -1,58 +1,103 @@
-n8n is a workflow automation tool. You build each workflow on a canvas, one node at a time: a trigger such as a schedule, a webhook or a chat message, then the apps, APIs and AI models it calls. When a step needs logic that the built-in nodes don't cover, you write it in a Code node. n8n built it for technical teams that want a visual builder and code in one place.
+n8n is an open source workflow automation tool and a self-hosted alternative to Zapier and Make, popular with technical teams that want control of their data and their bill. You build each workflow on a visual canvas: a trigger such as a schedule, a webhook or a chat message, then the apps, APIs, databases and AI models it calls. When a step needs logic that the built-in nodes don't cover, you write it in JavaScript in a Code node. Self-hosted, the Community edition is free, and n8n doesn't bill you however busy your workflows get.
+
+This template runs n8n on Fly.io with its own Postgres database and an HTTPS address, so your first workflow is a few minutes away.
 
 ## What you can do with n8n
 
-- Pull new orders from your store's API every morning, merge them with last week's numbers and post a summary in Slack.
-- Start a workflow from a payment, a form or a GitHub event through its own webhook URL.
-- Give a new hire access to Slack, Jira and Notion from one workflow.
-- Build an AI agent that calls your tools, with a person approving a step before the agent takes it.
-- Offer your workflows as tools to AI assistants and coding agents through the MCP Server Trigger node.
+- **Take the busywork out of your tools.** Pull new orders from your store's API every morning, merge them with last week's numbers and post a summary in Slack.
+- **React the moment something happens.** Each workflow can have its own webhook URL, so a payment, a form or a GitHub event starts it.
+- **Onboard a new hire in one run.** Create their accounts in Slack, Jira and Notion from a single workflow.
+- **Build AI agents that use your tools.** Connect a model from OpenAI, Anthropic, Google or another provider, give it your APIs as tools, and have a person approve a step before the agent takes it.
+- **Hand your workflows to AI assistants.** The MCP Server Trigger node offers them as tools to assistants such as Anthropic's Claude and to coding agents.
+- **Start from a template.** n8n's library has ready-made workflows to copy and change.
+
+## n8n compared with other tools
+
+People usually weigh n8n against hosted automation services, and against other tools they can run themselves.
+
+### n8n vs Zapier
+
+Zapier is a hosted service with a very large app catalog and an easy start. It bills by tasks, and every successful action step is one task, so a ten-step workflow that runs a thousand times uses ten thousand. n8n Cloud counts a whole run as one execution however many steps it has, and the self-hosted Community edition has no execution bill at all. Pick Zapier for simple automations with nothing to run. Pick n8n for multi-step workflows, custom code and a bill that doesn't grow with every step.
+
+### n8n vs Make
+
+Make is hosted too, with a visual builder made for people who don't write code. Its plans are sold in monthly credits, and its free plan runs a scenario at most every 15 minutes. n8n gives you the same kind of canvas, plus code steps, AI agent nodes and the choice to run it on your own server.
+
+### n8n vs Node-RED
+
+Node-RED is a free, open source flow editor from the OpenJS Foundation, light enough for a Raspberry Pi and popular for devices and industrial data. n8n is built around business apps instead: ready-made nodes for hundreds of online services, saved credentials, AI agents and a history of every run. If your flows talk to sensors over MQTT, look at Node-RED. If they talk to Slack, Stripe and your CRM, n8n fits better. Fly.io has a template for each.
+
+## n8n Cloud or self-hosting
+
+n8n sells a hosted version, n8n Cloud, and gives away the self-hosted Community edition.
+
+n8n Cloud lets you try n8n with nothing to set up. n8n runs the servers and the updates, and its plans are priced by executions a month. Self-hosting gives you full control over where your data lives and how n8n is set up, and the Community edition has almost the whole feature set for free. What it leaves out is mostly for larger teams: SSO, shared projects, sharing workflows and credentials between users, environments and Git version control come with n8n's paid Business or Enterprise license. See n8n's [pricing page](https://n8n.io/pricing/) for the Cloud plans.
+
+Running n8n yourself usually means a server, a database, HTTPS and secrets to look after. This template sets all four up for you on Fly.io.
 
 ## Hosting n8n on Fly.io
 
-n8n runs from its Docker image, the only way to self-host it from n8n 3.0. It keeps workflows, saved credentials and the record of each run in a database, SQLite unless you give it Postgres, and it encrypts the credentials with a key. Schedules and webhooks fire only while n8n is running, and it needs 1 GB of memory. With less, it runs out and restarts.
-
-This template runs n8n on one VM that stays on, which Fly.io calls a Machine. It creates a Postgres database on Fly.io's Managed Postgres and connects n8n to it over your organization's private network. Files from workflows go into that database too, so the Machine needs no Volume. The launch generates the encryption key once, keeps it as a Fly.io secret, and sets n8n's editor and webhook URLs to the app's HTTPS address.
+The template runs n8n from its official Docker image on one VM that stays on, which Fly.io calls a Machine, with the 1 GB of memory n8n needs. It creates a Postgres database on Fly.io's Managed Postgres and connects n8n to it over your organization's private network, and the files your workflows produce go into that database too. The launch generates n8n's encryption key, keeps it as a Fly.io secret, and points n8n's editor and webhook URLs at the app's HTTPS address, so webhooks work from the first run. You choose the region, and there is nothing else to configure.
 
 ## After you deploy
 
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
 1. Open the app and create the owner account right away. Until someone does, anyone who opens the URL can.
-2. Save a copy of the encryption key somewhere safe. A restored database can't decrypt its credentials without it.
-3. Invite your team from Settings, under People & access. Without email settings, n8n gives you invite links to send yourself, and nobody can reset a forgotten password.
-4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. n8n changes its database when the new version starts, and the old image doesn't undo that, so read the release notes first.
-5. A full backup is the database plus the encryption key. Managed Postgres takes backups on its own, and `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) takes one before an update.
+2. Build your first workflow, or import one from n8n's template library.
+3. Invite your team from Settings, under People & access.
+
+The deploy notes below cover updates, backups and your own domain.
 
 ## Why run n8n on Fly.io
 
-- **Webhooks get an address that answers.** The Machine stays on behind an HTTPS address from the first deploy, and every webhook URL in n8n already uses it.
-- **n8n and its data stay together.** The Machine and the database run in the region you pick and talk over your private network.
-- **The key never sits in a file.** Fly.io keeps secrets encrypted in a vault and hands them to n8n as environment variables.
+- **Webhooks always answer.** The Machine stays on behind an HTTPS address, so webhooks get a reply and schedules fire on time.
+- **A real database from day one.** Managed Postgres keeps workflows and run history off the Machine, encrypted and backed up every day.
+- **Your data stays where you put it.** n8n and its database run in the region you choose and talk over your private network.
+- **Secrets stay secret.** Fly.io keeps the encryption key and the database password encrypted in a vault and hands them to n8n when it starts.
+- **Room to grow.** Move to a larger Managed Postgres plan from the dashboard, or give the Machine more memory with one line in `fly.toml`.
 
 ## Questions
 
-### Does n8n need a database?
+### Is n8n free?
 
-Yes. n8n's default is SQLite. This template uses Managed Postgres, so workflows and run history survive every deploy.
+The self-hosted Community edition is free under n8n's Sustainable Use License, for your own business or personal use, though you can't resell n8n as a service. Paid licenses add team features such as SSO. On Fly.io you pay only for the Machine and the database.
+
+### How much does it cost to self-host n8n?
+
+n8n charges nothing for the Community edition, so the cost is the server and the database: here, one Machine and a Managed Postgres database, billed by Fly.io. This page shows that monthly cost before you deploy.
+
+### What are the alternatives to n8n?
+
+Zapier and Make, if you would rather not run anything. Node-RED, if your flows are about devices. n8n Cloud, if you want n8n itself without a server.
+
+### Can I move from n8n Cloud to self-hosted n8n?
+
+Yes. Export your workflows from the n8n Cloud console, or one at a time from each workflow's menu, and import them into your new instance. Exports don't carry secrets, so you connect your credentials again.
+
+### Is n8n hard to set up?
+
+Not with this template. Fly.io creates the Machine, the database, the secret and the HTTPS address, and you only create the owner account. Building workflows needs no code, and the Code node is there when you want it.
+
+### Does n8n work with AI models?
+
+Yes. Its AI Agent node works with models from OpenAI, Anthropic, Google and others, can call your APIs and other workflows as tools, and can wait for a person to approve a step.
 
 ### Can I use my own domain?
 
-Yes. Add it with `fly certs add <domain>`, and point your DNS at the app. Then set n8n's editor and webhook URLs in `fly.toml` to the new address and deploy.
+Yes. Add it with `fly certs add <domain>`, point its DNS at the app, and set n8n's editor and webhook URLs to the new address.
 
-### Is self-hosted n8n free?
+### Is my data safe?
 
-The Community edition is free under n8n's Sustainable Use License, for internal business or personal use. Paid features such as SSO need a license key from n8n. Fly.io bills for the Machine and the database.
+Workflows and run history live in Managed Postgres, which is encrypted at rest and backed up every day. n8n encrypts every saved credential with a key that only your app holds, kept as a Fly.io secret.
 
-### Can the Code node run Python?
+## Deploy n8n on Fly.io
 
-Not in this template. Python needs n8n's separate task runner container, which this template doesn't include.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the database and the HTTPS address for you. A few minutes later you open n8n, create the owner account and build your first workflow, on infrastructure you control.
 
 ## Links
 
 - [n8n website](https://n8n.io)
 - [n8n source on GitHub](https://github.com/n8n-io/n8n)
 - [n8n docs](https://docs.n8n.io)
-- [Back up and restore n8n](https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore)
+- [n8n plans and pricing](https://n8n.io/pricing/)
+- [Move from n8n Cloud to self-hosted](https://support.n8n.io/article/migrating-from-cloud-to-self-hosted)
 - [Managed Postgres on Fly.io](https://docs.fly.io/postgres)
-- [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain)

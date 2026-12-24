@@ -1,62 +1,90 @@
-Vaultwarden is a password manager server that works with the official Bitwarden apps, browser extensions and command line. It is written in Rust and open source under the AGPL-3.0, for individuals, families and small organizations that want their own vault.
+Vaultwarden is a free, open source password manager server that works with the official Bitwarden apps: a Bitwarden server you host yourself. Your family or team keeps using Bitwarden's browser extensions, phone apps and desktop apps, pointed at your server in place of Bitwarden's cloud. It is one small process, not the official server's set of containers, and it gives every account features that Bitwarden sells with its paid plans, such as the built-in authenticator, file attachments and emergency access.
+
+This template runs Vaultwarden on Fly.io with HTTPS and an encrypted disk for your vaults, ready for your first account a few minutes after you choose Deploy.
 
 ## What you can do with Vaultwarden
 
-- Keep one vault on your phone, laptop and browser.
-- Share logins with family or a team in collections, with roles for who can change what.
-- Send a password or a file as a link.
-- Turn on two-step login with an authenticator app or a FIDO2 key such as a YubiKey, and keep TOTP codes with their logins.
-- Let a trusted person reach your vault in an emergency.
+- **Keep one vault on every device.** Your phone, laptop and browser stay in sync through the Bitwarden apps you already know.
+- **Share passwords with family or a team.** Put logins in shared collections, with roles for who can see and change what.
+- **Keep two-factor codes next to your logins.** The built-in authenticator fills the code along with the password.
+- **Send a secret safely.** Bitwarden Send shares a password, a note or a file by link, with an expiry date.
+- **Plan for the worst.** Emergency access lets a trusted person reach your vault if you can't.
+- **Lock your account down.** Turn on two-step login with an authenticator app or a FIDO2 security key such as a YubiKey.
+
+## Vaultwarden compared with other tools
+
+### Vaultwarden vs Bitwarden's cloud
+
+Bitwarden's own cloud runs everything for you, and its free plan covers a basic personal vault. Its Premium and Families plans add the authenticator, attachments, emergency access and sharing between more people. Vaultwarden gives every account on your server those features, and your encrypted vaults stay on a server you control. Pick Bitwarden's cloud if you want nothing to run. Pick Vaultwarden if you want your data on your own server.
+
+### Vaultwarden vs Bitwarden's self-hosted server
+
+Bitwarden publishes its own self-hosted server: a set of Docker containers with Microsoft SQL Server, at least 2 GB of memory, and an installation key from Bitwarden. Vaultwarden does the same job as one Rust program in a fraction of that memory, with no key to request. It is a community project, not a Bitwarden, Inc. product, so pick Bitwarden's server if you need the vendor's support behind it.
+
+### Vaultwarden vs KeePassXC
+
+KeePassXC keeps your passwords in an encrypted file on your own computer, with no server at all, and you sync that file yourself. Vaultwarden gives you automatic sync, sharing and phone apps through the Bitwarden clients, with the server still under your control.
 
 ## Hosting Vaultwarden on Fly.io
 
-Vaultwarden is one small process. It keeps everything in one data folder: a SQLite database, attachments, Sends, its keys and its settings file. It works only over HTTPS and needs to know its own address. Live sync to phone apps needs push credentials from Bitwarden.
-
-This template runs Vaultwarden on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. The launch generates the admin token as a secret and sets the HTTPS address. Sign-up is off, so a new account needs an invitation, from you or from someone who already has an account.
+Vaultwarden keeps everything in one data folder: a SQLite database with the encrypted vaults, attachments, Sends and its keys. The Bitwarden apps only connect over HTTPS. This template runs Vaultwarden on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. The launch sets the HTTPS address, generates an admin token as a Fly.io secret, and turns public sign-up off, so new accounts join by invitation only. Desktop and browser apps get live sync over a WebSocket that Fly.io keeps open.
 
 ## After you deploy
 
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+1. Save the admin token from the deploy's first step and open the admin page.
+2. Under Users, invite your own email, then create your account with it.
+3. In each Bitwarden app, choose Self-hosted, enter the app's URL and sign in.
+4. Invite your family or team the same way.
 
-1. Save the admin token and open the admin page. Under Users, invite your own email, then create your account with it. The Diagnostics tab checks the setup.
-2. Update each Bitwarden app first: older ones can't open an account made here. Then choose Self-hosted in each app and enter the app's URL.
-3. For a safer token, run `/vaultwarden hash` in `fly ssh console` and enter a new password. Set the hash it prints with `fly secrets set ADMIN_TOKEN='<hash>'`, then sign in with that password.
-4. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Keep settings in environment variables: saving on the admin page writes a settings file that overrides them.
-5. To back up, run `/vaultwarden backup` in `fly ssh console`, which writes a copy of the database to `/data`. Copy that file and `/data/rsa_key.pem` off with `fly ssh sftp get`, and the attachments with `fly ssh sftp get -R /data/attachments`. Without the key, every device signs out. Vaultwarden's docs say not to rely on disk snapshots, so treat the Volume's daily snapshots, kept for 5 days, as a second copy.
+The deploy notes below cover backups, updates and email.
 
 ## Why run Vaultwarden on Fly.io
 
-- **Every device syncs at any hour.** The Machine stays on, and desktop and browser apps sync live over a WebSocket, which Fly.io keeps open.
-- **HTTPS works from the first deploy.** Fly.io gives the app an HTTPS address, so the reverse proxy Vaultwarden's docs suggest isn't needed.
-- **Two layers of encryption.** Vaultwarden stores vault items only in encrypted form, and the Volume under them is encrypted at rest too.
+- **Every device syncs at any hour.** The Machine stays on, so each app syncs whenever it opens, and desktop and browser apps get changes live.
+- **HTTPS with no setup.** The Bitwarden apps need HTTPS, and the app has an HTTPS address from the first deploy, with no reverse proxy to run.
+- **Two layers of encryption.** Your master password encrypts each vault on your device before it reaches the server, and the Volume under it is encrypted at rest too.
+- **A copy every day.** Fly.io takes a snapshot of the Volume every day and keeps each one for 5 days.
+- **Private from the start.** Sign-up is off, so only the people you invite can create an account.
 
 ## Questions
 
-### Is Vaultwarden the official Bitwarden server?
+### Is Vaultwarden free?
 
-No. It works with the official apps but isn't associated with Bitwarden, Inc., and lacks some features, such as Secrets Manager.
+Yes. It is open source under the AGPL-3.0, with no paid tier, license key or seat count, and every account gets Premium features such as the authenticator and attachments. On Fly.io you pay only for the Machine and its Volume.
 
-### What if I forget my master password?
+### How much does it cost to self-host Vaultwarden?
 
-The admin page can't reset it. Set up emergency access with someone you trust before you need it. With email set up, an organization's owner can also recover members who enrolled.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy.
 
-### Does it need email?
+### Is Vaultwarden safe to use?
 
-Not to start. Email invites, two-step login by email and account recovery need an SMTP server. Without one, invited people sign up at the URL.
+Your vault is encrypted on your device with your master password, so the server only ever stores encrypted data. Vaultwarden was checked twice in 2024: a code audit for Germany's IT security office, BSI, and a penetration test by ERNW, and Vaultwarden released fixes for what they found the same year.
 
-### Will a Bitwarden app update break it?
+### Does it work with the Bitwarden apps?
 
-It can. The apps update themselves, and a new one sometimes needs a newer Vaultwarden, so keep the server up to date.
+Yes. The official browser extensions, desktop apps, phone apps and command line all work. Choose Self-hosted on the sign-in screen and enter your server's URL. Keep the apps up to date.
 
-### Has it been audited?
+### Can I move from Bitwarden, LastPass or 1Password?
 
-Yes, twice in 2024. A code audit for Germany's IT security office, BSI, found two high-risk flaws, and a penetration test by ERNW found three more. Vaultwarden released fixes the same year.
+Yes. Export your vault from your current password manager and import it in Vaultwarden's web vault, which reads the export files of Bitwarden, LastPass, 1Password and many others.
+
+### Can my family or team use it?
+
+Yes. Invite each person from the admin page, then share passwords through an organization with collections and roles.
+
+### Do I need an email server?
+
+Not to start. Without one, invited people create their account at your URL. Add email settings later for invitations by email, email two-step login and password hints.
+
+## Deploy Vaultwarden on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you invite yourself, create your account and sign in from the Bitwarden apps, with your passwords on a server that is yours.
 
 ## Links
 
 - [Vaultwarden on GitHub](https://github.com/dani-garcia/vaultwarden)
+- [Vaultwarden wiki](https://github.com/dani-garcia/vaultwarden/wiki)
 - [Vaultwarden audits](https://github.com/dani-garcia/vaultwarden/wiki/Audits)
-- [Back up your vault](https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault)
 - [Connect a Bitwarden app to your server](https://bitwarden.com/help/change-client-environment/)
-- [Secrets on Fly.io](https://docs.fly.io/apps/secrets)
+- [Import data into a Bitwarden vault](https://bitwarden.com/help/import-data/)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)

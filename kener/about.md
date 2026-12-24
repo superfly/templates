@@ -1,64 +1,88 @@
-Kener is a status page you host yourself. It checks your websites, APIs, DNS and servers on a schedule and shows their uptime on a public page. You add monitors, post incidents and plan maintenance in a web dashboard. It is open source under the MIT license.
+Keep your users informed when something breaks, without paying per subscriber. Kener is a free, open source status page and uptime monitor that you host yourself, and a self-hosted alternative to Atlassian Statuspage and Instatus. It checks your websites, APIs, DNS and servers on a schedule, shows their uptime on a public page, and gives you a dashboard to post incidents, plan maintenance and run separate pages for each product.
+
+This template runs Kener on Fly.io with its database, the Redis queue it needs and an HTTPS address, ready for your first monitor a few minutes after you choose Deploy.
 
 ## What you can do with Kener
 
-- Show customers what is up, with up to 90 days of history.
-- Post an incident, add updates as you work on it, and mark it resolved.
-- Announce maintenance ahead of time, once or on a repeating schedule.
-- Give each product its own page, with its own monitors and logo.
-- Get a message in Slack or Discord when a service goes down, and have Kener open the incident for you.
+- **Show what's up at a glance.** Each monitor gets a bar of daily uptime, with up to 90 days of history and response times.
+- **Tell the story of an outage.** Post an incident, add updates as you work on it, and mark it resolved, all on the public page.
+- **Warn people before maintenance.** Schedule a window once or on a repeating schedule, so nobody mistakes planned work for an outage.
+- **Run a page per product.** Give each product its own status page, with its own monitors and logo, from one install.
+- **Let Kener open the incident.** When a service goes down, Kener can message Slack, Discord or a webhook and create the incident for you.
+- **Show uptime anywhere.** Embed a monitor's badge in your README, docs or app.
+
+## Kener compared with other tools
+
+### Kener vs Atlassian Statuspage
+
+Statuspage is the hosted status page many large companies use, with plans priced by subscribers and team members. It shows what you or your tools tell it, so it needs monitoring from somewhere else. Kener checks your services itself and puts the results on the page, with incidents and maintenance on top, for the cost of a small server. Pick Statuspage for a large subscriber list and a formal incident process. Pick Kener for a branded page that monitors itself.
+
+### Kener vs Instatus
+
+Instatus is a hosted status page with built-in monitors and flat plans with no charge per seat, and its free plan covers a first page with a handful of monitors. A custom domain and more monitors come with its paid plans. Kener gives you custom domains, as many monitors as your server can run and as many pages as you like, with your data on your own server.
+
+### Kener vs Uptime Kuma
+
+Uptime Kuma is a monitor first: point-and-click checks, alerts to more than 90 services and simple status pages. Kener is a status page first, with an incident timeline, scheduled maintenance and a page for each product. If your main audience is you, Uptime Kuma fits. If it's your customers, Kener does. Fly.io has a template for each.
 
 ## Hosting Kener on Fly.io
 
-Kener is one Node.js process on port 3000. It keeps monitors, results, incidents and accounts in a database, and it passes each check through a queue in Redis. When Redis is down, checks stop. Kener's docs give 512 MB of memory as the minimum and advise 1 GB for a small production site.
-
-This template runs Kener on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database. It also creates the Redis database, from Upstash.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open `/account/signin` and create your admin account right away. The first person there becomes the admin, and then sign-up closes.
-2. Under Monitors, select New Monitor and save it. Then set its type and URL under Configuration, or it checks nothing, and pick its page under Page Visibility. Delete the two sample monitors.
-3. For alerts, add a webhook, Slack or Discord under Triggers, then an alert that uses it under Alerts. Without both, Kener stays silent.
-4. Invitations, password resets and subscriber emails need your own mail server: set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM_EMAIL` with `fly secrets set`. For port 465, also set `SMTP_SECURE=1`.
-5. To back up, open `fly ssh console` and run `sqlite3 /data/kener.sqlite.db ".backup /tmp/kener.db"`. Then run `fly ssh sftp get /tmp/kener.db` on your computer. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
-6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database.
-7. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`.
+Kener is a Node.js app that keeps monitors, results, incidents and accounts in a database, and runs every check through a queue in Redis. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database. It also creates the Redis database on Upstash, connected over your organization's private network, and generates the secret key that signs sessions and API keys. The app gets an HTTPS address from the first deploy, and the first person to open the sign-in page becomes the admin.
 
 ## Why run Kener on Fly.io
 
-- **Redis comes with it.** The launch creates the queue Kener needs, and Kener reaches it over a private network.
-- **The status page is apart from your product.** An outage on your own servers doesn't take down the page that explains it.
-- **Tokens for private APIs are encrypted at rest.** Kener saves the ones you give a monitor in its database, on an encrypted Volume.
+- **Redis comes with it.** The launch creates the queue that Kener needs and connects it privately, so there is nothing else to set up.
+- **Your status page stays up when your product doesn't.** It runs apart from your own servers, so an outage there doesn't take down the page that explains it.
+- **Pick a region away from your product.** Kener checks from the region you choose, so a problem in your product's region doesn't silence it.
+- **Tokens stay protected.** The tokens you give monitors for private APIs sit on a Volume that is encrypted at rest.
+
+## After you deploy
+
+1. Open the sign-in page and create your admin account right away. Sign-up closes after the first account.
+2. Add a monitor, set its type and URL, and show it on your home page.
+3. Add a Slack, Discord or webhook trigger and an alert that uses it, so outages reach you.
+
+The deploy notes below cover email, backups, updates and your own domain.
 
 ## Questions
 
+### Is Kener free?
+
+Yes. Kener is open source under the MIT license, with no paid edition, no subscriber limit and no charge per seat. On Fly.io you pay for the Machine, its Volume and the Redis database.
+
+### How much does it cost to self-host Kener?
+
+The software costs nothing, so the cost is the server, the disk and Redis, all billed by Fly.io. This page shows that monthly cost before you deploy. The template uses Upstash's fixed Redis plan, because Kener's queue sends Redis a steady stream of commands that would cost more on pay-as-you-go.
+
+### What are the alternatives to Kener?
+
+Atlassian Statuspage and Instatus, if you want a hosted status page. Uptime Kuma or Gatus, if you want a self-hosted monitor with a simpler page.
+
+### Can people subscribe to updates?
+
+Yes. Visitors can subscribe to incident and maintenance emails once you add your mail server's settings or a Resend key. Until then, Kener sends no email.
+
+### Can I keep some monitors private?
+
+Yes. Turn off a monitor's Visible switch, and it keeps checking and alerting without showing on any public page.
+
 ### Can the status page use my own domain?
 
-Yes. Run `fly certs add <domain>`, point its DNS at the app, change `ORIGIN` in `fly.toml` and deploy. Then change the site URL under Site Configurations. Kener refuses sign-ins and other forms at any address that isn't `ORIGIN`.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and change Kener's address in `fly.toml` and in its site settings. The deploy notes give the steps.
 
-### Can I keep a monitor private?
+### Can my team help run it?
 
-Yes. Turn off its Visible switch under Monitors. Leaving it off every page isn't enough: its own page and badges stay public. Its checks and alerts keep running.
+Yes. Once email is set up, invite teammates from the dashboard, and each gets an account of their own. Sign-up stays closed to everyone else.
 
-### Why does one failed check show as downtime?
+## Deploy Kener on Fly.io
 
-A new monitor has a grace period of 1, so every failed check counts. Raise it in the monitor's general settings: with 3, Kener records downtime only after 3 failed checks in a row.
-
-### Where do the checks run from?
-
-From your Machine's region. A problem there can stop Kener along with anything it watches there, so pick a different region from your product's.
-
-### What is left when I delete the app?
-
-The Redis database. It keeps costing money until you run `fly redis destroy <name>`.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, Redis and the HTTPS address. A few minutes later you create your admin account, add your first monitor and share a status page that is yours.
 
 ## Links
 
 - [Kener website](https://kener.ing)
 - [Kener source on GitHub](https://github.com/rajnandan1/kener)
 - [Kener docs](https://kener.ing/docs/v4/getting-started/introduction)
-- [Alerting](https://kener.ing/docs/v4/alerting/overview)
+- [Alerting in Kener](https://kener.ing/docs/v4/alerting/overview)
 - [Upstash Redis on Fly.io](https://docs.fly.io/upstash/redis)
 - [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain)

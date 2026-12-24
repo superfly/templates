@@ -32,6 +32,16 @@ About $13.84 in Ashburn (`iad`): $3.69 for the Machine, $0.15 for the volume and
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, alerts, OpenID Connect, monitors other than HTTP, a Redis outage, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Alerts:** add a webhook, Slack or Discord under **Triggers**, then an alert that uses it under **Alerts**. Without both, Kener stays silent.
+- **Keep a monitor private:** turn off its **Visible** switch under **Monitors**. Leaving it off every page isn't enough: its own page and badges stay public.
+- **Fewer false outages:** a new monitor has a grace period of 1, so every failed check counts as downtime. Raise it to 3 in the monitor's general settings.
+- **Back up:** open `fly ssh console` and run `sqlite3 /data/kener.sqlite.db ".backup /tmp/kener.db"`. Then run `fly ssh sftp get /tmp/kener.db` on your computer. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+
 ## Troubleshooting
 
 - **"Cross-site POST form submissions are forbidden".** `ORIGIN` in `fly.toml` isn't the address in the browser. Set it to `https://<app>.fly.dev` or your domain, with no slash at the end, and deploy.

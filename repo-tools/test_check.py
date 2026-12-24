@@ -53,6 +53,10 @@ def copy_example(name: str, into: str) -> Path:
     return folder
 
 
+def copy_base(into: str) -> Path:
+    return Path(shutil.copytree(build_cases.BASE, Path(into, "base")))
+
+
 class BrokenExamples(unittest.TestCase):
     def setUp(self):
         self.cases = build_cases.cases()
@@ -62,13 +66,13 @@ class BrokenExamples(unittest.TestCase):
             with self.subTest(name):
                 if "passes" in case:
                     self.assertIs(case["passes"], True)
-                    self.assertFalse({"script", "dashboard"} & set(case))
+                    self.assertFalse({"script", "warning", "dashboard"} & set(case))
                 else:
                     self.assertTrue({"script", "dashboard"} & set(case))
-                self.assertLessEqual(set(case), {"script", "dashboard", "passes", "files", "remove", "symlinks"})
+                self.assertLessEqual(set(case), {"script", "warning", "dashboard", "passes", "files", "remove", "symlinks"})
 
     def test_the_base_passes(self):
-        self.assertEqual(check.check_template(build_cases.BASE, SCHEMA).failures, [])
+        self.assertEqual(check.check_template(build_cases.BASE, SCHEMA), check.Result())
 
     def test_each_file_in_an_example_differs_from_the_base(self):
         for name, case in self.cases.items():
@@ -77,12 +81,24 @@ class BrokenExamples(unittest.TestCase):
                     base = build_cases.BASE / path
                     self.assertFalse(base.is_file() and base.read_bytes() == build_cases.content(value))
 
-    def test_each_example_fails_with_exactly_its_message_or_passes_when_dashboard_only(self):
+    def test_each_example_gets_exactly_its_failure_and_its_warning(self):
         for name, case in self.cases.items():
             with self.subTest(name):
                 result = check.check_template(BROKEN / name, SCHEMA)
-                want = [case["script"]] if "script" in case else []
-                self.assertEqual([str(f) for f in result.failures], want)
+                self.assertEqual([str(f) for f in result.failures], [case["script"]] if "script" in case else [])
+                self.assertEqual([str(w) for w in result.warnings], [case["warning"]] if "warning" in case else [])
+
+    def test_each_service_with_no_machine_target_is_named_in_one_warning(self):
+        sprite, machine = {"recommended": "sprite", "sprite": {}}, {"recommended": "machine", "machine": {}}
+        for services, targets, want in (
+            ({"storage": "tigris"}, sprite, ["the template sets storage with no Machine target"]),
+            ({"redis": "fixed-250mb", "postgres": "dev-256"}, sprite, ["the template sets postgres and redis with no Machine target"]),
+            ({"postgres": "dev-256"}, machine, []),
+        ):
+            with self.subTest(services=services, targets=targets):
+                result = check.Result()
+                check.warn_undeployable({**services, "targets": targets}, result)
+                self.assertEqual([w.rule.split(",")[0] for w in result.warnings], want)
 
     def test_a_single_mounts_or_vm_table_checks_as_a_list_of_one(self):
         # flyctl reads [mounts] and [vm] as [[mounts]] and [[vm]] with one entry.
@@ -161,7 +177,7 @@ class Schema(unittest.TestCase):
 
 
     def test_an_empty_field_is_filled_in_and_only_an_optional_one_removed(self):
-        spec = tomllib.loads((BROKEN / "ha-true" / "fly-template.toml").read_text())
+        spec = tomllib.loads((build_cases.BASE / "fly-template.toml").read_text())
         spec["targets"]["machine"]["why"] = ""
         spec["steps"] = [{"title": ""}]
         spec["inputs"] = {"MODE": {"label": "", "type": "select", "options": []}}
@@ -219,14 +235,14 @@ class Schema(unittest.TestCase):
                     self.assertEqual(validator.is_valid(link), ok)
 
     def test_an_input_written_as_a_value_gets_its_own_header(self):
-        spec = tomllib.loads((BROKEN / "ha-true" / "fly-template.toml").read_text())
+        spec = tomllib.loads((build_cases.BASE / "fly-template.toml").read_text())
         spec["inputs"] = {"FOO": "x"}
         self.assertEqual([str(f) for f in check.check_schema(SCHEMA, spec)], [
             "fly-template.toml: [inputs] FOO must be a table, not a string. Fix: Give it its own [inputs.FOO] header, with label and type on the lines below.",
         ])
 
     def test_a_date_or_time_is_shown_as_toml_writes_it(self):
-        spec = tomllib.loads((BROKEN / "ha-true" / "fly-template.toml").read_text())
+        spec = tomllib.loads((build_cases.BASE / "fly-template.toml").read_text())
         cases = {
             "category = 2024-01-01": "category = 2024-01-01 isn't allowed",
             "category = { since = 2024-01-01 }": "category = { since = 2024-01-01 } isn't allowed",
@@ -646,7 +662,7 @@ class Files(unittest.TestCase):
         ])
 
     def test_a_symlink_deep_inside_a_template_is_refused_and_not_followed(self):
-        example = copy_example("ha-true", self.tmp.name)
+        example = copy_base(self.tmp.name)
         (example / "config" / "nested").mkdir(parents=True)
         os.symlink("../../README.md", example / "config" / "nested" / "README.md")
         outside = Path(self.tmp.name, "outside")
@@ -659,7 +675,7 @@ class Files(unittest.TestCase):
         )
 
     def test_a_symlinked_template_folder_is_refused(self):
-        example = copy_example("ha-true", self.tmp.name)
+        example = copy_base(self.tmp.name)
         os.symlink(example, Path(self.tmp.name, "alias"))
         self.assertEqual(
             [(f.file, f.rule) for f in check.check_template(Path(self.tmp.name, "alias"), SCHEMA).failures],
@@ -668,7 +684,7 @@ class Files(unittest.TestCase):
 
     def test_a_readme_with_crlf_line_ends_has_no_last_tested_heading(self):
         for readme, ok in (("# A\n\n## Last tested\n", True), ("# A\r\n\r\n## Last tested\r\n", False), ("# A\n\n## Last tested", True)):
-            example = copy_example("ha-true", self.tmp.name)
+            example = copy_base(self.tmp.name)
             (example / "README.md").write_bytes(readme.encode())
             with self.subTest(readme):
                 self.assertEqual(check.check_template(example, SCHEMA).failures == [], ok)
@@ -1085,7 +1101,7 @@ class External(unittest.TestCase):
             return subprocess.CompletedProcess(command, 1, "Validating fly.toml\n", "Strict validation found unrecognised sections or keys:\n  - weird\n\nError: strict validation failed\n")
 
         result = check.Result()
-        folder = BROKEN / "ha-true"
+        folder = build_cases.BASE
         fly = tomllib.loads((folder / "fly.toml").read_text())
         with mock.patch.dict(os.environ, {"FLY_API_TOKEN": "real-token", "OTHER_SECRET": "x"}):
             self.validate(folder, fly, fake_run, result)
@@ -1105,7 +1121,7 @@ class External(unittest.TestCase):
         def fake_run(command, timeout, cwd, env):
             return subprocess.CompletedProcess(command, 1, "", "\x1b[1;31mError:\x1b[0m bad \x1b[33mkey\x1b[0m\n")
 
-        result = self.validate(BROKEN / "ha-true", {}, fake_run)
+        result = self.validate(build_cases.BASE, {}, fake_run)
         self.assertEqual([f.rule for f in result.failures], ["fly config validate --strict fails: Error: bad key"])
 
     def test_fly_config_validate_keeps_an_app_the_template_already_sets(self):
@@ -1355,7 +1371,7 @@ class ExternalRun(unittest.TestCase):
         """)
 
     def template(self, name: str, image: str) -> Path:
-        folder = copy_example("ha-true", str(self.tmp))
+        folder = copy_base(str(self.tmp))
         folder = folder.rename(self.tmp / name)
         fly_toml = folder / "fly.toml"
         fly_toml.write_text(re.sub(r'(?m)^  image = ".*"$', f'  image = "{image}"', fly_toml.read_text()))
@@ -1494,19 +1510,28 @@ class Main(unittest.TestCase):
         return code, out.getvalue()
 
     def test_collects_every_failure_and_exits_non_zero(self):
-        code, out = self.run_main([str(BROKEN / "svg-script"), str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+        code, out = self.run_main([str(BROKEN / "svg-script"), str(BROKEN / "fly-toml-app"), str(build_cases.BASE)], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
         self.assertIn("svg-script/logo.svg: logo.svg holds a <script> element. Fix:", out)
         self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out)
         self.assertIn("Checked 3 templates: 2 failures.", out)
 
     def test_a_passing_template_exits_zero(self):
-        code, out = self.run_main([str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+        code, out = self.run_main([str(build_cases.BASE)], {"GITHUB_ACTIONS": ""})
         self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
+
+    def test_an_example_with_a_warning_prints_it_and_exits_zero(self):
+        warned = {name: case["warning"] for name, case in build_cases.cases().items() if "warning" in case}
+        self.assertTrue(warned)
+        for name, warning in warned.items():
+            for github, start in (("", "warning: "), ("true", f"::warning file={name}/fly-template.toml::")):
+                with self.subTest(name, github=github):
+                    code, out = self.run_main([str(BROKEN / name)], {"GITHUB_ACTIONS": github, "GITHUB_STEP_SUMMARY": ""})
+                    self.assertEqual((code, out), (0, f"{start}{name}/{warning}\nChecked 1 template: all pass.\n"))
 
     def test_a_symlinked_folder_argument_is_checked_as_the_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
-            example = copy_example("ha-true", tmp)
+            example = copy_base(tmp)
             os.symlink(example, Path(tmp, "alias"))
             code, out = self.run_main([str(Path(tmp, "alias"))], {"GITHUB_ACTIONS": ""})
         self.assertEqual(code, 1)
@@ -1552,26 +1577,26 @@ class Main(unittest.TestCase):
         real = check.check_template
 
         def cancelled(folder, *args):
-            if folder.name == "ha-true":
+            if folder.name == "base":
                 raise KeyboardInterrupt  # As when the job is cancelled.
             return real(folder, *args)
 
         out = io.StringIO()
         with mock.patch.object(check, "check_template", cancelled), mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}), \
                 redirect_stdout(out), self.assertRaises(KeyboardInterrupt):
-            check.main([str(BROKEN / "fly-toml-app"), str(BROKEN / "ha-true")])
+            check.main([str(BROKEN / "fly-toml-app"), str(build_cases.BASE)])
         self.assertIn("fly-toml-app/fly.toml: fly.toml sets app. Fix:", out.getvalue())
 
     def test_base_checks_folders_and_files_whose_names_are_outside_ascii(self):
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
         with tempfile.TemporaryDirectory() as tmp:
             run = lambda *a: subprocess.run(git + list(a), cwd=tmp, check=True, capture_output=True)  # noqa: E731
-            copy_example("ha-true", tmp).rename(Path(tmp, "n8n"))
+            copy_base(tmp).rename(Path(tmp, "n8n"))
             run("init", "-q", "-b", "main")
             run("add", ".")
             run("commit", "-q", "-m", "base")
             run("branch", "base")
-            copy_example("ha-true", tmp).rename(Path(tmp, "café"))
+            copy_base(tmp).rename(Path(tmp, "café"))
             Path(tmp, "n8n", "notes-é.txt").write_text("x\n")
             run("add", ".")
             run("commit", "-q", "-m", "change")
@@ -1593,12 +1618,12 @@ class Main(unittest.TestCase):
                     self.assertEqual(code, 1)
                     self.assertEqual(out.count("AGENTS.md: AGENTS.md is a symlink."), 1)
                     self.assertIn("repo-tools/x.py: repo-tools/x.py is a symlink.", out)
-            code, out = self.run_main([str(BROKEN / "ha-true")], {"GITHUB_ACTIONS": ""})
+            code, out = self.run_main([str(build_cases.BASE)], {"GITHUB_ACTIONS": ""})
         self.assertEqual((code, out), (0, "Checked 1 template: all pass.\n"))
 
     def test_every_template_outside_a_git_checkout_warns_that_it_skipped_the_symlinks_outside_them(self):
         with tempfile.TemporaryDirectory() as tmp:
-            copy_example("ha-true", tmp)
+            copy_base(tmp)
             with mock.patch.object(check, "ROOT", Path(tmp)):
                 code, out = self.run_main([], {"GITHUB_ACTIONS": "", "GIT_CEILING_DIRECTORIES": str(Path(tmp).parent)})
         lines = out.splitlines()
@@ -1622,7 +1647,7 @@ class Main(unittest.TestCase):
         err = io.StringIO()
         with mock.patch.object(check.shutil, "which", return_value="/usr/bin/x"), mock.patch.object(check, "run", fake_run), \
                 mock.patch("sys.stderr", err), self.assertRaises(SystemExit) as exit:
-            self.run_main(["--external", str(BROKEN / "ha-true"), str(BROKEN / "fly-toml-app")])
+            self.run_main(["--external", str(build_cases.BASE), str(BROKEN / "fly-toml-app")])
         self.assertEqual(exit.exception.code, 2)
         self.assertIn("--external needs docker buildx, to look up images: docker: 'buildx' is not a docker command.", err.getvalue())
 

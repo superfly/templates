@@ -11,7 +11,8 @@ registry.
 
 Every failure prints as `<file>: <rule>. Fix: <one line>`. In GitHub Actions
 it is also an annotation and a line in the job summary. The script checks
-every folder before it exits, non-zero when any check failed.
+every folder before it exits, non-zero when any check failed. A warning, such as
+for a field the dashboard can't deploy yet, prints the same way and fails nothing.
 
     python repo-tools/check.py                    # every template, and every symlink
     python repo-tools/check.py n8n ghost          # these folders
@@ -515,6 +516,25 @@ def check_spec_rules(spec: dict, text: str, result: Result) -> None:
         values = [o["value"] for o in input.get("options", [])]
         if input.get("type") == "select" and "default" in input and input["default"] not in values:
             result.fail(file, f"[inputs.{name}] default {json.dumps(input['default'])} isn't one of its options", "Set default to one of the option values, or remove it.")
+
+    warn_undeployable(spec, result)
+
+
+def warn_undeployable(spec: dict, result: Result) -> None:
+    """What FORMAT.md allows and the dashboard refuses. Its sync leaves the template out and tells nobody."""
+
+    def warn(what: str, fix: str) -> None:
+        rule = f"{what}, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can"
+        result.warn("fly-template.toml", rule, fix)
+
+    targets = spec["targets"]
+    if spec.get("ha"):
+        warn("ha = true asks for two Machines", "Remove ha, or keep it if the template is meant for flyctl only.")
+    if targets.get("sprite", {}).get("auto_idle") is False:
+        warn("[targets.sprite] auto_idle = false keeps the Sprite awake", "Remove auto_idle, or keep it if the template isn't meant for the dashboard.")
+    services = [name for name in ("postgres", "redis", "storage") if name in spec]
+    if services and "machine" not in targets:
+        warn(f"the template sets {' and '.join(services)} with no Machine target", "Add [targets.machine] and a fly.toml, or leave them out if the template isn't meant for the dashboard.")
 
 
 # --- Files --------------------------------------------------------------------

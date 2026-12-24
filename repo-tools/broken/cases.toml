@@ -1,14 +1,16 @@
-# Each table here is an example template that breaks one rule, or that passes. It holds
-# what the example changes in base/, a whole template that passes.
+# Each table here is an example template that breaks one rule, that passes with a warning,
+# or that passes. It holds what the example changes in base/, a whole template that passes.
 # `python repo-tools/build_cases.py <out-dir>` writes every example out as a whole folder.
 #
 # script: the one line repo-tools/check.py prints for it, with paths relative to the
 #   folder. An example with no script key passes the script.
+# warning: the one line the script prints after "warning: " for an example that passes,
+#   with paths relative to the folder. An example with no warning key gets no warning.
 # dashboard: part of the reason Fly.io's dashboard gives when it refuses the
 #   template. An example with no dashboard key is one the dashboard accepts,
 #   unless a comment above it says otherwise.
-# passes: true for an example that the script and the dashboard both accept. It has none
-#   of the keys above.
+# passes: true for an example that the script and the dashboard both accept, with no
+#   warning. It has none of the keys above.
 # files: the full text of each file that isn't as in base/. A file that isn't UTF-8 text
 #   has a table instead: its text and encoding, or its bytes as base64.
 # remove: the files in base/ that the example leaves out.
@@ -2105,9 +2107,10 @@ recommended = "machine"
 why = "Stays on."
 '''
 
-# Only the dashboard refuses these: the script passes them
+# The dashboard can't deploy these yet: the script passes them with a warning
 
 [ha-true]
+warning = "fly-template.toml: ha = true asks for two Machines, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Remove ha, or keep it if the template is meant for flyctl only."
 dashboard = "ha = true needs two Machines"
 files."fly-template.toml" = '''
 format = 1
@@ -2129,6 +2132,7 @@ why = "Stays on."
 '''
 
 [auto-idle-false]
+warning = "fly-template.toml: [targets.sprite] auto_idle = false keeps the Sprite awake, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Remove auto_idle, or keep it if the template isn't meant for the dashboard."
 dashboard = "auto_idle = false isn't supported"
 files."fly-template.toml" = '''
 format = 1
@@ -2159,6 +2163,7 @@ echo ready
 '''
 
 [service-without-machine]
+warning = "fly-template.toml: the template sets postgres with no Machine target, which FORMAT.md allows but the Fly.io dashboard can't deploy yet. The dashboard will leave this template out until it can. Fix: Add [targets.machine] and a fly.toml, or leave them out if the template isn't meant for the dashboard."
 dashboard = "a service needs a Machine target"
 remove = ["fly.toml"]
 files."fly-template.toml" = '''

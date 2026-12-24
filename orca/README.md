@@ -10,7 +10,7 @@
 
 The Sprite already has the `claude`, `codex` and `gemini` CLIs.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 

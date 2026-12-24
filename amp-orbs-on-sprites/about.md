@@ -1,4 +1,4 @@
-Let your coding agents work on machines you own, and close your laptop while they do. Amp Orbs are the cloud computers where Amp, the coding agent, runs commands, edits files and tests its work. This template lets you self-host them. Each Orb gets a Linux VM of its own in your Fly.io organization, and each one keeps its disk and sleeps when the work stops. Fly.io calls these VMs Sprites. You keep using Amp as you do today, and only the machines change.
+Let your coding agents work on machines you own, and close your laptop while they do. Amp Orbs are the cloud computers where Amp, the coding agent, runs commands, edits files and tests its work. This template lets you self-host them. Each Orb gets a Linux VM of its own in your Fly.io organization, and each one keeps its disk and sleeps when the work stops. Fly.io calls these VMs Sprites. You keep using Amp as you do today, only the machines change, and Amp doesn't charge for Orbs you host yourself on its Hobby, Individual and Teams plans.
 
 This template runs the small service that connects Amp to your organization, so your next Amp thread can start in an Orb of your own.
 
@@ -59,7 +59,7 @@ An Orb is a cloud computer for one Amp thread. The agent runs its commands there
 
 ### Is it free?
 
-The connecting service is open source under the MIT license, and Amp doesn't charge for self-hosted Orbs on its Hobby, Individual and Teams plans. Fly.io bills for the small Machine and for the Sprites while they work, and Amp bills for the agent's model usage.
+The connecting service is open source under the MIT license, and Amp doesn't charge for self-hosted Orbs on its Hobby, Individual and Teams plans. Fly.io bills for the small Machine and for the Sprites while they work, and the model usage is billed by Amp, or by your own provider if you connect a subscription or an API key.
 
 ### How much does it cost to self-host Amp Orbs?
 
@@ -79,7 +79,7 @@ The agent has admin rights on its own Sprite and can change anything there. It c
 
 ### Is it ready for my whole team?
 
-Try it with a few threads first. The integration is new, and custom images and Amp's project snapshots aren't supported yet. Commands, saved files, sleep and resume, and deletion all work with real Orbs.
+Try it with a few threads first. The integration is new, and custom images and Amp's project snapshots aren't supported yet. Commands, saved files, short pauses and deletion all work with real Orbs.
 
 ## Deploy Amp Orbs on Sprites on Fly.io
 

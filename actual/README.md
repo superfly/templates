@@ -21,8 +21,8 @@
 
 ## Known limits
 
-- **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > Advanced**.
-- **Bank sync isn't set up.** Actual can pull transactions through GoCardless or SimpleFIN, each with its own account and keys. Without one, you enter or import transactions yourself.
+- **One password for the server.** Everyone who has it can open every budget on it. For separate users, set up OpenID in **Settings > General**.
+- **Bank sync isn't set up.** Actual can pull transactions through SimpleFIN (North America), Enable Banking (Europe), Akahu (New Zealand) or Pluggy.ai (Brazil), each with its own account and keys. Its GoCardless option takes no new accounts. Without a provider, you enter or import transactions yourself.
 - **On a Machine, limits are per visitor address:** 500 requests a minute, and 5 wrong passwords in 15 minutes. `ACTUAL_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Actual finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **One Machine only.** The files are on one volume, so a second Machine would be a separate server.
 - **An upgrade changes the server's files.** Take a snapshot first: `fly volumes snapshots create <volume id>`. On a Sprite, run the setup script again with `VERSION` set to the new version.

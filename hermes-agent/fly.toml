@@ -3,7 +3,7 @@
 machine_config = "containers.json"
 
 [build]
-  image = "nousresearch/hermes-agent:v0.23.3@sha256:3e9fe4c6ef36490f43aa0d0d80f9df64e9c92a576eee3042f1a97c8813c05355"
+  image = "nousresearch/hermes-agent:v1.1.0@sha256:33935c28e77a282086c6e976adb9887221b846fa7f8ef775a93b8b5d47f0c84e"
 
 [env]
   HERMES_DASHBOARD = "1"
@@ -22,5 +22,5 @@ machine_config = "containers.json"
   policy = "always"
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "1gb"
+  size = "shared-cpu-2x"
+  memory = "2gb"

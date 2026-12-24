@@ -29,6 +29,16 @@ LibreTranslate has no accounts. Every request needs an API key, the web page inc
 - **One Machine only.** The key database is SQLite on one volume.
 - Not tested: file translation, more languages, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up the API keys:** the models can download again, so only the key database matters. With the app open, run `fly ssh sftp get /home/libretranslate/.local/db/api_keys.db`. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Add a language:** add its code to `LT_LOAD_ONLY`, set `LT_UPDATE_MODELS = "true"` under `[env]`, and deploy. Without the second setting, LibreTranslate downloads nothing new. Remove it once the language shows up.
+- **API keys:** make one for each app or person, so you can remove one alone. The limit is rough, because four worker processes count separately. Open the app first: `fly ssh` needs a running Machine.
+- **Call the API from your server.** Visitors can read a key that is in a web page's code.
+
 ## Troubleshooting
 
 - **`Please contact the server operator to get an API key`.** The request had no key. Make one with `ltmanage keys add`, and send it as `api_key`.

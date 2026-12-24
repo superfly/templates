@@ -38,7 +38,7 @@ Presenton is a web app, an API and a browser engine that draws the slides for ex
 ## Why run Presenton on Fly.io
 
 - **Pay for the days you make slides.** Few people make decks all day. The Machine stops in between, and your decks wait on the Volume.
-- **Confidential decks stay with you.** Board papers and client proposals are on your own disk, encrypted at rest, and only the model provider you choose sees the text.
+- **Your decks are on your own disk.** Board papers and client proposals are stored on a Volume that is yours, encrypted at rest, and you choose the model provider that reads them. The template also turns off Presenton's usage tracking.
 - **Your team has one address for decks.** Give each colleague an account with a private workspace, and share one set of model keys.
 - **Ready for automation.** An app or a script calls the HTTPS address, the Machine starts, and a deck comes back.
 
@@ -59,7 +59,7 @@ The open source edition is free under the Apache 2.0 license, for commercial use
 
 ### How much does it cost to self-host Presenton?
 
-The software costs nothing, so the cost is one Machine, which stops when idle, a small Volume, and your AI usage. This page shows the most the server costs in a month before you deploy.
+The software costs nothing, so the cost is one Machine, which stops when idle, a small Volume, and your AI usage. This page shows the most the server costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Presenton that runs a few hours a week can fit in it, because it stops when nobody uses it.
 
 ### What are the alternatives to Presenton?
 

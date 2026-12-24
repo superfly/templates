@@ -1,6 +1,6 @@
 # n8n
 
-[n8n](https://n8n.io) is a workflow automation tool: it connects your apps, and runs on schedules and webhooks. This template runs the official image, version 3.6.4.
+[n8n](https://n8n.io) is a workflow automation tool: it connects your apps, and runs on schedules and webhooks. This template runs the official image, version 3.7.6.
 
 ## What it creates
 
@@ -28,7 +28,7 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 - **Postgres can fill up.** The Developer plan holds up to 5 GB, and files from workflows count. A full disk takes the database down.
 - **Code nodes run JavaScript only.** Python needs a separate runner.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
-- Not tested: an upgrade, and a custom domain.
+- Not tested: a custom domain.
 
 ## Troubleshooting
 
@@ -40,9 +40,10 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 24, 2026 | v0.5.38 | `iad` | 2 min 57 s |
 | Dec 17, 2026 | v0.5.36 | `iad` | 2 min 44 s |
 | Dec 15, 2026 | v0.5.34 | `sjc` | 3 min 14 s |
 
-A webhook workflow ran. The workflow, its history and a saved credential survived a redeploy.
+A webhook workflow with a Code node ran. The owner account, the workflow, its history and a saved credential survived a restart, a redeploy and an upgrade from 3.6.4. 10 callers at once on the webhook for a minute gave no errors, with about 270 MB free.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

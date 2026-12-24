@@ -1,7 +1,12 @@
+# Without swap, one 25 MB mail runs Mailpit out of memory.
+swap_size_mb = 512
+
 [build]
   image = "axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721"
 
 [env]
+  # In MB. A 50 MB HTML mail runs Mailpit out of memory even with swap.
+  MP_MAX_MESSAGE_SIZE = "25"
   MP_DATABASE = "/data/mailpit.db"
   # Fly.io's proxy encrypts SMTP on port 465, so Mailpit itself sees no TLS.
   MP_SMTP_AUTH_ALLOW_INSECURE = "true"

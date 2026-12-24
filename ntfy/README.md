@@ -1,6 +1,6 @@
 # ntfy
 
-[ntfy](https://ntfy.sh) sends push notifications to your phone or browser. A script, a cron job or a server sends one HTTP request to a topic, such as `curl -d "Backup done" https://<app>.fly.dev/backups`, and every phone and browser subscribed to that topic shows it. This template runs the official image, version 2.38.4.
+[ntfy](https://ntfy.sh) sends push notifications to your phone or browser. A script, a cron job or a server sends one HTTP request to a topic, such as `curl -d "Backup done" https://<app>.fly.dev/backups`, and every phone and browser subscribed to that topic shows it. This template runs the official image, version 2.39.0.
 
 ## What it creates
 
@@ -34,7 +34,7 @@ curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/b
 - **Phone notifications on iOS go through ntfy.sh.** Apple's push service needs ntfy.sh to relay them. Set `NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh"` in `fly.toml` for iOS. Android and browsers connect to your server directly.
 - **Messages are kept for 12 hours,** ntfy's default cache time.
 - **One Machine only.** The data is on one volume.
-- Not tested: the phone apps, iOS delivery, attachments, email notifications and an upgrade.
+- Not tested: the phone apps, iOS delivery, attachments and email notifications.
 
 ## Troubleshooting
 
@@ -45,8 +45,8 @@ curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/b
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.37 | `iad` | 21 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 20 s |
 
-Before the admin existed, an anonymous message got 403. The admin was made with `ntfy user add` over `fly ssh console -C`, with the password in `NTFY_PASSWORD`, and a token with `ntfy token add`. Then a message with the password and one with the token got 200 and could be read back, a wrong password got 401, and an anonymous message still got 403. The messages, the user and the token survived a restart and a redeploy. At 256 MB, with the test's own address exempt from the limit, 10 senders sent 1,678 messages in 60 s with no failures, a subscriber received them all, and about 140 MB stayed free. The exemption worked only because ntfy saw the real address from `Fly-Client-IP`.
+Before the admin existed, an anonymous message got 403. The admin was made with `ntfy user add` over `fly ssh console -C`, with the password in `NTFY_PASSWORD`, and a token with `ntfy token add`. Then a message with the password and one with the token got 200 and could be read back, a wrong password got 401, and an anonymous message still got 403. The messages, the user and the token survived a restart, a redeploy and an upgrade from 2.38.4. At 256 MB, with the test's own address exempt from the limit, 10 senders sent 1,743 messages in 60 s with no failures, and about 140 MB stayed free. The exemption worked only because ntfy saw the real address from `Fly-Client-IP`.
 
 The logo is [`.github/images/logo.png`](https://github.com/binwiederhier/ntfy/blob/69eb1dca47729c30849bb688e521f7c95dd2aba9/.github/images/logo.png) from the ntfy repo, made smaller.

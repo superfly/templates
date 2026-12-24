@@ -24,6 +24,7 @@ The admin account exists before anyone opens the URL, so a stranger can't take i
 - **2 GB, one export at a time.** Each export runs Chromium. One at a time, exports took about 7 s (the first about 60 s) and at least 800 MB stayed free. At 1 GB, the first export didn't finish. Three exports at the same time filled 2 GB, left Chromium processes behind and failed the health check until a restart.
 - **The first visit after a stop takes about 25 s.**
 - **The password input only counts at the first start.** Changing `AUTH_PASSWORD` later does nothing unless you also set `AUTH_OVERRIDE_FROM_ENV=true`, as in Troubleshooting.
+- **Usage tracking is off.** By default, Presenton records what you do in the browser, with the text of your slides, and sends it to its makers through Mixpanel. This template sets `DISABLE_ANONYMOUS_TRACKING = "true"`, which stops that.
 - **A beta.** Only `-beta` tags exist so far.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: generation with a real model, image providers, web search and an upgrade.
@@ -39,7 +40,8 @@ The admin account exists before anyone opens the URL, so a stranger can't take i
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 18, 2026 | v0.5.38 | `iad` | 1 min 33 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 37 s |
 
-The generated password signed in as `admin`, a wrong one got 401, and a stranger's account setup got 409. An API key survived a restart and a redeploy, a deck survived a restart, and a blank deck exported to PDF.
+The generated password signed in as `admin`, a wrong one got 401, and a stranger's account setup got 409. An API key survived a restart and a redeploy, a deck survived a restart, and a blank deck exported to PDF. On Dec 24, a browser that signed in and opened the settings sent nothing to Mixpanel.
 
 The logo is [`electron/build/icon.iconset/icon_512x512.png`](https://github.com/presenton/presenton/blob/259ee3ad22195eb51f95b8ccb72d783457c14a4a/electron/build/icon.iconset/icon_512x512.png) from the Presenton repo.

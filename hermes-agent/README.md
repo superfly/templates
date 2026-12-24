@@ -29,6 +29,8 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 ## Known limits
 
 - **The dashboard is private on purpose.** Whoever signs in can change the API keys and use a terminal on the Machine. Hermes' own docs advise against a password alone on the public internet.
+- **Other apps in your organization can reach the dashboard** over the private network, at `<app>.internal:9119`. They still need the password.
+- **Webhooks and the API server get nothing from the internet,** because the app has no public address. Chat apps that Hermes connects to itself still work.
 - **No health check.** `fly proxy` needs the dashboard on IPv6, and Fly.io's health checks use IPv4. So the deploy ends before Hermes is ready.
 - **One CPU or 1 GB isn't enough.** Hermes uses about 1.1 GB with one chat open. With one shared CPU, chats didn't open, even with 2 GB.
 - **A restart after heavy use can take four minutes.** Starting Hermes takes a lot of CPU time, and it runs slowly when the Machine's [CPU burst balance](https://docs.fly.io/machines/cpu-performance) is used up. After light use it took about a minute.

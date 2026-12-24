@@ -2,17 +2,17 @@
 
 [T3 Code](https://t3.codes) is a web app for coding agents. You start threads in a browser, and Claude Code, Codex or another agent runs them on the server: it reads and changes code, and runs commands. This template runs the official `t3` server, v0.1.17, on a Sprite.
 
-This template is not made or endorsed by T3 Tools, Inc. It installs their official release unchanged. T3 Code and its logo are their trademarks.
+This template is unofficial: it is not affiliated with, endorsed by or maintained by T3 Tools, Inc. It installs their official release unchanged. T3 Code and its logo are their trademarks.
 
 ## What it creates
 
-- **One Sprite** at the default size. `sprite/setup.sh` downloads `t3` v0.1.17 from the T3 Code releases, checks its SHA-256, and starts `t3 serve` as the Sprite's `http` service, in `/home/sprite/work`. It runs as the `sprite` user, never as root.
+- **One Sprite** at the default size. `sprite/setup.sh` downloads `t3` v0.1.17 from the T3 Code releases, checks its SHA-256, and starts `t3 serve` as the Sprite's `http` service, in `/home/sprite/work`, as the `sprite` user.
 - `setup.sh` also runs `sudo t3 browser setup` once, which installs the fonts and libraries for the browser that agents and previews use.
 - T3 Code keeps its data, threads and paired browsers in `~/.t3`.
 
 The Sprite already has the `claude` and `codex` CLIs, so the template doesn't install them. You sign in to them from T3 Code.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -28,7 +28,7 @@ T3 Code has no password. A one-time pairing link signs in one browser.
    fly sprites exec -s <sprite> -- t3 auth pairing create --ttl 1h --base-url <sprite url>
    ```
 
-   `setup.sh` also prints a link at the end of its first run. Each link works once, within an hour.
+   `setup.sh` also prints a link at the end of each run. Each link works once, within an hour.
 2. Open the `Pair URL` in your browser. T3 Code opens on its Welcome page.
 3. Choose **Set up** next to Claude or Codex, and sign in. Then add a project from the `work` folder and start a thread.
 
@@ -36,12 +36,12 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 
 ## Known limits
 
-- **The agents run commands on the Sprite.** Anyone with a pairing link, or a paired browser, can do the same and use your agents' accounts. Treat a pairing link as a password.
+- **The agents run commands on the Sprite** as `sprite`, which has passwordless `sudo`. Anyone with a pairing link, or a paired browser, can do the same, make more pairing links and use your agents' accounts. Treat a pairing link as a password.
 - **The Sprite sleeps when nobody is connected.** Keep the tab open while an agent works. The test didn't check whether a running agent keeps it awake.
 - **The T3 Code mobile app, the desktop app and `app.t3.codes` can't reach a private Sprite.** They need an address that answers without a Fly.io sign-in. T3 Connect (`t3 connect`) is one way. This template doesn't set it up, and it wasn't tested.
-- **Each start of the server writes a short-lived pairing link to the service log**, `/.sprite/logs/services/http.log`. It expires after 5 minutes.
-- **T3 Code sends pseudonymous usage data.** To turn it off, add `--env DO_NOT_TRACK=1` to `sprite-env services create` in `setup.sh` and run it again. The [telemetry page](https://github.com/pingdotgg/t3code/blob/ac042a2c86e9744c5b1122f5c6742488b7a54e1e/docs/user/telemetry.md) lists what it sends.
-- Not tested: a real agent answer (the test signed in to no provider), T3 Connect, the mobile app, and an upgrade.
+- **Each start of the server writes a short-lived pairing link to the service log**, `/.sprite/logs/services/http.log`: two for each run of `setup.sh`, and one for each restart. `sprite-env services restart http` prints it too. Each expires after 5 minutes.
+- **T3 Code sends pseudonymous usage data.** To turn it off, add `--env DO_NOT_TRACK=1` to `sprite-env services create` in `setup.sh` and run it again. The [telemetry page](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/telemetry.md) lists what it sends.
+- Not tested: a real agent answer (the test signed in to no provider), a browser sign-in through the private URL with a Fly.io sign-in, `arm64`, T3 Connect, the mobile app, and an upgrade.
 
 ## Troubleshooting
 
@@ -51,10 +51,12 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 
 ## Last tested
 
-| Target | Date | flyctl | Time to healthy |
-|---|---|---|---|
-| Sprite (Sprites 2) | Dec 21, 2026 | Fly.io MCP, not flyctl | 10 s |
+| Target | Date | flyctl | Region | Time to healthy |
+|---|---|---|---|---|
+| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | chosen by Sprites | 71 s, of which `setup.sh` took 60 s |
 
-A pairing link signed in headless Chrome through the Sprite's public URL, and the app's WebSocket connected over `wss://`. The same link was refused a second time. The browser stayed signed in, and a project stayed, after a service restart and after a second run of the setup script. The Sprite slept when idle and woke on a request in about 3 seconds.
+The link from the first step signed in once and was refused a second time. Without a Fly.io sign-in, the Sprite's URL sent every request to the sign-in page. The session and a file in `work` stayed after a service restart and after a second run of `setup.sh`, which took 21 s. The `--url-auth sprite --private-access org_users` command changed the access, and the same command with `admins` set it back.
 
-The logo is [`assets/prod/logo.svg`](https://github.com/pingdotgg/t3code/blob/ac042a2c86e9744c5b1122f5c6742488b7a54e1e/assets/prod/logo.svg) from the T3 Code repo.
+An earlier test on Dec 21, on Sprites 2 through the Fly.io MCP server, signed in headless Chrome through the Sprite's public URL, and the app's WebSocket connected over `wss://`. The Sprite slept when idle and woke on a request in about 3 seconds.
+
+The logo is [`assets/prod/logo.svg`](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/assets/prod/logo.svg) from the T3 Code repo.

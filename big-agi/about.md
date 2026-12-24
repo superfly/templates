@@ -15,7 +15,7 @@ This template runs your own private Big-AGI on Fly.io, with no public address, s
 
 ### Big-AGI vs ChatGPT
 
-OpenAI's ChatGPT is one company's models in a polished app, for a monthly price. Big-AGI puts models from OpenAI next to those from Anthropic, Google and others, and you pay each provider for what you use. Pick ChatGPT if you want an app with memory, phone apps and nothing to run. Pick Big-AGI if you compare models, want control over their settings, or don't use enough to justify several subscriptions.
+OpenAI's ChatGPT is one company's models in a polished app, with a free plan and paid monthly ones. Big-AGI puts models from OpenAI next to those from Anthropic, Google and others, and you pay each provider for what you use. Pick ChatGPT if you want an app with memory, phone apps and nothing to run. Pick Big-AGI if you compare models, want control over their settings, or don't use enough to justify several subscriptions.
 
 ### Big-AGI vs Open WebUI
 

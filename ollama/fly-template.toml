@@ -1,7 +1,7 @@
 format = 1
 
 name = "Ollama"
-summary = "Run open AI models on your own Sprite, with an OpenAI-style API"
+summary = "An LLM server for open models such as Google's Gemma, with an OpenAI-style API"
 category = "ai"
 logo = "logo.svg"
 website = "https://ollama.com"

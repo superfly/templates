@@ -1,7 +1,7 @@
 format = 1
 
 name = "Ghost"
-summary = "Publish a blog or a newsletter, with paid memberships"
+summary = "A blog and newsletter platform, with paid memberships through Stripe"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://ghost.org"

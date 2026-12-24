@@ -1,7 +1,7 @@
 format = 1
 
 name = "Uptime Kuma"
-summary = "Watch your websites and services, and get an alert when one goes down"
+summary = "Uptime monitoring for your sites and APIs, with alerts and status pages"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://uptime.kuma.pet"

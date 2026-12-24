@@ -1,7 +1,7 @@
 format = 1
 
 name = "Outline"
-summary = "A wiki where your team writes together"
+summary = "A team wiki and knowledge base where people write docs together live"
 category = "self-hosted"
 logo = "logo.png"
 website = "https://www.getoutline.com"

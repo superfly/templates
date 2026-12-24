@@ -1,7 +1,7 @@
 format = 1
 
 name = "Metabase"
-summary = "Ask questions about your data and share the answers as dashboards"
+summary = "Business intelligence dashboards and alerts on your own databases"
 category = "data"
 logo = "logo.svg"
 website = "https://www.metabase.com"

@@ -1,7 +1,7 @@
 format = 1
 
 name = "OpenCode"
-summary = "An AI coding agent you use from your browser"
+summary = "An AI coding agent you use from the browser, on a VM of its own"
 category = "agents"
 logo = "logo.svg"
 website = "https://opencode.ai"

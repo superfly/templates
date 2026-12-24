@@ -1,6 +1,6 @@
 # PsiTransfer
 
-[PsiTransfer](https://github.com/psi-4ward/psitransfer) sends big files by link, like WeTransfer. You drop files in a browser, choose how long they stay, and share the download link. Uploads resume after a lost connection. This template runs the official image, v2.4.6, with uploads behind a password.
+[PsiTransfer](https://github.com/psi-4ward/psitransfer) sends big files by link, like WeTransfer. You drop files in a browser, choose how long they stay, and share the download link. Uploads resume after a lost connection. This template runs the official image, v2.4.8, with uploads behind a password.
 
 ## What it creates
 
@@ -24,10 +24,10 @@ PsiTransfer has no accounts.
 - **Without the upload password, anyone could store files on your app.** The template always sets one. To change it: `fly secrets set PSITRANSFER_UPLOAD_PASS=<new> -a <app>`.
 - **Files expire.** Each upload stays for the time chosen at upload (one week by default), and every file is deleted after 75 days at most.
 - **The first visit after a quiet spell takes about 6 seconds,** while the Machine starts.
-- **256 MB is the size.** It served 10 clients downloading a 5 MB file for a minute, 483 downloads and none failed, with 120 MB free.
+- **256 MB is the size.** It served 10 clients downloading a 5 MB file for a minute, 622 downloads and none failed, with 115 MB free.
 - **One Machine only.** The files are on one volume.
 - **The volume holds the files.** For bigger transfers, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`.
-- Not tested: an upgrade, and uploads of several GB.
+- Not tested: uploads of several GB.
 
 ## Troubleshooting
 
@@ -38,8 +38,8 @@ PsiTransfer has no accounts.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 17, 2026 | v0.5.37 | `iad` | 22 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 22 s |
 
-An upload with no password got 401 and a wrong one 403; the right one worked. The admin page refused a missing password and took the generated one. A file survived a restart and a redeploy.
+An upload with no password got 401 and a wrong one 403; the right one worked. The admin page refused a missing password and took the generated one. A 5 MB upload in a browser worked. A file survived a restart, a redeploy and an upgrade from v2.4.6.
 
 The logo is the cloud icon in [`public/pug/upload.pug`](https://github.com/psi-4ward/psitransfer/blob/592737a09a68d9a4a8f529494adab3aba1d4cf37/public/pug/upload.pug), the only logo in the PsiTransfer repo besides a 16 px favicon.

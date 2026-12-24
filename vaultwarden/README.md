@@ -32,6 +32,13 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: the phone, desktop and browser extension apps. The sign-in test used the web vault and Bitwarden's command-line app.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** update each Bitwarden app first, then change the version and its `@sha256` digest on the `image` line in `fly.toml` and run `fly deploy`. A new tag with the old digest deploys the old version. Keep settings in environment variables: saving on the admin page writes a settings file that overrides them.
+- **Back up:** run `/vaultwarden backup` in `fly ssh console`, which writes a copy of the database to `/data`. Copy that file and `/data/rsa_key.pem` off with `fly ssh sftp get`, and the attachments with `fly ssh sftp get -R /data/attachments`. Without the key, every device signs out. Vaultwarden's docs say not to rely on disk snapshots, so treat the Volume's daily snapshots, kept 5 days, as a second copy.
+- **A lost master password can't be reset,** not even from the admin page. Set up emergency access with someone you trust before you need it.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

@@ -1,63 +1,87 @@
-Uptime Kuma is a monitoring tool you host yourself. It checks your websites, APIs, ports and databases on a schedule, alerts you through Slack, Telegram, Discord, email and more than 90 other services when one stops answering, and publishes status pages. It is open source under the MIT license.
+Find out that your site is down before your customers tell you. Uptime Kuma is a free, open source uptime monitor that you host yourself, and a popular self-hosted alternative to UptimeRobot and Better Stack. It checks your websites, APIs, servers and cron jobs on a schedule, alerts you on Slack, Telegram, Discord, email and more than 90 other services when one stops answering, and publishes status pages for your users. There are no plans, no per-monitor fees and no monitor limits: add as many as you need.
+
+This template runs Uptime Kuma on Fly.io with a disk for its data and an HTTPS address, ready for your first monitor a few minutes after you choose Deploy.
 
 ## What you can do with Uptime Kuma
 
-- Check an API with your own headers or token every minute, or more often, and get a message when it returns a status you don't accept.
-- Find out when a word disappears from a page, or a site stops answering.
-- Find out that a cron job or a backup didn't run: the job calls a push URL, and the monitor goes down when the calls stop.
-- Publish a status page on your own domain, with maintenance notices that also mute alerts.
-- Check that a Postgres database or a Redis server answers, and get a warning before a TLS certificate expires.
+- **Know before your users do.** Check a site or an API every minute, or more often, with your own headers or token, and get a message when it returns a status you don't accept.
+- **Catch a page that breaks quietly.** A keyword monitor alerts you when a word disappears from a page, even while the server still answers.
+- **Notice the job that didn't run.** A cron job or a backup calls a push URL, and the monitor goes down when the calls stop.
+- **Keep users informed.** Publish a status page on your own domain, with maintenance notices that also mute alerts.
+- **Watch more than websites.** Check TCP ports, DNS records, and Postgres, MySQL and Redis servers, and get a warning before a TLS certificate expires.
+
+## Uptime Kuma compared with other tools
+
+### Uptime Kuma vs UptimeRobot
+
+UptimeRobot is a hosted service, so there is nothing to run, and its paid plans can check from several regions, which catches outages that only part of the world sees. Its free plan checks every five minutes and caps the number of monitors, and shorter intervals and more monitors cost more. Uptime Kuma checks every minute by default, or more often, with no cap, from the region you run it in. Pick UptimeRobot for checks from around the world with nothing to look after. Pick Uptime Kuma for unlimited monitors, short intervals and your data on your own server.
+
+### Uptime Kuma vs Better Stack
+
+Better Stack combines uptime checks with incident management and on-call alerts, for teams that run production around the clock. Uptime Kuma is the simpler tool: monitors, alerts and status pages, with no seats to buy. If you need on-call rotas and phone calls, look at Better Stack. If you need to know when something is down and tell your users, Uptime Kuma does it for the cost of a small server.
+
+### Uptime Kuma vs Gatus
+
+Gatus is another self-hosted monitor. You describe its checks in a YAML file and keep it in Git, which suits teams that manage everything as code. Uptime Kuma is set up from its web page, with point-and-click monitors and notifications, which suits everyone else. Fly.io has a template for both.
 
 ## Hosting Uptime Kuma on Fly.io
 
-Uptime Kuma is one Node.js process on port 3001, and its web page talks to it over a WebSocket. It keeps everything in one data folder: a SQLite database, uploads and screenshots. SQLite needs a local disk with file locks, so a network file system won't do. The checks run inside the server, so when it stops, the checks and the alerts stop too.
-
-This template runs Uptime Kuma on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. It picks SQLite, so the first start skips the database page.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
-2. Select Add New Monitor. Add your alert channels under Settings > Notifications, and tick "Default enabled" for the monitors you add later and "Apply on all existing monitors" for the ones you have. Turn on two-factor sign-in under Security.
-3. To reset a forgotten password, run `npm run reset-password` in `fly ssh console`.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
-5. To update, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A deploy stops the checks for a few seconds.
-6. Uptime Kuma's one supported backup is a copy of its data folder. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
+Uptime Kuma is one Node.js server that keeps its SQLite database and uploads in one data folder, and it has to stay running to check anything. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. It chooses SQLite for you, so the first page you see is the one that creates your admin account. The app gets an HTTPS address from the first deploy, and Uptime Kuma's live dashboard works over it with no proxy to set up.
 
 ## Why run Uptime Kuma on Fly.io
 
-- **The checks don't sleep.** The Machine stays on, so monitors run with no page open.
-- **SQLite gets a local disk.** The Volume is on an NVMe drive in the same server as the Machine.
-- **Monitor credentials sit on an encrypted disk.** The tokens and passwords you give your monitors are on a Volume encrypted at rest.
+- **The monitor never sleeps.** The Machine stays on, so checks run on schedule with no browser tab open.
+- **Watch apps that aren't public.** Apps in one Fly.io organization share a private network, so Uptime Kuma can check internal services that have no public address.
+- **Keep the monitor apart from what it watches.** Run it in a different region from your apps, and a problem in one region doesn't silence your alerts.
+- **Your data is safe on disk.** The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
+
+## After you deploy
+
+1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
+2. Add an alert channel, such as Slack or email, under Settings > Notifications. Turn on "Default enabled", so every monitor you add uses it.
+3. Select Add New Monitor, enter a URL and save. The first check runs at once.
+4. Create a status page and add the monitors you want your users to see.
+
+The deploy notes below cover updates, backups and password resets.
 
 ## Questions
 
-### Where do the checks run from?
+### Is Uptime Kuma free?
 
-From the region your Machine runs in, so a problem in that region can stop the monitor along with the apps it watches there. For another location, its Globalping monitor uses community-hosted probes.
+Yes. It is open source under the MIT license, with no paid edition and no limits on monitors or status pages. On Fly.io you pay only for the Machine and its Volume.
 
-### Why do I get alerts when the site is up?
+### How much does it cost to self-host Uptime Kuma?
 
-A new monitor starts with 0 retries, so one failed check sends an alert. Set retries to 2 or 3 in the monitor's settings.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Can my team have accounts, and is there an API?
+### What are the alternatives to Uptime Kuma?
 
-No. Uptime Kuma has one admin account, and you add monitors in its web page. An API for monitors is the project's most requested open issue.
+UptimeRobot and Better Stack, if you want a hosted service. Gatus, if you want a self-hosted monitor configured in a file.
+
+### How often can Uptime Kuma check my sites?
+
+Every minute by default, and you can set a shorter interval for each monitor. To avoid an alert for a single slow response, set the monitor to retry two or three times before it reports a site down.
 
 ### Can the status page use my own domain?
 
-Yes. Add the domain in the status page's settings, point its DNS at the app and run `fly certs add <domain>`.
+Yes. Add the domain in the status page's settings, run `fly certs add <domain>`, and point its DNS at the app.
 
-### Can it use MariaDB instead of SQLite?
+### Can my team use it?
 
-Yes, but it can't move an existing SQLite database over.
+Uptime Kuma has one admin account. Most teams share it, send alerts to a team channel, and give everyone else a status page.
+
+### Is my data safe?
+
+Your monitors, history and the tokens you give them stay on your own Volume, encrypted at rest, and only your admin account can sign in. Turn on two-factor sign-in under Settings > Security for more protection.
+
+## Deploy Uptime Kuma on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you create your admin account and add your first monitor, on a server that is yours.
 
 ## Links
 
 - [Uptime Kuma website](https://uptime.kuma.pet)
 - [Uptime Kuma source on GitHub](https://github.com/louislam/uptime-kuma)
 - [Uptime Kuma docs](https://uptime.kuma.pet/docs/)
-- [Status pages](https://uptime.kuma.pet/docs/Status-Page)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
-- [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain)
+- [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)

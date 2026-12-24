@@ -18,9 +18,9 @@ This template runs DokuWiki on one VM that stops when nobody uses it, which Fly.
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
-1. Open `/install.php` right away and create the admin, which DokuWiki calls the superuser. Until you do, anyone who opens the URL can.
-2. On the same page, change the access policy. It starts as Open Wiki, where anyone on the internet can write. Public Wiki lets everyone read, and Closed Wiki needs an account.
-3. Leave "Allow users to register themselves" off, and add people under Admin > User Manager. DokuWiki emails new members their password, and no mail server is set up.
+1. Open `/install.php` right away and fill in the admin, which DokuWiki calls the superuser. Until you save, anyone who opens the URL can.
+2. Before you press Save, change the access policy: the installer runs only once. It starts as Open Wiki, where anyone on the internet can write. Public Wiki lets everyone read, and Closed Wiki needs an account. For a private wiki, also change the preselected Creative Commons license.
+3. Leave "Allow users to register themselves" off: it emails the password, and no mail server is set up. Add people under Admin > User Manager and type a password for each.
 4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 5. For a backup, open the wiki to start the Machine. Run `tar czf /tmp/wiki.tgz -C / storage` in `fly ssh console`, then `fly ssh sftp get /tmp/wiki.tgz`.
 

@@ -19,7 +19,7 @@ This template runs DocuSeal on one VM that stays on, which Fly.io calls a Machin
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Open `/setup` on your app and create the admin account right away. Until you do, anyone who opens the URL can.
-2. Add your mail server under Settings > Email. Without one, DocuSeal sends no signature requests, invitations or password resets. You can still copy each signer's link from the document and send it yourself.
+2. Add your mail server under Settings > Email. Without one, DocuSeal sends no signature requests, signed copies, invitations or password resets. You can still copy each signer's link and send it yourself.
 3. Add teammates under Settings > Users, and type a password for them if email is off. Each one is an admin, because other roles need DocuSeal Pro.
 4. Save a copy of the secret key with `fly ssh console -C "printenv SECRET_KEY_BASE"`, and never change it. With another key, DocuSeal can't read its saved settings.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it, because a new version changes the database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
@@ -28,22 +28,22 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 ## Why run DocuSeal on Fly.io
 
 - **The audit log has each signer's own IP address.** Fly Proxy passes it on, and the template makes DocuSeal record it.
-- **A signer's link opens at any hour.** The Machine stays on, so nobody waits for it to start.
+- **A signer's link opens at any hour.** The Machine stays on.
 - **Signed contracts are encrypted at rest.** The documents and the database are on the Volume.
 
 ## Questions
 
 ### What needs DocuSeal Pro?
 
-Automatic reminders, user roles, bulk send from a spreadsheet, SMS, single sign-on, conditional fields and your own logo. Templates, signing and email requests are in the free version.
+Automatic reminders, user roles, bulk send from a spreadsheet, SMS, single sign-on, conditional fields, embedded forms and your own logo. Templates, signing and email requests are in the free version.
 
 ### Can I remove the DocuSeal name?
 
-Not in the free version. Its license, AGPLv3 with an added term, says the DocuSeal attribution must stay in the pages people use.
+Not in the free version. Its license, AGPLv3 with an added term, says the attribution must stay.
 
 ### Which certificate signs the PDFs?
 
-One that DocuSeal makes for you at setup. You can upload your own under Settings > E-Signature.
+One that DocuSeal makes for you at setup. It's self-signed, so PDF readers don't trust it by default. Upload your own under Settings > E-Signature, or get DocuSeal's trusted one with Pro.
 
 ### Can I use my own domain?
 

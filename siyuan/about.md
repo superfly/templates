@@ -6,7 +6,7 @@ SiYuan is a note app for building a personal knowledge base. Every paragraph, he
 - Keep a reading list or a project in a database, and view it as a table, calendar, kanban board, gallery or chart.
 - Turn notes into flashcards, and review them on a spaced schedule.
 - Start each day with a daily note that opens from your own template.
-- Let an AI app search and edit your notes over MCP. It needs SiYuan's API token, which opens the whole workspace.
+- Let an AI app search and edit your notes over MCP. It needs SiYuan's API token, which opens the whole workspace, or the OAuth sign-in you turn on in the settings.
 
 ## Hosting SiYuan on Fly.io
 
@@ -21,7 +21,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 1. Save the access code from the launch, then enter it at the app's URL. If you lose it, `fly ssh console -C "printenv SIYUAN_ACCESS_AUTH_CODE"` prints it.
 2. To change the code, run `fly secrets set SIYUAN_ACCESS_AUTH_CODE=<new code>`. A change in SiYuan's own settings lasts only until the next start.
 3. Daily notes are dated in UTC. For your own time zone, set `TZ` under `[env]` in `fly.toml`, such as `TZ = "America/New_York"`, and run `fly deploy`.
-4. To back up, choose Settings > App > Data > Export Data. It downloads a ZIP of your notes and attachments, not your settings or edit history. Import Data on the same page reads it back. The Volume's daily snapshots, kept for 5 days, are a second copy.
+4. To back up, choose Settings > App > Data > Export Data. It downloads a ZIP of your notes and attachments, not your settings or edit history, and needs free space on the Volume for about two more copies of your notes. Import Data on the same page reads it back. The Volume's daily snapshots, kept for 5 days, are a second copy.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run SiYuan on Fly.io

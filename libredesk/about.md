@@ -19,11 +19,11 @@ This template runs Libredesk on one VM that stays on, which Fly.io calls a Machi
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Sign in with the email `System` and the password from the launch. To see it again, run `fly ssh console -C "printenv LIBREDESK_SYSTEM_USER_PASSWORD"`.
-2. Set Root URL under Admin > General to your app's address. Until you do, links in emails, the help center and the chat script point to `localhost`.
+2. Under Admin > General, set Root URL to your app's address, the timezone, which starts as Asia/Kolkata, and the business hours. Until then, links in emails, the help center and the chat script point to `localhost`, and response targets don't work.
 3. Add a mailbox or a live chat under Admin > Inboxes. Libredesk checks a mailbox every 5 minutes unless you change it, and Gmail works with an app password.
-4. Invitations and password resets use their own mail server, under Admin > Notifications > Email. Save it, then run `fly apps restart <app>`. Without it, add the agent, then edit them and use Set password.
+4. Invitations and password resets use their own mail server, under Admin > Notifications > Email. Save it, then run `fly apps restart <app>`. With no mail server, add the agent, then edit them and use Set password.
 5. Before an update, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) and wait until `fly mpg backup list <cluster id>` shows it finished. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. On the plan the template starts with, Managed Postgres keeps its daily backup for one day, so keep a `pg_dump` of your own. Save the encryption key too, with `fly ssh console -C "printenv LIBREDESK_APP__ENCRYPTION_KEY"`. With another key, Libredesk can't read its saved mailbox passwords.
+6. On the plan the template starts with, Managed Postgres keeps its daily backup for one day, so keep your own copy: run `fly mpg proxy <cluster id>`, then `pg_dump` on your computer. Attachments stay in Tigris. Save the encryption key too, with `fly ssh console -C "printenv LIBREDESK_APP__ENCRYPTION_KEY"`. With another key, Libredesk can't read its saved mailbox passwords.
 
 ## Why run Libredesk on Fly.io
 

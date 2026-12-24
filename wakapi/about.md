@@ -9,31 +9,30 @@ Wakapi shows how long you code, by project, language, editor and computer. It is
 
 ## Hosting Wakapi on Fly.io
 
-Wakapi is one Go program with a SQLite database. Editors send it activity all day with your API key. It needs its own public address, a password salt and a cookie key. The salt is mixed into every password, so changing it locks everyone out.
+Wakapi is one Go program with a SQLite database. Editors send it activity all day with your API key. A password salt is mixed into every password, so changing it locks everyone out.
 
-This template runs Wakapi on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database. The launch sets the address and generates the salt and the cookie key once, as secrets.
+This template runs Wakapi on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database. The launch sets its address and generates the salt once, as a secret.
 
 ## After you deploy
 
 If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 
 1. Open `https://<app>.fly.dev/signup` and create your account right away. The first account is the admin.
-2. Close sign-up with `fly secrets set WAKAPI_ALLOW_SIGNUP=false -a <app>`. To let someone in later, make an invite link in Wakapi's settings. It works for one day.
+2. Close sign-up with `fly secrets set WAKAPI_ALLOW_SIGNUP=false -a <app>`. To let someone in later, make an invite link in Wakapi's settings. It works once, for one day. Anyone with an account can make one, unless you set `WAKAPI_INVITE_CODES=false`.
 3. Install the WakaTime plugin in your editor. In `~/.wakatime.cfg`, under `[settings]`, set `api_url = https://<app>.fly.dev/api` and `api_key` to the key from Wakapi's settings.
-4. To back up, get `download_heartbeats.py` from Wakapi's repository, run `pip install requests tqdm`, then `python3 download_heartbeats.py --url https://<app>.fly.dev/api --api_key <key>`. It saves one account's activity as a CSV file. The Volume's daily snapshots cover the whole database, kept for 5 days unless you raise it, up to 60.
+4. To back up, get `download_heartbeats.py` from Wakapi's repository, run `pip install requests tqdm`, then `python3 download_heartbeats.py --url https://<app>.fly.dev/api --api_key <key>`. It saves one account's activity as a CSV file, without settings. Loading it back needs `upload_heartbeats.py` and a higher `WAKAPI_HEARTBEAT_MAX_AGE`. The Volume's daily snapshots cover the whole database, kept for 5 days unless you raise it, up to 60.
 5. An update changes the database and can't be undone. First run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run Wakapi on Fly.io
 
 - **It is up whenever you code.** The Machine stays on, so activity arrives as you work, from every computer you use.
 - **Your work history stays on your own disk.** File and project names can say a lot about a client. Here they are on a Volume encrypted at rest, and Wakapi keeps them with no time limit.
-- **Invite links are right from the first deploy.** The launch sets Wakapi's public address, which they use.
 
 ## Questions
 
 ### What does the plugin send from my editor?
 
-File paths, project and branch names, the language, the editor, your computer's name, line counts and times. WakaTime says its plugins never send file contents. To hide file names, set `hide_file_names = true` in `~/.wakatime.cfg`.
+File paths, project and branch names, libraries you import, the language, editor and operating system, your computer's name and time zone, line counts, cursor position and times. If you use AI tools, it also sends token counts, prompt lengths, session IDs and your plan's name. WakaTime says its plugins never send file contents. To hide file names, set `hide_file_names = true` in `~/.wakatime.cfg`.
 
 ### What happens when I work offline?
 
@@ -41,7 +40,7 @@ The plugin keeps your activity and sends it when you're online again, but Wakapi
 
 ### Why does sign-in say "Too Many Requests"?
 
-Wakapi allows 10 sign-in attempts a minute, and here it counts all visitors together. Wait a minute and try again. Editors use the API key and aren't affected.
+Wakapi allows 10 sign-in attempts a minute and 5 sign-ups an hour, and here it counts all visitors together. Wait and try again.
 
 ### Can it email me reports or a password reset?
 

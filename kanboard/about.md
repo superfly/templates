@@ -2,7 +2,7 @@ Kanboard is a kanban board that shows a small team what is waiting, in progress 
 
 ## What you can do with Kanboard
 
-- Set a task limit on a column, which turns red when it's reached.
+- Set a task limit on a column, which turns red when you go over it.
 - Split a board into swimlanes, such as one per client or release.
 - Break a task into subtasks, and add comments, files, due dates and time spent.
 - Add automatic actions, such as closing a task when it moves to Done.
@@ -21,7 +21,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 1. Right away, sign in as `admin` with the password `admin`, then open the admin's menu > My profile > Change password. Until you do, anyone with the URL is an admin. Two-factor authentication is on the same page.
 2. Add people under Users management in the same menu. Kanboard has no public sign-up.
 3. If you want the daily job, set `auto_stop_machines` to `"off"` and `min_machines_running` to `1` in `fly.toml`, run `fly deploy`, and open the app once.
-4. To back up, choose Settings > Download the database. Then, while the Machine is still running, copy attached files with `fly ssh sftp get -R /var/www/app/data/files`. The Volume's daily snapshots, kept for 5 days, are a second copy.
+4. To back up, choose Settings > Download the database. While the Machine is still running, copy attached files with `fly ssh sftp get -R /var/www/app/data/files`. Upload the database, on the same Settings page, restores it. The Volume's daily snapshots, kept for 5 days, are a second copy.
 5. Before an update, read the changelog, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
 
 ## Why run Kanboard on Fly.io
@@ -33,7 +33,7 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Is it safe to put Kanboard on the internet?
 
-Kanboard's docs advise against exposing it directly, and suggest a reverse proxy or a VPN, with rate limiting. Fly Proxy is a reverse proxy, but this template adds no rate limit. Use long passwords and two-factor authentication. Kanboard also locks an account for 15 minutes after 6 failed sign-ins.
+Kanboard's docs advise against exposing it directly, and suggest a reverse proxy or a VPN, with rate limiting. Fly Proxy is a reverse proxy, but this template adds no rate limit. Use long passwords and two-factor authentication. Kanboard also locks an account for 15 minutes after repeated failed sign-ins.
 
 ### Why doesn't Kanboard send email?
 
@@ -45,7 +45,7 @@ Not to keep: Kanboard stores plugins outside the Volume, so a restart or a deplo
 
 ### What if I forget the admin password?
 
-Open the app's URL so the Machine starts, then run `fly ssh console`. In it, run `cd /var/www/app && ./cli user:reset-password admin` and type a new password.
+Open the app's URL so the Machine starts, then run `fly ssh console`. In it, run `cd /var/www/app && ./cli user:reset-password admin` and type a new password. If you lost your two-factor device, run `./cli user:reset-2fa admin` there too.
 
 ### Can I use my own domain?
 

@@ -20,21 +20,21 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 1. Sign in as `admin` with the launch password.
 2. Close sign-up: by default, anyone who opens the address can make an account. Turn off "Enable Account Self Sign-Up" under Administration > Security Settings, and add people under Administration > User Management.
-3. Create a project and push to `https://<app>.fly.dev/<project>`, with your password or a token from My Access Tokens.
-4. For a backup, run `/opt/onedev/bin/backup-db.sh /tmp/onedev-db.zip` in `fly ssh console` with OneDev running, then `fly ssh sftp get /tmp/onedev-db.zip` and `fly ssh sftp get -R /opt/onedev/site`: the zip has the database, and `site` has the repositories and attachments.
+3. Create a project and push to `https://<app>.fly.dev/<project>`, with your password or a token from My Access Tokens. For more room, run `fly volumes extend <volume id> -s <GB>`.
+4. For a backup, click Backup Now under Administration > System Maintenance > Database Backup, which downloads the database. Then run `fly ssh sftp get -R /opt/onedev/site` for the repositories and attachments.
 5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. OneDev upgrades the copy on the Volume when it starts.
 
 ## Why run OneDev on Fly.io
 
 - **Quiet days cost only storage.** A stopped Machine isn't billed for CPU or memory, and the next page view starts it.
-- **Code and history sit on one encrypted Volume.** It is encrypted at rest. Fly.io snapshots it every day, keeps each snapshot for 5 days, and can restore one into a new Volume.
+- **Code and history sit on one Volume, encrypted at rest.** Fly.io snapshots it every day and keeps each snapshot for 5 days.
 - **Clone addresses are right from the first deploy.** The template sets OneDev's server URL to the app's HTTPS address.
 
 ## Questions
 
 ### Where do build jobs run?
 
-On a computer you add. Connect one that has Docker under Administration > Agents, then add a Remote Docker Executor under Administration > Job Executors. A Server Host Executor runs them on the OneDev Machine itself, but as root beside your repositories, so only for jobs you trust.
+On a computer you add. Connect one that has Docker under Administration > Agents, then add a Remote Docker Executor under Administration > Job Executors. A connected agent keeps the Machine on. A Server Host Executor runs jobs on the OneDev Machine itself, but as root beside your repositories, so only for jobs you trust.
 
 ### Why didn't my scheduled job run?
 
@@ -50,7 +50,7 @@ Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change Serv
 
 ### What if I lose the admin password?
 
-Run `/opt/onedev/bin/reset-admin-password.sh <new password>` in `fly ssh console`.
+Open the app so it starts, then run `/opt/onedev/bin/reset-admin-password.sh <new password>` in `fly ssh console`. OneDev restarts, and two-factor sign-in is off for `admin`.
 
 ## Links
 

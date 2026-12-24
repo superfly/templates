@@ -12,7 +12,7 @@ Campfire is group chat you host yourself, made by 37signals, the company behind 
 
 Campfire comes as one container that holds the web app, its background jobs and a small Redis. It keeps messages in a SQLite database and uploads in a folder, so it needs a disk that lasts. 37signals says 1 CPU core and 512 MB of memory are enough for "a modest number of people" at once.
 
-This template runs Campfire on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and the files. It also passes each visitor's real address to Campfire, so sign-in limits and bans apply to one person.
+This template runs Campfire on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and the files. It also passes each visitor's real address to Campfire, so sign-in limits and bans apply to one address, not to everyone.
 
 ## After you deploy
 
@@ -35,11 +35,11 @@ If you launched from the dashboard, run `fly config save -a <app>` in an empty f
 
 ### Who can join my Campfire?
 
-Anyone with the join link can create an account and read every open room. Every member can see the link, so if it gets out, an admin can make a new one in the account settings and remove or ban people.
+Anyone with the join link can create an account and read every open room. Every member can see the link, so if it gets out, an admin can make a new one in the account settings and remove people. A ban does more: it deletes the person's messages and blocks everyone on their network.
 
 ### What if someone forgets their password and email is off?
 
-An admin can copy a sign-in link from that person's profile, and it works for 4 hours. If the admin is locked out, run `/rails/script/admin/reset-password <email> "<new password>"` in `fly ssh console`.
+An admin can copy a sign-in link from that person's profile. It works for 4 hours and doesn't change the password. To set a new one, for them or for a locked-out admin, run `/rails/script/admin/reset-password <email> "<new password>"` in `fly ssh console`.
 
 ### Does Campfire work on a phone?
 

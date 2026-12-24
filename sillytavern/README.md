@@ -1,6 +1,6 @@
 # SillyTavern
 
-[SillyTavern](https://sillytavern.app) is a chat app for AI characters and role-play. You bring the model: OpenAI, Anthropic, OpenRouter, a local server you reach over the internet, and many others. It keeps characters, chats, world info and settings. This template runs the official image, version 1.19.1.
+[SillyTavern](https://sillytavern.app) is a chat app for AI characters and role-play. You bring the model: OpenAI, Anthropic, OpenRouter, a local server you reach over the internet, and many others. It keeps characters, chats, world info and settings. This template runs the official image, version 1.20.1.
 
 ## What it creates
 
@@ -21,12 +21,13 @@ The password protects the app from the first start, so there is no account for a
 
 ## Known limits
 
-- **1 GB, not 512 MB.** At each first start of a version, SillyTavern compiles its frontend, and at 512 MB that ran out of memory and the Machine restarted again and again. At 1 GB, under 10 page loads at a time for a minute, 234 MB stayed free with no failures.
+- **1 GB, not 512 MB.** At each first start of a version, SillyTavern compiles its frontend, and at 512 MB that ran out of memory and the Machine restarted again and again. At 1 GB, under 10 page loads at a time for a minute, about 620 MB stayed free with no failures.
 - **Visitors share one address.** SillyTavern sees Fly.io's proxy in place of each visitor, so all visitors share its sign-in limit: after 5 wrong passwords in a minute from anyone, the right password also gets 429 for a minute. Its setting to read the address from headers trusts `X-Real-IP` or the first `X-Forwarded-For` entry, which a visitor can write, so it stays off.
 - **Extensions installed for all users are lost at a deploy.** They go in the app's folder, not the volume. Extensions you install for yourself are kept.
-- **The first visit after a stop takes about 15 s.**
+- **The first visit after a stop takes about 15 s.** The first one after an upgrade takes about a minute, because SillyTavern compiles its frontend, and the page can time out once.
+- **A model server on Fly.io's private network is blocked at first.** SillyTavern refuses private addresses, such as another app's `.internal` name. To allow them, add this line to `[env]` and deploy: `SILLYTAVERN_PRIVATEADDRESSWHITELIST_ALLOWEDRANGES = '["127.0.0.0/8", "::1/128", "fdaa::/16"]'`.
 - **One Machine only.** The data is in files on one volume.
-- Not tested: chats with a real model, image generation, user accounts (`enableUserAccounts`) and an upgrade.
+- Not tested: chats with a real model, image generation, and user accounts (`enableUserAccounts`).
 
 ## Troubleshooting
 
@@ -38,8 +39,8 @@ The password protects the app from the first start, so there is no account for a
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 18, 2026 | v0.5.38 | `iad` | 1 min 5 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 1 min 9 s |
 
-Without a password and with a wrong one, SillyTavern answered 401; the right one opened it. A character survived a restart and a redeploy.
+Without a password and with a wrong one, SillyTavern answered 401; the right one opened it. A character, a chat, a lorebook and a saved API key survived a restart, a redeploy and an upgrade from 1.19.1.
 
 The logo is [`public/img/logo.svg`](https://github.com/SillyTavern/SillyTavern/blob/210c84f12f8e44d4df1fda517a4f4135da458093/public/img/logo.svg) from the SillyTavern repo.

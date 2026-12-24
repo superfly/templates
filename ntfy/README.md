@@ -19,7 +19,7 @@ ntfy has no setting that makes a user from a plain password, so you make the adm
 
 1. Open a shell: `fly ssh console -a <app>`.
 2. Run `ntfy user add --role=admin admin`. It asks for a password.
-3. Run `ntfy token add admin` and save the token for your scripts.
+3. Make a user for your scripts that can only send to the topic `backups`: `ntfy user add backup && ntfy access backup backups write-only && ntfy token add backup`. It asks for a password, then shows a token. Save the token for your scripts. Don't give them an admin's token, which can read and send on every topic.
 4. Open `https://<app>.fly.dev/login` and sign in. Subscribe to a topic there, or in the ntfy phone app with this server's address.
 
 Send a message from a script:

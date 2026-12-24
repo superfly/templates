@@ -17,7 +17,7 @@ About $7.15 in Ashburn (`iad`): $6.70 for the Machine and $0.45 for the volume. 
 
 1. Open the app's URL and sign in with the admin email and password from the deploy.
 2. Select **Data sources** for the commands that send logs, metrics and traces. Your apps send data to `https://<app>.fly.dev` with the same email and password, or with a token from **Data sources**.
-3. To add people, select **IAM**, then **Users**. Nobody can sign up on their own.
+3. To add people, select **Settings**, then **IAM**, then **Users**. Nobody can sign up on their own.
 
 ## Known limits
 

@@ -20,7 +20,7 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 ## First sign-in
 
 1. **Open `https://<app>.fly.dev` at once and create the admin account.** The first visitor becomes the admin. After that, the page is closed.
-2. **Create a workspace on the server.** AFFiNE starts with a "Demo Workspace" that is saved only in your browser. Open the menu at its name, choose **Create workspace**, and keep the type **AFFiNE Self-hosted**.
+2. **Create a workspace on the server.** The first step leaves you in the admin panel, so open `https://<app>.fly.dev` again. AFFiNE starts with a "Demo Workspace" that is saved only in your browser. Open the menu at its name, choose **Create workspace**, and keep the type **AFFiNE Self-hosted**.
 3. To add someone, open `https://<app>.fly.dev/admin`, choose **Accounts**, then **Add User**, and give them a password.
 4. To let them into the workspace, send them an invite link from its member settings. **AFFiNE blocks invite links and shared pages for an account's first 24 hours.** To use them now, open `https://<app>.fly.dev/admin`, **Settings**, **Auth**, and set `newAccountShareActionDelay` to `0`.
 5. In the desktop app, add your server's address to sign in to it.

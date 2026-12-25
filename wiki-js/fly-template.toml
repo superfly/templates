@@ -1,0 +1,35 @@
+format = 1
+
+name = "Wiki.js"
+summary = "A wiki for team docs, with Markdown and visual editors and search"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://js.wiki"
+source = "https://github.com/requarks/wiki"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+ADMIN_PASS = "${random:24}"
+
+[inputs.ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. Nothing is sent to it."
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.ADMIN_PASS}"
+
+[[steps]]
+title = "Sign in with your admin email"
+link = "${app.url}/login"
+link_text = "Open Wiki.js"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Readers and live editors can open the wiki at any hour."

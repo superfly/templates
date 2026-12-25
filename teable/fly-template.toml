@@ -1,0 +1,38 @@
+format = 1
+
+name = "Teable"
+summary = "A no-code database with spreadsheet, form and kanban views, built on Postgres"
+category = "data"
+logo = "logo.svg"
+website = "https://teable.ai"
+source = "https://github.com/teableio/teable"
+
+postgres = "dev-256"
+redis = "fixed-250mb"
+
+[secrets]
+SECRET_KEY = "${random:48}"
+# Teable stops at start when the URL has no port, so the URL is built from its parts.
+PRISMA_DATABASE_URL = "postgresql://${postgres.user}:${postgres.password}@${postgres.host}:${postgres.port}/${postgres.database}"
+BACKEND_CACHE_REDIS_URI = "${redis.url}"
+
+[env]
+PUBLIC_ORIGIN = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account is the admin."
+link = "${app.url}/auth/signup"
+link_text = "Create account"
+
+[[steps]]
+title = "Close sign-ups"
+text = "Turn off \"Allow creating new accounts\". Until you do, anyone can join."
+link = "${app.url}/admin/setting"
+link_text = "Open settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Live collaboration needs Teable to keep running."

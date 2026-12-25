@@ -89,7 +89,7 @@ Yes. Each person has their own account and token, and sees only their own portfo
 
 ## Deploy Ghostfolio on Fly.io
 
-Click **Deploy on Fly.io**, pick a region and a name, and create your account when the app is up. Your first holding shows its value a minute later.
+Choose Deploy, pick a region and a name, and create your account when the app is up. Your first holding shows its value a minute later.
 
 ## Links
 

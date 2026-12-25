@@ -1,0 +1,63 @@
+[asyncssh]
+license = "EPL-2.0"
+
+[open-webui]
+license = "Open WebUI License"
+
+[qrcode]
+license = "BSD-3-Clause"
+
+[ctranslate2]
+text = ["https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.5/LICENSE"]
+
+[loguru]
+text = ["https://raw.githubusercontent.com/Delgan/loguru/0.7.3/LICENSE"]
+
+[primp]
+text = ["https://raw.githubusercontent.com/deedy5/primp/v2.0.3/LICENSE"]
+
+[pydantic-monty]
+text = ["https://raw.githubusercontent.com/pydantic/monty/v1.6.0/LICENSE"]
+
+[pydantic-monty-client]
+text = ["https://raw.githubusercontent.com/pydantic/monty/v1.6.0/LICENSE"]
+
+[pydantic-monty-runtime]
+text = ["https://raw.githubusercontent.com/pydantic/monty/v1.6.0/LICENSE"]
+
+[sentencepiece]
+license = "Apache-2.0"
+text = ["https://raw.githubusercontent.com/google/sentencepiece/v0.2.1/LICENSE"]
+
+[starlette-compress]
+text = ["https://raw.githubusercontent.com/Zaczero/starlette-compress/1.6.1/LICENSE"]
+
+[tokenizers]
+text = ["https://raw.githubusercontent.com/huggingface/tokenizers/v0.22.2/LICENSE"]
+
+["all-MiniLM-L6-v2, the embedding model"]
+license = "Apache-2.0"
+source = "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+text = ["https://www.apache.org/licenses/LICENSE-2.0.txt"]
+
+["Python and the libraries built into it"]
+license = "PSF-2.0, and the licenses below"
+source = "https://github.com/astral-sh/python-build-standalone/releases/tag/20261003"
+text = [
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.bdb.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.bzip2.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.expat.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libX11.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libXau.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libedit.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libffi.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.liblzma.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libuuid.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libxcb.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.mpdecimal.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.ncurses.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.openssl-3.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.sqlite.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.tcl.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.zlib.txt",
+]

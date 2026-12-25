@@ -8,7 +8,12 @@
 - **One volume:** 10 GB at `/var/openproject`, for the uploaded files (`assets` in it) and the database (`postgres`). Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Three generated secrets:** `OPENPROJECT_SEED_ADMIN_USER_PASSWORD`, the first admin password, `POSTGRES_PASSWORD`, and `SECRET_KEY_BASE`, which protects the sessions and saved keys. Three more secrets hold plain settings. They replace values that the images set, which `[env]` can't do on a Machine with containers.
 
-Valkey listens only inside the Machine. Other apps in your organization can reach Postgres, which asks for its password, and a cache and a mail service that the image starts by itself. OpenProject doesn't use that cache here, and the mail service refuses to pass on their mail.
+Valkey listens only inside the Machine. Other apps in your organization can reach these ports on the private network:
+
+- **80 and 8080:** OpenProject itself, which asks for a sign-in.
+- **1234:** Hocuspocus, for live editing. It answers without a password, but opens a document only with a token from OpenProject. The public address has it too, at `/hocuspocus`. The image has no setting to close the port.
+- **5432:** Postgres, which asks for its password.
+- **11211 and 25:** a cache and a mail service that the image starts by itself. OpenProject doesn't use that cache here, and the mail service refuses to pass on their mail.
 
 Destroying the app deletes the volume, with all projects and files.
 

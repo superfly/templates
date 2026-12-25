@@ -1,4 +1,4 @@
-Share your AI accounts with a team, and decide how much each person can use. New API is a free, open source gateway that puts OpenAI, Anthropic, Google, DeepSeek and other providers behind one address, with accounts, quotas and a usage log for each user. It is a self-hosted alternative to OpenRouter, and a more complete successor to the well-known One API project it grew from. People pick it because one person can add the provider keys once, and everybody else gets a key of their own.
+Give your whole team access to AI models, and decide how much each person can use. New API is a free, open source gateway that puts OpenAI, Anthropic, Google, DeepSeek and other providers behind one address, with accounts, quotas and a usage log for each user. It is a self-hosted alternative to OpenRouter, and a more complete successor to the well-known One API project it grew from. People pick it because one person can add the provider keys once, and everybody else gets a key of their own.
 
 This template gives you New API with HTTPS, a database that needs no setup, and a console where you do everything by clicking.
 
@@ -6,10 +6,10 @@ This template gives you New API with HTTPS, a database that needs no setup, and 
 
 - **Give out keys without giving away yours.** Each person makes API keys that draw on a quota you set.
 - **Use one model in any format.** An app written for OpenAI, one for Anthropic and one for Gemini can all call the same gateway.
-- **Join several accounts into one.** Put two provider keys behind one model name, and choose which one goes first.
+- **Have a backup ready.** Put two providers behind one model name, and choose which one goes first.
 - **See who used what.** The log shows the model, tokens and cost of each call.
 - **End access on a date.** Give a contractor or a class a key that expires, for only the models they need.
-- **Run a small AI service.** Turn on prices and user accounts, and let people pay for what they use, where your providers' terms allow it.
+- **Split the cost fairly.** Set a price for each model, and see what each person or project really uses.
 
 ## New API compared with other tools
 

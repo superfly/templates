@@ -30,7 +30,7 @@ QuickBooks is accounting first. It connects to your bank, your accountant alread
 
 DoliCloud hosts Dolibarr for you on servers in Europe, with updates, a free trial and a price for each user. You can move from it to your own server later. See [DoliCloud](https://www.dolicloud.com).
 
-The software is the same when you host it yourself, with no paid edition and no locked modules. The marketplace, DoliStore, sells add-ons by other companies. This template is for the modules that ship with Dolibarr, and add-ons don't stay after a restart. Hosting Dolibarr yourself normally means a web server, PHP, a database, HTTPS, scheduled jobs and backups. This template sets them up.
+The software is the same when you host it yourself, with no paid edition and no locked modules. The marketplace, DoliStore, sells add-ons by other companies. Upload one on the setup page, and it stays through restarts and updates. Hosting Dolibarr yourself normally means a web server, PHP, a database, HTTPS, scheduled jobs and backups. This template sets them up.
 
 ## Hosting Dolibarr on Fly.io
 

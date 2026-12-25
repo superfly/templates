@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on.
 - **One volume:** 1 GB at `/meili_data`, for the indexes. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One secret,** `MEILI_MASTER_KEY`, generated at launch. Every request needs it, or a key that Meilisearch made from it.
-- **Two settings:** `MEILI_NO_ANALYTICS` turns off usage reports to Meilisearch, and `MEILI_HTTP_ADDR` lets apps on your private network connect.
+- **Three settings:** `MEILI_NO_ANALYTICS` turns off usage reports to Meilisearch, `MEILI_HTTP_ADDR` lets apps on your private network connect, and `MEILI_UPGRADE_DB` lets a new version update the database when it starts.
 
 ## Monthly cost
 
@@ -52,7 +52,7 @@ Visitors search at any hour, and the first search after a stop would wait for a 
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. An update changes the database, and an older version can't read it after.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, add `MEILI_UPGRADE_DB = "true"` under `[env]`, then run `fly deploy`. A new tag with the old digest deploys the old version. When the search works again, take the `MEILI_UPGRADE_DB` line out.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. Meilisearch updates its database by itself. A new tag with the old digest deploys the old version.
 - **Back up:** ask for a dump, a file that any later version can import: `curl -X POST https://<app>.fly.dev/dumps -H 'Authorization: Bearer <master key>'`. `curl 'https://<app>.fly.dev/tasks?types=dumpCreation' -H 'Authorization: Bearer <master key>'` shows its `dumpUid` when it is done. Copy it to your computer with `fly ssh sftp get /meili_data/dumps/<dumpUid>.dump -a <app>`. Fly.io's daily snapshots, kept 5 days, are a second copy.
 - **Replace the master key:** `fly secrets set MEILI_MASTER_KEY=<new> -a <app>`. All the other keys change with it, so ask for them again and update your apps.
 - **Apps in the same organization** can call `http://<app>.internal:7700` over the private network.
@@ -60,7 +60,6 @@ Visitors search at any hour, and the first search after a stop would wait for a 
 
 ## Troubleshooting
 
-- **The Machine stops right after an update, and the logs say "Your database version … is incompatible".** `MEILI_UPGRADE_DB = "true"` is missing from `[env]` in `fly.toml`. Add it and deploy. The data is still there.
 - **A request answers 401 or 403.** The key is missing, wrong or not allowed to do that. To read the master key: `fly ssh console -a <app> -C "printenv MEILI_MASTER_KEY"`.
 - **New documents don't show up.** Meilisearch adds them in the background. `/tasks` shows if the work is waiting, done or failed, and why.
 

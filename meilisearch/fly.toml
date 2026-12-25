@@ -5,6 +5,8 @@
   # Without it, Meilisearch runs in development mode and starts even with no master key.
   MEILI_ENV = "production"
   MEILI_NO_ANALYTICS = "true"
+  # A new version of Meilisearch stops at a database from an older one without this.
+  MEILI_UPGRADE_DB = "true"
   # The image listens on IPv4 only, and Fly.io's private network is IPv6.
   MEILI_HTTP_ADDR = "[::]:7700"
 

@@ -1,4 +1,4 @@
-Give your site a search box that answers while people type, even when they can't spell. Typesense is an open source search engine that you host yourself, and a popular alternative to Algolia. You send it your products, articles or docs as JSON, and it returns the best matches in milliseconds, with filters, sorting and typo correction already on. Teams pick it because nobody charges them per search or per record, and because a good first version takes an afternoon.
+Give your site a search box that answers while people type, even when they can't spell. [Typesense](https://typesense.org) is an open source search engine that you host yourself, and a popular alternative to Algolia. You send it your products, articles or docs as JSON, and it returns the best matches in milliseconds, with filters, sorting and typo correction already on. Teams pick it because nobody charges them per search or per record, and because a good first version takes an afternoon.
 
 This template runs Typesense on Fly.io with a disk for your data, an HTTPS address and an admin key made for you, ready for your first records a few minutes after you choose Deploy.
 

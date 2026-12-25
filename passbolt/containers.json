@@ -16,6 +16,10 @@
           "name": "DB_PASSWORD"
         },
         {
+          "env_var": "LOG_ERROR_URL",
+          "name": "LOG_ERROR_URL"
+        },
+        {
           "env_var": "SECURITY_SALT",
           "name": "SECURITY_SALT"
         }

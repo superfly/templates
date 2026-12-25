@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-2x` with 1 GB and 512 MB of swap, always on.
 - **One volume:** 3 GB at `/etc/passbolt/jwt`, for the database (`mysql`), the server's OpenPGP key and the keys for the phone apps. Passbolt makes the keys on its first start. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Three generated secrets:** `DB_PASSWORD`, `DB_ROOT_PASSWORD` and `SECURITY_SALT`.
+- **Three generated secrets:** `DB_PASSWORD`, `DB_ROOT_PASSWORD` and `SECURITY_SALT`. A fourth one, `LOG_ERROR_URL`, isn't a password: it sends Passbolt's errors to `fly logs`.
 
 MariaDB listens only inside the Machine. On the private network, other apps in your organization can reach Passbolt on port 8080, and also on port 4433: the same sign-in page over HTTPS, with a certificate that the image makes. Port 4433 isn't on the public address.
 
@@ -94,7 +94,7 @@ An invitation that waits in the queue goes out after you save the email settings
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 31 s |
 
-Tested with Passbolt's own browser extension: the admin's setup, a second person added by command, a shared password that the second person could read, and an invitation through a test mail server. The keys and the passwords survived a restart and a deploy. After the database and the keys were deleted, the backup brought both back. Passbolt's own health check found no errors.
+Tested with Passbolt's own browser extension: the admin's setup, a second person added by command, a shared password that the second person could read, and an invitation through a test mail server. The keys and the passwords survived a restart and a deploy. After the database and the keys were deleted, the backup brought both back. Passbolt's own health check found no errors. With the database stopped, Passbolt's errors showed in `fly logs`.
 
 The image is Passbolt's official one for OpenShift. It is the one that can keep its keys on a Fly.io volume.
 

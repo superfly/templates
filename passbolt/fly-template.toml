@@ -11,6 +11,8 @@ source = "https://github.com/passbolt/passbolt_api"
 DB_PASSWORD = "${random:32}"
 DB_ROOT_PASSWORD = "${random:32}"
 SECURITY_SALT = "${hex:64}"
+# The value from the image. As an image setting, a container gets it cut at the second "=".
+LOG_ERROR_URL = "console://?levels[]=warning&levels[]=error&levels[]=critical&levels[]=alert&levels[]=emergency"
 
 [env]
 APP_FULL_BASE_URL = "${app.url}"

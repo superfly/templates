@@ -27,6 +27,19 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The notes are on one volume.
 - Not tested: sync and an import.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** choose Settings > App > Data > Export Data. It downloads a ZIP of your notes and attachments, not your settings or edit history, and needs free space on the volume for about two more copies of your notes. Import Data on the same page reads it back.
+- **A lost access code:** run `fly ssh console -C "printenv SIYUAN_ACCESS_AUTH_CODE"`.
+- **Import Markdown:** pack the notes in a ZIP with their images, open a notebook's menu, and choose Import > Markdown .zip. A browser can't import a loose file or folder.
+- **The desktop app:** choose Workspaces > Connect to remote kernel and enter the app's URL. Its version must match the server's exactly. The phone apps can't connect.
+- **AI apps over MCP** need SiYuan's API token, which opens the whole workspace, or the OAuth sign-in that you turn on in the settings.
+- **No PDF or Word export in a browser.** The desktop app has both.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Update the URL in any desktop or MCP app that you connected.
+
 ## Troubleshooting
 
 - **The Machine stops at start with a message about the access code.** SiYuan refuses to start in a container without one. Set it: `fly secrets set SIYUAN_ACCESS_AUTH_CODE=<code> -a <app>`.

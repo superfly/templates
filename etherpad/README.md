@@ -29,6 +29,16 @@ At most $3.84 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 - **No PDF or old Word (`.doc`) import.** The image has no LibreOffice. Plain text, HTML, `.docx` and Etherpad files import.
 - Not tested: plugins and email.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the app while nobody is writing, then run `fly ssh sftp get /opt/etherpad-lite/var/etherpad.sq3`. It holds every pad with its history. To keep one pad, export it as an Etherpad file.
+- **Change settings** under `[env]` in `fly.toml` and deploy, such as `TITLE` for the site's name. An edit on the admin page's Settings tab is lost when the Machine stops, because that file isn't on the volume.
+- **Plugins** stay after a deploy: Etherpad keeps the list on the volume and downloads them again at each start.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Change `PUBLIC_URL`, `SSO_ISSUER`, `ADMIN_REDIRECT` and `USER_REDIRECT` in `fly.toml` to the new address and deploy. Otherwise link previews and the sign-in service keep the old one.
+
 ## Troubleshooting
 
 - **The health check never passes.** The Machine has 256 MB. Keep 512 MB.

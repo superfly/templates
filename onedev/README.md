@@ -28,6 +28,18 @@ About $13.54 in Ashburn (`iad`) when it runs all the time: $13.39 for the Machin
 - **One Machine only.** The embedded database is on one volume.
 - Not tested: a CI job with an agent, email, packages and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. OneDev upgrades the copy on the Volume when it starts.
+- **Back up:** select Backup Now under **Administration > System Maintenance > Database Backup**, which downloads the database. Then run `fly ssh sftp get -R /opt/onedev/site` for the repositories and attachments. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Close sign-up:** by default, anyone who opens the address can make an account. Turn off "Enable Account Self Sign-Up" under **Administration > Security Settings**, and add people under **Administration > User Management**.
+- **Build jobs:** connect a computer that has Docker under **Administration > Agents**, then add a Remote Docker Executor under **Administration > Job Executors**. A connected agent keeps the Machine on. A Server Host Executor runs jobs on the OneDev Machine itself, but as root beside your repositories, so only for jobs you trust.
+- **Scheduled jobs and backups** start only while OneDev runs. Set `auto_stop_machines` to `"off"` in `fly.toml`, deploy, and open the app once.
+- **A lost admin password:** open the app so it starts, then run `/opt/onedev/bin/reset-admin-password.sh <new password>` in `fly ssh console`. OneDev restarts, and two-factor sign-in is off for `admin`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change Server URL under **Administration > System Settings**. Clone addresses and links in emails use it.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

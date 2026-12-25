@@ -36,6 +36,17 @@
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: sync with the desktop app, an import, and an upgrade.
 
+## Update and back up
+
+- **After you launch a Machine from the dashboard,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. An older Trilium can't read an updated database.
+- **Update the Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Update your desktop and Android apps at the same time, because sync needs matching versions.
+- **Back up:** press Backup now under Options > Backup and download the file from the list.
+- **Your notes are already in the desktop app?** Don't choose New knowledge base. Set a password in the desktop app under Options > Password & Auth, go to Options > Sync, enter the app's address and select Test now. Your notes and password go to the server. Without a password, anyone who opens the address can set one and read your notes.
+- **Two-factor sign-in** is under Options > Password & Auth.
+- **The right password is refused:** too many wrong ones block an address for up to 15 minutes. `fly apps restart <app>` clears it.
+- **A lost password:** in `fly ssh console`, run `apt-get update && apt-get install -y sqlite3`, then `sqlite3 /home/node/trilium-data/document.db`, and paste the four `UPDATE` lines from [Trilium's docs](https://docs.triliumnotes.org/user-guide/setup/server/auth/password-reset). Run `fly apps restart <app>`. The password is then `password`, so change it at once. Protected notes can't be recovered.
+
 ## Troubleshooting
 
 - **Sign-in says to wait.** There were 10 wrong passwords from your address in the last 15 minutes. Wait 15 minutes. If everyone gets it, the app was made from an older version of this template: add the `TRILIUM_NETWORK_TRUSTEDREVERSEPROXY` line from this template's `fly.toml` and deploy.

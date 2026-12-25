@@ -32,6 +32,17 @@ Run the same command with another name and email for each person who needs an ac
 - **Sign-in limits are per visitor address.** Each gets 100 tries a minute, a count it shares with sign-ups and share links. Vikunja's own 10 is too few for people behind one office address. `VIKUNJA_SERVICE_TRUSTEDPROXIES` in `fly.toml` lists Fly.io's addresses, so that Vikunja finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: email, and the desktop and phone apps.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** Fly.io's daily snapshots cover the whole server. They are kept 5 days, and `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. Each person can also open **Settings**, then **Export your Vikunja data**, request a copy, and reload the page to download a ZIP. **Import from other services**, then **Vikunja Export**, reads it back. For a ZIP over 20 MB, first set `VIKUNJA_FILES_MAXSIZE = "200MB"` under `[env]` in `fly.toml` and deploy.
+- **Forgotten password, without email:** run `fly machine exec <machine id> "/app/vikunja/vikunja user reset-password <username> --direct --password <new password>" -a <app>`. `fly machine list` shows the machine ID.
+- **Email:** set `VIKUNJA_MAILER_ENABLED` to `true` and the other `VIKUNJA_MAILER_*` settings for your SMTP server.
+- **Import from Todoist, Trello or Microsoft To Do:** each needs an API key that you register yourself. See [Vikunja's import guide](https://vikunja.io/docs/migration-from-third-party-services/). TickTick, WeKan and CSV files need none.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `VIKUNJA_SERVICE_PUBLICURL` in `fly.toml` to the new address and deploy, because share links and emails use it.
+
 ## Troubleshooting
 
 - **The right password gives "account is locked".** See the unlock command above.

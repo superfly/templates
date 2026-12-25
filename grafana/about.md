@@ -1,53 +1,92 @@
-Grafana turns metrics, logs and database queries into dashboards, and sends an alert when a number crosses a limit you set. This template runs the open source edition, under the AGPL.
+See all your metrics, logs and databases on one dashboard, and get an alert before your users notice a problem. Grafana is the open source dashboard and alerting tool that teams use for monitoring and observability, and a self-hosted alternative to Datadog dashboards and Kibana. It reads from Prometheus, Loki, Postgres, MySQL, Elasticsearch and many other data sources, charts them side by side, and sends alerts to Slack, Discord, PagerDuty or email when a number crosses a limit you set.
+
+This template runs Grafana on Fly.io with a disk for its dashboards, an HTTPS address and your admin password, ready to connect your first data source a few minutes after you choose Deploy.
 
 ## What you can do with Grafana
 
-- Chart metrics from Prometheus, logs from Loki and rows from Postgres or MySQL next to each other on one dashboard.
-- Get a message in Slack, Discord, Telegram, Microsoft Teams or PagerDuty when a query crosses a limit.
-- Import a ready-made dashboard from Grafana's public library.
-- Share one dashboard through a link that needs no sign-in.
-- Add data sources and panels from the plugin catalog inside Grafana.
+- **Watch everything in one place.** Put metrics from Prometheus, logs from Loki and rows from Postgres or MySQL side by side on one dashboard.
+- **Hear about trouble first.** Get a message in Slack, Discord, Telegram, Microsoft Teams or PagerDuty when a query crosses a limit.
+- **Start from a finished dashboard.** Import a ready-made dashboard for Postgres, Node.js, Kubernetes and more from Grafana's public library.
+- **Chart your Fly.io apps.** Connect the metrics Fly.io already collects for your apps, and watch requests, memory and response times.
+- **Share a view.** Send a dashboard link that needs no sign-in to a teammate or a client.
+- **Add what you need.** Install data sources and panels from the plugin catalog inside Grafana.
+
+## Grafana compared with other tools
+
+### Grafana vs Datadog
+
+Datadog collects, stores and charts metrics, logs and traces in one hosted product, billed per host and per product. Grafana stores none of your data: it reads it from the sources you already have, so you bring Prometheus, Loki or a database. Pick Datadog if you want collection, storage and dashboards in one bill. Pick Grafana if your data already lives somewhere, and you want dashboards and alerts on a server small enough to fit in Fly.io's Free plan.
+
+### Grafana vs Kibana
+
+Kibana is the dashboard for Elasticsearch, with strong search over logs stored there. Grafana can read Elasticsearch too, and puts it on the same dashboard as your other sources. Pick Kibana if all your data is in Elasticsearch. Pick Grafana to see many sources together.
+
+### Grafana vs Metabase
+
+Metabase answers business questions over SQL databases, with a query builder for people who don't write SQL. Grafana is built for numbers over time: live dashboards, short time ranges and alerts. Pick Metabase for reports on sales and users. Pick Grafana for monitoring your systems.
+
+## Grafana Cloud or self-hosting
+
+Grafana Labs, the makers of Grafana, run Grafana Cloud: Grafana with hosted storage for metrics, logs and traces, and a free tier with short data retention. See [Grafana's pricing page](https://grafana.com/pricing/) for its plans.
+
+Self-hosting keeps your dashboards, alert rules and the passwords of your data sources on your own server. Grafana on Fly.io can also reach databases on your private network that a hosted service can't. This template runs Grafana itself, so you connect the data sources you already have.
 
 ## Hosting Grafana on Fly.io
 
-Grafana stores none of your metrics or logs. It asks each data source for them when a dashboard loads or an alert rule runs, so bring a database or metrics store. Its own database holds the users, dashboards, alert rules and data source settings.
-
-This template runs Grafana on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for that database and the plugins. The database is SQLite. Grafana's docs call that, and 512 MB of memory, enough for a trial. For production they recommend Postgres or MySQL (`GF_DATABASE_URL`) and at least 2 GB (`memory` under `[[vm]]` in `fly.toml`). Switch the database before you build much: moving the data later is up to you.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the password from the launch. Select Connections > Add new connection and add a data source.
-2. Add people under Administration > Users and access > Users, on the Organization users tab. Sign-up and anonymous access are off. With no mail server, turn off "Send invite email" and copy the link from Pending Invites.
-3. For alerts, open Alerting > Notification configuration, add a contact point and test it.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. A new version changes the database when it starts. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-5. Fly.io snapshots the Volume daily and keeps each snapshot for 5 days. For your own copy, run `apk add sqlite`, then `sqlite3 /var/lib/grafana/grafana.db ".backup /tmp/grafana.db"` in `fly ssh console`. Copy it off with `fly ssh sftp get /tmp/grafana.db`.
-6. Save the key that encrypts your data source passwords: `fly ssh console -C "printenv GF_SECURITY_SECRET_KEY"`. Without it, a restored database can't read them.
+Grafana asks each data source for data when a dashboard loads or an alert rule runs. Its own database holds the users, dashboards, alert rules and data source settings. This template runs Grafana on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for that database and its plugins. The launch asks for your admin password, generates the key that encrypts your data source passwords, turns off public sign-up, and sets the app's address, so links in alerts open the right page.
 
 ## Why run Grafana on Fly.io
 
-- **It can chart the apps you already run here.** Fly.io collects metrics for your apps in a managed Prometheus. Add it as a data source with a Fly.io token, and you can alert on them too.
+- **It can chart the apps you already run here.** Fly.io collects metrics for your apps in a managed Prometheus. Add it as a data source with a Fly.io token, and alert on it too.
 - **Databases can stay private.** Apps in one organization reach each other over a private network, so Grafana can query a Postgres there that has no public address.
-- **Alert rules always run.** The Machine stays on to evaluate them.
+- **Alert rules always run.** The Machine stays on to check them, day and night.
+- **Pick the region near your data.** Run Grafana in the same region as your databases, so dashboards load fast.
+
+## After you deploy
+
+1. Sign in as `admin` with the password from the launch.
+2. Select Connections > Add new connection, and add a data source, such as Fly.io's Prometheus or your Postgres.
+3. Import a dashboard from the library or build your own, then add a contact point for alerts.
+
+The deploy notes below cover people, alerts, backups, updates, a lost password and your own domain.
 
 ## Questions
 
-### Why don't my alerts arrive?
+### Is Grafana free?
 
-The contact point Grafana starts with is named "empty" and sends nothing. Add your own, then choose it in the alert rule or the default notification policy. Email also needs a mail server: set `GF_SMTP_ENABLED=true`, `GF_SMTP_HOST`, `GF_SMTP_USER`, `GF_SMTP_PASSWORD` and `GF_SMTP_FROM_ADDRESS`.
+Yes. Grafana is open source under the AGPL, and this template runs that edition. On Fly.io you pay only for the Machine and its Volume.
+
+### How much does it cost to self-host Grafana?
+
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to Grafana?
+
+Grafana Cloud, if you want Grafana with hosted storage. Datadog, if you want one hosted product that also collects your data. Kibana, for data in Elasticsearch. Metabase, for business reports.
+
+### Does Grafana store my metrics?
+
+No. It reads them from your data sources each time a dashboard loads, so you need a place where they live, such as Prometheus, Loki or a database. Grafana stores only its own settings, dashboards and alert rules.
+
+### Can I monitor my Fly.io apps with it?
+
+Yes. Fly.io keeps metrics for every app in a managed Prometheus. Add it as a Prometheus data source with a Fly.io token, then import a dashboard or build your own.
+
+### Can alerts go to Slack or Discord?
+
+Yes, with no mail server needed. Add a contact point for Slack, Discord, Telegram, Microsoft Teams, PagerDuty or a webhook, and pick it in your alert rule. Email alerts need your own mail server.
 
 ### Can a viewer change my database?
 
-Yes, if the data source's database user can. Any signed-in user can query any data source, and Grafana doesn't check that the SQL is safe. Connect with a database user that has only `SELECT` rights.
-
-### How do I reset the admin password?
-
-In `fly ssh console`, run `grafana cli --homepath /usr/share/grafana admin reset-admin-password <new password>`. The password secret from the launch counts only on the first start.
+Only if the data source's database user can, so connect Grafana with a user that can only read. The deploy notes say more.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>`, point its DNS at the app, set `GF_SERVER_ROOT_URL` in `fly.toml` to the new address and run `fly deploy`. Until you do, links in alerts and invites use the old address.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and change Grafana's address in `fly.toml`, so links in alerts and invites use it.
+
+## Deploy Grafana on Fly.io
+
+Choose Deploy, pick a name and a region, and set your admin password. Fly.io creates the Machine, the Volume and the HTTPS address, and a few minutes later your first dashboard is a data source away.
 
 ## Links
 

@@ -36,6 +36,17 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 - **A chat bot can't sleep.** Hermes opens the connections to the chat apps itself, so a message can't wake a stopped Machine or a Sprite.
 - Not tested: a real answer from a model, a connected chat app, and a Sprite. The tests used a placeholder key.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Pick a cheaper model:** the first model is Anthropic's Claude Opus through OpenRouter, which is costly. Change it on the Models page.
+- **Connect a chat app:** set it up on the Channels page, restart the gateway there, and use Test to check it. For Telegram, Create with QR makes the bot and lets only your account use it. Add each other person's Telegram ID to the allowed users.
+- **Approve people:** with no allowed users set, a new person gets a code that you approve on the Pairing page. Everyone Hermes answers can ask it to run commands on the Machine, so let in only people you trust.
+- **Another provider:** add its key on the Keys page, or sign in to Nous Portal there, then pick its model on the Models page.
+- **What needs a public address doesn't work here:** Hermes' webhooks and its OpenAI-style API can't be reached from the internet.
+
 ## Troubleshooting
 
 - **The Machine never starts, and the logs are empty.** A secret listed in `containers.json` doesn't exist. Compare the list with `fly secrets list -a <app>`.

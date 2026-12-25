@@ -28,6 +28,17 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 - **5 sign-in tries in 15 minutes from each address.** `LDR_SERVER_TRUSTED_PROXY_COUNT = "2"` in `fly.toml` makes Local Deep Research count each visitor's own address.
 - Not tested: a research run (it needs a model API key), and local embedding models.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. A deploy stops any research that is running.
+- **Back up:** copy `/data` off with `fly ssh sftp get -R /data` when nobody is using the app. It holds each account's encrypted database, which opens only with that account's password. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Topic digests stop 48 hours after your last sign-in,** when you log out, and at a deploy, because Local Deep Research needs your password to open your library. Sign in again to start them.
+- **Add a person later:** run `fly secrets set LDR_APP_ALLOW_REGISTRATIONS=true -a <app>`, let them register, then set it back to `false`.
+- **A SearXNG on your private network:** private addresses are blocked at first. Add `LDR_SEARCH_PRIVATE_ENGINE_URL_ALLOWLIST = "http://<searxng app>.internal:8080"` under `[env]` in `fly.toml` and run `fly deploy`.
+- **More memory for long runs:** `fly scale memory 2048 -a <app>`.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

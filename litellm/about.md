@@ -1,4 +1,4 @@
-Change AI models without changing your code. LiteLLM is a free, open source gateway that puts more than 100 AI providers behind one address in OpenAI's format, so your app can call OpenAI today, Anthropic's Claude tomorrow and Google's Gemini as the backup. It is a self-hosted alternative to OpenRouter and Portkey. Teams pick it because the provider keys stay in one place that they control, and because nobody adds a fee to each token.
+Change AI models without changing your code. LiteLLM is a free, open source LLM gateway that puts more than 100 AI providers behind one address in OpenAI's format, so your app can call OpenAI today, Anthropic's Claude tomorrow and Google's Gemini as the backup. It is a self-hosted alternative to OpenRouter and Portkey. Teams pick it because the provider keys stay in one place that they control, and because nobody adds a fee to each token.
 
 This template gives you a small LiteLLM with one settings file, one master key and HTTPS, and no database to look after.
 
@@ -7,7 +7,7 @@ This template gives you a small LiteLLM with one settings file, one master key a
 - **Try a new model in a minute.** Change `gpt` to `claude` in the model name, and leave the rest of your code alone.
 - **Stay up when a provider is down.** Add a fallback, so a request that fails at OpenAI goes to a second provider.
 - **Keep keys out of your apps.** Give each app the gateway's address, and store the OpenAI and Anthropic keys on the gateway only.
-- **Spread the load.** Put several accounts or regions behind one model name when you run into rate limits.
+- **Spread the load.** Put several regions or providers behind one model name, so a busy one doesn't hold up your app.
 - **Use more than chat.** Send embeddings, images and audio through the same address, where the provider supports them.
 - **Connect the tools you have.** Any app that lets you change the OpenAI base URL, such as Open WebUI or n8n, can use it.
 
@@ -60,7 +60,7 @@ Yes. The gateway is open source under the MIT license, with no charge per reques
 
 ### How much does it cost to self-host LiteLLM?
 
-The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so light use costs less.
+The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so light use costs less. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a LiteLLM that runs a few hours a day can fit in it.
 
 ### What are the alternatives to LiteLLM?
 

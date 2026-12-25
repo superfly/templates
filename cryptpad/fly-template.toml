@@ -1,0 +1,35 @@
+format = 1
+
+name = "CryptPad"
+summary = "End-to-end encrypted documents, forms and boards that a team edits together"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://cryptpad.org"
+source = "https://github.com/cryptpad/cryptpad"
+
+[env]
+CPAD_MAIN_DOMAIN = "${app.url}"
+CPAD_SANDBOX_DOMAIN = "${app.url}:8443"
+
+[[steps]]
+title = "Create your account"
+text = "Save the password: it encrypts your documents, and nobody can reset it."
+link = "${app.url}/register/"
+link_text = "Create account"
+
+[[steps]]
+title = "Make yourself the admin"
+text = "In CryptPad's Settings, under Account, copy your Public Signing Key. Put it between the quotes of this command. The app restarts, and your menu shows Administration."
+copy = "fly secrets set CRYPTPAD_ADMIN_KEYS='' -a ${app.name}"
+
+[[steps]]
+title = "Close registration"
+text = "Until you do, anyone can make an account. In Administration, under User directory, turn on Close registration. Invitation links from the same page still work."
+link = "${app.url}/admin/"
+link_text = "Open Administration"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so people can open and edit shared documents at any time."

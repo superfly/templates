@@ -33,8 +33,8 @@ copy = "${secrets.AUTH_TOKEN}"
 
 [[steps]]
 title = "Add the server to Claude Code"
-text = "Put the token in place of TOKEN. Other clients take the same URL and header."
-copy = "claude mcp add --transport http n8n-mcp ${app.url}/mcp --header \"Authorization: Bearer TOKEN\""
+text = "Your token is already in it. Other clients take the same URL and header."
+copy = "claude mcp add --transport http n8n-mcp ${app.url}/mcp --header \"Authorization: Bearer ${secrets.AUTH_TOKEN}\""
 
 [targets]
 recommended = "machine"

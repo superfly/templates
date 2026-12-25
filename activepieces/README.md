@@ -5,9 +5,9 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-2x` with 2 GB, always on, for the editor, the API and the runs. It has no volume.
-- **One Managed Postgres cluster** on the Developer plan, with the `vector` extension for the knowledge bases of AI agents.
+- **One Managed Postgres cluster** on the Basic plan, with the `vector` extension for the knowledge bases of AI agents.
 - **One Upstash Redis database** on the 250 MB fixed plan, for the run queue. It doesn't evict keys.
-- **One Tigris bucket** for run logs and files, which keeps them out of the 5 GB database.
+- **One Tigris bucket** for run logs and files, which keeps them out of the database.
 - **Two generated secrets:** `AP_ENCRYPTION_KEY`, which protects your saved connections, and `AP_JWT_SECRET`, which signs sessions.
 
 This is the setup that Activepieces' docs recommend for production. Its single-container setup, with a built-in database and an in-memory queue, is for personal use.
@@ -16,12 +16,13 @@ Destroying the app leaves the Postgres cluster, the Redis database and the bucke
 
 ## Monthly cost
 
-About $27.39 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres and $10 for Redis. Tigris is free up to 5 GB, then $0.02 per GB. Outbound data is extra.
+About $61.39 in Ashburn (`iad`): $13.39 for the Machine, $38 for Postgres and $10 for Redis. Activepieces copies its whole catalog of app connections, more than a gigabyte, into Postgres. The $4 Developer plan is too small for that: sign-in and webhooks took up to a minute with it. Tigris is free up to 5 GB, then $0.02 per GB. Outbound data is extra.
 
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/sign-up` as soon as it's up, and create your account. The first account is the admin, and after it, sign-up is by invitation only.
-2. Choose **Build a Flow > Start from scratch**.
+2. Save the encryption key: `fly ssh console -a <app> -C "printenv AP_ENCRYPTION_KEY"`
+3. Choose **Build a Flow > Start from scratch**.
 
 For a first test, use the **Webhook** trigger with a **Return Response** step, publish the flow and call its URL.
 
@@ -29,6 +30,7 @@ For a first test, use the **Webhook** trigger with a **Return Response** step, p
 
 - **Sign up right after the launch.** Until you do, anyone who finds the address can become the admin.
 - **Code steps can read the app's settings.** Flows run without a sandbox, which is Activepieces' default for a server with one team. A Code step can read the app's secrets, so invite only people you trust with them.
+- **The catalog takes about half an hour to fill** after the first launch. The app works meanwhile, and an app connection you can't find yet appears later.
 - **One run at a time.** Others wait in the queue. Raise `AP_WORKER_CONCURRENCY` in `[env]`, with more memory.
 - **A run can take up to 10 minutes.** `AP_FLOW_TIMEOUT_SECONDS` changes it.
 - **Paid features are off.** The free edition has no SSO, SCIM, custom roles, audit logs, branding, Git sync or secret managers. They need a license from Activepieces.
@@ -40,7 +42,7 @@ For a first test, use the **Webhook** trigger with a **Return Response** step, p
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Keep the encryption key.** `fly ssh console -a <app> -C "printenv AP_ENCRYPTION_KEY"` prints it. Without it, a restored backup can't read your connections. Never change it.
-- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
+- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. Keep a copy of your own too.
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read [the breaking changes](https://www.activepieces.com/docs/about/breaking-changes) first.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app, then set `AP_FRONTEND_URL` in `fly.toml` to the new address and deploy. Webhook URLs change with it.
 

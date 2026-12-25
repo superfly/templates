@@ -8,7 +8,7 @@ website = "https://www.activepieces.com"
 source = "https://github.com/activepieces/activepieces"
 
 # Agents search their knowledge bases with pgvector, which Activepieces's own database user can't turn on.
-postgres = { plan = "dev-256", extensions = ["vector"] }
+postgres = { plan = "basic", extensions = ["vector"] }
 redis = "fixed-250mb"
 storage = "tigris"
 
@@ -32,6 +32,11 @@ title = "Create your admin account"
 text = "Do this now. Until you do, anyone who opens the URL can."
 link = "${app.url}/sign-up"
 link_text = "Create account"
+
+[[steps]]
+title = "Save the encryption key"
+text = "This command prints it. A restored backup can't read your saved connections without it."
+copy = "fly ssh console -a ${app.name} -C \"printenv AP_ENCRYPTION_KEY\""
 
 [targets]
 recommended = "machine"

@@ -1,4 +1,4 @@
-Keep every photo you take without paying for cloud storage that only gets fuller. [Immich](https://immich.app) is a free, open source photo library that you host yourself: a self-hosted alternative to Google Photos and iCloud Photos. Its phone app backs up new pictures by itself, the timeline scrolls back through the years, and you can search for a face, a place or "dog on the beach". People choose it because it feels like the app they already know, and the photos stay on a server of their own.
+Keep your family's photos in a library that belongs to you, not in somebody else's cloud account. [Immich](https://immich.app) is a free, open source photo library that you host yourself: a self-hosted alternative to Google Photos and iCloud Photos. Its phone app backs up new pictures by itself, the timeline scrolls back through the years, and you can search for a face, a place or "dog on the beach". People choose it because it feels like the app they already know, and the photos stay on a server of their own.
 
 This template runs all of Immich on Fly.io, with its database, its search and an encrypted disk that grows with your library. You get an HTTPS address that your phone can back up to from anywhere.
 
@@ -17,7 +17,7 @@ The first question is how much you want to run yourself. The second is how much 
 
 ### Immich vs Google Photos
 
-Google Photos is easy, and its search and editing tools are excellent. Its free space is shared with Gmail and Google Drive, and after that you pay for a storage plan. Immich has the timeline, phone backup, face groups and search that people like about it, in full quality, on your own server. Pick Google Photos if you want editing tools and nothing to look after. Pick Immich if you want to keep originals without a plan that follows your library.
+Google Photos is easy, and its search and editing tools are excellent. Its free space is shared with Gmail and Google Drive, and after that you pay for a storage plan. Immich has the timeline, phone backup, face groups and search that people like about it, in full quality, on your own server. Pick Google Photos if you want editing tools and nothing to look after. Pick Immich if you want the originals on a server that you control.
 
 ### Immich vs iCloud Photos
 
@@ -60,7 +60,7 @@ Yes. Immich is open source under the AGPL-3.0, with every feature included. You 
 
 ### How much does it cost to self-host Immich?
 
-{cost} Most of that is the Machine, because recognizing faces and objects needs memory. The disk is charged by size, so the bill grows with your library. There is no charge for each person.
+{cost} Most of the price is the Machine, because recognizing faces and objects needs memory. The disk is charged by size, so its price grows as your library grows. There is no charge for each person.
 
 ### Is Immich a good replacement for Google Photos?
 

@@ -63,7 +63,7 @@ Each start takes a few minutes, also after an update, because the server prepare
 
 ### Is ONLYOFFICE Docs free?
 
-Yes. The Community edition is open source under the AGPL license, with no charge per user. The paid Enterprise and Developer editions add administration tools, support and branding.
+Yes. The Community edition is open source under the AGPL license, with no charge per user. The paid Enterprise and Developer editions add administration tools, support and branding. ONLYOFFICE is a trademark of Ascensio System SIA.
 
 ### How much does it cost to self-host ONLYOFFICE Docs?
 

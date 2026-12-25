@@ -63,4 +63,4 @@ Give the key only to apps you trust. A request signed with it can make the serve
 
 Two people typed in one Word file at the same moment from two browsers, through Nextcloud 35.0.4 and its ONLYOFFICE app 10.2.1. Both saw the same text, and the saved file had all of it. A restart and a deploy during open edits lost nothing. An Excel file with a chart and a PowerPoint file opened. Requests with no key, a wrong key or an unsigned token were refused. With six conversions at a time next to two people in a file, 1.3 GB of the 2 GB stayed free.
 
-The logo is [`idx-logo.svg`](https://github.com/ONLYOFFICE/desktop-apps/blob/ed7a208a0fc99b7643230c063b9ac5fc8ab3193c/common/loginpage/res/img/idx-logo.svg) from the ONLYOFFICE desktop apps repository.
+The logo is [`idx-logo.svg`](https://github.com/ONLYOFFICE/desktop-apps/blob/ed7a208a0fc99b7643230c063b9ac5fc8ab3193c/common/loginpage/res/img/idx-logo.svg) from the ONLYOFFICE desktop apps repository. ONLYOFFICE is a trademark of Ascensio System SIA.

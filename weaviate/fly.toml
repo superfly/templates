@@ -10,6 +10,8 @@ kill_timeout = "60s"
   AUTHENTICATION_APIKEY_USERS = "admin"
   # The data belongs to this node name. Without it, Weaviate uses the Machine's ID.
   CLUSTER_HOSTNAME = "node1"
+  CLUSTER_BIND_ADDR = "127.0.0.1"
+  GO_PROFILING_DISABLE = "true"
   ENABLE_MODULES = "backup-filesystem"
   BACKUP_FILESYSTEM_PATH = "/var/lib/weaviate/backups"
   # Weaviate can't read a Machine's memory size. Keep this at about 80% of the memory below.

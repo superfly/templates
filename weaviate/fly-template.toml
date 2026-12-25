@@ -9,6 +9,8 @@ source = "https://github.com/weaviate/weaviate"
 
 [secrets]
 AUTHENTICATION_APIKEY_ALLOWED_KEYS = "${random:32}"
+CLUSTER_BASIC_AUTH_USERNAME = "${random:32}"
+CLUSTER_BASIC_AUTH_PASSWORD = "${random:32}"
 
 [[steps]]
 title = "Save your API key"

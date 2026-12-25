@@ -6,8 +6,9 @@
 
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on.
 - **One volume:** 3 GB at `/var/lib/weaviate`, for collections and backups. Fly.io takes a snapshot of it each day and keeps it for 5 days. Destroying the app deletes the volume and the data.
-- **One generated secret:** `AUTHENTICATION_APIKEY_ALLOWED_KEYS`, the API key of the user `admin`. Requests without a key are refused.
+- **Three generated secrets:** `AUTHENTICATION_APIKEY_ALLOWED_KEYS`, the API key of the user `admin`. Requests without a key are refused. `CLUSTER_BASIC_AUTH_USERNAME` and `CLUSTER_BASIC_AUTH_PASSWORD` are the login for port 7947, and you never need to type them.
 - **An address with two ports:** HTTPS on 443 for REST and GraphQL, and gRPC with TLS on 50051. Weaviate's clients need both. Weaviate has no web page of its own.
+- **Three ports on your organization's private network:** 8080 for REST, 50051 for gRPC, and 7947, which Weaviate's nodes use to talk to each other. Your apps don't need 7947, and it refuses data requests without its login. Weaviate's other internal ports (7946, 8300 and 8301) are open only inside the Machine, and its profiler is off.
 
 Weaviate's usage reports to its makers are off (`DISABLE_TELEMETRY`).
 
@@ -82,6 +83,6 @@ fly ssh sftp get -R /var/lib/weaviate/backups/first
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 22 s |
 
-A request with no key and one with a wrong key got 401. The Python client connected on both ports from the public internet. A collection survived a restart and a redeploy, and vector, filtered and keyword searches returned the right objects. A backup finished, and a deleted collection came back from it. Another app reached ports 8080 and 50051 on the private network.
+A request with no key and one with a wrong key got 401. The Python client connected on both ports from the public internet. A collection survived a restart and a redeploy, and vector, filtered and keyword searches returned the right objects. A backup finished, and a deleted collection came back from it. Another app reached ports 8080 and 50051 on the private network. On Dec 25, a new launch refused every data request on port 7947 that had no login or a wrong one, and its collection survived a restart and a redeploy.
 
 The logo is the [avatar](https://github.com/weaviate) of Weaviate's GitHub organization.

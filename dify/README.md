@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-4x` with 4 GB and 1 GB of swap, always on. Its containers are nginx in front, Dify's web page, API, worker, scheduler, plugin service and code sandbox, a proxy for outgoing requests, and Valkey for the queue.
 - **One Managed Postgres cluster** on the `dev-256` plan. It holds your apps, the plugin list and the search index for your documents, which uses the `vector` extension.
 - **One volume:** 10 GB at `/var/lib/dify`, for uploaded files, installed plugins and the queue of background jobs, so a restart loses no waiting job. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Generated secrets,** such as `INIT_PASSWORD`, which the first page asks for. Only nginx listens on the public address, and Valkey has a password.
+- **Generated secrets,** such as `INIT_PASSWORD`, which the first page asks for. The mail settings are secrets too, and wait for your mail server. See [Email](#email). Only nginx listens on the public address, and Valkey has a password.
 - **One open port on the private network:** other apps in your Fly.io organization can reach the code sandbox's API on port 8194. It runs code only for a caller with the generated key, and it refuses Dify's default key.
 
 Destroying the app also destroys the volume. The database is separate: `fly mpg destroy <cluster id>`.
@@ -41,23 +41,17 @@ The list of allowed system calls is `ALLOWED_SYSCALLS` on the `sandbox` containe
 
 **Plugins aren't in the sandbox.** A plugin is a program that runs next to Dify, so install only the ones that you trust. Dify refuses plugins without a Marketplace signature.
 
+## Email
+
+Invitations and password resets need a mail server. This command connects yours and restarts Dify, which takes a minute or two:
+
+```sh
+fly secrets set -a <app> MAIL_TYPE=smtp MAIL_DEFAULT_SEND_FROM=dify@example.com SMTP_SERVER=smtp.example.com SMTP_USERNAME=<user name> SMTP_PASSWORD=<password>
+```
+
+It uses port 465. For port 587, add `SMTP_PORT=587 SMTP_OPPORTUNISTIC_TLS=true`.
+
 ## Optional settings
-
-- **Email,** for invitations and password resets. Set the password, add the rest under `[env]` in `fly.toml`, and run `fly deploy`. If you don't have that file, see Update and back up.
-
-  ```
-  fly secrets set --stage SMTP_PASSWORD=<password> -a <app>
-  ```
-
-  ```
-  MAIL_TYPE = "smtp"
-  MAIL_DEFAULT_SEND_FROM = "<address>"
-  SMTP_SERVER = "<host>"
-  SMTP_PORT = "587"
-  SMTP_USERNAME = "<user>"
-  SMTP_USE_TLS = "true"
-  SMTP_OPPORTUNISTIC_TLS = "true"
-  ```
 
 - **The nginx and proxy settings** are in `containers.json` as base64 text, in `raw_value`. `echo '<text>' | base64 -d` shows a file.
 - **Every other setting** is in Dify's [list of variables](https://docs.dify.ai/en/self-host/configuration/environments). A setting under `[env]` reaches all containers. A secret reaches only the containers that list it.
@@ -67,7 +61,7 @@ The list of allowed system calls is `ALLOWED_SYSCALLS` on the `sandbox` containe
 - **One Machine only.** A deploy stops Dify for a minute or two. Soon after a launch or a busy hour it can take 8 minutes, because the shared CPU has used up its credit.
 - **Dify and its plugin service share one database.** Dify's own setup uses two, but the database user of a Managed Postgres cluster can't create a second one. Their tables have different names.
 - **Dify's new Agent preview is off.** It needs three more services, and one of them gives a model a Linux shell. The Agent under **More basic app types** is there.
-- Not tested: real mail, a paid model, agents, and an upgrade.
+- Not tested: a paid model, agents, and an upgrade.
 
 ## Update and back up
 
@@ -93,6 +87,6 @@ The list of allowed system calls is `ALLOWED_SYSCALLS` on the `sandbox` containe
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 2 min 2 s |
 
-The setup page refused a wrong password and took the generated one. Python, JavaScript, template and HTTP Request steps ran, and code could not reach the other containers, the database, the private network or the internet. A Marketplace plugin, a document in the search index and a published API worked, with a mock server as the model, and they were still there after a redeploy. Ten callers at once for 20 seconds got no errors and left 1.5 GB of memory free.
+The setup page refused a wrong password and took the generated one. Python, JavaScript, template and HTTP Request steps ran, and code could not reach the other containers, the database, the private network or the internet. A Marketplace plugin, a document in the search index and a published API worked, with a mock server as the model, and they were still there after a redeploy. With the command under Email, a password reset and an invitation reached a test mail server on ports 465 and 587. Ten callers at once for 20 seconds got no errors and left 1.5 GB of memory free.
 
 The logo is [`favicon.svg`](https://github.com/langgenius/dify/blob/1.21.1/packages/dify-ui-docs/public/favicon.svg) from Dify's repo.

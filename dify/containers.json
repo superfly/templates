@@ -64,6 +64,34 @@
           "name": "SERVICE_API_URL"
         },
         {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
+        },
+        {
           "env_var": "SMTP_PASSWORD",
           "name": "SMTP_PASSWORD"
         },
@@ -156,6 +184,34 @@
           "name": "SERVICE_API_URL"
         },
         {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
+        },
+        {
           "env_var": "SMTP_PASSWORD",
           "name": "SMTP_PASSWORD"
         },
@@ -225,6 +281,34 @@
         {
           "env_var": "SERVICE_API_URL",
           "name": "SERVICE_API_URL"
+        },
+        {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
         },
         {
           "env_var": "SMTP_PASSWORD",

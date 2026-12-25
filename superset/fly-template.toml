@@ -1,0 +1,35 @@
+format = 1
+
+name = "Apache Superset"
+summary = "Dashboards, charts and a SQL editor on the databases you already have"
+category = "data"
+logo = "logo.png"
+website = "https://superset.apache.org"
+source = "https://github.com/apache/superset"
+
+postgres = "dev-256"
+
+[secrets]
+SUPERSET__SQLALCHEMY_DATABASE_URI = "${postgres.url}"
+SUPERSET_SECRET_KEY = "${random:48}"
+SUPERSET_ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Create the admin account"
+text = "Run this once. It makes the user admin with the password from the next step."
+copy = "fly ssh console -a ${app.name} -C 'sh -c \"superset fab create-admin --username admin --firstname Superset --lastname Admin --email admin@example.com --password $SUPERSET_ADMIN_PASSWORD\"'"
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.SUPERSET_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+link = "${app.url}/login/"
+link_text = "Open Superset"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "People open the dashboards at any hour."

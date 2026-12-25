@@ -34,7 +34,7 @@ machine_config = "containers.json"
 
   [[http_service.checks]]
     method = "GET"
-    path = "/index.php?module=CoreAdminHome&action=optOutJS"
+    path = "/matomo.js"
     grace_period = "60s"
     interval = "15s"
     timeout = "10s"

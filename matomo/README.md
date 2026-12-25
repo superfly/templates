@@ -43,7 +43,7 @@ The last page has two options that are on: visitor locations, and hiding the las
 ## Update and back up
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Update Matomo in two parts.** Matomo lives on the volume, so a newer image doesn't change it. The superuser presses **Update Automatically** when Matomo offers a new version, which brings the new files. If that version also needs a database upgrade, the health check fails and the site goes offline, so finish the update with this command:
+- **Update Matomo in the browser.** Matomo lives on the volume, so a newer image doesn't change it. The superuser presses **Update Automatically** when Matomo offers a new version, which brings the new files. If that version also needs a database upgrade, Matomo shows an **Upgrade Matomo** button: press it too. The app stays online, apart from a few seconds while the new files arrive. Matomo advises a command for a large database, because the browser can stop waiting:
 
   ```
   fly ssh console -a <app> --container matomo -C "su -s /bin/sh www-data -c 'php /var/www/html/console core:update --yes'"
@@ -77,8 +77,8 @@ The last page has two options that are on: visitor locations, and hiding the las
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 41 s |
+| Dec 25, 2026 | `fly launch --template`, development build | `iad` | 44 s |
 
-The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart, an image update of each container, and an update of Matomo from 5.14.3 to 6.0.1. The dump and the settings file copied off, and the archive command ran.
+The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart, an image update of each container, and an update of Matomo from 5.14.3 to 6.0.1 with its database upgrade, done with the two buttons while the health check kept passing. The dump and the settings file copied off, and the archive command ran.
 
 The logo is [`applogo_732.png`](https://github.com/matomo-org/matomo/blob/6.0.1/plugins/CoreHome/images/applogo_732.png) from Matomo's repo.

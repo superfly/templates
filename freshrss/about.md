@@ -1,53 +1,83 @@
-FreshRSS is an RSS reader you host yourself. It follows websites, blogs and podcasts, collects their new articles, and keeps what you have read in sync between your browser and your phone. It is free and open source under the AGPL-3.0 license, with no cost per account.
+Read the sites you chose, in the order they were posted, with no algorithm in between. FreshRSS is a free, open source RSS reader that you host yourself, and a self-hosted alternative to Feedly and Inoreader. It collects new articles from blogs, news sites, podcasts and YouTube channels, and keeps your place in sync between the browser and your phone. There is no limit on feeds, no ads, and no plan to upgrade to.
+
+This template runs FreshRSS on Fly.io with a disk for its data and an HTTPS address. It's installed for you, so a few minutes after you choose Deploy, you sign in and add your first site.
 
 ## What you can do with FreshRSS
 
-- Read the blogs, news sites and release feeds you follow in one place, with categories, labels and search.
-- Bring your subscriptions from another reader with an OPML file, and take them out the same way.
-- Read on your phone in an app such as Capy Reader or Read You on Android, or Reeder Classic or lire on iPhone.
-- Follow a page that has no feed: FreshRSS can build one from the page with XPath rules.
-- Give family or teammates their own accounts and feeds.
+- **Keep up without opening twenty tabs.** New posts from every site you follow arrive in one list, sorted by category.
+- **Read on your phone.** Connect an app such as Capy Reader or Read You on Android, or Reeder Classic or lire on iPhone. What you read there is marked as read everywhere.
+- **Move in one step.** Bring your subscriptions from Feedly, Inoreader or any other reader with an OPML file, and take them out the same way.
+- **Follow a site with no feed.** Tell FreshRSS which part of the page holds the articles, and it makes a feed from it.
+- **Find that article again.** Search everything you've collected, star what matters, and add labels.
+- **Share the server.** Give family or teammates their own accounts, each with their own feeds.
+
+## FreshRSS compared with other tools
+
+### FreshRSS vs Feedly
+
+Feedly is polished, with good phone apps and AI features that pick out topics for you. Its free plan has a limit on sources and folders, and search is a paid feature. FreshRSS has no limits to raise, and search is included, on a server small enough to fit in Fly.io's Free plan. Pick Feedly if you want AI to sort the news for you. Pick FreshRSS if you'd rather choose for yourself.
+
+### FreshRSS vs Inoreader
+
+Inoreader is a favorite of heavy readers, with rules, filters and newsletters in one hosted app. Its free plan has a limit on feeds, and the rules and filters need a paid plan. FreshRSS gives you filters, saved searches and extensions at no charge. Pick Inoreader if you want newsletters and phone apps from one company. Pick FreshRSS if you want no caps and a reader that can't change its prices.
+
+### FreshRSS vs Miniflux
+
+Miniflux is another open source reader, loved for doing very little, very fast. It has a plain page, few settings, and a PostgreSQL database behind it. FreshRSS has themes, extensions, several ways to view your articles, and its database in a single file. Pick Miniflux if you want the plainest reader there is. Pick FreshRSS if you want to shape it to your taste.
 
 ## Hosting FreshRSS on Fly.io
 
-FreshRSS is a PHP app on an Apache web server, with a scheduled job next to it that fetches the feeds. It needs little: the project tested it on a first-generation Raspberry Pi with 150 feeds and 22,000 articles.
-
-This template runs FreshRSS on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the accounts, settings and SQLite databases. The first start installs FreshRSS and makes the user `admin`, so there is no setup wizard.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the password from the launch. There is no sign-up page. FreshRSS doesn't limit wrong passwords, so pick a long one under Profile.
-2. Open Subscription management to add a feed, or Import / export to load an OPML file.
-3. For a phone app, tick "Allow API access" under Administration > Authentication, and set an API password in Profile. In the app, enter `https://<app>.fly.dev/api/greader.php`, your username and the API password.
-4. For your own domain, run `fly certs add <domain>` and point its DNS at the app. Then, in `fly ssh console`, run `cd /var/www/FreshRSS && ./cli/reconfigure.php --base-url https://<domain> && ./cli/access-permissions.sh`. Until then, FreshRSS gives out links with the fly.dev address.
-5. For a backup, run `cd /var/www/FreshRSS && ./cli/db-backup.php` in `fly ssh console`. It saves a `backup.sqlite` for each user. Then copy the folder with `fly ssh sftp get -R /var/www/FreshRSS/data`.
-6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io keeps snapshots for 5 days. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+A feed reader should collect articles while you're doing something else, so it has to run all the time. This template runs FreshRSS on one small VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your accounts, settings and articles. The first start installs FreshRSS and makes your admin account with the password you chose, so there's no setup wizard for a stranger to find.
 
 ## Why run FreshRSS on Fly.io
 
-- **Feeds arrive while you're away.** The Machine stays on, so the fetch job runs with no page open.
-- **Some sites can push to it.** The app has a public HTTPS address, which WebSub needs. WordPress.com and Medium blogs can then send new posts without waiting for the next fetch.
-- **Your reading history is encrypted at rest.** Subscriptions, articles and stars are on the Volume.
+- **Feeds arrive while you sleep.** The Machine stays on and looks for new posts through the day and night.
+- **One address on every device.** Your phone app and every browser use the same HTTPS address, with no open port at home.
+- **Some sites deliver in an instant.** With a public address, blogs that support WebSub can push new posts to you as they publish.
+- **What you read is your business.** Subscriptions, stars and history are on your own Volume, encrypted at rest. Fly.io takes a snapshot every day and keeps it for 5 days.
+
+## After you deploy
+
+1. Sign in as `admin` with the password from the deploy.
+2. Open Subscription management and paste the address of a site you like. FreshRSS finds the feed.
+3. Coming from another reader? Load its OPML file under Import / export.
+4. Set up your phone: turn on the API, choose an API password, and enter both in your app.
+
+The deploy notes below cover phone apps, extensions, updates, backups and a lost password.
 
 ## Questions
 
-### How often does FreshRSS fetch my feeds?
+### Is FreshRSS free?
 
-The job runs every 20 minutes, but by default it fetches each feed at most about once an hour. To change that, set "Do not automatically refresh more often than" under Configuration > Archiving, or in one feed's settings.
+Yes. It's open source under the AGPL-3.0 license, with no paid edition and no limit on feeds or accounts. On Fly.io you pay only for the server and its disk.
 
-### Why do old articles disappear?
+### How much does it cost to self-host an RSS reader?
 
-By default FreshRSS keeps articles for 3 months, and at most 200 for each feed. Favorites and labeled articles stay, but unread ones don't. Change the limits under Configuration > Archiving.
+FreshRSS needs one very small Machine and a Volume. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### I forgot the admin password. How do I reset it?
+### What are the alternatives to FreshRSS?
 
-In `fly ssh console`, run `cd /var/www/FreshRSS && ./cli/update-user.php --user admin --password '<new password>' && ./cli/access-permissions.sh`. The second command gives the files back to the web server, and the old password can work for a few seconds more.
+Feedly and Inoreader, if you want a hosted service. Miniflux, if you want a plainer open source reader.
 
-### Can I install extensions?
+### Which phone apps work with FreshRSS?
 
-Yes, but the default folder isn't on the Volume, so a deploy empties it. Set `THIRDPARTY_EXTENSIONS_PATH = "/var/www/FreshRSS/data/extensions"` under `[env]` in `fly.toml`, run `fly deploy`, and put the extensions there.
+Apps that support the Google Reader API or Fever. On Android, try Capy Reader or Read You. On iPhone, try Reeder Classic or lire. FreshRSS also works in a phone's browser.
+
+### How often does it check for new articles?
+
+Up to about once an hour for each feed, unless you change it. You can set a different time for one feed, such as a news site that you follow closely.
+
+### Can I follow YouTube channels and podcasts?
+
+Yes. Paste a channel's address or a podcast's feed as you would for a blog. For sites that offer no feed, add RSSHub, which Fly.io has a template for too.
+
+### Can I use my own domain?
+
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and follow the deploy notes to change the address inside FreshRSS.
+
+## Deploy FreshRSS on Fly.io
+
+Choose Deploy, set a password, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you add the sites you like, and the reading comes to you.
 
 ## Links
 

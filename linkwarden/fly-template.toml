@@ -1,0 +1,34 @@
+format = 1
+
+name = "Linkwarden"
+summary = "A bookmark manager that keeps a screenshot, PDF and copy of every page you save"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://linkwarden.app"
+source = "https://github.com/linkwarden/linkwarden"
+
+postgres = "dev-256"
+
+[secrets]
+AUTH_SECRET = "${random:48}"
+DATABASE_URL = "${postgres.url}"
+
+[env]
+AUTH_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. The first account is the admin."
+link = "${app.url}/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Close sign-ups"
+text = "Until you do, anyone who opens the URL can make an account."
+copy = "fly secrets set NEXT_PUBLIC_DISABLE_REGISTRATION=true -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A background worker saves a copy of each page and reads your RSS feeds."

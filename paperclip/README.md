@@ -57,4 +57,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
+On Dec 25 the setup also ran on Sprites 2: healthy in 107 s, and the sign-up, the claim and the sign-in worked.
+
 The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.

@@ -6,12 +6,29 @@
       "secrets": [
         { "env_var": "NEXTCLOUD_ADMIN_PASSWORD", "name": "NEXTCLOUD_ADMIN_PASSWORD" },
         { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" }
+      ],
+      "files": [
+        {
+          "guest_path": "/docker-entrypoint-hooks.d/post-installation/fly.sh",
+          "mode": 493,
+          "raw_value": "IyEvYmluL3NoCnNldCAtZQpwaHAgb2NjIGRiOmFkZC1taXNzaW5nLWluZGljZXMKcGhwIG9jYyBtYWludGVuYW5jZTpyZXBhaXIgLS1pbmNsdWRlLWV4cGVuc2l2ZQo="
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["curl", "-fsS", "-o", "/dev/null", "http://localhost/status.php"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 600,
+          "failure_threshold": 12
+        }
       ]
     },
     {
       "name": "cron",
       "image": ".",
-      "entrypoint": ["/cron.sh"]
+      "entrypoint": ["/cron.sh"],
+      "depends_on": [{ "name": "nextcloud", "condition": "healthy" }]
     }
   ]
 }

@@ -30,6 +30,18 @@ About $1.50 a month for the volume while the Machine is stopped. Running all mon
 - **Sign-in limits are per visitor address.** Each gets 5 tries a minute in the web UI. `LOCALAI_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that LocalAI finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - Not tested: speech and images.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Then open **Backends** in the web UI and install the upgrades it shows.
+- **Read the API key:** open the app, so the Machine runs, then run `fly ssh console -C "printenv LOCALAI_API_KEY"`.
+- **Keep the tab open while a model installs.** Without requests, the Machine can stop in the middle of a download.
+- **A larger model:** raise `memory` under `[[vm]]` in `fly.toml`, and `size` if the deploy refuses it, then run `fly deploy`. The whole model must fit in memory.
+- **More disk:** run `fly volumes extend <volume id> -s <size in GB>`. A volume can't shrink again. LocalAI's docs suggest free space of 2 to 3 times a model's size for its download.
+- **Separate accounts:** set `LOCALAI_AUTH = "true"` and `LOCALAI_REGISTRATION_MODE = "invite"` under `[env]`, deploy, and register at once, because the first account becomes the admin. Without the second setting, anyone who finds the address can register. Accounts don't see earlier chats.
+- **The API key is an admin key.** Its holder can change settings, delete models and let a chat run commands on the Machine, also after you turn on accounts.
+
 ## Troubleshooting
 
 - **401 from the API.** Send the key as `Authorization: Bearer <key>`.

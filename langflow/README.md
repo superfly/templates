@@ -28,6 +28,17 @@ At most $13.54 in Ashburn (`iad`): $13.39 for the Machine if it never stops, and
 - **One Machine only.** The data is on one volume.
 - Not tested: running a flow with a real model, the MCP server, other users, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Langflow takes about a minute to start again.
+- **Back up:** copy `/app/langflow` off with `fly ssh sftp get -R /app/langflow` when nobody is using the app. It holds the database with your flows, users and saved keys. The Machine must be running, so open the app first. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Keep the secret key with the backup:** `fly ssh console -a <app> -C "printenv LANGFLOW_SECRET_KEY"`. Without it, a restored database can't read the API keys saved in Langflow.
+- **Keep it always on:** set `min_machines_running = 1` and `auto_stop_machines = "off"` in `fly.toml` and run `fly deploy`. Do this when other apps call your flows often.
+- **Reach other apps on your private network:** Langflow blocks private addresses at first. Add `LANGFLOW_SSRF_ALLOWED_HOSTS = "fdaa::/16"` under `[env]` in `fly.toml` and run `fly deploy`. Everyone who can edit a flow can then reach your organization's private apps, so name single hosts if you share Langflow.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then add the new address to `LANGFLOW_CORS_ORIGINS` and deploy.
+
 ## Troubleshooting
 
 - **The health check fails after you change the size.** Langflow needs `shared-cpu-2x` and 2 GB. Check with `fly scale show -a <app>`.

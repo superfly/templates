@@ -31,7 +31,7 @@ Both are hosted services that are quick to connect and charge for each user. Son
 
 ## SonarQube Cloud or self-hosting
 
-[SonarQube Cloud](https://www.sonarsource.com/products/sonarqube/cloud/) is the hosted version. It scans pull requests, and there is nothing to run. Its price for private code follows the number of lines.
+[SonarQube Cloud](https://www.sonarsource.com/products/sonarqube/cloud/) is the hosted version. It scans pull requests, and there is nothing to run. It has a free plan for small private projects, and above that its price follows the number of lines.
 
 SonarQube Community Build is free, with no limit on lines, projects or people, and your scan results stay in your own database. It scans the main branch of each project. Scans of other branches and pull requests, and the deep search for injection flaws, are in the paid editions. If your team merges small changes often, a scan of the main branch after each merge goes a long way.
 
@@ -66,7 +66,7 @@ SonarQube Community Build is free and open source under the LGPL license, also f
 
 ### How much does it cost to self-host SonarQube?
 
-{cost} The price covers the Machine, its disk and Managed Postgres. There is no charge for each line of code, project or person. Outbound traffic is extra.
+{cost} The price covers the Machine, its disk and Managed Postgres. There is no charge for each line of code, project or person.
 
 ### Which languages does SonarQube support?
 
@@ -86,7 +86,7 @@ Yes. SonarQube for IDE connects VS Code, JetBrains and other editors to your ser
 
 ### What are the alternatives to SonarQube?
 
-Semgrep, CodeQL, Codacy and DeepSource. For one language, a linter such as ESLint or Ruff may be enough.
+Semgrep, for security rules that you write yourself. GitHub code scanning with CodeQL, for public repositories on GitHub. Codacy or DeepSource, for a hosted service. For one language, a linter such as ESLint or Ruff may be enough.
 
 ## Deploy SonarQube on Fly.io
 

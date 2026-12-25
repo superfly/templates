@@ -59,8 +59,8 @@ To add people after that, sign in as the admin and add them under User Administr
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.41 | `iad` | 1 min 46 s |
+| Dec 24, 2026 | v0.5.41 | `iad` | 2 min 6 s |
 
-Three pages saved together had a screenshot, a PDF, a reader copy and an HTML copy within 30 seconds. The account, the links and the saved copies survived two redeploys. After the sign-up command, a new account was refused. The time to healthy was measured on `shared-cpu-1x` with 2 GB; the Machine then moved to two shared CPUs, because heavy pages were slow on one.
+Of six pages saved at once, five had their copies within 2 minutes, and a heavy news front page took longer. The account, the links and the saved copies survived a restart and redeploys. After the sign-up command, a new account was refused.
 
 The logo is [`assets/logo.png`](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/assets/logo.png) from the Linkwarden repo.

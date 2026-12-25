@@ -28,11 +28,15 @@ Microsoft 365 has the original Word, Excel and PowerPoint, on the desktop and on
 
 Both are open source office suites that connect to Nextcloud. Collabora is built on LibreOffice, so it is a good match for OpenDocument files such as ODT and ODS. It draws the pages on the server and sends them to the browser. ONLYOFFICE does that work in the browser and is built around Microsoft's formats. If your files come from LibreOffice, try Collabora. If they come from Office, start with ONLYOFFICE.
 
+### ONLYOFFICE vs Euro-Office
+
+Euro-Office began in 2026 as a fork of ONLYOFFICE, made by Nextcloud, IONOS and other European companies, and new versions of Nextcloud offer it in their settings. ONLYOFFICE comes from the original makers, has ready connectors for many more apps, and has paid editions for when you outgrow the free one. Pick Euro-Office if Nextcloud is the only app you connect and you want the suite that its makers stand behind. Pick ONLYOFFICE if you also connect Confluence, Moodle or your own product.
+
 ## Paid editions, the cloud or self-hosting
 
 The makers of ONLYOFFICE sell two bigger editions and a cloud service. Enterprise adds an admin panel, editing in a phone's browser, clustering and support with a response time. Developer adds your own branding for software that you sell. Docs Connect is the hosted version, for people who don't want a server at all.
 
-The Community edition has the same editors at no charge, and the makers aim it at small teams. That is the one this template runs. You can move to a paid edition later, because the documents never live in ONLYOFFICE itself.
+The Community edition has the same editors at no charge, and the makers recommend it for teams of up to 20 people. That is the one this template runs. You can move to a paid edition later, because the documents never live in ONLYOFFICE itself.
 
 ## Hosting ONLYOFFICE Docs on Fly.io
 
@@ -53,7 +57,7 @@ The usual way to host ONLYOFFICE is a Linux server with Docker, a domain, a cert
 3. Under Administration settings, ONLYOFFICE, paste the address and the key, and save. Nextcloud tests the connection and says whether it works.
 4. Click any DOCX, XLSX or PPTX file. To try it together, share the file with a colleague who can edit, and open it at the same time.
 
-The first start takes a few minutes, because the server prepares its fonts before it lets anyone in. The deploy notes below cover your own app, updates, fonts and limits.
+Each start takes a few minutes, also after an update, because the server prepares its fonts before it lets anyone in. The deploy notes below cover your own app, updates, fonts and limits.
 
 ## Questions
 
@@ -61,7 +65,7 @@ The first start takes a few minutes, because the server prepares its fonts befor
 
 Yes. The Community edition is open source under the AGPL license, with no charge per user. The paid Enterprise and Developer editions add administration tools, support and branding.
 
-### How much does it cost to host ONLYOFFICE Docs?
+### How much does it cost to self-host ONLYOFFICE Docs?
 
 {cost} The price covers a Machine that is always on and a small volume. It doesn't depend on how many people edit.
 
@@ -80,6 +84,10 @@ It opens and saves DOCX, XLSX and PPTX, which are the formats that Word, Excel a
 ### Where are my documents stored?
 
 In the app you connect, not in ONLYOFFICE. The editor takes a copy while somebody has the file open, and sends the new version back after the last person closes it.
+
+### What are the alternatives to ONLYOFFICE?
+
+Euro-Office, the fork that Nextcloud backs. Collabora Online, for OpenDocument files. Google Docs or Microsoft 365, for a hosted suite. CryptPad, for documents that the server can't read.
 
 ### Does ONLYOFFICE work on a phone?
 

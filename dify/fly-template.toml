@@ -1,0 +1,65 @@
+format = 1
+
+name = "Dify"
+summary = "Build AI apps, chatbots and workflows in the browser, with your own data"
+category = "ai"
+logo = "logo.svg"
+website = "https://dify.ai"
+source = "https://github.com/langgenius/dify"
+
+postgres = { plan = "dev-256", extensions = ["vector"] }
+
+[secrets]
+CONSOLE_API_URL = "${app.url}"
+CONSOLE_WEB_URL = "${app.url}"
+SERVICE_API_URL = "${app.url}"
+APP_API_URL = "${app.url}"
+APP_WEB_URL = "${app.url}"
+SECRET_KEY = "${random:42}"
+INIT_PASSWORD = "${random:24}"
+CODE_EXECUTION_API_KEY = "${hex:24}"
+PLUGIN_DAEMON_KEY = "${hex:32}"
+INNER_API_KEY_FOR_PLUGIN = "${hex:32}"
+DB_PASSWORD = "${postgres.password}"
+PGVECTOR_PASSWORD = "${postgres.password}"
+REDIS_PASSWORD = "${postgres.password}"
+CELERY_BROKER_URL = "redis://:${postgres.password}@127.0.0.1:6379/1"
+VALKEY_EXTRA_FLAGS = "--bind 127.0.0.1 --requirepass ${postgres.password}"
+SMTP_PASSWORD = "not-set"
+
+[env]
+FILES_URL = "${app.url}"
+TRIGGER_URL = "${app.url}"
+ENDPOINT_URL_TEMPLATE = "${app.url}/e/{hook_id}"
+NEXT_PUBLIC_SOCKET_URL = "wss://${app.host}"
+DB_HOST = "${postgres.host}"
+DB_PORT = "${postgres.port}"
+DB_USERNAME = "${postgres.user}"
+DB_DATABASE = "${postgres.database}"
+PGVECTOR_HOST = "${postgres.host}"
+PGVECTOR_PORT = "${postgres.port}"
+PGVECTOR_USER = "${postgres.user}"
+PGVECTOR_DATABASE = "${postgres.database}"
+
+[[steps]]
+title = "Copy the setup password"
+text = "Dify asks for it on its first page. Nobody can set up your Dify without it."
+copy = "${secrets.INIT_PASSWORD}"
+
+[[steps]]
+title = "Make the admin account"
+text = "Paste the setup password, then enter an email address, a name and a password for yourself."
+link = "${app.url}/install"
+link_text = "Set up Dify"
+
+[[steps]]
+title = "Connect a model"
+text = "Under Settings, open Model Provider, install a provider such as OpenAI or Anthropic, and paste your API key. The provider bills your usage."
+link = "${app.url}"
+link_text = "Open Dify"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Published apps answer at any hour, and Dify takes over a minute to start, so it stays on."

@@ -1,0 +1,46 @@
+container = "nginx"
+swap_size_mb = 1024
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+
+[env]
+  CODE_EXECUTION_ENDPOINT = "http://127.0.0.1:8194"
+  DIFY_INNER_API_URL = "http://127.0.0.1:5001"
+  INTERNAL_FILES_URL = "http://127.0.0.1:5001"
+  OPENDAL_FS_ROOT = "/var/lib/dify/files"
+  OPENDAL_SCHEME = "fs"
+  PLUGIN_DAEMON_URL = "http://127.0.0.1:5002"
+  REDIS_HOST = "127.0.0.1"
+  REDIS_PORT = "6379"
+  SERVER_CONSOLE_API_URL = "http://127.0.0.1:5001"
+  SQLALCHEMY_MAX_OVERFLOW = "5"
+  SQLALCHEMY_POOL_SIZE = "5"
+  SSRF_PROXY_HTTP_URL = "http://127.0.0.1:3128"
+  SSRF_PROXY_HTTPS_URL = "http://127.0.0.1:3128"
+  STORAGE_TYPE = "opendal"
+  VECTOR_STORE = "pgvector"
+
+[[mounts]]
+  source = "dify_data"
+  destination = "/var/lib/dify"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/console/api/setup"
+    grace_period = "180s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "4gb"

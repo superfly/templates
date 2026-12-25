@@ -36,11 +36,13 @@ At most $2.19 in Ashburn (`iad`), if the Machine never stops. When nobody uses i
 - **Back up:** Glance keeps no data. Keep `fly.toml` and `glance.yml` in Git.
 - **Releases from GitHub:** GitHub allows 60 requests an hour without a token. Run `fly secrets set --stage GITHUB_TOKEN=<token>`, add `token: ${GITHUB_TOKEN}` to the releases widget, and run `fly deploy`.
 - **Reddit:** it refuses servers that don't sign in. If you have an approved Reddit app, put its name, ID and secret under `app-auth`.
+- **Add people:** list them under `auth.users` in `glance.yml`. Everyone sees the same pages.
 - **Change the password:** `fly secrets set GLANCE_ADMIN_PASSWORD=<new password>`. Browsers that are signed in stay signed in for up to 14 days. To sign them out, run `fly secrets set GLANCE_SECRET_KEY="$(openssl rand -base64 64 | tr -d '\n')"`.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Glance needs no change.
 
 ## Troubleshooting
 
+- **The app doesn't start after a change to the page.** Run `fly logs -a <app>`. The mistake, with its line number or the missing secret, comes after `Config has errors`.
 - **The deploy fails and the logs name an environment variable.** `glance.yml` names a secret that isn't set. Set it with `fly secrets set -a <app>`.
 - **The logs say `secret-key must be exactly 64 bytes`.** `GLANCE_SECRET_KEY` changed. Make a new one with `docker run --rm glanceapp/glance secret:make` and set it.
 - **Sign-in says there were too many attempts, with the right password.** Someone typed 5 wrong passwords through the same Fly.io edge. Wait 5 minutes.

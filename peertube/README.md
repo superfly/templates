@@ -12,7 +12,7 @@ It asks for your email. Nobody else can sign up until you open sign-up in **Admi
 
 ## Monthly cost
 
-About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume. Each 10 GB that the volume grows adds $1.50. Outbound data is extra, and each view of a video sends some. When several people watch the same video, their browsers pass parts of it to each other, so the server sends less.
+About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume. Each 10 GB that the volume grows adds $1.50. Outbound data is extra, and each view of a video sends some. When several people watch the same video, their browsers pass parts of it to each other, so the server sends less. The site types **Private** and **Institutional** turn that off.
 
 ## First sign-in
 

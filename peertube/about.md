@@ -39,7 +39,7 @@ PeerTube, its Postgres database and its queue run on one VM that stays on, which
 
 - **The conversion queue survives a restart.** Jobs are saved on the disk, so a video that was half converted continues after an update.
 - **HTTPS from the first minute.** Other PeerTube sites and Mastodon need a valid certificate before they talk to yours. Your address has one at launch.
-- **Viewers help to carry the load.** When many people watch the same video, their browsers pass parts of it to each other. You can turn this off if viewers shouldn't see each other's addresses.
+- **Viewers help to carry the load.** When many people watch the same video, their browsers pass parts of it to each other. It's on unless you choose a private or an institutional site in the first questions, and you can change it in the settings.
 - **Room for the next hundred videos.** The disk grows by itself as your library fills it.
 - **Near your viewers.** Video starts sooner from a server that is close. Pick a region near the people who watch.
 - **A daily snapshot of everything.** Fly.io copies the disk each day, with your videos and the database on it.
@@ -61,7 +61,7 @@ Yes. PeerTube is open source under the AGPL license, with no paid edition and no
 
 ### How much does it cost to self-host PeerTube?
 
-{cost} That covers a server and a disk for your first videos, with the database on it. Two things add to it: a bigger disk as your library grows, and your viewers, because a view sends the video out. When several people watch at the same time, their browsers share parts of it, so your server sends less.
+{cost} That covers a server and a disk for your first videos, with the database on it. Two things add to it: a bigger disk as your library grows, and your viewers, because a view sends the video out. Unless you choose a private or an institutional site, people who watch at the same time share parts of it, so your server sends less.
 
 ### What are the alternatives to PeerTube?
 

@@ -23,7 +23,8 @@ About $11.84 in Ashburn (`iad`): $7.39 for the Machine, $0.45 for the volume and
 2. Put your own email in your profile. The first one is a placeholder.
 3. Under **Admin > Settings > Users**, choose who can register. At first, anyone can. **Registration Type** can also ask for an invitation or close registration.
 4. Under **Admin > Settings > Email**, turn on **SMTP Transport** and enter your provider's server, username and password.
-5. A new forum's dashboard shows a red **Restart required**. Choose **Restart** at the bottom left once, when you finish the settings. The notice goes away, and the forum is back after a few seconds.
+
+A new forum's dashboard shows a red **Restart required**, but nothing is wrong and the forum doesn't need it. NodeBB's push notification plugin made its keys at the first start and already uses them. NodeBB shows the notice after any plugin saves a setting, and no setting turns it off. **Restart** at the bottom left clears it in a few seconds.
 
 ## Known limits
 
@@ -59,8 +60,8 @@ About $11.84 in Ashburn (`iad`): $7.39 for the Machine, $0.45 for the volume and
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 1 min 35 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 1 min 35 s, then 2 min 11 s with a new Postgres cluster |
 
-Sign-in, a topic with a picture, search, chat connections, a member's sign-up and a plugin worked, and all of it was kept after a restart, a redeploy and an update from 4.16.0.
+Sign-in, a topic with a picture, search, chat connections, a member's sign-up and a plugin worked, and all of it was kept after a restart, a redeploy and an update from 4.16.0. A new forum used its push notification key and took a first post before any restart, and the key stayed the same after one.
 
 The logo is [`512.png`](https://github.com/NodeBB/NodeBB/blob/bddc337a48491721c0f8cd72879341cc2f96e0d3/public/images/touch/512.png) from the NodeBB repo.

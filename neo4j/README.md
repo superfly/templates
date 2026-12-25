@@ -17,9 +17,8 @@ About $14.89 in Ashburn (`iad`): $13.39 for the Machine and $1.50 for the volume
 
 ## First sign-in
 
-1. Open Neo4j Browser from the deploy's second step, or at `https://<app>.fly.dev`.
-2. If **Protocol** is empty, choose `neo4j+s://`. The link in the deploy's step fills it in.
-3. Sign in with the user `neo4j` and the password, which is the part of `NEO4J_AUTH` after the slash.
+1. Open Neo4j Browser from the deploy's second step, or at `https://<app>.fly.dev/browser/?dbms=neo4j%2Bs://neo4j@<app>.fly.dev:7687`. This link fills in the address and the user.
+2. Sign in with the user `neo4j` and the password, which is the part of `NEO4J_AUTH` after the slash.
 
 This makes two people and a link, and draws them:
 
@@ -102,6 +101,6 @@ fly ssh console -C "sh -c 'cypher-shell -u neo4j -p \${NEO4J_AUTH#neo4j/} -f /tm
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 53 s |
 
-A sign-in without a password, with a wrong one, or as `neo4j`/`neo4j` was refused over HTTPS and over Bolt. Neo4j Browser over TLS, the Python driver through the tunnel and over TLS, and another app on the private network all worked. The graph, a vector index and a second user survived an update from 2026.10.2, Neo4j shut down cleanly on a restart, and a backup restored on a second server.
+A sign-in without a password, with a wrong one, or as `neo4j`/`neo4j` was refused over HTTPS and over Bolt. Neo4j Browser over TLS, the Python driver through the tunnel and over TLS, and another app on the private network all worked. The graph, a vector index and a second user survived an update from 2026.10.2, Neo4j shut down cleanly on a restart, and a backup restored on a second server. The link above filled in the address and the user in a browser, and signed in with only the password.
 
 The logo is [`neo4j-icon.svg`](https://github.com/neo4j/neo4j-browser/blob/f0a62183d3efcb98f9051fb4e1fbd07e5e21cf96/src/browser/components/icons/svgs/neo4j-icon.svg) from Neo4j Browser's repository.

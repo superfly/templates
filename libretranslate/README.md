@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-At most $13.84 in Ashburn (`iad`): $13.39 for the Machine if it runs all month, and $0.45 for the volume. A stopped Machine costs nothing.
+At most $13.84 in Ashburn (`iad`): $13.39 for the Machine if it runs all month, and $0.45 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.55 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 

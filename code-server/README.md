@@ -21,7 +21,7 @@ It asks for one value: the password. Leave it empty to get a generated one.
 ## Monthly cost
 
 - **Sprite:** about 3 cents for each hour awake, and less than a cent a month asleep.
-- **Machine:** about $6.85 in Ashburn (`iad`) if it stays on: $6.70 for the Machine and $0.15 for the volume. It stops when nobody is connected, and a stopped Machine costs only the volume.
+- **Machine:** about $6.85 in Ashburn (`iad`) if it stays on: $6.70 for the Machine and $0.15 for the volume. It stops when nobody is connected. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.30 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 

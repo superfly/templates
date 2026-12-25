@@ -9,7 +9,7 @@
 
 ## Monthly cost
 
-At most $2.19 in Ashburn (`iad`), if the Machine never stops. A stopped Machine costs nothing. Outbound data is extra, and a speed test is mostly outbound data: each test downloads 100 MB or more, so 100 tests cost about $0.20 in North America.
+At most $2.19 in Ashburn (`iad`), if the Machine never stops. While it is stopped, you pay only for the Machine's own disk, about $0.09 a month ([Fly.io prices](https://docs.fly.io/about/pricing)). Outbound data is extra, and a speed test is mostly outbound data: each test downloads 100 MB or more, so 100 tests cost about $0.20 in North America.
 
 ## First sign-in
 

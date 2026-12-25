@@ -23,7 +23,7 @@ Elasticsearch searches almost anything at very large scale: logs, metrics, secur
 
 ### Meilisearch vs Typesense
 
-Typesense is the closest relative: open source, quick, typo-tolerant and simple to run. It keeps its index in memory, and its free version can run as a cluster that survives the loss of a server. Meilisearch keeps its index on disk and reads it through memory, so an index can be larger than the server's memory. Pick Typesense if you need a self-hosted cluster. Pick Meilisearch if one small server and a short setup suit you better.
+Typesense is the closest relative: open source, quick, typo-tolerant and simple to run. It keeps its index in memory, and its free version can run as a cluster that survives the loss of a server. Meilisearch keeps its index on disk and reads it through memory, so an index can be larger than the server's memory. Pick Typesense if you need a self-hosted cluster. Pick Meilisearch if one small server and a short setup suit you better. Fly.io has a template for each.
 
 ## Meilisearch Cloud or self-hosting
 

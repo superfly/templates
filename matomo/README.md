@@ -33,17 +33,22 @@ The last page has two options that are on: visitor locations, and hiding the las
 ## Known limits
 
 - **Matomo makes a report when you open it.** That is its default, and it needs no scheduled job. When reports get slow, usually past a few hundred visits a day, make them on a schedule. See the next section.
-- **Each deploy or update stops Matomo for about 15 seconds.** Visits in that time aren't counted.
+- **Each deploy stops Matomo for about 15 seconds.** Visits in that time aren't counted.
 - **One Machine only.** A second one would be a separate, empty Matomo.
 - **1 GB fits a small site.** Matomo's [sizing guide](https://matomo.org/faq/on-premise/matomo-requirements/) starts at 2 GB. Ten callers that sent visits without a pause got about 24 a second with no errors, and left about 270 MB free.
 - **Ad blockers stop Matomo's script** for some visitors, as they do for other analytics.
 - **Never change `MARIADB_PASSWORD` or `MARIADB_ROOT_PASSWORD`.** MariaDB reads them on its first start only, so a new one locks Matomo out.
-- Not tested: real mail, paid plugins, the Google Analytics import, and an upgrade.
+- Not tested: real mail, paid plugins and the Google Analytics import.
 
 ## Update and back up
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Matomo updates itself in the browser.** It tells you when a new version is out, and the superuser installs it. Matomo lives on the volume, so a newer image doesn't change it.
+- **Update Matomo in two parts.** Matomo lives on the volume, so a newer image doesn't change it. The superuser presses **Update Automatically** when Matomo offers a new version, which brings the new files. If that version also needs a database upgrade, the health check fails and the site goes offline, so finish the update with this command:
+
+  ```
+  fly ssh console -a <app> --container matomo -C "su -s /bin/sh www-data -c 'php /var/www/html/console core:update --yes'"
+  ```
+
 - **Back up first:** run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Update PHP, Apache or MariaDB:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, or for `mariadb` in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Then run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Your own copy:** make a dump, then copy it off with the settings file. Visitors can't open the dump.
@@ -74,6 +79,6 @@ The last page has two options that are on: visitor locations, and hiding the las
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 41 s |
 
-The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart and an image update of each container. The dump and the settings file copied off, and the archive command ran.
+The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart, an image update of each container, and an update of Matomo from 5.14.3 to 6.0.1. The dump and the settings file copied off, and the archive command ran.
 
 The logo is [`applogo_732.png`](https://github.com/matomo-org/matomo/blob/6.0.1/plugins/CoreHome/images/applogo_732.png) from Matomo's repo.

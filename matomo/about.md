@@ -81,7 +81,7 @@ The size in this template fits a small site. When reports get slow, make them on
 
 ### How do updates work?
 
-Matomo tells you in the browser when a new version is out, and you install it there with one click. Take a snapshot of the disk before you do.
+Matomo tells you when a new version is out. You start the update there and finish it with one command, which the deploy notes give. Take a snapshot of the disk before you do.
 
 ### What are the alternatives to Matomo?
 

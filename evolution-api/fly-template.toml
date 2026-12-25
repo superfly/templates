@@ -11,6 +11,7 @@ postgres = "dev-256"
 
 [secrets]
 AUTHENTICATION_API_KEY = "${random:32}"
+WA_BUSINESS_TOKEN_WEBHOOK = "${random:32}"
 DATABASE_CONNECTION_URI = "${postgres.url}"
 
 [env]

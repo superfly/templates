@@ -12,7 +12,7 @@ There are two ways to connect a number:
 - **One Machine:** `shared-cpu-1x` with 1 GB, always on.
 - **One volume:** 1 GB at `/evolution/instances`, for the encryption keys of each WhatsApp session. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One Managed Postgres cluster** on the Developer plan, for the instances, each session's login, messages and settings.
-- **One generated secret:** `AUTHENTICATION_API_KEY`, the key for every request and for the manager.
+- **Two generated secrets:** `AUTHENTICATION_API_KEY`, the key for every request and for the manager, and `WA_BUSINESS_TOKEN_WEBHOOK`, the verify token for Meta's webhook.
 
 Destroying the app deletes the volume. It leaves the Postgres cluster, which keeps costing money until you destroy it too.
 
@@ -36,7 +36,7 @@ About $10.85 in Ashburn (`iad`): $6.70 for the Machine, $0.15 for the volume and
 ### A business number, with the Cloud API
 
 1. In [Meta's developer dashboard](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started), create an app with WhatsApp. Note the phone number ID and the WhatsApp Business Account ID, and make a permanent access token.
-2. Choose your own verify token for the webhook: `fly secrets set WA_BUSINESS_TOKEN_WEBHOOK=<a long random text> -a <app>`. Until you do, it is `evolution`.
+2. Copy your verify token for the webhook: `fly ssh console -a <app> -C "printenv WA_BUSINESS_TOKEN_WEBHOOK"`.
 3. Create the instance in the manager, as a WhatsApp Cloud API one, or with a request. `number` is the phone number ID, not the phone number:
 
    ```sh
@@ -85,8 +85,8 @@ Create an instance of the type Baileys in the manager and open it. In WhatsApp o
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 58 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 29 s |
 
-The manager opened with the generated key, and requests without the key were refused. A QR code instance got its code from WhatsApp. A Cloud API instance was made, its webhook answered Meta's check, and a message with a false token reached Meta and was refused. The QR code instance, its webhook and a file written to the volume were still there after a restart and a redeploy. No phone scanned the code, and no real Meta account was used, so no message was delivered.
+The manager opened with the generated key, and requests without the key were refused. A QR code instance got its code from WhatsApp. A Cloud API instance was made, its webhook answered Meta's check with the generated token and refused the default one, and a message with a false token reached Meta and was refused. The QR code instance, its webhook and a file written to the volume were still there after a restart and a redeploy. No phone scanned the code, and no real Meta account was used, so no message was delivered.
 
 The logo is [`public/images/evolution-logo.png`](https://github.com/evolution-foundation/evolution-api/blob/182c255ae351ff31043d7d6b872799b809338c42/public/images/evolution-logo.png) from the Evolution API repo.

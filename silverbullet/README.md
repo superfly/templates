@@ -25,6 +25,7 @@ About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 f
 - **The Runtime API needs a bigger Machine.** It runs a browser on the server for the `sb` command line's queries, for screenshots, and for Lua from an AI assistant. On this Machine it wasn't ready in 60 seconds. With `size = "shared-cpu-2x"` and `memory = "1gb"` under `[[vm]]` in `fly.toml`, the first call after a deploy took 17 seconds. Writing, search and queries inside pages run in your own browser and don't need it.
 - **People with write access can add scripts** that run in the browser of anyone who opens the space. Give write access only to people you trust. SilverBullet explains this in [Security](https://docs.silverbullet.md/Administration/Server/Security).
 - **`SB_FOLDER` is a folder inside the volume** on purpose. A new volume holds a `lost+found` folder, and SilverBullet takes a data folder that isn't empty for an old install.
+- **An open tab keeps the Machine on.** SilverBullet holds a connection for live changes. Close the tab, and the Machine stops about 5 minutes later.
 - **One Machine only.** The notes are files on one volume, so a second Machine would be a separate SilverBullet.
 - Not tested: Git sync with a remote, the MCP server, single sign-on, SilverBullet Desktop, and a custom domain.
 

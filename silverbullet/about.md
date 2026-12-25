@@ -43,7 +43,7 @@ The first visit opens a short setup with two steps: make the admin account, then
 ## Why run SilverBullet on Fly.io
 
 - **Offline notes need HTTPS.** Browsers keep an offline copy of an app only when it has a secure address. Yours has one from the first minute, with no certificate to renew.
-- **A notebook rests most of the day.** The Machine stops between visits, and then you pay only for the disk.
+- **A notebook rests most of the day.** Close the tab, and the Machine stops a few minutes later. Then you pay only for the disk.
 - **Your files stay files.** Log in to the Machine and you find a folder of Markdown that you can copy, search or back up with everyday tools.
 - **Private by default.** A new space is closed to visitors until you open it. The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day.
 - **Close to where you write.** Pick a region near you, and pages open and save without a wait.

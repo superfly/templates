@@ -10,6 +10,12 @@
 - **One generated secret:** `PENPOT_SECRET_KEY`, which protects sign-ins and invitation links. Keep the same key when you update.
 - **An HTTPS address** for the app.
 
+Valkey listens only inside the Machine. Other apps in your organization can reach these ports on the private network:
+
+- **8080:** Penpot itself.
+- **6060:** the backend. Its data calls ask for a sign-in. `/metrics` answers without one, with figures about the server. The public address doesn't have `/metrics`.
+- **6061:** the exporter, which makes the exports on the server.
+
 ## Monthly cost
 
 About $30.79 in Ashburn (`iad`): $26.79 for the Machine and $4.00 for Postgres. The files you store and outbound data are extra.

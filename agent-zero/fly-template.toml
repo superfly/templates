@@ -1,0 +1,42 @@
+format = 1
+
+name = "Agent Zero"
+summary = "An AI agent with a Linux desktop, a browser and a terminal of its own"
+category = "agents"
+logo = "logo.svg"
+website = "https://agent-zero.ai"
+source = "https://github.com/agent0ai/agent-zero"
+
+[inputs.AUTH_PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "Anyone with it can run commands on the agent's computer and spend your API key."
+
+[inputs.API_KEY_OPENROUTER]
+label = "OpenRouter API key"
+type = "password"
+max_bytes = 512
+link = "https://openrouter.ai/keys"
+link_text = "Get a key"
+help = "Optional. You can connect OpenRouter, Anthropic, OpenAI or another provider in Agent Zero."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.AUTH_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "The username is admin. Send a message, and Agent Zero asks which models to use."
+link = "${app.url}"
+link_text = "Open Agent Zero"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A full Linux computer for the agent: it sleeps when you close the tab."
+setup = "sprite/setup.sh"
+auto_idle = true

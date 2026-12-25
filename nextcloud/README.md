@@ -26,7 +26,7 @@ About $18.89 in Ashburn (`iad`): $13.39 for the Machine, $1.50 for the 10 GB vol
 ## Known limits
 
 - **One Machine only.** Your files are on one volume.
-- **The volume stops growing at 100 GB.** For more, raise `auto_extend_size_limit` in `fly.toml` and deploy. A volume can't shrink.
+- **The volume stops growing by itself at 100 GB.** For more, run `fly volumes extend <volume id> -s <GB> -a <app>`. A volume can't shrink.
 - **Editing Office documents needs a document server.** Text and Markdown files open in the browser. Word and Excel files need Nextcloud Office with a separate server, which this template doesn't have.
 - **No email.** Shares by email, password resets and reminders by email need a mail server. Add it in **Administration settings**, **Basic settings**.
 - **2 GB is the size.** With 10 clients at once, 1.6 GB stayed free. With 1 GB, only 42 MB did.
@@ -38,12 +38,12 @@ About $18.89 in Ashburn (`iad`): $13.39 for the Machine, $1.50 for the 10 GB vol
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Back up both parts before an update.** For the files, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. For the database, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
-- **Update one major version at a time.** Nextcloud refuses to start if you skip one, and it can't go back. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
+- **Back up both parts before an update.** For the files, run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. For the database, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
+- **Update one major version at a time.** Nextcloud refuses to start if you skip one, and it can't go back. Run `fly machine update <machine id> -a <app> --container nextcloud --image docker.io/library/nextcloud:<version>-apache`. When Nextcloud is back, run the same command with `--container cron`.
 - **Keep a copy of your own.** Volume snapshots last 5 days, and the Developer plan keeps its daily database backup for one day. The desktop app keeps a full copy of the folders it syncs.
-- **Run Nextcloud's admin tool:** `fly ssh console --container nextcloud -C "su -s /bin/sh www-data -c 'php /var/www/html/occ status'"`. Put another `occ` command in place of `status`, such as `user:resetpassword admin`.
-- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Set `OVERWRITECLIURL` in `fly.toml` to the new address and deploy. Then trust the domain with the `occ` command `config:system:set trusted_domains 2 --value=<domain>`.
+- **Run Nextcloud's admin tool:** `fly ssh console -a <app> --container nextcloud -C "su -s /bin/sh www-data -c 'php /var/www/html/occ status'"`. Put another `occ` command in place of `status`, such as `user:resetpassword admin`.
+- **Your own domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Run `fly machine update <machine id> -a <app> --env OVERWRITECLIURL=https://<domain>`. Then trust the domain with the `occ` command `config:system:set trusted_domains 2 --value=<domain>`.
 
 ## Troubleshooting
 

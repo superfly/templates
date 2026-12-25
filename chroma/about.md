@@ -50,7 +50,7 @@ It also comes with enough memory to be useful. Chroma keeps its whole index in m
 
 ## After you deploy
 
-1. Open the tunnel with the command that the deploy shows you.
+1. Open the tunnel with the command that the deploy shows you. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Install the Python client, and paste the ten lines from the deploy notes.
 3. Ask a question in your own words, and see which notes come back.
 4. Give your app on Fly.io the private address, and import your documents.

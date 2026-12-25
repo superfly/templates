@@ -23,7 +23,7 @@ Mautic is open source marketing automation: lead scores, multi-step campaigns th
 
 ### Listmonk vs Ghost
 
-Ghost is a publishing platform. Your newsletter is also a website with posts, members and paid subscriptions. Listmonk has no blog and no payments, but it keeps as many separate lists as you like and sends the receipts and alerts of your own app. Pick Ghost if you are starting a publication. Pick Listmonk if you already have a site and need to email its users.
+Ghost is a publishing platform. Your newsletter is also a website with posts, members and paid subscriptions. Listmonk has no blog and no payments, but it keeps as many separate lists as you like and sends the receipts and alerts of your own app. Pick Ghost if you are starting a publication. Pick Listmonk if you already have a site and need to email its users. Fly.io has a template for each.
 
 ## Hosting Listmonk on Fly.io
 
@@ -35,7 +35,7 @@ The one thing you bring is an email provider. Listmonk writes and schedules the 
 
 - **Links that answer at any hour.** Every email you send carries links back to Listmonk to unsubscribe, count clicks and show images. Readers open mail days later and at night, and the Machine stays on for them.
 - **A subscriber list with backups.** The list is the part you can't rebuild. Managed Postgres makes a backup every day, and you can download a copy whenever you like.
-- **Your database stays private.** Listmonk reaches Postgres over your organization's private network, and the database has no public address. The Volume is encrypted at rest, and passwords sit encrypted in a vault.
+- **Your database stays private.** Listmonk reaches Postgres over your organization's private network, and the database has no public address. The subscriber list is encrypted at rest, and Fly.io keeps the generated admin password and the database password encrypted in a vault.
 - **No price per contact.** The cost follows the server and database you pick, not the size of the list. When Listmonk needs more memory, change one line in `fly.toml`.
 - **Links on your own domain.** Add an address such as `news.example.com` with a free certificate, so readers see your name when they click.
 

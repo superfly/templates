@@ -203,7 +203,8 @@ if [ $# = 0 ]; then
   {
     if [ -n "$(dpkg --audit)" ]; then
       dpkg --configure -a || true
-      apt-get install -y --fix-broken || true
+      apt-get install -y --fix-broken --reinstall \
+        $(dpkg-query -W -f '${db:Status-Eflag} ${binary:Package}\n' | sed -n 's/^reinstreq //p') || true
     fi
     while [ "$(dpkg-query -W -f '${db:Status-Status}\n' $tools 2>/dev/null | grep -cx installed)" != 5 ]; do
       # On a Sprite, "apt-get update" deletes the packages that another apt-get has downloaded.

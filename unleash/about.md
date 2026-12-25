@@ -62,7 +62,7 @@ The open source edition is free to run, for work or for yourself, with no charge
 
 ### How much does it cost to self-host Unleash?
 
-{cost} That is one small Machine and a Managed Postgres database. Flag checks add nothing, because the server SDKs download the rules and decide inside your app.
+{cost} The price covers one small Machine and a Managed Postgres database. Flag checks add nothing, because the server SDKs download the rules and decide inside your app.
 
 ### What are the alternatives to Unleash?
 

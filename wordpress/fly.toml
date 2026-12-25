@@ -1,0 +1,44 @@
+container = "wordpress"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# Its "files" entry is a PHP settings file in base64 that raises the 2 MB upload limit to 64 MB.
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/wordpress:7.2.0-php8.3-apache@sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8"
+
+[env]
+  WORDPRESS_DB_HOST = "127.0.0.1"
+  WORDPRESS_DB_NAME = "wordpress"
+  WORDPRESS_DB_USER = "wordpress"
+  # Without it, WordPress logs the proxy's address for each comment and login.
+  WORDPRESS_CONFIG_EXTRA = "if (isset($_SERVER['HTTP_FLY_CLIENT_IP'])) { $_SERVER['REMOTE_ADDR'] = $_SERVER['HTTP_FLY_CLIENT_IP']; }"
+  MARIADB_DATABASE = "wordpress"
+  MARIADB_USER = "wordpress"
+  MARIADB_AUTO_UPGRADE = "1"
+
+# Apache serves only /var/www/html, so the database in /var/www/mysql isn't on the web.
+[[mounts]]
+  source = "wordpress_data"
+  destination = "/var/www"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  # Answers 200 before and after the setup, only when the database works, and loads no plugins.
+  [[http_service.checks]]
+    method = "GET"
+    path = "/wp-admin/install.php"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

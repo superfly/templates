@@ -1,0 +1,30 @@
+{
+  "containers": [
+    {
+      "name": "wordpress",
+      "image": ".",
+      "files": [{ "guest_path": "/usr/local/etc/php/conf.d/uploads.ini", "raw_value": "dXBsb2FkX21heF9maWxlc2l6ZSA9IDY0TQpwb3N0X21heF9zaXplID0gNjRNCg==" }],
+      "secrets": [{ "env_var": "WORDPRESS_DB_PASSWORD", "name": "MARIADB_PASSWORD" }],
+      "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "cmd": ["--datadir=/var/www/mysql", "--socket=/var/www/mysql/mysqld.sock", "--pid-file=/var/www/mysql/mysqld.pid", "--bind-address=127.0.0.1"],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MARIADB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MARIADB_ROOT_PASSWORD", "name": "MARIADB_ROOT_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["healthcheck.sh", "--datadir=/var/www/mysql", "--connect", "--innodb_initialized"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

@@ -67,7 +67,7 @@ Team Edition is free and open source, at work too, with no charge for each perso
 
 ### How much does it cost to self-host Mattermost?
 
-{cost} That's one small Machine and a Managed Postgres database for the whole team, where hosted chat is priced for each person. Uploads cost nothing until you store more than Tigris's free allowance.
+{cost} The price covers one small Machine and a Managed Postgres database for the whole team, where hosted chat is priced for each person. Uploads cost nothing until you store more than Tigris's free allowance.
 
 ### What are the alternatives to Mattermost?
 

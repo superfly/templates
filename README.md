@@ -26,6 +26,7 @@ A Sprite-only template has no `fly.toml`.
 | [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 24, 2026 |
 | [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
 | [pg_pinecone](pg-pinecone) | Postgres with Pinecone's vector search, reached through a tunnel | Machine | $4.14 | Dec 17, 2026 |
+| [Qdrant](qdrant) | A vector database for AI search, with a dashboard and an API key | Machine | $4.14 | Dec 24, 2026 |
 | [Browserless](browserless) | Headless Chrome behind an API, for screenshots, PDFs and Playwright | Machine | at most $25.39 | Dec 24, 2026 |
 | [OpenClaw](openclaw) | A personal AI agent for your chat apps, with a private web page | Machine | $13.54 | Dec 24, 2026 |
 

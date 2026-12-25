@@ -15,7 +15,7 @@ This template runs Directus on Fly.io, always on, with an admin account, a disk 
 
 ### Directus vs Contentful
 
-Contentful is a hosted headless CMS for companies, with a worldwide delivery network, localization and support. Its plans limit content, users and traffic. With Directus the content is in your own database, on a server you choose, and you can read it with SQL as well as the API. Pick Contentful for a large brand with a budget. Pick Directus if you want to own the content.
+Contentful is a hosted headless CMS for companies, with a worldwide delivery network, localization and support. Its plans limit content, users and traffic. With Directus the content is in your own database, on a server small enough to fit in Fly.io's Free plan, and you can read it with SQL as well as the API. Pick Contentful for a large brand with a budget. Pick Directus if you want to own the content.
 
 ### Directus vs Strapi
 

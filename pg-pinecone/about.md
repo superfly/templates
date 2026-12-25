@@ -29,7 +29,7 @@ Elasticsearch is strong at keyword search with rankings, facets and languages, a
 
 Pinecone is best known as a hosted vector database. You send vectors to its API, and it scales with no server on your side, with a free starter plan and paid ones by usage. See the [Pinecone pricing page](https://www.pinecone.io/pricing/).
 
-With pg_pinecone, the search runs in your own Postgres, and Pinecone gets nothing unless you add an API key. You can start here and move one large table to the cloud later, with the same SQL. The extension needs full rights on the server, so most managed Postgres services can't run it. This template gives you a server where it is already installed.
+With pg_pinecone, the search runs in your own Postgres, and Pinecone gets nothing unless you add an API key. You can start here, on a server small enough to fit in Fly.io's Free plan, and move one large table to the cloud later, with the same SQL. The extension needs full rights on the server, so most managed Postgres services can't run it. This template gives you a server where it is already installed.
 
 ## Hosting pg_pinecone on Fly.io
 

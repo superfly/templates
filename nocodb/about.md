@@ -71,7 +71,7 @@ Airtable, if you want the most polished hosted tool. Baserow, if you want an app
 
 ### Can I import my Airtable base?
 
-Yes. NocoDB has an importer that takes an Airtable access token and the link to a shared base, and copies the tables, links and views it supports. Check formulas and automations afterwards, because not all of them come over.
+Yes. NocoDB has an importer that takes an Airtable access token and the link to a shared base, and copies the tables, links and views it supports. Formula fields don't come over, so create them again afterwards, and check your automations too.
 
 ### Can I use my existing Postgres or MySQL database?
 

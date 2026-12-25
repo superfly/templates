@@ -15,7 +15,7 @@ This template runs DbGate on Fly.io behind a password, inside your private netwo
 
 ### DbGate vs TablePlus
 
-TablePlus is a quick, well-made app for Mac, Windows and Linux, sold with a license for each device. It runs on your computer, so it needs a way in to each private database. DbGate runs in the browser and is free. Pick TablePlus if you spend all day in a database on one computer. Pick DbGate if you want the same view from any computer, next to the database.
+TablePlus is a quick, well-made app for Mac, Windows and Linux, sold with a license for each device. It runs on your computer, so it needs a way in to each private database. DbGate runs in the browser and is free, on a server small enough to fit in Fly.io's Free plan. Pick TablePlus if you spend all day in a database on one computer. Pick DbGate if you want the same view from any computer, next to the database.
 
 ### DbGate vs DBeaver
 

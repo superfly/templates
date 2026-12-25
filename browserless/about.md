@@ -71,7 +71,7 @@ Yes. Both can connect to a remote browser. You replace the line that launches Ch
 
 ### Can Browserless get past CAPTCHAs?
 
-Not the self-hosted version. CAPTCHA solving and stealth browsing are part of the paid cloud and enterprise products.
+Not the self-hosted version. CAPTCHA solving and stealth browsing are in Browserless's cloud and enterprise products.
 
 ### Why is the first request slow?
 

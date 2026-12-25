@@ -1,4 +1,4 @@
-Build a website you own, and take it with you whenever you like. WordPress is the free, open source website builder behind a large share of the web: personal blogs, newsrooms, online shops. Host it yourself, and it is an alternative to Wix, Squarespace and Shopify with no feature locked behind the next plan up. You write in a visual editor, choose from thousands of free themes, and add what your site needs with plugins.
+Build a website you own, and take it with you whenever you like. [WordPress](https://wordpress.org) is the free, open source website builder behind a large share of the web: personal blogs, newsrooms, online shops. Host it yourself, and it is an alternative to Wix, Squarespace and Shopify with no feature locked behind the next plan up. You write in a visual editor, choose from thousands of free themes, and add what your site needs with plugins.
 
 This template gives you a WordPress site with its own database and HTTPS, ready for you to choose a title and publish your first page.
 

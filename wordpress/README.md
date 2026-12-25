@@ -35,17 +35,17 @@ About $4.44 in Ashburn (`iad`): $3.69 for the Machine and $0.75 for the volume. 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **WordPress updates itself.** It installs new WordPress versions on its own. Update themes and plugins under **Dashboard > Updates**, or turn on automatic updates for each one. WordPress lives on the volume, so a newer image doesn't change it.
 - **Update PHP and Apache:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
-- **Update MariaDB:** take a snapshot first, change the version and the digest on its `image` line in `containers.json`, then run `fly deploy`. `MARIADB_AUTO_UPGRADE` updates the database's own tables.
+- **Update MariaDB:** take a snapshot first, change the version and the digest on its `image` line in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Then run `fly deploy`. `MARIADB_AUTO_UPGRADE` updates the database's own tables.
 - **Snapshot:** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Back up:** a full backup is the database and `wp-content`. Run `fly ssh console --container mariadb`, then `mariadb-dump -h 127.0.0.1 -u wordpress -p"$MARIADB_PASSWORD" wordpress > /var/www/wordpress.sql`. Copy both off with `fly ssh sftp get /var/www/wordpress.sql` and `fly ssh sftp get -R /var/www/html/wp-content`. Visitors can't open `/var/www/wordpress.sql`: only the `html` folder is on the web.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. When the certificate is ready, change both addresses under **Settings > General** to `https://<domain>`.
-- **Another upload limit:** `raw_value` in `containers.json` is a PHP settings file in base64. Make a new one with `printf 'upload_max_filesize = 256M\npost_max_size = 256M\n' | base64`, replace the value, and run `fly deploy`.
+- **Another upload limit:** the PHP settings file is the `wordpress` container's `raw_value`, in base64. It is in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Make a new one with `printf 'upload_max_filesize = 256M\npost_max_size = 256M\n' | base64`, replace the value, and run `fly deploy`.
 
 ## Troubleshooting
 
 - **`Error establishing a database connection`.** MariaDB isn't running or has another password. Its reason is in `fly logs -a <app>`.
 - **You changed the address under Settings and can't get in.** Add `WP_HOME` and `WP_SITEURL` to the end of `WORDPRESS_CONFIG_EXTRA` in `fly.toml`, such as `define('WP_HOME', 'https://<app>.fly.dev');`, and deploy.
-- **MariaDB stops with `/run/mysqld: No such file or directory`.** The MariaDB settings file in `containers.json` (`/etc/mysql/conf.d/fly.cnf`) lost its `socket` and `pid-file` lines. Fly.io starts each container with an empty `/run`, so both files must be on the volume.
+- **MariaDB stops with `/run/mysqld: No such file or directory`.** MariaDB's settings file, `/etc/mysql/conf.d/fly.cnf`, lost its `socket` and `pid-file` lines. It is in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Fly.io starts each container with an empty `/run`, so both files must be on the volume.
 
 ## Last tested
 

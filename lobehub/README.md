@@ -51,7 +51,7 @@ Keep the key private: anyone who has it can sign in as any user. A knowledge bas
 - **LobeHub's marketplace mostly doesn't load.** Its market service refuses self-hosted servers ([issue 20736](https://github.com/lobehub/lobehub/issues/20736)). The lists of agents and skills, the pages of MCP servers and the agents offered at the first sign-in fail to load: choose **Skip for now** there. Adding your own works: **Custom** for an MCP server, and **Import skill** for a skill from GitHub.
 - **Apps that need a sign-in, such as Atlassian and Basecamp, don't connect.** LobeHub needs Redis for them, and this template has none.
 - **No email.** Nobody can reset a forgotten password until you add the `SMTP_` settings.
-- **LobeHub is source-available, not open source.** Its license lets you run it, also for a business. To sell a changed version, you need a commercial license.
+- **LobeHub is source-available, not open source.** Its license lets you run it, also for a business. You need a commercial license to distribute your own changed version.
 - **One Machine only** in this template.
 - Not tested: a real AI provider, image generation, sign-in through other services, the desktop and phone apps, an MCP server that needs a sign-in, and a custom domain.
 

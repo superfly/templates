@@ -1,4 +1,4 @@
-Stop pasting tokens and customer data into whichever converter site comes up first. IT-Tools is a free, open source collection of online tools for developers: more than 80 converters, generators, formatters and parsers on one clean page. It replaces the pile of bookmarks for Base64, JWT, JSON, UUID, cron and regex sites, and it has no ads and no accounts. People pick it because every tool looks and works the same way, and because the work happens in the browser, so what you paste isn't sent to a server.
+Stop pasting tokens and customer data into whichever converter site comes up first. [IT-Tools](https://it-tools.tech) is a free, open source collection of online tools for developers: more than 80 converters, generators, formatters and parsers on one clean page. It replaces the pile of bookmarks for Base64, JWT, JSON, UUID, cron and regex sites, and it has no ads and no accounts. People pick it because every tool looks and works the same way, and because the work happens in the browser, so what you paste isn't sent to a server.
 
 This template gives you a self-hosted IT-Tools at your own HTTPS address, so your whole team opens the same tools from one link.
 

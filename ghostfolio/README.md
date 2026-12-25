@@ -50,6 +50,6 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 1 min 49 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 1 min 49 s |
 
 The logo is [`android-chrome-512x512.png`](https://github.com/ghostfolio/ghostfolio/blob/8c482ee64a1055abbe96dfc8941e60d12dbf2e4a/apps/client/src/assets/android-chrome-512x512.png) from the Ghostfolio repository.

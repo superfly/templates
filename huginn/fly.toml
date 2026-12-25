@@ -11,6 +11,7 @@ machine_config = "containers.json"
   DO_NOT_CREATE_DATABASE = "true"
   FORCE_SSL = "true"
   TIMEZONE = "UTC"
+  WEB_CONCURRENCY = "3"
 
 [http_service]
   internal_port = 3000

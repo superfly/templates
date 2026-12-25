@@ -26,7 +26,7 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 - **Sign-up needs the invitation code.** The template generates one, because Huginn's default code is public. Read it with `fly ssh console -a <app> --container web -C "printenv INVITATION_CODE"` and give it to people who may join.
 - **Schedules use UTC.** To change it, set `TIMEZONE` in `fly.toml` to a Rails name, such as `"Eastern Time (US & Canada)"`, and deploy.
 - **No email.** Email agents and password resets need a mail server: set Huginn's `SMTP_*` settings and `EMAIL_FROM_ADDRESS`. Its `.env.example` lists them. A container gets only the secrets it lists: after `fly secrets set --stage SMTP_PASSWORD=<password>`, add `{ "env_var": "SMTP_PASSWORD", "name": "SMTP_PASSWORD" }` to the `secrets` of both containers. They are in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch.
-- **Two web processes,** Huginn's default. **Dry Run** in the agent form reads the page in one of them, for up to 60 seconds, while the other one serves everyone else. Two slow dry runs at the same moment make the site wait. For more, set `WEB_CONCURRENCY = "3"` under `[env]` in `fly.toml` and deploy. Each process takes about 250 MB.
+- **Three web processes.** **Dry Run** in the agent form reads the page in one of them, for up to 60 seconds, while the others serve everyone else. Three slow dry runs at the same moment make the site wait. For more, raise `WEB_CONCURRENCY` in `fly.toml` and deploy. Each process takes about 250 MB.
 - **Agents can reach your private network.** Anyone with an account can point an agent at another app in your Fly.io organization. Give accounts only to people you trust. To refuse private addresses, add `ENABLE_SMOKESCREEN = "true"` under `[env]` in `fly.toml` and deploy. The two containers share one filter, so one of them logs `address already in use`. That is harmless.
 - Not tested: email, sign-in with other services, a custom domain, and an upgrade.
 
@@ -34,7 +34,7 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The template replaces Huginn's `config/puma.rb` with a copy that has one more line, `queue_requests false`, so that a busy web process takes no new visitors. The copy is the `files` entry of `web` in `containers.json`, as base64. When a new version changes that file, copy it again and add the line. Huginn runs its database migrations each time it starts, and a restart or a deploy takes the site down for 30 to 50 seconds.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The template replaces Huginn's `config/puma.rb` with a copy that has one more line, `queue_requests false`, so that a busy web process takes no new visitors. The copy is the `files` entry of `web` in `containers.json`, as base64. When a new version changes that file, copy it again and add the line. Huginn runs its database migrations each time it starts, and a restart or a deploy takes the site down for 20 to 30 seconds, or about a minute right after heavy use.
 - **Keep a copy of your agents:** put them in a scenario and export it. Another Huginn can import the file.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `DOMAIN` in `fly.toml` to it, and deploy.
 
@@ -48,8 +48,8 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 8 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 47 s |
 
-The admin signed in with the generated password, and sign-up with Huginn's public default code was refused. A Website Agent on a one-minute schedule read a news site and made an event for each headline. Agents and events survived a restart and a redeploy. In four rounds, 10 people used the site while a dry run read a page that took 30 seconds. Each page loaded in under 2 seconds, and about 900 MB of memory stayed free. 250 webhook posts in a row were all accepted. A worker and a web server that were ended on purpose came back in 11 and 16 seconds. With the private address filter on, an agent read a public page and was refused a private address.
+The admin signed in with the generated password, and sign-up with Huginn's public default code was refused. A Website Agent on a one-minute schedule read a news site and made an event for each headline. Agents and events survived a restart and a redeploy. While 10 people used the site, one dry run, and then two at the same moment, read a page that took 30 seconds. Each page loaded in under 2 seconds, and about 650 MB of memory stayed free. 250 webhook posts in a row were all accepted. A worker and a web server that were ended on purpose came back in 11 and 16 seconds. With the private address filter on, an agent read a public page and was refused a private address.
 
 The logo is [`media/huginn-icon.svg`](https://github.com/huginn/huginn/blob/ec001e0b6b714a47946c8159e1af8af94740e634/media/huginn-icon.svg) from the Huginn repo.

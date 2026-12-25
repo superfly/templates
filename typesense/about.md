@@ -1,10 +1,10 @@
-Give your site a search box that answers while people type, even when they can't spell. [Typesense](https://typesense.org) is an open source search engine that you host yourself, and a popular alternative to Algolia. You send it your products, articles or docs as JSON, and it returns the best matches in milliseconds, with filters, sorting and typo correction already on. Teams pick it because nobody charges them per search or per record, and because a good first version takes an afternoon.
+Give your site instant search without paying for every keystroke. [Typesense](https://typesense.org) is an open source search engine that you host yourself, and a popular alternative to Algolia. You send it your products, articles or docs as JSON, and it returns the best matches in milliseconds, with filters, sorting and typo correction already on. Teams pick it because the cost stays the same however much people search, and because a good first version takes an afternoon.
 
 This template runs Typesense on Fly.io with a disk for your data, an HTTPS address and an admin key made for you, ready for your first records a few minutes after you choose Deploy.
 
 ## What you can do with Typesense
 
-- **Sell the thing people meant to find.** "addidas sneekers" still brings up the right shoes, with filters for size, brand and price beside them.
+- **Turn a misspelled search into a sale.** "addidas sneekers" still brings up the right shoes, with filters for size, brand and price beside them.
 - **Make your docs searchable.** Point Typesense's version of the DocSearch scraper at a documentation site and add the search box to every page.
 - **Show results as people type.** Each keystroke gets an answer, so a visitor often sees the right article after a few letters.
 - **Search by meaning too.** Typesense can turn your text into embeddings with a built-in model or one from OpenAI, so "warm jacket" finds a parka.
@@ -25,7 +25,7 @@ Elasticsearch does far more: logs, analytics, security data and search over bill
 
 ### Typesense vs Meilisearch
 
-These two are the closest match: both are open source, quick to set up and forgiving of typos. Meilisearch reads its index from disk, so it can hold more data than fits in memory, and it comes with a small web page to try searches. Typesense keeps the whole index in memory for steady speed, joins collections, and includes clustering in the free version. Pick Meilisearch for a large index on a small server. Pick Typesense for steady speed, or if you may want several servers later.
+These two are the closest match: both are open source, quick to set up and forgiving of typos. Meilisearch reads its index from disk, so it can hold more data than fits in memory, and it comes with a small web page to try searches. Typesense keeps the whole index in memory for steady speed, joins collections, and includes clustering in the free version. Pick Meilisearch for a large index on a small server. Pick Typesense for steady speed, or if you may want several servers later. Fly.io has a template for each.
 
 ## Typesense Cloud or self-hosting
 

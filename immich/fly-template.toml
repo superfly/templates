@@ -9,6 +9,8 @@ source = "https://github.com/immich-app/immich"
 
 [secrets]
 DB_PASSWORD = "${random:32}"
+# Not a secret: the machine-learning image sets its own value, which [env] can't replace in a container.
+MACHINE_LEARNING_CACHE_FOLDER = "/var/lib/postgresql/models"
 
 [[steps]]
 title = "Create the admin account now"

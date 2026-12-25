@@ -5,8 +5,8 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-4x` with 4 GB, always on, with four containers: `immich` (the app), `machine-learning` (faces, objects and text in photos), `postgres` (Immich's own Postgres image, with its vector extension) and `valkey` (the job queue, saved on the volume).
-- **One volume:** 10 GB at `/var/lib/postgresql`, for the photos (`immich` in it) and the database. It grows by 10 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **One generated secret:** `DB_PASSWORD`, for the database.
+- **One volume:** 10 GB at `/var/lib/postgresql`, for the photos (`immich` in it), the machine-learning models (`models`, about 3.4 GB) and the database. It grows by 10 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **Two secrets:** `DB_PASSWORD`, generated for the database, and `MACHINE_LEARNING_CACHE_FOLDER`, which isn't private: it is the folder for the models. The machine-learning image sets its own value, and only a secret replaces that.
 
 Valkey and the machine-learning service listen only inside the Machine. Other apps in your organization can reach the database over the private network, and it refuses them without the password. Immich's background worker also opens one port there, with a new random number at each start. It answers 404 to every request, and Immich has no setting that closes only this port.
 
@@ -26,7 +26,7 @@ About $28.29 in Ashburn (`iad`): $26.79 for the Machine and $1.50 for the 10 GB 
 ## Known limits
 
 - **The volume stops growing by itself at 100 GB.** For more, run `fly volumes extend <volume id> -s <GB> -a <app>`. A volume can't shrink. Previews and converted videos add 10 to 20% to the size of your photos.
-- **Machine learning needs a few minutes after each start.** Its models, about 2 GB, are on the Machine's own disk, which each deploy and restart clears. In the test, search by content worked again 3 minutes after a restart. Until then it fails.
+- **Machine learning needs a few minutes after the launch.** It downloads its models once, about 3.4 GB, at the first start and with your first photos. In the test, search by content was ready about 4 minutes after that start. After a later deploy or restart, it was ready in about 10 seconds.
 - **4 GB is less than Immich's docs ask for,** which is 6 GB with machine learning on. In the test, 43 photos and videos went through every job, and at least 700 MB stayed free. With two CPUs instead of four, those jobs timed out. For a large library, set `memory = "6gb"` in `fly.toml` and run `fly deploy`, which adds $12 a month.
 - **The first pass over a large library is slow.** Faces and objects are found on the CPU, two photos at a time, and videos convert there too. You can use the library meanwhile. A deploy or restart keeps the photos that still wait.
 - **No email.** Invitations by email need a mail server, under **Administration**, **Settings**.
@@ -44,8 +44,8 @@ About $28.29 in Ashburn (`iad`): $26.79 for the Machine and $1.50 for the 10 GB 
 
 ## Troubleshooting
 
-- **Search says it failed, or finds nothing, after a deploy.** The models are still loading. Try again in a few minutes.
-- **Some photos have no faces or can't be found by content.** Their jobs failed while the models loaded, or a deploy or restart stopped them halfway. Open **Administration**, **Job Queues**, and run **Missing** for Smart Search, Face Detection and OCR.
+- **Search says it failed, or finds nothing, right after the launch.** The models are still downloading. It works in a few minutes.
+- **Some photos have no faces or can't be found by content.** A deploy or restart stopped their jobs halfway. Immich tries each of these jobs once and has no setting to try again. Open **Administration**, **Job Queues**, and run **Missing** for Smart Search, Face Detection and OCR.
 - **Uploads fail and the disk is full.** The volume is at its limit. Run `fly volumes extend <volume id> -s <GB> -a <app>`.
 
 ## Last tested
@@ -53,7 +53,8 @@ About $28.29 in Ashburn (`iad`): $26.79 for the Machine and $1.50 for the 10 GB 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 56 s |
+| Dec 25, 2026 | `fly launch --template`, development build | `iad` | 1 min 42 s |
 
-The first visitor made the admin account in a browser, and a second try was refused. 42 photos and a 56 MB video were uploaded, and Immich found the ones that were uploaded twice. Face detection, text recognition and search by content finished for all of them: "waves on a beach" and "a dog" found the right photos. The photos survived a deploy and a restart. With 200 photos and 600 jobs in the queue, a restart and then a deploy lost none. About 15 that were running failed each time, and **Missing** starts those again. 10 readers at once for 35 seconds gave no errors. The backup command copied the photos to a computer. From another Machine, the database refused a connection without the password.
+The first visitor made the admin account in a browser, and a second try was refused. 42 photos and a 56 MB video were uploaded, and Immich found the ones that were uploaded twice. Face detection, text recognition and search by content finished for all of them: "waves on a beach" and "a dog" found the right photos. The photos survived a deploy and a restart. With 200 photos and 600 jobs in the queue, a restart and then a deploy lost none. About 15 that were running failed each time, and **Missing** starts those again. On the second launch, search by content found the right photos 10 seconds after a restart and 9 seconds after a deploy. 10 readers at once for 35 seconds gave no errors. The backup command copied the photos to a computer. From another Machine, the database refused a connection without the password.
 
 The logo is [`design/immich-logo.svg`](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/design/immich-logo.svg) from the Immich repo.

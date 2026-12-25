@@ -16,7 +16,8 @@
       "env": {
         "IMMICH_HOST": "127.0.0.1",
         "MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL": "ViT-B-16-SigLIP2__webli"
-      }
+      },
+      "secrets": [{ "env_var": "MACHINE_LEARNING_CACHE_FOLDER", "name": "MACHINE_LEARNING_CACHE_FOLDER" }]
     },
     {
       "name": "postgres",

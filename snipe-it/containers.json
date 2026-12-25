@@ -1,0 +1,38 @@
+{
+  "containers": [
+    {
+      "name": "snipe-it",
+      "image": ".",
+      "files": [{ "guest_path": "/etc/apache2/fly.envvars", "raw_value": "LiAvZXRjL2FwYWNoZTIvZW52dmFycwpleHBvcnQgQVBBQ0hFX0xPQ0tfRElSPS90bXAvYXBhY2hlMi1sb2NrCg==" }],
+      "secrets": [
+        { "env_var": "APP_KEY", "name": "APP_KEY" },
+        { "env_var": "DB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDR", "name": "MAIL_FROM_ADDR" }
+      ],
+      "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "files": [{ "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC92YXIvbGliL3NuaXBlaXQvbXlzcWwvbXlzcWxkLnNvY2sKClttYXJpYWRiZF0KZGF0YWRpciA9IC92YXIvbGliL3NuaXBlaXQvbXlzcWwKcGlkLWZpbGUgPSAvdmFyL2xpYi9zbmlwZWl0L215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg==" }],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MARIADB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MARIADB_ROOT_PASSWORD", "name": "MARIADB_ROOT_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["healthcheck.sh", "--datadir=/var/lib/snipeit/mysql", "--connect", "--innodb_initialized"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

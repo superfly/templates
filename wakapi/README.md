@@ -30,8 +30,19 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume.
 - **Sign-in limits are per visitor address.** After 10 tries in a minute, that address gets a 429 until the minute ends. `WAKAPI_TRUST_REVERSE_PROXY_IPS` in `fly.toml` lists Fly.io's addresses, so that Wakapi finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **The image has no shell,** so `fly ssh console` can't run commands in it.
-- **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: an upgrade, email, sign-in with OIDC, and imports from WakaTime.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** Fly.io's daily snapshots cover the whole database. They are kept 5 days, and `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. For one account's activity as a CSV file, get [`download_heartbeats.py`](https://github.com/muety/wakapi/blob/master/scripts/download_heartbeats.py), run `pip install requests tqdm`, then `python3 download_heartbeats.py --url https://<app>.fly.dev/api --api_key <key>`. Loading it back needs `upload_heartbeats.py` and a higher `WAKAPI_HEARTBEAT_MAX_AGE`.
+- **Invite people:** make an invite link in Wakapi's settings. It works once, for one day. Anyone with an account can make one, unless you set `WAKAPI_INVITE_CODES=false`.
+- **After a long trip offline:** Wakapi refuses activity more than 7 days old. Before you reconnect, set `WAKAPI_HEARTBEAT_MAX_AGE = "720h"` under `[env]` in `fly.toml` and deploy.
+- **Hide file names:** set `hide_file_names = true` in `~/.wakatime.cfg`.
+- **Email reports and password resets:** set up a mail server with the `WAKAPI_MAIL_*` settings. Without one, a forgotten password can't be reset.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `WAKAPI_PUBLIC_URL` in `fly.toml` to the new address and deploy, so invite links use it. Editors can keep the old `api_url`.
 
 ## Troubleshooting
 

@@ -123,9 +123,10 @@ update() {
   fi
   rm -rf "$BUNDLE/before"
   for dir in "$BUNDLE"/versions/*; do
-    [ "$dir" != "$NEW" ] && [ "$dir" != "$BUNDLE/versions/$old" ] || continue
+    [ "$dir" != "$NEW" ] || continue
     ! mountpoint -q "$dir/app" || sudo umount "$dir/app" || continue
     rm -rf "$dir"
+    [ "${dir##*/}" != pypi ] || uv tool uninstall open-webui >/dev/null 2>&1 || true
   done
 }
 

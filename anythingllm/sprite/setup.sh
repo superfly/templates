@@ -2,9 +2,25 @@
 set -euo pipefail
 
 VERSION="${VERSION:-1.21.0}"
+NODE_VERSION="${NODE_VERSION:-24.24.0}"
 PORT=3001
 APP="$HOME/anything-llm"
 YARN="$HOME/.local/bin/yarn"
+NODE="$HOME/.local/lib/node-$NODE_VERSION"
+
+case "$(uname -m)" in
+  x86_64) ARCH=x64 ;;
+  aarch64) ARCH=arm64 ;;
+  *) echo "Unsupported CPU: $(uname -m)" >&2; exit 1 ;;
+esac
+
+if [ ! -x "$NODE/bin/node" ]; then
+  rm -rf "$NODE.new"
+  mkdir -p "$NODE.new"
+  curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz" | tar -xJ -C "$NODE.new" --strip-components=1
+  mv "$NODE.new" "$NODE"
+fi
+export PATH="$NODE/bin:$PATH" PUPPETEER_SKIP_DOWNLOAD=true
 
 [ -x "$YARN" ] || npm install --global --silent --prefix "$HOME/.local" yarn@1.22.22
 
@@ -38,8 +54,8 @@ cp -R "$APP/frontend/dist" "$APP/server/public"
 (cd "$APP/server" && npx prisma generate --schema=./prisma/schema.prisma >/dev/null && npx prisma migrate deploy --schema=./prisma/schema.prisma >/dev/null)
 
 for svc in http collector; do sprite-env services delete "$svc" >/dev/null 2>&1 || true; done
-sprite-env services create collector --dir "$APP/collector" --env NODE_ENV=production --cmd node --args index.js --no-stream >/dev/null
-sprite-env services create http --http-port "$PORT" --needs collector --dir "$APP/server" --env NODE_ENV=production --cmd node --args index.js --no-stream >/dev/null
+sprite-env services create collector --dir "$APP/collector" --env "NODE_ENV=production,STORAGE_DIR=$APP/server/storage" --cmd "$NODE/bin/node" --args index.js --no-stream >/dev/null
+sprite-env services create http --http-port "$PORT" --needs collector --dir "$APP/server" --env NODE_ENV=production --cmd "$NODE/bin/node" --args index.js --no-stream >/dev/null
 
 for _ in $(seq 300); do
   sleep 1

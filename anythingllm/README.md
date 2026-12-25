@@ -25,7 +25,11 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 ## Known limits
 
-- **The first setup takes about 15 minutes.** It installs the server, the collector and the web page with their packages, and builds the web page.
+- **The first setup takes about 5 minutes.** It installs the server, the collector and the web page with their packages, and builds the web page.
+- **No Chrome, so two ways to read websites are limited.** AnythingLLM uses Chrome to open web pages. It can't start on a Sprite, which lacks system libraries that it needs, so the setup skips its download.
+  - **A single link still works.** AnythingLLM fetches the page without a browser. Text that a page adds with JavaScript is missing, so check a page like that after you add it.
+  - **The Bulk Link Scraper doesn't work.** It answers "No pages could be scraped". Add the pages one link at a time, or upload them as files.
+  - Uploaded documents don't use Chrome.
 - **One password for everyone.** This is AnythingLLM's single-user mode. For accounts for several people, turn on multi-user mode in **Settings** > **Security**.
 - Not tested: a real answer from a model, document embedding on a Sprite, agents, multi-user mode and an upgrade. The test used a placeholder key.
 
@@ -45,8 +49,12 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 2) | | 4 min 2 s |
+| Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 1) | | 5 min 14 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 14 min 38 s |
 
-The password from the setup signed in, and a wrong password was refused. An AI provider and key saved through the app's settings API, and a workspace, were still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted both services. A second run took 51 s.
+On Dec 25, on both, the password signed in and a wrong one was refused. A text file and a single link uploaded into a workspace, before and after a second run of the setup script. The Bulk Link Scraper found no pages.
+
+On Dec 18, the password from the setup signed in, and a wrong password was refused. An AI provider and key saved through the app's settings API, and a workspace, were still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted both services. A second run took 51 s.
 
 The logo is [`frontend/src/media/logo/anything-llm-icon.png`](https://github.com/Mintplex-Labs/anything-llm/blob/05e3446c45084a31ae9dbcde3d7aab8cfea667c6/frontend/src/media/logo/anything-llm-icon.png) from the AnythingLLM repo, made smaller.

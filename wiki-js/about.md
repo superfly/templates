@@ -80,7 +80,7 @@ Yes. Wiki.js supports Google, GitHub, Microsoft Entra ID, LDAP, SAML and OpenID 
 
 ### Can I move from Wiki.js 2 to this version?
 
-Not by pointing it at the old database: this template runs Wiki.js 3, which starts with an empty one. Keep the old wiki running until its pages are in the new one.
+Yes, with the makers' own export and import tool, not by pointing this version at the old database. Update the old wiki to the latest 2.x release, export a package from its Utilities page, and import that package on the Utilities page of the new wiki. The [upgrade guide](https://docs.js.wiki/setup/upgrade) lists what to set again by hand, such as mail, storage and sign-in settings.
 
 ### Is my data safe?
 

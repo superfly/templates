@@ -21,11 +21,11 @@ Notion is the more complete product for documents and databases, with formulas, 
 
 ### AFFiNE vs Miro
 
-Miro is a whiteboard for workshops, with voting, timers and hundreds of ready boards. Text in it lives in small notes, so the long write-up ends up in another tool. In AFFiNE, the board and the document are two views of the same page. Pick Miro if you lead large live workshops. Pick AFFiNE if your drawings should end as something people can read.
+Miro is a whiteboard for workshops, with voting, timers and hundreds of ready boards. Miro has documents too, but the board comes first, and it is a hosted service. In AFFiNE, the board and the document are two views of the same page. Pick Miro if you lead large live workshops. Pick AFFiNE if your drawings should end as something people can read.
 
 ### AFFiNE vs Obsidian
 
-Obsidian is a private notebook of Markdown files on your computer, with plugins for nearly everything. Working on a page with other people isn't its main use. Pick Obsidian if you write alone and want plain files. Pick AFFiNE if you share a workspace, or if you want a canvas and tables with nothing to set up.
+Obsidian is a private notebook of Markdown files on your computer, with plugins for nearly everything. Working on a page with other people isn't its main use. Pick Obsidian if you write alone and want plain files. Pick AFFiNE if you share a workspace, or want one page to be both the document and the canvas.
 
 ### AFFiNE vs AppFlowy
 
@@ -53,7 +53,7 @@ This template runs AFFiNE's official image on one VM that stays on, which Fly.io
 
 1. Open the app and create the admin account at once, because the first visitor gets it.
 2. Open the workspace menu and choose Create workspace. The Demo Workspace you see first is saved only in your browser.
-3. Add your team in the admin panel, then send them an invite link to the workspace.
+3. Add your team in the admin panel, then send them an invite link. AFFiNE holds links back on an account's first day, and the deploy notes show how to change that.
 4. Install the desktop app and sign in to your own server from it.
 
 The deploy notes below cover a limit on new accounts, email, updates, backups and your own domain.
@@ -66,7 +66,7 @@ Yes, AFFiNE's makers offer it free for up to 10 members in each workspace. The e
 
 ### How much does it cost to self-host AFFiNE?
 
-{cost} That covers the Machine, the disk for uploads and the Postgres database. It doesn't change with the number of pages or people, up to AFFiNE's own free limit.
+{cost} The price covers the Machine, the disk for uploads and the Postgres database. It doesn't change with the number of pages or people, up to AFFiNE's own free limit.
 
 ### Is AFFiNE a good alternative to Notion?
 

@@ -1,52 +1,91 @@
-Kutt is a URL shortener you host yourself, on your own domain. It makes short links with names you choose, counts who opens them, and has an admin page and an API. It is open source under the MIT license, with no charge per link or per user.
+Make short links that carry your name, not somebody else's. Kutt is a free, open source URL shortener that you host yourself, on your own domain. Paste a long address, choose the ending, and share something like `go.example.com/spring-sale`. You see how often each link is opened, and nobody puts a limit on how many you make. It's a self-hosted alternative to Bitly and TinyURL, with a clean page that your whole team can use.
+
+This template runs Kutt on Fly.io with a disk for your links and an HTTPS address. A few minutes after you choose Deploy, you create your account and make the first short link.
 
 ## What you can do with Kutt
 
-- Give a long URL a short address you can say out loud, such as `go.example.com/spring-sale`, and change where it leads later.
-- Set a link to expire after a few days, or put a password on it before you send it to a client.
-- See which browsers, countries and sites a link's visits came from, over the last day, week, month or year.
-- Make links from a script or a CI job, with an API key from Settings.
-- Give each teammate an account with its own links, while the admin sees and can ban any link.
+- **Give a campaign a name people remember.** Choose the ending yourself, say it out loud on a podcast, or put its QR code on a poster.
+- **Change where a link goes.** Point a printed link at a new page later, without printing again.
+- **Protect or expire a link.** Put a password on a client's download, or let an offer end by itself.
+- **See what works.** Check visits by day, week, month or year, with browsers, countries and the sites people came from.
+- **Make links from your own tools.** Create them from a script or a build job with the API, or from the browser extension.
+- **Share the shortener.** Give each teammate an account with their own links, while the admin sees them all.
+
+## Kutt compared with other tools
+
+### Kutt vs Bitly
+
+Bitly is the best-known link shortener, with landing pages and reports for marketing teams. Its free plan allows a handful of new links each month and shows an ad page before some links open. A domain of your own needs a paid plan. Kutt has no monthly limit and no ads, on a server small enough to fit in Fly.io's Free plan. Pick Bitly for campaign reports across a large team. Pick Kutt if you want your own domain and as many links as you like.
+
+### Kutt vs Shlink
+
+Shlink is another open source shortener, built around an API. It can send one link to different places by phone or language, and it's managed from a separate web client. Kutt has its own web page, accounts for several people, and link passwords. Pick Shlink if your code will make most of the links. Pick Kutt if people will. Fly.io has a template for both.
+
+### Kutt vs YOURLS
+
+YOURLS has been around the longest and has a large collection of plugins. It runs on PHP and needs a MySQL database beside it. Kutt is newer, keeps its data in one file, and comes with passwords and expiry dates built in. Pick YOURLS if there's a plugin you need. Pick Kutt for a modern page with less to set up.
+
+## Kutt.to or self-hosting
+
+The project also runs Kutt as a public service at [kutt.to](https://kutt.to). It's a good way to try the page before you host your own. On your own server the links are on your domain, you decide who can make them, and the list of what you shared stays with you. If short links are printed on things you can't change, it's worth owning the address they start with.
 
 ## Hosting Kutt on Fly.io
 
-Kutt is one Node.js process. It keeps the links, accounts and visit counts in a database, which can be SQLite, Postgres or MySQL. Every short link you have shared goes through it, so when it is down, none of them open. It builds each short link from one setting, `DEFAULT_DOMAIN`.
-
-This template runs Kutt on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database. The launch generates the secret that signs sessions and sets `DEFAULT_DOMAIN` to the app's fly.dev address.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and create the admin account right away. Until you do, anyone who opens the URL can.
-2. To use your own domain, run `fly certs add <domain>` and point its DNS at the app. Then set `DEFAULT_DOMAIN` in `fly.toml` to the domain, without `https://`, and run `fly deploy`. Until then, new links use the fly.dev address.
-3. Choose a long password. Kutt doesn't limit sign-in attempts by default.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-5. For a backup, open `fly ssh console`, run `cd /kutt`, then `node -e "require('better-sqlite3')('/var/lib/kutt/data.sqlite').backup('/tmp/kutt.sqlite')"`. Copy it off with `fly ssh sftp get /tmp/kutt.sqlite`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
+Every short link you've shared goes through your shortener, so it should always be awake. This template runs Kutt on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the links, accounts and visit counts. Kutt keeps them in a single database file, so there's no database server to run or pay for. Sign-up is closed from the start, so strangers can't use your domain for their links.
 
 ## Why run Kutt on Fly.io
 
-- **Short links keep answering.** The Machine stays on, so nobody who opens a link waits for a server to start.
-- **Short links open over HTTPS on your domain.** After you add the domain, Fly.io issues its certificate and renews it.
-- **Unannounced links sit on an encrypted disk.** The links, accounts and API keys are on a Volume encrypted at rest.
+- **Links open right away.** The Machine stays on, so nobody who clicks waits for a server to start.
+- **Your domain, with HTTPS.** Add a short domain, and Fly.io gets its certificate and renews it for you.
+- **Unannounced links stay private.** Links and accounts are on a Volume that's encrypted at rest.
+- **A copy every day.** Fly.io takes a snapshot of the Volume daily and keeps it for 5 days.
+
+## After you deploy
+
+1. Open the app and create the admin account right away. Until you do, anyone who opens the address can.
+2. Paste a long address, choose an ending, and open your first short link.
+3. Add your own short domain before you share links widely. The deploy notes show the setting that goes with it.
+4. Create accounts for your team under Admin.
+
+The deploy notes below cover your domain, email, updates and backups.
 
 ## Questions
 
-### Do my old links break when I change the domain?
+### Is Kutt free?
 
-No. Links you shared on the fly.dev address keep working after you change `DEFAULT_DOMAIN`, as long as the app keeps that address.
+Yes. It's open source under the MIT license, with no limit on links, visits or users. On Fly.io you pay only for the server and its disk, and for your domain if you buy one.
 
-### Who can make links or see the stats?
+### How much does it cost to self-host a URL shortener?
 
-Only people with an account, and each person sees the stats of their own links, while the admin sees them all. Sign-up is closed, so the admin adds people under Admin > Users with Create user. Anyone can add `+` to a short link to see where it leads, unless it has a password.
+Kutt needs one small Machine and a Volume. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to Kutt?
+
+Bitly, TinyURL and Dub, if you want a hosted service. Shlink and YOURLS, if you want another open source shortener.
+
+### Can I use my own domain?
+
+Yes, and you should: it's what makes a short link look like yours. Run `fly certs add <domain>`, point its DNS at the app, and set the domain in Kutt as the deploy notes show.
+
+### Do my old links break when I add a domain?
+
+No. Links on the fly.dev address keep working for as long as the app has that address.
+
+### Who can create links?
+
+Only people with an account, and the admin creates the accounts. Each person sees the statistics of their own links.
 
 ### Does Kutt store visitors' IP addresses?
 
-No. Kutt uses the address to look up a country, then saves only counts by browser, system, country and referrer. Visits from known bots aren't counted.
+No. It uses the address to find the country, then saves only counts by browser, system, country and site. Visits from known bots aren't counted.
 
-### How do I reset a forgotten password?
+### Can I make links with an API?
 
-The reset link needs email, which is off at first. Set `MAIL_ENABLED`, `MAIL_HOST` and the other `MAIL_` settings in `fly.toml`, save the mail password with `fly secrets set MAIL_PASSWORD=<password>`, and run `fly deploy`.
+Yes. Every account can create an API key in Settings, and Kutt's docs show each call. There are browser extensions for Chrome and Firefox too.
+
+## Deploy Kutt on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later, your next link is short, and it's yours.
 
 ## Links
 

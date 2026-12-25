@@ -23,10 +23,20 @@ Sign-up is closed, and only signed-in users can make links. To add people, open 
 
 - **512 MB is the smallest size.** At 256 MB, Kutt runs out of memory as it starts. At 512 MB it served 10 visitors at once for a minute with no errors and 240 MB free.
 - **Visits from bots and scripts aren't counted.** Kutt skips any visitor whose user agent looks like a bot, such as `curl`.
-- **Email is off.** Without SMTP, password reset and email change don't work. Set the `MAIL_` settings from Kutt's [`.example.env`](https://github.com/thedevs-network/kutt/blob/v3.2.7/.example.env) to turn it on.
+- **Email is off.** Without SMTP, password reset and email change don't work. See Update and back up.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Kutt.
-- **A custom domain for links** needs `fly certs add <domain>` and `DEFAULT_DOMAIN` in `fly.toml` changed to it.
 - Not tested: email and a custom domain.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open `fly ssh console`, run `cd /kutt`, then `node -e "require('better-sqlite3')('/var/lib/kutt/data.sqlite').backup('/tmp/kutt.sqlite')"`. Copy it off with `fly ssh sftp get /tmp/kutt.sqlite`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Turn on email,** which password reset needs: set `MAIL_ENABLED`, `MAIL_HOST` and the other `MAIL_` settings from Kutt's [`.example.env`](https://github.com/thedevs-network/kutt/blob/v3.2.7/.example.env) in `fly.toml`, save the mail password with `fly secrets set MAIL_PASSWORD=<password>`, and run `fly deploy`.
+- **Use a long password.** Kutt doesn't limit sign-in attempts by default.
+- **See where a link goes:** add `+` to a short link. Anyone can, unless the link has a password.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `DEFAULT_DOMAIN` in `fly.toml` to the domain, without `https://`, and run `fly deploy`. New links use it, and links on the fly.dev address keep working.
 
 ## Troubleshooting
 

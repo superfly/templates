@@ -17,8 +17,8 @@ copy = "${secrets.GOTENBERG_API_BASIC_AUTH_PASSWORD}"
 
 [[steps]]
 title = "Make your first PDF"
-text = "Put your password in place of <password>. The first conversion after a start takes about 25 seconds."
-copy = "curl -u gotenberg:<password> -F url=https://example.com -o page.pdf ${app.url}/forms/chromium/convert/url"
+text = "Your password is already in it. The first conversion after a start takes about 25 seconds."
+copy = "curl -u gotenberg:${secrets.GOTENBERG_API_BASIC_AUTH_PASSWORD} -F url=https://example.com -o page.pdf ${app.url}/forms/chromium/convert/url"
 
 [targets]
 recommended = "machine"

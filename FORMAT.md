@@ -296,6 +296,8 @@ On Sprites 2, `sprite-env services create` with unchanged arguments leaves the o
 
 The script pins the Node or Python version that the app needs, and doesn't use the Sprite's own. In December 2026, Sprites 2, which new customers get, comes with Node 26 and Python 3.14, and Sprites 1 with Node 24 and Python 3.13. For Python, use `uv`, such as `uv venv --python 3.13`. For Node, download the version from [nodejs.org](https://nodejs.org/dist/) into the app's folder.
 
+If the install is slow, the script can start the app from a prebuilt image and install it only when the image can't be used. See [An image for a Sprite](CONTRIBUTING.md#an-image-for-a-sprite).
+
 ## Steps
 
 Steps tell the user what to do when the launch ends: create the admin, save a password, open the app. The deployment's page shows them in order, numbered when there are two or more. Hermes Agent's:

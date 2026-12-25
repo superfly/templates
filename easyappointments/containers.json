@@ -3,6 +3,7 @@
     {
       "name": "easyappointments",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [{ "guest_path": "/etc/apache2/conf-enabled/fly.conf", "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLgpMb2FkTW9kdWxlIHJlbW90ZWlwX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX3JlbW90ZWlwLnNvClJlbW90ZUlQSGVhZGVyIEZseS1DbGllbnQtSVAKUmVtb3RlSVBJbnRlcm5hbFByb3h5IDE3Mi4xNi4wLjAvMTIK" }],
       "secrets": [
         { "env_var": "DB_PASSWORD", "name": "MYSQL_PASSWORD" },
@@ -23,6 +24,7 @@
     {
       "name": "mysql",
       "image": "docker.io/library/mysql:8.4.13@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
+      "restart": { "policy": "always" },
       "files": [{ "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W215c3FsZF0KYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCm15c3FseCA9IE9GRgpwZXJmb3JtYW5jZS1zY2hlbWEgPSBPRkYKZGlzYWJsZS1sb2ctYmluCg==" }],
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "secrets": [

@@ -3,6 +3,7 @@
     {
       "name": "web",
       "image": ".",
+      "restart": { "policy": "always" },
       "stop": { "signal": "SIGTERM", "timeout": "25s" },
       "secrets": [
         { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
@@ -24,6 +25,7 @@
     {
       "name": "worker",
       "image": ".",
+      "restart": { "policy": "always" },
       "cmd": ["yarn", "worker:prod"],
       "env": { "DISABLE_DB_MIGRATIONS": "true", "DISABLE_CRON_JOBS_REGISTRATION": "true" },
       "stop": { "signal": "SIGTERM", "timeout": "25s" },

@@ -3,6 +3,7 @@
     {
       "name": "immich",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [
         { "name": "postgres", "condition": "healthy" },
         { "name": "valkey", "condition": "started" }
@@ -13,6 +14,7 @@
     {
       "name": "machine-learning",
       "image": "ghcr.io/immich-app/immich-machine-learning:v4.0.1@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5",
+      "restart": { "policy": "always" },
       "env": {
         "IMMICH_HOST": "127.0.0.1",
         "MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL": "ViT-B-16-SigLIP2__webli"
@@ -22,6 +24,7 @@
     {
       "name": "postgres",
       "image": "ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3",
+      "restart": { "policy": "always" },
       "env": {
         "POSTGRES_USER": "postgres",
         "POSTGRES_DB": "immich",
@@ -42,6 +45,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "depends_on": [{ "name": "postgres", "condition": "healthy" }],
       "env": {
         "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /var/lib/postgresql/19/docker --appendonly yes --appenddirname valkey --save \"\""

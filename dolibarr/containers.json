@@ -3,6 +3,7 @@
     {
       "name": "dolibarr",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/apache2/conf-enabled/fly.conf",
@@ -69,6 +70,7 @@
     {
       "name": "mariadb",
       "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/mysql/conf.d/fly.cnf",
@@ -116,6 +118,7 @@
     {
       "name": "cron",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/var/www/scripts/before-starting.d/custom-modules.sh",

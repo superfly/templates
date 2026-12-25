@@ -144,8 +144,10 @@ In `containers.json`:
 {
   "containers": [
     { "name": "web", "image": ".",
+      "restart": { "policy": "always" },
       "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] },
     { "name": "worker", "image": "docker.io/example/worker:1.2.3@sha256:…",
+      "restart": { "policy": "always" },
       "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] }
   ]
 }
@@ -153,6 +155,7 @@ In `containers.json`:
 
 - **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
 - **`[[files]]` in `fly.toml` doesn't reach a container,** and nothing warns. Put the file in the container's own `files`, such as `"files": [{ "guest_path": "/etc/app.conf", "raw_value": "…" }]`, with its contents in Base64.
+- **Every container has `"restart": { "policy": "always" }`,** the main one too. Without it, a container stays stopped when its program ends normally, and after 10 failed restarts. The health check asks only the main container, so nobody sees that a worker or a queue is gone.
 - **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
 - **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
 - **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.

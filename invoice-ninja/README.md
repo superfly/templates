@@ -27,7 +27,7 @@ Nobody can sign up. Add people under **Settings > User Management**.
 
 ## Known limits
 
-- **A restart or a deploy takes the site down for about 30 seconds.** Emails that wait in the queue are kept.
+- **A restart or a deploy takes the site down for about 30 seconds.** Right after the launch or heavy use, it can take up to about 2.5 minutes, because the shared CPUs have used up their burst time. A page can show an error until then. Emails that wait in the queue are kept.
 - **One Machine only.** A second one would be a separate, empty Invoice Ninja.
 - **Never change `APP_KEY`, `MARIADB_PASSWORD` or `MARIADB_ROOT_PASSWORD`.** A new `APP_KEY` makes encrypted data unreadable. MariaDB reads its two on its first start only, so a new one locks Invoice Ninja out.
 - **Your clients see "Invoice Ninja"** on PDFs and in their portal. A yearly [white-label license](https://invoiceninja.github.io/docs/self-host/self-host-white-labeling) from its makers removes it.
@@ -92,7 +92,7 @@ Under **Settings > Online Payments**, add Stripe, PayPal or another provider wit
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 1 min 46 s |
 
-The admin signed in with a browser, and a stranger couldn't sign up. A client, an invoice with a logo, its PDF and an uploaded file survived a restart and a redeploy. The client's link opened the invoice without a sign-in. The worker made a report, and the scheduler ran its jobs. Forty invoice emails were asked for, Valkey was stopped hard and the Machine was restarted, and the log had each email once. With a test mail server set under **Email Settings**, the test email, an invoice to a client and a password reset arrived. Mail settings also reached Invoice Ninja after `fly secrets set`. An e-invoice was downloaded as a file. A database copy and a password reset worked with the commands above.
+The admin signed in with a browser, and a stranger couldn't sign up. A client, an invoice with a logo, its PDF and an uploaded file survived a restart and a redeploy. The client's link opened the invoice without a sign-in. The worker made a report, and the scheduler ran its jobs. A restart 5 minutes after a launch took 138 seconds. Forty invoice emails were asked for, Valkey was stopped hard and the Machine was restarted, and the log had each email once. With a test mail server set under **Email Settings**, the test email, an invoice to a client and a password reset arrived. Mail settings also reached Invoice Ninja after `fly secrets set`. An e-invoice was downloaded as a file. A database copy and a password reset worked with the commands above.
 
 Load: five people who listed and created invoices and opened PDFs without a pause got no errors from the app. Half of the PDFs took 2.3 seconds or less, and 600 MB of memory stayed free. The client portal's own rate limit refused 5 of 35 page loads from one address.
 

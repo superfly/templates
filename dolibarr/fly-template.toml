@@ -1,0 +1,69 @@
+format = 1
+
+name = "Dolibarr"
+summary = "Quotes, orders, invoices and customers in one place for a small business"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.dolibarr.org"
+source = "https://github.com/Dolibarr/dolibarr"
+
+[inputs.DOLI_COMPANY_NAME]
+label = "Your company's name"
+type = "text"
+required = true
+help = "It goes on your quotes and invoices. You can change it later."
+
+[inputs.DOLI_COMPANY_COUNTRYCODE]
+label = "Your company's country"
+type = "select"
+options = [
+  { label = "Australia", value = "AU" },
+  { label = "Belgium", value = "BE" },
+  { label = "Canada", value = "CA" },
+  { label = "France", value = "FR" },
+  { label = "Germany", value = "DE" },
+  { label = "Ireland", value = "IE" },
+  { label = "Italy", value = "IT" },
+  { label = "Netherlands", value = "NL" },
+  { label = "Portugal", value = "PT" },
+  { label = "Spain", value = "ES" },
+  { label = "Switzerland", value = "CH" },
+  { label = "United Kingdom", value = "GB" },
+  { label = "United States", value = "US" },
+]
+default = "US"
+help = "It sets the tax rates and the company fields that your country uses."
+
+[inputs.DOLI_ADMIN_LOGIN]
+label = "Your user name"
+type = "text"
+default = "admin"
+help = "You sign in with it."
+
+# The image sets its own value for most of these names, and only a secret replaces it in a container.
+[secrets]
+DOLI_ADMIN_PASSWORD = "${random:24}"
+DOLI_CRON = "1"
+DOLI_CRON_KEY = "${hex:16}"
+DOLI_DB_HOST = "127.0.0.1"
+DOLI_DB_PASSWORD = "${random:32}"
+DOLI_INSTANCE_UNIQUE_ID = "${hex:32}"
+DOLI_URL_ROOT = "${app.url}"
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+
+[[steps]]
+title = "Save your password"
+text = "Dolibarr made your account when it started."
+copy = "${secrets.DOLI_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "Use the user name you chose, or admin. Then open Setup, Company/Organization, and set your currency, address and logo. Dolibarr starts with euros."
+link = "${app.url}"
+link_text = "Open Dolibarr"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The database runs next to the app, and recurring invoices go out on time."

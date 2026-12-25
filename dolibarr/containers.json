@@ -1,0 +1,154 @@
+{
+  "containers": [
+    {
+      "name": "dolibarr",
+      "image": ".",
+      "files": [
+        {
+          "guest_path": "/etc/apache2/conf-enabled/fly.conf",
+          "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLCBhbmQgRG9saWJhcnIgcmVhZHMgaXQgZmlyc3QuCkxvYWRNb2R1bGUgcmVtb3RlaXBfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfcmVtb3RlaXAuc28KUmVtb3RlSVBIZWFkZXIgRmx5LUNsaWVudC1JUApSZW1vdGVJUEludGVybmFsUHJveHkgMTcyLjE2LjAuMC8xMgpMb2FkTW9kdWxlIGhlYWRlcnNfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfaGVhZGVycy5zbwpSZXF1ZXN0SGVhZGVyIHVuc2V0IFgtRm9yd2FyZGVkLUZvcgpSZXF1ZXN0SGVhZGVyIHVuc2V0IENsaWVudC1JUApTZXRFbnZJZiBYLUZvcndhcmRlZC1Qcm90byAiXmh0dHBzJCIgSFRUUFM9b24KTWF4UmVxdWVzdFdvcmtlcnMgMjAK"
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DOLI_ADMIN_LOGIN",
+          "name": "DOLI_ADMIN_LOGIN"
+        },
+        {
+          "env_var": "DOLI_ADMIN_PASSWORD",
+          "name": "DOLI_ADMIN_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_COMPANY_COUNTRYCODE",
+          "name": "DOLI_COMPANY_COUNTRYCODE"
+        },
+        {
+          "env_var": "DOLI_COMPANY_NAME",
+          "name": "DOLI_COMPANY_NAME"
+        },
+        {
+          "env_var": "DOLI_CRON_KEY",
+          "name": "DOLI_CRON_KEY"
+        },
+        {
+          "env_var": "DOLI_DB_HOST",
+          "name": "DOLI_DB_HOST"
+        },
+        {
+          "env_var": "DOLI_DB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_INSTANCE_UNIQUE_ID",
+          "name": "DOLI_INSTANCE_UNIQUE_ID"
+        },
+        {
+          "env_var": "DOLI_URL_ROOT",
+          "name": "DOLI_URL_ROOT"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC90bXAvbXlzcWxkLnNvY2sKClttYXJpYWRiZF0KZGF0YWRpciA9IC92YXIvd3d3L2RvY3VtZW50cy8ubXlzcWwKcGlkLWZpbGUgPSAvdG1wL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "MARIADB_ROOT_PASSWORD"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/var/www/documents/.mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ],
+      "user": "33:33",
+      "depends_on": [
+        {
+          "name": "cron",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "cron",
+      "image": ".",
+      "secrets": [
+        {
+          "env_var": "DOLI_CRON",
+          "name": "DOLI_CRON"
+        },
+        {
+          "env_var": "DOLI_CRON_KEY",
+          "name": "DOLI_CRON_KEY"
+        },
+        {
+          "env_var": "DOLI_DB_HOST",
+          "name": "DOLI_DB_HOST"
+        },
+        {
+          "env_var": "DOLI_DB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_INSTANCE_UNIQUE_ID",
+          "name": "DOLI_INSTANCE_UNIQUE_ID"
+        },
+        {
+          "env_var": "DOLI_URL_ROOT",
+          "name": "DOLI_URL_ROOT"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "test",
+              "-s",
+              "/etc/cron.d/dolibarr"
+            ]
+          },
+          "interval": 2,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 30
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      }
+    }
+  ]
+}

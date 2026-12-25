@@ -32,9 +32,20 @@ curl -H "Authorization: Bearer <token>" -d "Backup done" https://<app>.fly.dev/b
 
 - **ntfy limits each visitor.** A visitor gets 60 requests at once, then one more every 5 seconds. In the test, 10 senders from one address got 70 messages through in 60 s, and the rest got 429. To exempt a server that sends a lot, set `NTFY_VISITOR_REQUEST_LIMIT_EXEMPT_HOSTS` to its address.
 - **Phone notifications on iOS go through ntfy.sh.** Apple's push service needs ntfy.sh to relay them. Set `NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh"` in `fly.toml` for iOS. Android and browsers connect to your server directly.
-- **Messages are kept for 12 hours,** ntfy's default cache time.
+- **Messages are kept for 12 hours,** ntfy's default cache time. Raise `NTFY_CACHE_DURATION` to keep them longer.
+- **Attachments are open to anyone with the link,** without signing in, until they expire, after 3 hours by default.
 - **One Machine only.** The data is on one volume.
 - Not tested: the phone apps, iOS delivery, attachments and email notifications.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **iPhone:** add `NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh"` under `[env]` and deploy, or iPhone notifications can arrive hours late. The default server in the app must match your address exactly.
+- **Phone app:** in the app's settings, set your app's address as the default server and add your user. In a browser, messages show only in an open ntfy tab.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up users and tokens:** run `apk add sqlite` and `sqlite3 /var/lib/ntfy/user.db ".backup /tmp/user.db"` in `fly ssh console`, then `fly ssh sftp get /tmp/user.db` on your computer. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then change `NTFY_BASE_URL` in `fly.toml` and deploy, because attachment links and iPhone delivery depend on it.
 
 ## Troubleshooting
 

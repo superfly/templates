@@ -24,7 +24,7 @@ Notion mixes documents, databases and task boards, and you can bend it into almo
 
 ### BookStack vs Outline
 
-Outline is a fast, modern team wiki where several people can type on the same page at once. BookStack warns you when a colleague has the same page open, and one of you edits at a time. BookStack asks for less to begin: it has its own accounts with email and password, and Outline wants a sign-in service or email. Fly.io has a template for each.
+Outline is a fast, modern team wiki where several people can type on the same page at once. BookStack warns you when a colleague has the same page open, and one of you edits at a time. BookStack asks for less to begin: it has its own accounts with email and password, and Outline wants a sign-in service or email. Pick Outline if your team writes together, live. Pick BookStack if you want a wiki with a fixed order and its own logins. Fly.io has a template for each.
 
 ### BookStack vs DokuWiki
 
@@ -59,7 +59,7 @@ Yes. BookStack is open source under the MIT license, with no paid edition and no
 
 ### How much does it cost to self-host BookStack?
 
-{cost} The software costs nothing, so the cost is one small Machine and a Volume, and it stays the same when more colleagues join.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume, and it stays the same when more colleagues join. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### Is BookStack a good Confluence alternative?
 

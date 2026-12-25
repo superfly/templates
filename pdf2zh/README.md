@@ -38,8 +38,12 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 25, 2026 | `fly launch --template`, development build | 1 min 14 s |
+| Sprite (Sprites 1) | Dec 25, 2026 | `fly launch --template`, development build | 3 min 47 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 2 min 57 s, most of it the install |
 
-The setup script installed the app and the web UI answered 200 from inside the Sprite, 177 seconds after the launch began. Its public address redirected to Fly.io's sign-in. The service came back 2 seconds after a restart, and a second run of the setup script took 14 seconds. A one-page PDF went through layout analysis, but every free service refused the translation from the Sprite.
+On Dec 25, the web UI opened at the Sprite's private address, and a second run of the setup script kept the install, on both.
+
+On Dec 18, the setup script installed the app and the web UI answered 200 from inside the Sprite, 177 seconds after the launch began. Its public address redirected to Fly.io's sign-in. The service came back 2 seconds after a restart, and a second run of the setup script took 14 seconds. A one-page PDF went through layout analysis, but every free service refused the translation from the Sprite.
 
 The logo is [`docs/images/logo_light.svg`](https://github.com/PDFMathTranslate/PDFMathTranslate-next/blob/07022b4d8585330c6b8413dd2cea9d203d1efb36/docs/images/logo_light.svg) from the project's repo.

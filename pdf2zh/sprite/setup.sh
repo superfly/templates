@@ -6,14 +6,9 @@ PORT=7860
 ROOT="$HOME/pdf2zh"
 VENV="$ROOT/venv-$VERSION"
 
-if ! dpkg -s python3-venv >/dev/null 2>&1; then
-  sudo apt-get update -qq
-  sudo apt-get install -y -qq python3-venv >/dev/null
-fi
-
 if [ ! -x "$VENV/bin/pdf2zh_next" ]; then
   rm -rf "$VENV"
-  python3 -m venv "$VENV"
+  uv venv --quiet --seed --python 3.13 "$VENV"
   "$VENV/bin/pip" install -q --upgrade pip
   "$VENV/bin/pip" install -q "pdf2zh-next==$VERSION"
 fi

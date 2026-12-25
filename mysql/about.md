@@ -29,7 +29,7 @@ RDS runs MySQL for you, with patches, backups you can rewind to the minute, and 
 
 ### MySQL vs PlanetScale
 
-PlanetScale is a hosted MySQL service built on Vitess, with branches for schema changes and room for very large tables. It suits a product with heavy traffic and a team that changes its schema every week. Pick PlanetScale when one server is no longer enough. Pick this template when one server is plenty.
+PlanetScale hosts databases, and its MySQL-compatible one is built on Vitess, with branches for schema changes and room for very large tables. It suits a product with heavy traffic and a team that changes its schema every week. Pick PlanetScale when one server is no longer enough. Pick this template when one server is plenty.
 
 ## Hosting MySQL on Fly.io
 
@@ -66,7 +66,7 @@ Yes. MySQL Community Server is open source under the GPL, and this template runs
 
 ### Where can I host a MySQL database for a small app?
 
-On the platform that runs your app, if it gives you a server and a disk. On Fly.io, the database and the app share a private network, so there is no firewall to set up and nothing open to the public.
+Next to the app that uses it. On Fly.io, the database and the app share a private network, so queries stay close, there is no firewall to set up, and nothing is open to the public.
 
 ### What are the alternatives to MySQL?
 
@@ -74,7 +74,7 @@ PostgreSQL, if your app supports it, and Fly.io can manage that one for you. Mar
 
 ### How do I connect to MySQL from my laptop?
 
-Run one `fly proxy` command and leave it open. It makes an encrypted tunnel, so your client connects to `127.0.0.1` as if MySQL ran on your computer. DBeaver, TablePlus, MySQL Workbench and the `mysql` command all work this way.
+Install flyctl, Fly.io's command line tool, then run one `fly proxy` command and leave it open. The command makes an encrypted tunnel, so your client connects to `127.0.0.1` as if MySQL ran on your computer. DBeaver, TablePlus, MySQL Workbench and the `mysql` command all work this way.
 
 ### Can I use this MySQL for WordPress or Laravel?
 

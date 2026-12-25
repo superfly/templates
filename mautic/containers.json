@@ -6,7 +6,7 @@
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
-          "raw_value": "PD9waHAKCiRwYXRoc1snaW1hZ2VzX3Jvb3QnXSA9ICcvdmFyL3d3dy9odG1sL2NvbmZpZyc7Cgpmb3JlYWNoIChbJ21lZGlhL2ZpbGVzJywgJ21lZGlhL2ltYWdlcyddIGFzICRkaXIpIHsKICAgIGlmICghaXNfZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIpKSB7CiAgICAgICAgQG1rZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIsIDA3NzUsIHRydWUpOwogICAgfQp9Cg=="
+          "raw_value": "PD9waHAKCiRwYXRoc1snaW1hZ2VzX3Jvb3QnXSA9ICcvdmFyL3d3dy9odG1sL2NvbmZpZyc7Cgpmb3JlYWNoIChbJ21lZGlhL2ZpbGVzJywgJ21lZGlhL2ltYWdlcyddIGFzICRkaXIpIHsKICAgIGlmICghaXNfZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIpKSB7CiAgICAgICAgQG1rZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIsIDA3NzUsIHRydWUpOwogICAgfQp9Cgooc3RhdGljIGZ1bmN0aW9uICgpOiB2b2lkIHsKICAgICRmaWxlID0gJy92YXIvd3d3L2h0bWwvY29uZmlnL2xvY2FsLnBocCc7CiAgICAkdGV4dCA9IChzdHJpbmcpIEBmaWxlX2dldF9jb250ZW50cygkZmlsZSk7CiAgICBpZiAoIXN0cl9jb250YWlucygkdGV4dCwgIidkYl9wYXNzd29yZCcgPT4gbnVsbCIpKSB7CiAgICAgICAgcmV0dXJuOwogICAgfQogICAgJHBhc3N3b3JkID0gdmFyX2V4cG9ydChnZXRlbnYoJ01BVVRJQ19EQl9QQVNTV09SRCcpLCB0cnVlKTsKICAgIGZpbGVfcHV0X2NvbnRlbnRzKCRmaWxlLCBzdHJfcmVwbGFjZSgiJ2RiX3Bhc3N3b3JkJyA9PiBudWxsIiwgIidkYl9wYXNzd29yZCcgPT4gIi4kcGFzc3dvcmQsICR0ZXh0KSwgTE9DS19FWCk7CiAgICBpZiAoZnVuY3Rpb25fZXhpc3RzKCdvcGNhY2hlX2ludmFsaWRhdGUnKSkgewogICAgICAgIG9wY2FjaGVfaW52YWxpZGF0ZSgkZmlsZSwgdHJ1ZSk7CiAgICB9Cn0pKCk7Cg=="
         },
         {
           "guest_path": "/etc/apache2/conf-enabled/fly.conf",
@@ -49,7 +49,7 @@
     },
     {
       "name": "cron",
-      "image": "docker.io/mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
+      "image": ".",
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
@@ -93,7 +93,7 @@
     },
     {
       "name": "worker",
-      "image": "docker.io/mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
+      "image": ".",
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",

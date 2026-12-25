@@ -9,7 +9,7 @@
 - **Two generated secrets:** `MAUTIC_DB_PASSWORD` and `MARIADB_ROOT_PASSWORD`.
 - **Two fixed ones,** `ROLE_CRON` and `ROLE_WORKER`. They tell two of the containers which job to do. The image sets that value itself, and only a secret can replace it. Don't change them.
 - **Five small settings files,** in base64 in `containers.json`:
-  - `paths_local.php` keeps uploaded images and files on the volume.
+  - `paths_local.php` keeps uploaded images and files on the volume. It also puts the database password back in the settings, because the installer saves an empty one when you leave its field empty.
   - `fly.conf` tells Apache that visitors come over HTTPS, and takes their address from Fly Proxy's `Fly-Client-IP` header. Mautic would otherwise believe any address that a visitor sends.
   - `cron` is the schedule below.
   - `supervisord.conf` runs two email workers and one for visits. Each starts again every minute, so it always has your latest mail settings.
@@ -21,10 +21,9 @@ About $14.14 in Ashburn (`iad`): $13.39 for the Machine and $0.75 for the volume
 
 ## First sign-in
 
-1. Copy the database password that the launch shows. To see it again: `fly ssh console -a <app> -C "printenv MAUTIC_DB_PASSWORD"`.
-2. Open `https://<app>.fly.dev/installer` right away. Until the installer is done, anyone who opens the address can take the site.
-3. Click through the first page. On **Database Setup**, paste the password in **Database Password** and leave the rest as it is.
-4. Choose your admin username, password and email. Then sign in.
+1. Open `https://<app>.fly.dev/installer` right away. Until the installer is done, anyone who opens the address can take the site.
+2. Choose **Next Step** on the first page. On **Database Setup**, change nothing, and choose **Next Step** again.
+3. Choose your admin username, password and email. Then sign in.
 
 The scheduled jobs and the queue start by themselves when the installer is done, and the installer closes.
 
@@ -69,14 +68,13 @@ A segment email goes to the people who are in the segment at its start time. So 
 
   The settings and uploads are files, so copy them too: `fly ssh sftp get --container mautic /var/www/html/config/local.php` and `fly ssh sftp get --container mautic -R /var/www/html/config/media`. `local.php` holds passwords and the key that Mautic encrypts with, so keep it safe.
 - **Restore the database:** `fly ssh console --container mariadb -C "sh -c 'mariadb -u root -p\$MARIADB_ROOT_PASSWORD mautic'" < mautic.sql`.
-- **Update Mautic:** back up first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, and on the two Mautic `image` lines in `containers.json`. All three must match. Then run `fly deploy`. A new tag with the old digest deploys the old version. Mautic updates its database when it starts.
+- **Update Mautic:** back up first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. All three Mautic containers use that line. A new tag with the old digest deploys the old version. Mautic updates its database when it starts.
 - **Compare the worker's settings on each update.** The template replaces the image's `/etc/supervisor/conf.d/supervisord.conf` with its own copy. Read the new image's file with `docker run --rm --entrypoint cat <image> /etc/supervisor/conf.d/supervisord.conf`, and copy over anything new.
 - **Update MariaDB:** change its `image` line in `containers.json`, and stay on version 11.8. After a dashboard launch, the containers are in the `machine_config` line of `fly.toml`.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then change **Site URL** under **Configuration**, **System Settings**, because links in your emails use it.
 
 ## Troubleshooting
 
-- **"Access denied … (using password: NO)" in the installer.** The Database Password field was empty. Paste the password and try again.
 - **An email says it was sent but didn't arrive.** Check the mail settings first. Mautic tries each email 4 times, then keeps it. When the settings are right, this sends everything it kept:
 
   ```
@@ -90,8 +88,8 @@ A segment email goes to the people who are in the segment at its start time. So 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 58 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 10 s |
 
-The installer ran in a browser, and afterwards its address led to the sign-in page. The session cookie has the Secure flag. The schedule sent a segment email by itself, and a test mailbox got all 50. An import of 400 contacts and an export ran from the schedule too. With the mail server down, all 20 emails were kept, and one command sent them later. A form and two visits were saved with the visitor's real address, also when the visitor sent a fake one. Another Machine in the organization couldn't reach the database. An update from 7.2.3 kept the contacts, emails, forms and pages. After a restart, the contacts and an uploaded image were the same, and deleted tables came back from the backup. 20 people at once opened pages and sent forms for 45 seconds. Half of the 537 answers took under 1.5 seconds, and 8 forms sent in the same second got an error page.
+The installer ran in a browser with nothing changed on the database page, and afterwards its address led to the sign-in page. The session cookie has the Secure flag. The schedule sent a segment email by itself, and a test mailbox got all 50. An import of 400 contacts and an export ran from the schedule too. With the mail server down, all 20 emails were kept, and one command sent them later. A form and two visits were saved with the visitor's real address, also when the visitor sent a fake one. Another Machine in the organization couldn't reach the database. An update from 7.2.3 kept the contacts, emails, forms and pages. After a restart, the contacts and an uploaded image were the same, and deleted tables came back from the backup. 20 people at once opened pages and sent forms for 45 seconds. Half of the 537 answers took under 1.5 seconds, and 8 forms sent in the same second got an error page.
 
 The logo is [`Mautic_Logo_LB.png`](https://mautic.org/wp-content/uploads/2020/03/Mautic_Logo_LB.png) from [Mautic's brand page](https://mautic.org/about/brand-logos-graphics/), unchanged. Mautic™ is a trademark of the Mautic project of the Open Source Collective.

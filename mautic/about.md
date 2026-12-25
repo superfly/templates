@@ -49,7 +49,7 @@ The one thing you bring is an email provider. Mautic decides who gets which mess
 
 ## After you deploy
 
-1. Copy the database password, open the installer and create your admin account right away.
+1. Open the installer and create your admin account right away.
 2. Add your email provider in the settings and send yourself a test.
 3. Paste the tracking code into your website, so Mautic can see visits.
 4. Import your contacts from a CSV file and make your first segment.

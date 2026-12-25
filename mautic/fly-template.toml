@@ -14,13 +14,8 @@ ROLE_CRON = "mautic_cron"
 ROLE_WORKER = "mautic_worker"
 
 [[steps]]
-title = "Copy the database password"
-text = "The installer asks for it in the next step."
-copy = "${secrets.MAUTIC_DB_PASSWORD}"
-
-[[steps]]
 title = "Create your admin account now"
-text = "Until you do, anyone who opens the address can take the site. On the database page, paste the password and change nothing else."
+text = "Until you do, anyone who opens the address can take the site. On the database page, change nothing and go on."
 link = "${app.url}/installer"
 link_text = "Open the installer"
 

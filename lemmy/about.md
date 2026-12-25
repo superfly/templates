@@ -47,7 +47,7 @@ The first visitor makes the admin account. After that, new people have to apply,
 
 - **Online in minutes.** Pick a name and a region, wait a minute, and set up your admin account.
 - **Always on.** Other servers send posts, comments and votes all day and all night, and the Machine is there to take them.
-- **Quick for your people.** With two dozen visitors reading and searching at once, most answers took about a quarter of a second.
+- **Quick for your people.** Pick the region nearest to them, and the pages, the search and the pictures all come from there.
 - **Private where it should be.** Only the website and its API are open to the internet. The database and the image service can't be reached from outside.
 - **A snapshot every day.** Fly.io saves the disk with your posts and pictures each day, and keeps each snapshot for five days.
 - **Room to grow.** Change one line for more memory when your community takes off.

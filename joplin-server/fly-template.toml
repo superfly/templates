@@ -12,6 +12,7 @@ storage = "tigris"
 
 [secrets]
 DEFAULT_ADMIN_PASSWORD = "${random:24}"
+MAILER_AUTH_PASSWORD = ""
 POSTGRES_PASSWORD = "${postgres.password}"
 STORAGE_DRIVER = "Type=S3; Region=${storage.region}; Endpoint=${storage.endpoint}; AccessKeyId=${storage.access_key_id}; SecretAccessKeyId=${storage.secret_access_key}; Bucket=${storage.bucket}"
 

@@ -1,3 +1,8 @@
+# Joplin Server reads a visitor's address only from X-Real-IP, which Fly Proxy doesn't send. nginx sets it.
+container = "joplin"
+machine_config = "containers.json"
+swap_size_mb = 512
+
 [build]
   image = "joplin/server:3.8.1@sha256:389203934a6cd710742db0d760be0a71e0fe18777a7f6851dd6bfca6372fb232"
 
@@ -6,7 +11,7 @@
   DB_CLIENT = "pg"
 
 [http_service]
-  internal_port = 22300
+  internal_port = 8080
   force_https = true
   auto_stop_machines = "off"
   auto_start_machines = true

@@ -1,4 +1,4 @@
-Know where your visitors come from and what they do, without cookies, consent banners or handing your data to Google. Umami is a free, open source web analytics tool that you host yourself, and a privacy-friendly alternative to Google Analytics. One small script on your site records page views, visitors, referrers, devices and countries, and the events you choose to track. Funnels, goals, journeys and retention reports show what people do after they arrive, on a dashboard that anyone on your team can read.
+Know where your visitors come from and what they do, without cookies or handing your data to Google. Umami is a free, open source web analytics tool that you host yourself, and a privacy-friendly alternative to Google Analytics. One small script on your site records page views, visitors, referrers, devices and countries, and the events you choose to track. Funnels, goals, journeys and retention reports show what people do after they arrive, on a dashboard that anyone on your team can read.
 
 This template runs Umami on Fly.io with a Managed Postgres database, generated keys and an HTTPS address, ready to track your first site a few minutes after you choose Deploy.
 
@@ -19,7 +19,7 @@ Google Analytics is free and detailed, and connects to Google Ads, but it sets c
 
 ### Umami vs Plausible
 
-Plausible is a privacy-friendly analytics service made and hosted in the EU, paid after a free trial, with a self-hosted community edition. Umami has a free hosted plan and a self-hosted edition that needs only Postgres, and adds funnels, journeys and retention reports. Pick Plausible if you want a paid hosted service in the EU. Pick Umami for product reports and free self-hosting.
+Plausible is a privacy-friendly analytics service made and hosted in the EU, paid after a free trial, with a self-hosted community edition. Umami has a free hosted plan and a self-hosted edition that needs only Postgres, with funnels, journeys and retention reports included. Plausible's self-hosted edition leaves funnels and journeys out. Pick Plausible if you want a paid hosted service in the EU. Pick Umami for product reports and free self-hosting.
 
 ### Umami vs GoatCounter
 
@@ -45,7 +45,7 @@ Umami is a Node.js app that keeps everything in PostgreSQL. This template runs i
 ## After you deploy
 
 1. Sign in as `admin` with the password `umami`, and change it right away. Until you do, anyone who knows this default can get in.
-2. Under Websites, add your site, then copy the tracking code into the `<head>` of every page.
+2. Under Websites, add your site, then select Edit and copy the tracking code into the `<head>` of every page.
 3. Open your site in another tab and watch the visit arrive in Realtime.
 
 The deploy notes below cover people, backups, updates, ad blockers, a lost password and your own domain.

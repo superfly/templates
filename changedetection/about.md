@@ -25,7 +25,7 @@ Distill is a browser extension with a cloud service. Its free plan runs most che
 
 The makers of changedetection.io sell a hosted subscription with thousands of page watches included. It runs pages in real Chrome browsers, so it handles pages that need JavaScript, and there is nothing to install. See [changedetection.io](https://changedetection.io) for the plan.
 
-Self-hosting is free under the Apache 2.0 license, and your watches, your history and your notification settings stay on your own server. This template fetches pages as plain HTML, which covers most shops, news and documentation pages. Pages that only load with JavaScript need a browser service added, which the hosted plan includes.
+Self-hosting is free under the Apache 2.0 license, and your watches, your history and your notification settings stay on your own server. This template fetches pages as plain HTML, which covers many shops, news and documentation pages. Pages that only load with JavaScript need a browser service added, which the hosted plan includes.
 
 ## Hosting changedetection.io on Fly.io
 
@@ -62,7 +62,7 @@ The hosted changedetection.io subscription, if you want browsers included and no
 
 ### Can it track prices and restocks?
 
-Yes, on shops that put the price and stock in the page's data, as most large shops do. Set the watch to its restock and price mode, and choose which changes alert you.
+Yes, on shops that put the price and stock in the page's data, as many shops do. Set the watch to its restock and price mode, and choose which changes alert you.
 
 ### Can it watch pages that need JavaScript?
 

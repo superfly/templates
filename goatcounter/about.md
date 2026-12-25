@@ -66,7 +66,7 @@ GoatCounter.com, if you want it hosted. Google Analytics, if you need Google Ads
 
 ### Does GoatCounter need a cookie banner?
 
-It sets no cookies for your visitors. To count unique visits, it keeps each visitor's address and browser in memory until 8 hours after their last visit, then forgets them. Its author thinks it probably needs no GDPR consent notice, but says he isn't a lawyer.
+It sets no cookies for your visitors. To count unique visits, it keeps each visitor's address and browser in memory until 8 hours after their last visit, then forgets them. Its author thinks it probably needs no GDPR consent notice, but advises you to ask a lawyer if you want to be sure.
 
 ### Can I count visits without JavaScript?
 

@@ -15,7 +15,7 @@ This template runs Bugsink on Fly.io with a disk for its database and an HTTPS a
 
 ### Bugsink vs Sentry
 
-Sentry is the error tracker most teams know, and it does much more than errors: performance tracing, session replay and logs. Its free plan is for one user with a monthly error quota, and its paid plans grow with your volume. Bugsink does error tracking only, with the same SDKs, and the cost is one server, small enough to fit in Fly.io's Free plan, however many errors you send. Pick Sentry if you want tracing and replay in the same product. Pick Bugsink if errors are what you need, at a flat cost.
+Sentry is the error tracker most teams know, and it does much more than errors: performance tracing, session replay and logs. Its free plan is for one user with a monthly error quota, and its paid plans grow with your volume. Bugsink does error tracking only, with the same SDKs, and the cost is one server, small enough to fit in Fly.io's Free plan, with no price per error. Pick Sentry if you want tracing and replay in the same product. Pick Bugsink if errors are what you need, at a flat cost.
 
 ### Bugsink vs GlitchTip
 

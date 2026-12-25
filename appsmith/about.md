@@ -9,7 +9,7 @@ This template puts Appsmith on Fly.io with its database, its storage and an HTTP
 - **See the business on one page.** Draw charts from PostgreSQL, a REST API and Google Sheets side by side, with a date picker that drives all three.
 - **Put an approval step in the way.** Requests come in through a form, a manager presses Approve, and the query runs then and not before.
 - **Write code when dragging isn't enough.** Every field takes JavaScript, and you can add JavaScript libraries for dates, money or CSV files.
-- **Share a tool with one link.** Let people edit, or only use it, and make a page public when anyone should see it.
+- **Share a tool with one link.** Let people edit, or only use it, and make an app public when anyone should see it.
 
 ## Appsmith compared with other tools
 
@@ -23,7 +23,7 @@ Budibase is open source as well, and comes with its own tables and automations, 
 
 ### Appsmith vs NocoDB
 
-NocoDB turns a database into a spreadsheet that people can sort, filter and edit. That is often all you need, and it takes less memory. It doesn't let you design a screen with its own steps and buttons. Pick NocoDB if your team wants to work in the table. Pick Appsmith if you want to hide the table and show people the three things they need. Fly.io has a template for NocoDB too.
+NocoDB turns a database into a spreadsheet that people can sort, filter and edit. That is often all you need, and it takes less memory. It can put simple pages on top of those tables too. Appsmith goes further when a screen needs its own logic: what each button does, in which order, in JavaScript. Pick NocoDB if your team wants to work in the table. Pick Appsmith if you want to hide the table and show people the three things they need. Fly.io has a template for NocoDB too.
 
 ## Appsmith Cloud or self-hosting
 

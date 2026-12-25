@@ -27,7 +27,7 @@ Portkey was the hosted choice for teams, and is now the Prisma AIRS AI Gateway f
 
 ### Bifrost vs New API
 
-New API, which has a Fly.io template too, is made for sharing or reselling access to many accounts, with quotas for each user. Bifrost is made for teams that build software. Pick New API if you run a service for many users. Pick Bifrost for your own apps and colleagues.
+New API, which has a Fly.io template too, is made for groups of people who sign in, with a quota for each user. Bifrost is made for teams that build software. Pick New API for a class, a club or a whole company. Pick Bifrost for your own apps and colleagues.
 
 ## Hosting Bifrost on Fly.io
 
@@ -88,7 +88,7 @@ No. The first start asks for the setup token and an admin password, and the rest
 
 ## Deploy Bifrost on Fly.io
 
-Choose Deploy, pick a name and a region, and save the setup token. A few minutes later you add your first provider and hand out a key that can't spend more than you decide.
+Choose Deploy, pick a name and a region, and save the setup token. A few minutes later you add your first provider and hand out a key with a budget that you set.
 
 ## Links
 

@@ -1,0 +1,52 @@
+kill_timeout = "60s"
+
+[build]
+  image = "semitechnologies/weaviate:1.41.3@sha256:e300d41faf1cff599b567b3120c658a5bb7edc7eef8334951316cafb2ae814c2"
+
+[env]
+  PERSISTENCE_DATA_PATH = "/var/lib/weaviate"
+  AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED = "false"
+  AUTHENTICATION_APIKEY_ENABLED = "true"
+  AUTHENTICATION_APIKEY_USERS = "admin"
+  # The data belongs to this node name. Without it, Weaviate uses the Machine's ID.
+  CLUSTER_HOSTNAME = "node1"
+  ENABLE_MODULES = "backup-filesystem"
+  BACKUP_FILESYSTEM_PATH = "/var/lib/weaviate/backups"
+  # Weaviate can't read a Machine's memory size. Keep this at about 80% of the memory below.
+  GOMEMLIMIT = "400MiB"
+  DISABLE_TELEMETRY = "true"
+
+[[mounts]]
+  source = "weaviate_data"
+  destination = "/var/lib/weaviate"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/v1/.well-known/ready"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 50051
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 50051
+    handlers = ["tls", "http"]
+    http_options = { h2_backend = true }
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

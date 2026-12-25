@@ -1,0 +1,33 @@
+format = 1
+
+name = "Weaviate"
+summary = "A vector database for AI search that can turn your text into embeddings"
+category = "data"
+logo = "logo.png"
+website = "https://weaviate.io"
+source = "https://github.com/weaviate/weaviate"
+
+[secrets]
+AUTHENTICATION_APIKEY_ALLOWED_KEYS = "${random:32}"
+
+[[steps]]
+title = "Save your API key"
+text = "Every client asks for it. It can read, change and delete everything."
+copy = "${secrets.AUTHENTICATION_APIKEY_ALLOWED_KEYS}"
+
+[[steps]]
+title = "Connect your app"
+text = "Use this as the HTTP host with port 443, and as the gRPC host with port 50051. Both are secure."
+copy = "${app.host}"
+
+[[steps]]
+title = "Add your first objects"
+text = "Weaviate has no web page of its own. Its guide shows how to connect, make a collection and search it."
+link = "https://docs.weaviate.io/weaviate/connections/connect-custom"
+link_text = "Open the guide"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that search it, with its data on one volume."

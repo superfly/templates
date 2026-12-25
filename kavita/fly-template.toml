@@ -1,0 +1,31 @@
+format = 1
+
+name = "Kavita"
+summary = "Your own reading server for comics, manga and books"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.kavitareader.com"
+source = "https://github.com/Kareadita/Kavita"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the address can."
+link = "${app.url}"
+link_text = "Create the admin account"
+
+[[steps]]
+title = "Copy your books to the server"
+text = "Run this on your computer, with your own folder in place of ./library. Inside it, make a folder for each kind, such as Comics, Manga and Books."
+copy = "fly ssh sftp put -R ./library /kavita/config/library -a ${app.name}"
+
+[[steps]]
+title = "Add a library"
+text = "Choose a folder under /kavita/config/library, such as /kavita/config/library/Comics."
+link = "${app.url}/settings#admin-libraries"
+link_text = "Open libraries"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your phone, tablet and e-reader can open a book at any time."

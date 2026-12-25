@@ -40,13 +40,13 @@ This template runs PrestaShop on one VM that stays on, which Fly.io calls a Mach
 
 - **The cost doesn't grow with your sales.** A good month brings orders, not a bigger platform bill.
 - **It's near your customers.** Pick the region where most of them live, so pages open fast.
-- **A sale day has room.** The Machine can work far above its usual speed for busy hours, and you can make it bigger with one setting.
+- **A sale day has room.** The Machine can work far above its usual speed for short rushes. Before a big sale, make it bigger with one setting, and make it small again after it.
 - **Checkout is on HTTPS from the first minute.** Fly.io gets the certificate and renews it, for your own domain too.
 - **Your store has a daily copy.** Fly.io takes a snapshot of the Volume each day and keeps it for five days.
 
 ## After you deploy
 
-1. Copy the admin password from the first step, and find your admin page with the command in the second one.
+1. Copy the admin password from the first step, and find your admin page with the command in the second one. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Set your time zone and add a mail server, so that buyers get their order emails.
 3. Add a way to pay, such as PrestaShop Checkout or Stripe, and set what shipping costs.
 4. Delete the sample products, add your own and place a test order.
@@ -79,9 +79,9 @@ Yes. Run `fly certs add <domain>`, point the domain's DNS at the app, and put th
 
 Yes. PrestaShop imports products, categories and customers from CSV files, which most store systems can export. Do it before you delete the old store, and compare the two.
 
-### Does it send order emails?
+### What are the alternatives to PrestaShop?
 
-Yes, after you connect a mail server in the admin. Any email service that gives you SMTP details works. Until then, buyers see their order on the page but get no email.
+Shopify, if you want somebody else to run it. WooCommerce, if you already have a WordPress site. Magento Open Source, for a large catalog and a team of developers. PrestaShop's own hosted offer, for the same software with no server.
 
 ### Is my store safe?
 

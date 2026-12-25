@@ -22,7 +22,7 @@ About $9.52 in Ashburn (`iad`): $8.77 for the Machine and $0.75 for the volume. 
 The first start copies PrestaShop to the volume and installs it, which takes 1 to 2 minutes. One restart in the log at the end is normal: the image tries to delete an install folder that PrestaShop already deleted.
 
 1. Copy the admin password that the launch shows.
-2. Find your admin page. PrestaShop gives its folder a random name, such as `admin123abcdefgh`:
+2. Find your admin page. PrestaShop gives its folder a random name, such as `admin123abcdefgh`. This command shows it, and it needs [flyctl](https://docs.fly.io/flyctl/install) on your computer:
 
    ```
    fly ssh console -a <app> --container prestashop -C 'find /var/www/html -maxdepth 1 -name admin[0-9]*'

@@ -53,7 +53,7 @@ copy = "${secrets.ADMIN_PASSWD}"
 
 [[steps]]
 title = "Find your admin page"
-text = "PrestaShop gives its admin folder a random name. This command shows it. The page is at your store's address, a slash and that name."
+text = "PrestaShop gives its admin folder a random name. This command shows it, and it needs flyctl on your computer. The page is at your store's address, a slash and that name."
 copy = "fly ssh console -a ${app.name} --container prestashop -C 'find /var/www/html -maxdepth 1 -name admin[0-9]*'"
 
 [[steps]]

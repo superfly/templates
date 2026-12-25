@@ -51,11 +51,11 @@ In a Typesense client, the node is host `<app>.fly.dev`, port `443`, protocol `h
 - **Back up:** ask Typesense for a copy it has finished writing, then download it to your computer:
 
 ```sh
-curl -X POST "$TS/operations/snapshot?snapshot_path=/data/backup" -H "X-TYPESENSE-API-KEY: $KEY"
-fly ssh sftp get -R /data/backup
+curl -X POST "$TS/operations/snapshot?snapshot_path=/tmp/backup" -H "X-TYPESENSE-API-KEY: $KEY"
+fly ssh sftp get -R /tmp/backup typesense-$(date +%F)
 ```
 
-  Many teams also keep the records in their main database, so they can build the search again from there. Fly.io's daily snapshots, kept 5 days, are another copy.
+  The copy in `/tmp` isn't on the volume, and the next restart clears it. Many teams also keep the records in their main database, so they can build the search again from there. Fly.io's daily snapshots, kept 5 days, are another copy.
 - **Change the admin key:** `fly secrets set TYPESENSE_API_KEY=<new key>`. Keys you made through the API keep working.
 - **Grow the volume:** `fly volumes extend <volume id> -s <GB>`.
 
@@ -70,7 +70,8 @@ fly ssh sftp get -R /data/backup
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 25 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 23 s |
 
-A search for "hary poter" found "Harry Potter", before and after a restart and a redeploy. A request with no key and one with a wrong key got 401, and a search-only key could search but not delete. Another app reached port 8108 on the private network.
+A search for "hary poter" found "Harry Potter", before and after a restart and a redeploy. A request with no key and one with a wrong key got 401, and a search-only key could search but not delete. Another app reached port 8108 on the private network. The backup commands above worked with 20,000 records, also when an older copy was still in `/tmp/backup`.
 
 The logo is [`favicon.png`](https://typesense.org/favicon.png) from Typesense's website.

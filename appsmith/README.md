@@ -56,7 +56,7 @@ Appsmith reaches databases in the same Fly.io organization over the private netw
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 1 min 47 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 1 min 47 s |
 
 A stranger's sign-up was refused before the admin had an account, and the admin email signed up. An app with a live API query survived a restart and a redeploy. A datasource on Managed Postgres, over the private network, created a table and read a row back. An invited person joined with a recovery link and saw the app. Ten people with a call every 3 seconds got answers in about 0.25 seconds. 10 callers at once for 45 seconds gave no errors, with about 900 MB free.
 

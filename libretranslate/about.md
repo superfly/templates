@@ -56,7 +56,7 @@ The deploy notes below cover API keys, more languages, updates and backups.
 
 ### Is LibreTranslate free?
 
-Yes. The software is open source under the AGPL license, with no charge for a character or a language. The API on libretranslate.com is a paid service, and you don't need it when you host your own. Fly.io bills the server.
+Yes. The software is open source under the AGPL license, with no charge for a character or a language. The API on libretranslate.com is a paid service, and you don't need it when you host your own. Fly.io bills the server. This template is not officially associated with LibreTranslate or its products.
 
 ### How much does it cost to self-host LibreTranslate?
 

@@ -1,4 +1,4 @@
-Publish your writing, send it as a newsletter, and keep what your readers pay you. [Ghost](https://ghost.org) is a free, open source platform for blogs, newsletters and paid memberships: an independent alternative to Substack, and a simpler one to WordPress. You write a post once, and it goes to your site and to your subscribers' inboxes. Writers and newsrooms pick it because Ghost takes no share of their income, and because the site, the design and the subscriber list belong to them.
+Publish your writing, send it as a newsletter, and keep what your readers pay you. [Ghost®](https://ghost.org) is a free, open source platform for blogs, newsletters and paid memberships: an independent alternative to Substack, and a simpler one to WordPress. You write a post once, and it goes to your site and to your subscribers' inboxes. Writers and newsrooms pick it because Ghost takes no share of their income, and because the site, the design and the subscriber list belong to them.
 
 This template gives you a Ghost site with its own database and HTTPS, ready for you to open the editor.
 
@@ -102,3 +102,5 @@ Choose Deploy, pick a name for your site and a region near your readers. When it
 - [Move to Ghost](https://docs.ghost.org/migration)
 - [Ghost source on GitHub](https://github.com/TryGhost/Ghost)
 - [Volumes on Fly.io](https://docs.fly.io/volumes/overview)
+
+Ghost is a trademark of Ghost Foundation - <https://ghost.org>

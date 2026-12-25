@@ -53,4 +53,4 @@ LibreTranslate has no accounts. Every request needs an API key, the web page inc
 
 A request without a key and one with a wrong key were refused; a key from `ltmanage` translated. The key and the models survived a restart and a redeploy. The image's digest is the one Fly.io resolved for the tag.
 
-The logo is [`libretranslate/static/icon.svg`](https://github.com/LibreTranslate/LibreTranslate/blob/9ea7a9939fc60d329465ca49f7870123f0cc57d0/libretranslate/static/icon.svg) from the LibreTranslate repo, with its white fill made black, so it shows on a white page.
+The logo is [`libretranslate/static/icon.svg`](https://github.com/LibreTranslate/LibreTranslate/blob/9ea7a9939fc60d329465ca49f7870123f0cc57d0/libretranslate/static/icon.svg) from the LibreTranslate repo, with its white fill made black, so it shows on a white page. This template is not officially associated with LibreTranslate or its products.

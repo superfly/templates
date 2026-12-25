@@ -1,6 +1,6 @@
 # MLflow
 
-[MLflow](https://mlflow.org) tracks machine learning experiments: the parameters, metrics and files of each run, and a registry for the models you keep. It also records traces from LLM apps and agents. This template runs the official `full` image, version 3.18.2, with MLflow's own sign-in on.
+[MLflow™](https://mlflow.org) tracks machine learning experiments: the parameters, metrics and files of each run, and a registry for the models you keep. It also records traces from LLM apps and agents. This template runs the official `full` image, version 3.18.2, with MLflow's own sign-in on.
 
 ## What it creates
 
@@ -48,4 +48,4 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 
 `admin` with the password from the launch could use the API, and a request with no password or a wrong one got 401, including the sign-up page. An experiment, a run and its metric survived a restart and a redeploy.
 
-The logo is [`docs/static/images/logos/mlflow-logo.svg`](https://github.com/mlflow/mlflow/blob/505a58edbaab055505e6073590ec854d10555ffc/docs/static/images/logos/mlflow-logo.svg) from the MLflow repo, at v3.18.2.
+The logo is [`docs/static/images/logos/mlflow-logo.svg`](https://github.com/mlflow/mlflow/blob/505a58edbaab055505e6073590ec854d10555ffc/docs/static/images/logos/mlflow-logo.svg) from the MLflow repo, at v3.18.2. MLflow is a trademark of LF Projects, LLC.

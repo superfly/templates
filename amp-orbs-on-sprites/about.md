@@ -59,7 +59,7 @@ An Orb is a cloud computer for one Amp thread. The agent runs its commands there
 
 ### Is it free?
 
-The connecting service is open source under the MIT license, and Amp doesn't charge for self-hosted Orbs on its Hobby, Individual and Teams plans. Fly.io bills for the small Machine and for the Sprites while they work, and the model usage is billed by Amp, or by your own provider if you connect a subscription or an API key.
+The connecting service is open source under the MIT license, and Amp doesn't charge for self-hosted Orbs on its Hobby, Individual and Teams plans. Fly.io bills for the small Machine and for the Sprites while they work, and the model usage is billed by Amp, or by your own provider if you connect a subscription or an API key. The Amp name and logo belong to Amp. This template is not made or endorsed by Amp.
 
 ### How much does it cost to self-host Amp Orbs?
 

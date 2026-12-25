@@ -49,4 +49,4 @@ PrivateBin has no accounts. Open `https://<app>.fly.dev`, write a paste, pick wh
 
 A paste was stored and read back, and it survived a restart, a redeploy and a stop and start. With `conf.php` (the first row), pastes from two addresses within 10 seconds were both stored, and a second paste from one address was refused.
 
-The logo is [`img/icon.svg`](https://github.com/PrivateBin/PrivateBin/blob/802b834509628a94a376112ea6561914741d649e/img/icon.svg) from the PrivateBin repo.
+The logo is [`img/icon.svg`](https://github.com/PrivateBin/PrivateBin/blob/802b834509628a94a376112ea6561914741d649e/img/icon.svg) from the PrivateBin repo. It is by [rugk](https://github.com/rugk), under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

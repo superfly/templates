@@ -1,6 +1,6 @@
 # Grafana
 
-[Grafana](https://grafana.com/oss/grafana/) shows your metrics, logs and database queries as dashboards, and sends alerts when a value crosses a line. It reads from Prometheus, Loki, Postgres, MySQL and many other data sources. This template runs the official image, version 13.4.1.
+[Grafana®](https://grafana.com/oss/grafana/) shows your metrics, logs and database queries as dashboards, and sends alerts when a value crosses a line. It reads from Prometheus, Loki, Postgres, MySQL and many other data sources. This template runs the official image, version 13.4.1.
 
 ## What it creates
 
@@ -57,4 +57,4 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 The admin signed in with the password from the launch, a wrong password and a stranger's sign-up were refused, and a dashboard and a data source's saved password survived a restart, a redeploy and an upgrade from 13.4.0.
 
-The logo is [`public/img/grafana_icon.svg`](https://github.com/grafana/grafana/blob/4382f47d9e675888cc1d547a3c6dd559b255a358/public/img/grafana_icon.svg) from the Grafana repo, at v13.4.0.
+The logo is [`public/img/grafana_icon.svg`](https://github.com/grafana/grafana/blob/4382f47d9e675888cc1d547a3c6dd559b255a358/public/img/grafana_icon.svg) from the Grafana repo, at v13.4.0. Grafana is a trademark of Grafana Labs. This template is not affiliated with, endorsed or sponsored by Grafana Labs or its affiliates.

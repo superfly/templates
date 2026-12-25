@@ -1,4 +1,4 @@
-Give your family or team the Bitwarden apps, with the paid features included, on a server you own. [Vaultwarden](https://github.com/dani-garcia/vaultwarden) is a free, open source password manager server that works with the official Bitwarden apps: a Bitwarden server you host yourself. Everyone uses Bitwarden's browser extensions, phone apps and desktop apps, pointed at your server in place of Bitwarden's cloud. Every account gets features that Bitwarden sells with its paid plans, such as the built-in authenticator, file attachments and emergency access.
+Give your family or team the Bitwarden® apps, with the paid features included, on a server you own. [Vaultwarden](https://github.com/dani-garcia/vaultwarden) is a free, open source password manager server that works with the official Bitwarden apps: a Bitwarden server you host yourself. Everyone uses Bitwarden's browser extensions, phone apps and desktop apps, pointed at your server in place of Bitwarden's cloud. Every account gets features that Bitwarden sells with its paid plans, such as the built-in authenticator, file attachments and emergency access.
 
 This template runs Vaultwarden on Fly.io with HTTPS and an encrypted disk for your vaults, ready for your first account a few minutes after you choose Deploy.
 
@@ -50,7 +50,7 @@ The deploy notes below cover backups, updates and email.
 
 ### Is Vaultwarden free?
 
-Yes. It is open source under the AGPL-3.0, with no paid tier, license key or seat count, and every account gets Premium features such as the authenticator and attachments. On Fly.io you pay only for the Machine and its Volume.
+Yes. It is open source under the AGPL-3.0, with no paid tier, license key or seat count, and every account gets Premium features such as the authenticator and attachments. On Fly.io you pay only for the Machine and its Volume. Vaultwarden is not associated with Bitwarden or Bitwarden, Inc.
 
 ### How much does it cost to self-host Vaultwarden?
 

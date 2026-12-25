@@ -23,6 +23,12 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **Keys typed in the web UI** are kept by the app on the Sprite for the next visit.
 - Not tested: a full translation (no service with a key was used), and an upgrade from an older version.
 
+## Update and back up
+
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It installs the new version beside the old one, in `~/pdf2zh/venv-<version>`. Delete the old folder when the new one works.
+- **Back up:** download the PDFs that you want to keep. Nothing else on the Sprite needs a copy.
+- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+
 ## Troubleshooting
 
 - **The page doesn't load.** Read `/.sprite/logs/services/http.log` on the Sprite. The first start downloads assets and can take a minute.

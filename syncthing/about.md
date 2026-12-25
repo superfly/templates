@@ -1,63 +1,92 @@
-Syncthing keeps folders the same on your computers, phones and servers. The devices send files to each other over encrypted connections, with no account. A server adds a device that is always on, so your laptop and your phone can sync even when they are never online together. It is open source under the MPL 2.0 license.
+Keep the same folders on all your computers and your phone, without giving the files to a cloud company. Syncthing is a free, open source alternative to Dropbox for sync. Your devices send changes straight to each other over encrypted connections, with no account and no storage plan. It has one weak spot. Two devices only sync while both are on.
+
+This template fixes that. It runs Syncthing on Fly.io as the device that never sleeps, so your laptop's changes are ready when your phone wakes up.
 
 ## What you can do with Syncthing
 
-- Keep documents, notes or photos the same on several computers.
-- Share a folder with someone else's Syncthing, once each side accepts the other device.
-- Keep old versions of changed and deleted files on the server, with file versioning.
-- Store a copy that the server can't read. Syncthing still calls this feature beta.
+- **Leave the office, go on at home.** The folder on your desktop is the folder on your laptop.
+- **Bring your notes along.** Keep an Obsidian vault or a password database the same on each device.
+- **Get photos off your phone.** Camera pictures arrive on your computer by themselves.
+- **Go back to yesterday's file.** Turn on versioning on the server, and it keeps the old copies.
+- **Share a folder with a friend.** Both sides accept once, and it stays in sync.
+- **Hide files from your own server.** Set a password on a shared folder, and the server stores only encrypted data. Syncthing calls this feature beta.
+
+## Syncthing compared with other tools
+
+### Syncthing vs Dropbox
+
+Dropbox works at once, has a web page for your files, share links for anyone, and apps for each phone. It also has a storage limit per plan, and your files are on its servers. Syncthing has no web page for the files and no links. Pick Dropbox to share with people who have no patience for software. Pick Syncthing to keep your own devices in step, with as much data as your disks hold.
+
+### Syncthing vs Google Drive
+
+Google Drive is about working together in the browser, in Docs and Sheets. Syncthing never opens a file, it only moves it. If your files are code, photos, music or notes, sync is all they need.
+
+### Syncthing vs Resilio Sync
+
+Resilio Sync works in a similar way, device to device, with good phone apps and folders that download on demand. It isn't open source. Syncthing publishes its code and its protocol, so anyone can check how it protects your files. Pick Resilio Sync for on-demand folders on a phone. Pick Syncthing for open software.
+
+### Syncthing vs Nextcloud
+
+Nextcloud is a server with a web page, users, a calendar and much more, and all devices sync with that server. Syncthing has no center, so your devices still sync with each other if the server is off. Pick Nextcloud for a team. Pick Syncthing for your own machines.
 
 ## Hosting Syncthing on Fly.io
 
-Syncthing is one process with a sync port and a web page for settings. It needs a disk for the synced folders, its index and the keys that identify the device.
-
-This template runs Syncthing on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for all of that. The sync port has a dedicated IPv4 address, billed monthly, because Syncthing does its own encryption. The web page has no public address.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Run `fly proxy 8384 -a <app>`, leave it running, and open `http://localhost:8384`. Set both a user and a password under Actions > Settings > GUI: a password alone leaves the page open. Until you do, anyone in your Fly.io organization who can run `fly proxy` can open the page, and so can the organization's other apps.
-2. Copy the server's ID from Actions > Show ID. On your computer, select Add Remote Device and paste it. Under Advanced, set Addresses to `tcp://<app>.fly.dev:22000`, because automatic discovery may not find the server.
-3. Accept your computer on the server's page. Share a folder from your computer, then accept it on the server with a path on the Volume, such as `~/Photos`.
-4. To keep old files, edit the folder on the server and pick a type under File Versioning. It is off by default.
-5. To back up the server's identity and settings, run `fly ssh sftp get -R /var/syncthing/config`. Keep that copy private: anyone who has it can pose as your server.
-6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+Any computer that stays on can be the meeting point, but a machine at home sits behind a router, and other devices often reach it only through slow relays. This template runs Syncthing on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the folders, the index and the server's identity. The sync port has a dedicated IPv4 address, billed monthly, so your devices connect to it directly. The page with the settings has no public address. You open it through a tunnel from your own computer.
 
 ## Why run Syncthing on Fly.io
 
-- **There is always a device to sync with.** The Machine stays on, so a change from your phone reaches your laptop later.
-- **The settings page stays off the internet.** Only the sync port is public, and it accepts only devices you added.
-- **The server's copy is on a Volume encrypted at rest.**
+- **There is always someone to sync with.** The Machine stays on, so changes don't wait for two devices to meet.
+- **A copy in another place.** If the laptop is stolen or the house has a power cut, the folder is still on an encrypted Volume.
+- **Direct and quick.** The server has a fixed address, so your devices don't need a relay to find it.
+- **Closed by default.** The settings page isn't on the internet, and the sync port only talks to devices that you accepted.
+
+## After you deploy
+
+1. Open the tunnel with the command from the deploy, then open the settings page and set a user name and password.
+2. Copy the server's device ID and add it in Syncthing on your computer, with the address from the deploy notes.
+3. Accept your computer on the server.
+4. Share a folder and accept it on the server. Then add your phone the same way.
+
+The deploy notes below cover the exact addresses, versioning, updates and backups.
 
 ## Questions
 
+### Is Syncthing free?
+
+Yes. It is free and open source under the MPL-2.0 license, with no paid plan and no limit on devices or data. Fly.io bills for the server.
+
+### How much does it cost to self-host Syncthing?
+
+The software costs nothing, so the cost is one small Machine, a Volume the size of your folders and the IPv4 address. This page shows that monthly cost before you deploy. Data that your devices download from the server is billed too.
+
+### What are the alternatives to Syncthing?
+
+Dropbox or Google Drive, for a hosted drive with links and apps. Resilio Sync, for a similar tool with on-demand folders. Nextcloud or Cloudreve, for a self-hosted drive with a web page.
+
+### Do I need a server for Syncthing?
+
+No, two devices are enough. A server helps when they are rarely on at the same time, for example a phone and a laptop.
+
 ### Is Syncthing a backup?
 
-No. A file you delete or damage on one device changes on all of them. File versioning on the server helps, but Syncthing's docs advise a separate backup tool. Fly.io's daily snapshots of the Volume last only 5 days.
+Not by itself. If you delete a file on one device, it goes on the others too. Versioning on the server keeps old copies, and a separate backup tool is still a good idea for files you can't lose.
 
-### Can the Syncthing server read my files?
+### Does Syncthing work on Android and iPhone?
 
-Yes, unless you set an encryption password for it when you first share the folder, on the Sharing tab on your own computer. It then can't see the contents, names or dates of your files. It can still see file sizes, the folder's label and when files change.
+Yes, with apps by other makers. Syncthing-Fork is one for Android, and Synctrain and Möbius Sync are for the iPhone. iPhones limit work in the background, so open the app now and then.
 
-### Is there a Syncthing app for phones?
+### Can the server read my files?
 
-Not from the Syncthing project, which ended its Android app in 2024. Others make apps with Syncthing inside: Syncthing-Fork for Android, and Synctrain or Möbius Sync for iPhone.
+Yes, like any device that has a normal copy. If you don't want that, set an encryption password for the server when you share the folder.
 
-### What happens when two devices change the same file?
+## Deploy Syncthing on Fly.io
 
-Syncthing keeps both. The older one gets `sync-conflict` in its name.
-
-### How much can Syncthing store on the server?
-
-As much as fits on the Volume. To add space, run `fly volumes extend <volume id> -s <size in GB>`. A Volume can't shrink.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the sync address. A few minutes later you connect your laptop, share a folder and watch it arrive.
 
 ## Links
 
 - [Syncthing website](https://syncthing.net)
 - [Syncthing source on GitHub](https://github.com/syncthing/syncthing)
 - [Syncthing docs](https://docs.syncthing.net)
-- [Untrusted devices](https://docs.syncthing.net/users/untrusted)
-- [File versioning](https://docs.syncthing.net/users/versioning)
-- [fly proxy](https://docs.fly.io/flyctl/cmd/fly_proxy)
-- [Manage Fly Volumes](https://docs.fly.io/volumes/volume-manage)
+- [Encrypted folders on an untrusted device](https://docs.syncthing.net/users/untrusted)
+- [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)

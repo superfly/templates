@@ -1,58 +1,100 @@
-Etherpad is a text editor in the browser where several people write in one document at the same time. Each person's text has its own color, a chat sits beside the document, and a slider plays back every change since the first letter. It suits meeting notes, drafts and workshops, because nobody needs an account to join. It is open source under the Apache License 2.0.
+Send a link, and everyone in the meeting is writing in the same document. Etherpad is a free, open source editor for writing together in real time: a self-hosted alternative to Google Docs with no accounts, no ads and no company reading along. Each person's text has a color of its own, and a slider replays the whole document from the first letter. Schools, newsrooms and communities such as Wikimedia have used it for years, because it opens at once and needs no explaining.
+
+This template gives you an Etherpad of your own with HTTPS, a private admin page and every pad saved.
 
 ## What you can do with Etherpad
 
-- Take meeting notes together: open a pad, send the link, and everyone types at once.
-- See who wrote each line, and play back the pad's history to find when a sentence changed.
-- Send a read-only link to people who should follow the text but not edit it.
-- Import a Word (`.docx`), HTML or text file, and export a pad as Word, PDF, HTML or text.
-- Add comments, headings or tables with plugins from the admin page.
+- **Take notes as a group.** Open a pad when the call starts, paste the link in the chat, and let six people write the minutes at once.
+- **Run a workshop.** Give each table a pad, and collect the ideas without a sign-up form.
+- **See who wrote what.** Colors show each author, and the time slider finds the moment when a sentence changed.
+- **Let people follow along.** Share a read-only link with those who should see the text and not touch it.
+- **Get the text out.** Export a pad as a Microsoft Word file, a PDF, HTML or plain text.
+- **Add what you miss.** Comments, headings, tables and many other plugins install from the admin page.
+
+## Etherpad compared with other tools
+
+### Etherpad vs Google Docs
+
+Google Docs has richer layout, suggestions and a home for all your files, and each editor who wants to be known by name needs a Google account. Etherpad has less formatting and far less in the way: a link, a name, and you're writing. Pick Google Docs for polished documents. Pick Etherpad for quick text with people outside your company, or where Google isn't allowed.
+
+### Etherpad vs HedgeDoc
+
+HedgeDoc, which has a Fly.io template too, is for people who write Markdown: it shows the source and the finished page side by side, and makes slides. Etherpad looks like a normal text editor. Pick HedgeDoc for a technical group. Pick Etherpad when some of the people have never heard of Markdown.
+
+### Etherpad vs Microsoft Word online
+
+Word for the web is right for a document that ends as a Word file with a company layout. It wants a Microsoft account and a place in OneDrive. Pick Word for contracts and reports. Pick Etherpad for the messy first hour, and export to Word when the text is ready.
+
+### Etherpad vs CryptPad
+
+CryptPad encrypts documents in the browser, so even its server can't read them. That makes it the choice for secrets. Etherpad is lighter, has the author colors and replay, and has far more plugins. Pick CryptPad if you don't trust the server. Pick Etherpad if the server is yours.
 
 ## Hosting Etherpad on Fly.io
 
-Etherpad is a Node.js server on one port. It uses WebSockets for live typing and a database for the pads and their history. A pad has no owner to ask for access: anyone who knows its name can open it, so a public server needs pad names that are hard to guess, or a password.
+There are public Etherpad servers that anyone can use, and that is also their weakness: you don't know who runs them or when old pads get deleted. With your own, the pads stay as long as you want.
 
-This template runs Etherpad on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the pads in a SQLite database. The launch sets the admin password you choose.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and create a pad. For private text, let Etherpad generate the name, because `meeting` is easy to guess.
-2. Open `/admin` and sign in as `admin` to manage pads and plugins.
-3. Change settings under `[env]` in `fly.toml` and deploy, such as `TITLE` for the site's name. An edit on the admin page's Settings tab is lost when the Machine stops, because that file isn't on the Volume.
-4. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-5. For a backup, open the app while nobody is writing and run `fly ssh sftp get /opt/etherpad-lite/var/etherpad.sq3`. It holds every pad with its history. To keep one pad, export it as an Etherpad file.
+Etherpad runs on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the pads and their history. The template sets up the database, replaces the default secrets that come with Etherpad, and asks you for one thing: an admin password.
 
 ## Why run Etherpad on Fly.io
 
-- **Between meetings, you pay only for storage.** The Machine stops when nobody uses it, and a stopped Machine isn't billed for CPU or memory. The next visit starts it again.
-- **Live typing works with no proxy to set up.** Fly Proxy passes WebSockets through and doesn't close idle ones.
-- **Every pad and its history are on a Volume encrypted at rest.** Fly.io snapshots it each day and keeps each snapshot for 5 days.
+- **Free time costs next to nothing.** Between meetings the Machine stops, and the next visitor wakes it.
+- **Typing feels live.** Pick a region near your group, and letters appear as they are typed.
+- **HTTPS from the start.** Guests see a secure address and no browser warning.
+- **Pads that last.** Every pad and its history is on an encrypted disk, with a snapshot each day.
+- **Your own address.** Use a domain such as `pad.example.com` that people can remember.
+
+## After you deploy
+
+1. Open the app and create a pad. Let Etherpad make up the name when the text is private.
+2. Send the link to someone and watch the colors appear.
+3. Open `/admin` with your password, and install a plugin or two.
+4. Export a pad at the end, so that everyone has a copy.
+
+The deploy notes below cover a password for the whole site, updates, backups and your own domain.
 
 ## Questions
 
-### Can I put a password on the whole site?
+### Is Etherpad free?
 
-Yes. Run `fly secrets set USER_PASSWORD=<password>`, add `REQUIRE_AUTHENTICATION = "true"` under `[env]` in `fly.toml`, and deploy. Everyone then signs in with the username `user` and that password before they can open a pad.
+Yes. It is open source under the Apache 2.0 license, with no paid edition and no limit on pads or people. Fly.io bills the server.
 
-### Do plugins survive a deploy?
+### How much does it cost to self-host Etherpad?
 
-Yes. Etherpad keeps its list of installed plugins on the Volume and downloads them again each time it starts.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Can I use my own domain?
+### What are the alternatives to Etherpad?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change `PUBLIC_URL`, `SSO_ISSUER`, `ADMIN_REDIRECT` and `USER_REDIRECT` in `fly.toml` to the new address and deploy, or link previews and the sign-in service keep the old one.
+Google Docs and Microsoft Word online, for hosted editors. HedgeDoc, for Markdown, with a Fly.io template of its own. CryptPad, for encrypted documents. A public Etherpad server, if you only need one pad for one hour.
 
-### Which files can't it open?
+### Do people need an account to use Etherpad?
 
-PDF, ODT, RTF and old Word (`.doc`) files need LibreOffice, which Etherpad's official image doesn't include. Save them as `.docx` or text first.
+No. They open the link and write. They can add a name so that others know who they are.
+
+### Who can read my pads?
+
+Anyone who knows a pad's name can open it, so the name works like a key. Use the long random names that Etherpad makes for anything private. You can also put one password on the whole site.
+
+### Can I import a Word document into Etherpad?
+
+Yes, for current Word files, HTML and plain text. PDF and older Word files don't import with this template, so save those in a newer format first.
+
+### How many people can write in one pad?
+
+A normal meeting or class is no problem for the server in this template. For a large event, make several pads or give the Machine more memory.
+
+### Can I use Etherpad at a school?
+
+Many schools do, because pupils don't need accounts and the text stays on the school's own server. Choose a region in your part of the world, and turn on the site password.
+
+## Deploy Etherpad on Fly.io
+
+Choose Deploy, set an admin password and pick a region. A few minutes later you can open a pad, send the link, and start the meeting with everyone on the same page.
 
 ## Links
 
 - [Etherpad website](https://etherpad.org)
-- [Etherpad source on GitHub](https://github.com/ether/etherpad)
 - [Etherpad docs](https://docs.etherpad.org)
-- [Settings for the Docker image](https://docs.etherpad.org/docker.html)
 - [Etherpad plugins](https://etherpad.org/plugins)
+- [Etherpad source on GitHub](https://github.com/ether/etherpad)
+- [Volumes on Fly.io](https://docs.fly.io/volumes/overview)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)

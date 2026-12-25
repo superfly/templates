@@ -50,6 +50,17 @@ fly logs -a <app> --no-tail | grep 'default user'
 - **256 MB is the size,** the smallest there is. With 10 clients pulling a 31 MB layer for 30 seconds (87 pulls, 2.7 GB) and then 10 clients reading a manifest for 20 seconds (268 requests), no request failed, and 142 MB stayed free.
 - Not tested: a full volume and its growth, and images for other platforms.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Start the Machine first.** `fly ssh` needs a running Machine, so open the app's address before you use it. It doesn't count as traffic, so for a long cleanup or copy, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy first.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** run `fly ssh sftp get -R /var/lib/registry` for a copy of the images and the password file. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Add a user:** run `docker run --rm --entrypoint htpasswd httpd:2 -Bbn <user> <password>` on your computer. In `fly ssh console`, add the line it prints with `printf '\n%s\n' '<line>' >> /var/lib/registry/auth/htpasswd`. To remove a user, delete their line with `vi`.
+- **List the images:** `curl -u docker https://<app>.fly.dev/v2/_catalog`. `/v2/<image>/tags/list` lists the tags of one.
+- **Delete an image:** use the digest that `docker buildx imagetools inspect <app>.fly.dev/<image>:<tag>` shows: `curl -u docker -X DELETE https://<app>.fly.dev/v2/<image>/manifests/<digest>`. Then free the disk space with the `garbage-collect` command in Known limits.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

@@ -1,62 +1,92 @@
-OneDev is a self-hosted Git server with issues, pull requests, build pipelines and package registries in one app. It does the work of GitHub or GitLab on your own server, and links each issue to the commits that fix it and the builds that ship it. The Community Edition is free and open source under the MIT license.
+Plan the work, review the code and ship the build without three different tools. OneDev is a self-hosted Git server with issues, pull requests, CI/CD pipelines and package registries in one app, and an open source alternative to GitHub, GitLab and Jira. The parts know about each other. Open an issue, and you see the commits that fixed it and the build that shipped it. The Community Edition is free, with no limit on users.
+
+This template runs OneDev on Fly.io with an admin account, a disk for your code and an HTTPS address, so you can create your first project a few minutes after you choose Deploy.
 
 ## What you can do with OneDev
 
-- Search code by symbol in any commit, and comment on any line, not only in a pull request.
-- Require approvals for a branch, such as two reviewers from one group.
-- Move an issue along by itself: a commit that says "Fix #14" can close it.
-- Publish Docker images and npm, Maven, PyPI, NuGet or Helm packages next to the code.
-- Turn emails from customers into issues, once you set up mail.
+- **Find code the way your editor does.** Search by symbol in any commit, and jump from a use to its definition in the browser.
+- **Talk about any line at any time.** Comment on code when you read it, not only when it is part of a pull request.
+- **Let issues move by themselves.** A commit that says "Fix #14" can close the issue, and a finished build can mark it as released.
+- **Make a pipeline without YAML.** A visual editor builds the CI/CD job, and OneDev keeps it as code in the repository.
+- **Ship packages from the same place.** Publish Docker images and npm, Maven, PyPI, NuGet or Helm packages next to the source.
+- **Set the rules once.** Ask for two reviewers from a group, or for a passing build, before anything reaches the main branch.
+
+## OneDev compared with other tools
+
+### OneDev vs GitLab
+
+GitLab is the big all-in-one platform, with more features, more integrations and more people who know it. It also needs far more memory, and some of its best features are in paid tiers. OneDev puts the daily work of a small team in one lighter server. Pick GitLab for a large company with compliance needs. Pick OneDev if you like the all-in-one idea and don't want to look after a big installation.
+
+### OneDev vs GitHub
+
+GitHub has the community, the marketplace and hosted runners. OneDev has no public crowd, and in return your code stays on your server and nobody charges for each user. Its issues also go further, with custom fields and states that change by rule. Pick GitHub for open source. Pick OneDev for a team that wants its own process.
+
+### OneDev vs Gitea
+
+Gitea is a small, quick Git server that looks like GitHub. OneDev is bigger, with symbol search, a pipeline editor and issue workflows. Pick Gitea for simple hosting and code review on a small machine. Pick OneDev if you would otherwise add Jira and a CI server next to it. Fly.io has a template for each.
+
+### OneDev vs Jenkins and Jira
+
+Many teams run Jenkins for builds and Jira for issues, and spend time on the links between them. OneDev has both, so a build, a commit and an issue already belong together. Jenkins still wins when you depend on one of its many plugins.
 
 ## Hosting OneDev on Fly.io
 
-OneDev is a Java app. It needs at least 2 GB of memory, and more for many large repositories. It keeps its database and repositories inside its own program folder.
-
-This template runs OneDev on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for that folder. The first visit after a stop can show a 404 page while OneDev loads: wait and reload. The launch creates the `admin` account, so the open setup page never shows. Git runs over HTTPS only.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in as `admin` with the launch password.
-2. Close sign-up: by default, anyone who opens the address can make an account. Turn off "Enable Account Self Sign-Up" under Administration > Security Settings, and add people under Administration > User Management.
-3. Create a project and push to `https://<app>.fly.dev/<project>`, with your password or a token from My Access Tokens. For more room, run `fly volumes extend <volume id> -s <GB>`.
-4. For a backup, click Backup Now under Administration > System Maintenance > Database Backup, which downloads the database. Then run `fly ssh sftp get -R /opt/onedev/site` for the repositories and attachments.
-5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. OneDev upgrades the copy on the Volume when it starts.
+OneDev is a Java app that wants a real share of memory and a disk it can keep. This template runs it from the official image on one VM, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database, the repositories and the attachments. The Machine is sized so that OneDev starts well. It stops when nobody uses it and starts again on the next visit. A fresh OneDev shows an open setup page to its first visitor. Here the launch fills it in, creates the admin account and saves the HTTPS address, so nobody can get there before you.
 
 ## Why run OneDev on Fly.io
 
-- **Quiet days cost only storage.** A stopped Machine isn't billed for CPU or memory, and the next page view starts it.
-- **Code and history sit on one Volume, encrypted at rest.** Fly.io snapshots it every day and keeps each snapshot for 5 days.
-- **Clone addresses are right from the first deploy.** The template sets OneDev's server URL to the app's HTTPS address.
+- **Pay for working hours.** The Machine stops when the team goes home, and evenings and weekends cost only the disk.
+- **Nothing to claim, nothing to race.** Your admin account exists before the address is public.
+- **Clone addresses work at once.** The app's HTTPS address is already OneDev's server address, so the clone link you copy is right.
+- **Code and history in one safe place.** The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
+
+## After you deploy
+
+1. Save the admin password from the deploy and sign in as `admin`.
+2. Turn off self sign-up under Administration, Security Settings, and add your team.
+3. Create a project and push to it over HTTPS.
+4. For CI/CD, connect a computer that has Docker as an agent.
+
+The deploy notes below cover updates, backups, agents and a lost password.
 
 ## Questions
 
-### Where do build jobs run?
+### Is OneDev free?
 
-On a computer you add. Connect one that has Docker under Administration > Agents, then add a Remote Docker Executor under Administration > Job Executors. A connected agent keeps the Machine on. A Server Host Executor runs jobs on the OneDev Machine itself, but as root beside your repositories, so only for jobs you trust.
+Yes. The Community Edition is open source under the MIT license, for companies too, with Git hosting, issues, CI/CD and packages. The Enterprise Edition adds features such as high availability and support, for a price per user on [OneDev's pricing page](https://onedev.io/pricing).
 
-### Why didn't my scheduled job run?
+### How much does it cost to self-host OneDev?
 
-OneDev starts scheduled jobs and database backups only while it runs. Set `auto_stop_machines` to `off` in `fly.toml`, deploy, and open the app once.
+The software costs nothing, so the cost is one Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy. A team that works office hours pays for a part of that.
+
+### What are the alternatives to OneDev?
+
+GitLab, for the largest feature list. GitHub, for a hosted service and open source. Gitea, for a lighter Git server. Jenkins with a separate issue tracker, if you already have both.
+
+### Can OneDev run my CI/CD jobs on Fly.io?
+
+OneDev plans the jobs and shows the results on Fly.io, and the jobs run on an agent that you connect. The agent is any computer with Docker, such as a build server or a spare desktop. It connects out to OneDev, so it needs no open port.
+
+### Can I import from GitHub or GitLab?
+
+Yes. OneDev imports projects and issues from GitHub, GitLab, Gitea and Bitbucket, and issues from Jira and YouTrack. Push the repository, or let the importer clone it.
 
 ### Can people see my code without an account?
 
-No. Anonymous access is off by default, and a new account sees a project only if you give it a role there or the project has a default role.
+No. Anonymous access is off by default, and a new account sees a project only when you give it a role there. Turn off self sign-up on your first visit, so that only people you add can have an account.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change Server URL under Administration > System Settings, because clone addresses and links in emails use it.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and change the server address in OneDev's system settings, so clone links and emails use it.
 
-### What if I lose the admin password?
+## Deploy OneDev on Fly.io
 
-Open the app so it starts, then run `/opt/onedev/bin/reset-admin-password.sh <new password>` in `fly ssh console`. OneDev restarts, and two-factor sign-in is off for `admin`.
+Choose Deploy, enter your email, and pick a name and a region. Fly.io creates the Machine, the Volume, the admin account and the HTTPS address, and a few minutes later your code, issues and builds have one home.
 
 ## Links
 
 - [OneDev website](https://onedev.io)
-- [OneDev docs](https://docs.onedev.io)
 - [OneDev source on GitHub](https://github.com/theonedev/onedev)
-- [Back up and restore OneDev](https://docs.onedev.io/administration-guide/backup-restore)
+- [OneDev docs](https://docs.onedev.io)
 - [Community and Enterprise editions](https://onedev.io/pricing)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)

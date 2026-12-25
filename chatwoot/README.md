@@ -32,6 +32,18 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 - **One conversation takes 200 messages a minute.** Chatwoot refuses the rest until the minute ends.
 - Not tested: email, a custom domain, and the chat widget in a browser.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Then check `fly logs`: the worker has no health check.
+- **Your own copy:** run `pg_dump "$DATABASE_URL" -Fc -f /tmp/chatwoot.dump` in `fly ssh console -g web`, then `fly ssh sftp get -g web /tmp/chatwoot.dump`. Attachments stay in the Tigris bucket, not in this copy. Keep it with the three `ACTIVE_RECORD_ENCRYPTION_*` values: without them, Chatwoot can't read saved mailbox passwords or two-factor secrets.
+- **Turn on email:** set `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` and `MAILER_SENDER_EMAIL` with `fly secrets set`. An invited agent must open an emailed link before they can sign in.
+- **Add an agent without email:** invite them under **Settings > Agents**. Then open **Users** in `/super_admin`, edit the person, and fill in **Password** and **Confirmed at**. The first account opens `/super_admin`.
+- **Facebook and Instagram:** save the keys of your own Meta app in `/super_admin`.
+- **More traffic:** raise `memory` in `fly.toml` and deploy. Chatwoot's docs ask for 4 GB for up to 10,000 conversations a day.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `FRONTEND_URL` in `fly.toml` to the new address and deploy. Paste the chat script into your website again, because it holds the address.
+
 ## Troubleshooting
 
 - **`permission denied to create extension "vector"` in the release command.** The extensions aren't on. Turn them on with `fly mpg databases extensions enable`, then deploy again. The app's own database user can't.

@@ -29,6 +29,17 @@ PsiTransfer has no accounts.
 - **The volume holds the files.** For bigger transfers, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`.
 - Not tested: uploads of several GB.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up:** open the app so the Machine runs, then run `fly ssh sftp get -R /data/files`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Make the backup first.
+- **Limit the size:** add `PSITRANSFER_MAX_FILE_SIZE = "2000000000"`, in bytes, to `[env]` in `fly.toml` and deploy. `PSITRANSFER_MAX_BUCKET_SIZE` limits a whole upload.
+- **Delete an upload early:** the admin page only lists uploads. Copy the upload's SID from there and run `fly ssh console -C "rm -r /data/files/<SID>"`. The files are gone at once, but the link shows their names until the Machine restarts.
+- **Delete expired files on time:** PsiTransfer looks for them once a minute, but only while the Machine runs. If a visit to an expired link starts the Machine, the file still downloads for about a minute. To avoid that, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy. A one-time file that nobody downloads goes after 75 days.
+- **The upload password:** make it long, because PsiTransfer doesn't limit guesses.
+- **A download password** hides only the page that lists the files. A direct link to a file works without it.
+
 ## Troubleshooting
 
 - **The Machine exits at start with `EACCES` on `/data/lost+found`.** PsiTransfer reads every folder in its upload folder, and the volume's root holds `lost+found`. Keep `PSITRANSFER_UPLOAD_DIR = "/data/files"` in `fly.toml`.

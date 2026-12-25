@@ -1,56 +1,91 @@
-Owncast is a live video server with chat, for one channel that you run yourself. You stream to it from OBS or another broadcasting app, and people watch and chat on your own page. It is open source under the MIT license.
+Go live on your own page, with your own name on it and no ads before the show. Owncast is a self-hosted live streaming server with chat, and an open source alternative to Twitch and YouTube Live. You stream from OBS as you do now. Viewers open your address, watch and talk, and they don't need an account. No algorithm decides who sees you, and the chat, the look and the settings are yours.
+
+This template runs Owncast on Fly.io, with an address for OBS, an HTTPS page for viewers and a disk for your settings.
 
 ## What you can do with Owncast
 
-- Stream a concert or a church service from OBS to a page with your logo.
-- Let viewers chat without an account, and pick moderators who can hide messages and ban users.
-- Put the video or the chat on your existing website with an embed.
-- Tell viewers when you go live, through browser notifications or a Discord channel.
-- Let people follow your channel from Mastodon, once you turn that on.
+- **Stream events under your own brand.** A concert, a church service or a club night plays on a page with your logo and links.
+- **Talk with your viewers.** Chat is built in, works without sign-up, and lets you choose moderators.
+- **Put the show on your website.** Embed the video or the chat in a page you already have.
+- **Bring people back.** Tell viewers that you are live through browser notifications or Discord.
+- **Reach the Fediverse.** People can follow your channel from Mastodon once you turn that on.
+- **Keep your tools.** OBS, Streamlabs and other programs that send RTMP work with it.
+
+## Owncast compared with other tools
+
+### Owncast vs Twitch
+
+Twitch has the audience. People browse it, find new streamers and pay for subscriptions. It also has the ads, the rules and a share of your income. Owncast has no crowd of its own, so you bring your viewers. Pick Twitch to be discovered. Pick Owncast for people who already know you, or for a stream that has to be on your own site. Some streamers send the same show to both.
+
+### Owncast vs YouTube Live
+
+YouTube Live is free, scales to any audience and saves the recording. It also puts your show beside everyone else's, and a copyright claim can stop it in the middle. Pick YouTube for reach and an archive. Pick Owncast for a page with nothing on it but you.
+
+### Owncast vs PeerTube
+
+PeerTube is a self-hosted video site, with uploads, channels, comments and live streams. It is the larger system, with a database and more to look after. Pick PeerTube to replace YouTube's library. Pick Owncast for one live channel that is up in minutes.
+
+### Owncast vs Zoom
+
+Zoom is for conversations, where people speak and share screens. Owncast is one to many. For a talk with an audience that only listens and types, a web page is easier to join than a meeting.
 
 ## Hosting Owncast on Fly.io
 
-Owncast is one Go server that converts your video with ffmpeg while you stream. That work takes the CPU, while each viewer adds bandwidth. OBS sends its video over RTMP, a protocol that isn't HTTP, on port 1935. The settings, chat and users are in a SQLite database.
-
-This template runs Owncast on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and the live video. The launch adds a dedicated IPv4 address for RTMP, billed monthly.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Change both defaults right away. The admin password and the stream key start as `abc123`, which is in Owncast's public docs, so anyone could take over. Open `/admin`, sign in as `admin`, and change both under Configuration > Server Setup.
-2. In OBS, open Settings > Stream and choose Custom. Set the server to `rtmp://<app>.fly.dev/live` and paste your new stream key.
-3. Add your name, logo and Server URL under Configuration > General. Notifications stay off until the Server URL is set.
-4. Owncast saves its database every hour while it runs. Copy the files off with `fly ssh sftp get -R /app/data/backup`. They leave out your logo, custom emoji and plugins.
-5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`. A deploy cuts off a live stream.
+A live server has two doors. OBS sends video over RTMP, which isn't a web protocol, and viewers come in over HTTPS. Many hosts only offer the second. This template opens both. It runs Owncast from its official image on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the settings, the chat and the video in progress. The launch adds a dedicated IPv4 address, billed monthly, for OBS.
 
 ## Why run Owncast on Fly.io
 
-- **OBS connects directly.** The dedicated IPv4 address takes RTMP on port 1935, and the page has HTTPS on the same host name.
-- **Your home connection sends one stream.** The server sends it on to every viewer.
-- **Stream keys sit on an encrypted disk.** Keys and chat history are on a Volume encrypted at rest. Fly.io snapshots it every day and keeps each snapshot for 5 days.
+- **OBS connects without tricks.** RTMP has its own address on the usual port, so you paste the server and the key, and go live.
+- **Your home upload carries one stream.** The server sends it on to all the viewers, so a crowd doesn't slow your connection.
+- **More power for the big night.** Move to a larger Machine before the event, and back again the next day.
+- **Close to your audience.** Choose the region where your viewers live.
+
+## After you deploy
+
+1. Open the admin page right away and change the admin password and the stream key. Both start with a default that anyone can look up.
+2. Put the server address and your new key into OBS.
+3. Add your name, logo and links.
+4. Start a test stream and open your page on a phone.
+
+The deploy notes below cover video quality, updates and backups.
 
 ## Questions
 
-### Does Owncast keep recordings of my streams?
+### Is Owncast free?
 
-No. It keeps only the last part of a stream for playback, and clears it soon after the stream ends. To keep a copy, record in OBS.
+Yes. It is free and open source under the MIT license, and it takes no share of what you earn. Fly.io bills for the server and for the video that goes out to viewers.
+
+### How much does it cost to self-host Owncast?
+
+There are two parts. One is fixed, for the Machine, a Volume and the IPv4 address, and this page shows it before you deploy. The other is the video itself, because each viewer gets their own copy, billed as outbound data. A small audience costs little, and a large one can cost more than the server.
+
+### What are the alternatives to Owncast?
+
+Twitch, for an audience that finds you. YouTube Live, for free delivery and an archive. PeerTube, for a self-hosted video site. Zoom, for a meeting where everyone talks.
 
 ### How many people can watch?
 
-That depends on bandwidth more than CPU. Each viewer gets a copy of the video, which Fly.io bills as outbound data. For a large audience, connect S3-compatible object storage under Server Setup, and viewers load the video from there. You can't add a second Machine to share the load.
+Bandwidth sets the limit more than the server does. For a large audience, connect Owncast to S3-compatible object storage, and viewers load the video from there.
 
-### Is the stream from OBS encrypted?
+### Does Owncast record my streams?
 
-No. RTMP sends the video and the stream key as plain text. Use this key nowhere else, and replace it if someone else could have it. The web pages use HTTPS.
+No, it plays only what is live. Record in OBS at the same time, and you have a clean copy to upload anywhere.
+
+### Which software can I stream with?
+
+Anything that sends RTMP to a custom server. Most people use OBS, which is free. Phone apps such as Larix Broadcaster work too, so you can go live from the street.
 
 ### Can I make my stream private?
 
-Not with Owncast's own settings: anyone with the address can watch. A sign-in needs an authentication plugin. For the chat alone, you can require authentication under Configuration > Chat.
+Not with a built-in setting. Anyone with the address can watch, so share it only with the people you want, or add an authentication plugin.
 
-### I lost the admin password. How do I reset it?
+### Can I use my own domain?
 
-When you aren't live, run `fly ssh console`, then `cd /app && ./owncast -adminpassword '<new password>'`. It saves the password, then stops with an "address already in use" error, as expected. Run `fly apps restart <app>` to make the new password work.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and set the new address as the server URL in Owncast's admin page.
+
+## Deploy Owncast on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the IPv4 address and the HTTPS page. A few minutes later you change the passwords, press Start Streaming in OBS and see yourself live.
 
 ## Links
 
@@ -58,4 +93,4 @@ When you aren't live, run `fly ssh console`, then `cd /app && ./owncast -adminpa
 - [Owncast source on GitHub](https://github.com/owncast/owncast)
 - [Owncast docs](https://owncast.online/docs/)
 - [Object storage for Owncast](https://owncast.online/docs/storage/)
-- [Services and dedicated IPv4 on Fly.io](https://docs.fly.io/networking/services)
+- [Dedicated IPv4 and services on Fly.io](https://docs.fly.io/networking/services)

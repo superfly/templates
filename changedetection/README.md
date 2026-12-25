@@ -25,7 +25,22 @@ There is no user name and only one password. To remove it, use **Remove password
 - **Pages that need JavaScript don't render.** The template fetches pages as plain HTML. For JavaScript pages, changedetection.io needs a browser service, such as [sockpuppetbrowser](https://github.com/dgtlmoon/sockpuppetbrowser), which this template doesn't include.
 - **Wrong passwords cost a short wait.** After 3 in a row from one address, that address must wait 10 seconds before each new try. `USE_X_SETTINGS_PROXY_COUNT = "2"` in `fly.toml` makes the app count each visitor's own address.
 - **512 MB is the size.** At 256 MB, 15 watches (Wikipedia articles, Hacker News, Lobsters) checked at once left 50 MB free, which leaves little room for more. At 512 MB, 10 clients on the sign-in page for 30 seconds had no failures, with 322 MB free.
+- **Set the password before you share the address.** Until you do, anyone who opens it can change your watches and read the API key. If you waited, select **Regenerate API key** on the API tab, because the old key still works after you set a password. So does the RSS link, and the app can't renew it.
+- **The history grows.** It keeps all versions by default, so limit the history in **Settings** before the folder grows too large.
+- **One password, no user names.** Everyone edits the same watches.
+- **The first check only saves a version.** No alert comes before the page changes.
 - Not tested: alerts, an upgrade, and hundreds of watches.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Alerts:** open **Notifications**, add a service such as Slack, Telegram or Discord, and send a test. Email needs your own mail server.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can rewrite the saved files, and the old image doesn't change them back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open **Backups** in **Settings**, create a backup and download the zip. Keep it private: it holds the API key, any AI key and your notification addresses. Restore brings back watches and groups, not settings. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Forgotten password:** in `fly ssh console`, run `touch /datastore/removepassword.lock`, then run `fly apps restart <app>` on your computer. That removes the password, so open **Settings** and set a new one at once.
+- **JavaScript pages:** run a Chrome service, such as [sockpuppetbrowser](https://github.com/dgtlmoon/sockpuppetbrowser), and set its address in `PLAYWRIGHT_DRIVER_URL`. Browser Steps, the Visual Selector and screenshots need it too.
+- **Own domain:** run `fly certs add <domain>`, point its DNS at the app, set `BASE_URL` in `fly.toml` to the new address and run `fly deploy`. The `{{diff_url}}` link you can put in alerts keeps the old address until you do.
 
 ## Last tested
 

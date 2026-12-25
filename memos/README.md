@@ -36,6 +36,19 @@
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: an upgrade, email, and sign-in through an identity provider.
 
+## Update and back up
+
+- **After you launch a Machine from the dashboard,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Memos can't go back to an older version.
+- **Update the Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Your own copy:** Settings > Export & Import gives a ZIP of one account's notes as Markdown, with the files. It isn't a full backup: the volume's snapshots are.
+- **Add people** under Settings > Member, also when sign-up is off.
+- **An admin can open every note,** private ones included. Tell the people you invite.
+- **The Sprite for your whole organization:** run `fly sprites config update <name> --url-auth sprite --private-access org_users`. The web clipper can't reach a Sprite.
+- **"Too many requests" at sign-in:** wait up to 15 minutes, or run `fly apps restart <app>` to clear the block.
+- **A lost admin password:** in `fly ssh console`, run `apk add sqlite apache2-utils`, then `H=$(htpasswd -nbB x '<new password>' | cut -d: -f2)`, then `sqlite3 /var/opt/memos/memos_prod.db "UPDATE user SET password_hash='$H' WHERE username='<username>'"`.
+- **Your own domain, on a Machine:** run `fly certs add <domain>`, point its DNS at the app, set `MEMOS_INSTANCE_URL` in `fly.toml` and deploy. Otherwise copied links keep the old address.
+
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you turn on **Disallow user registration**. Turn it on, then delete their accounts in **Settings**, **Member**.

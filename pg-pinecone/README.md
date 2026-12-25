@@ -45,6 +45,16 @@ Another app connects with `postgres://postgres:<password>@<app>.internal:5432/po
 - **An upgrade needs one more command.** After you change the image, run `ALTER EXTENSION pg_pinecone UPDATE;` in each database that uses it. Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: a real Pinecone API key (the remote engine, embeddings and keyword search), an upgrade, and a connection from another app. The tunnel uses the same `<app>.internal` address.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the changelog first, and keep the same Postgres version at the end of the tag. Last, run `ALTER EXTENSION pg_pinecone UPDATE;` in each database that uses it.
+- **Back up:** run `fly ssh console -C "pg_dump -U postgres -Fc -f /tmp/backup.dump postgres"`, then `fly ssh sftp get /tmp/backup.dump`. It leaves out your other databases and the Pinecone key. With the key, a restored copy can overwrite the same Pinecone index. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Index your own table:** `SELECT pinecone.create_index('docs', 'embedding');`, where `docs` is your table and `embedding` its vector column. To filter by a column, add `, filter_column => 'tenant_id'` after `'embedding'`.
+- **What goes to Pinecone after you add a key:** the `remote` engine copies a table's vectors, and its filter column if you set one. Keyword and semantic search copy the text columns you choose, and `embed()` and `rerank()` send the text you give them.
+- **Memory for large indexes:** building a `native` index normally holds every vector in memory, about 3.1 GB for a million vectors of 768 dimensions. When that is over half the Machine's memory, the build works from a sample and takes longer. Raise `memory` under `[[vm]]` in `fly.toml`, and `size` if the deploy refuses it.
+
 ## Troubleshooting
 
 - **`function pinecone.create_index does not exist`.** The extensions aren't in this database. Run `CREATE EXTENSION vector;` and `CREATE EXTENSION pg_pinecone;`. In the `postgres` database, it means the first boot failed: Postgres runs the setup only while the volume is empty, so the logs of the first deploy show why.

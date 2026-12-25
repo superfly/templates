@@ -1,4 +1,4 @@
-Anything that changes over time leaves a trail: the heat in a greenhouse, the load on a server, the price of a stock, the battery of a van. [InfluxDB](https://www.influxdata.com) is an open source time-series database made to catch that trail as it arrives and answer questions about it in SQL. People pick it because it takes in readings from thousands of sources without a table design up front, throws old ones away on a schedule you set, and plugs straight into Telegraf and Grafana.
+Anything that changes over time leaves a trail: the heat in a greenhouse, the load on a server, the price of a stock, the battery of a van. [InfluxDB®](https://www.influxdata.com) is an open source time-series database made to catch that trail as it arrives and answer questions about it in SQL. People pick it because it takes in readings from thousands of sources without a table design up front, throws old ones away on a schedule you set, and plugs straight into Telegraf™ and Grafana.
 
 This template gives you InfluxDB 3 Core, the open source edition, on a server of your own on Fly.io. It starts on a private network with nothing open to the internet, and one command makes your admin token.
 
@@ -107,3 +107,5 @@ Choose Deploy, pick a name and a region, and Fly.io starts your database on its 
 - [Telegraf docs](https://docs.influxdata.com/telegraf/v1/)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)
+
+InfluxDB® is a trademark registered by InfluxData, and Telegraf™ is a trademark owned by InfluxData, which is not affiliated with, and does not endorse, this template.

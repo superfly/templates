@@ -1,6 +1,6 @@
 # InfluxDB
 
-[InfluxDB](https://www.influxdata.com) is a time-series database: it stores readings with a time, such as server metrics and sensor data, and answers questions about them in SQL. This template runs the official image of InfluxDB 3 Core, the open source edition, version 3.12.
+[InfluxDB®](https://www.influxdata.com) is a time-series database: it stores readings with a time, such as server metrics and sensor data, and answers questions about them in SQL. This template runs the official image of InfluxDB 3 Core, the open source edition, version 3.12.
 
 ## What it creates
 
@@ -121,4 +121,4 @@ fly deploy
 
 With the HTTPS section added, 16 kinds of request without a token or with a wrong one were refused, and a second attempt to create the admin token too. The `influxdb3` command through the tunnel, the Python client, Telegraf, Grafana and another app on the private network all worked. Data and tokens survived a restart, a redeploy and an update from 3.11 to 3.12, and a backup restored on a second server.
 
-The logo is [`influx-logo-cubo-dark.png`](https://github.com/influxdata/docs-v2/blob/c2911bf6b51838f3fd9fdb44383c9ed4529ee1da/static/img/influx-logo-cubo-dark.png) from InfluxData's docs repository.
+The logo is [`influx-logo-cubo-dark.png`](https://github.com/influxdata/docs-v2/blob/c2911bf6b51838f3fd9fdb44383c9ed4529ee1da/static/img/influx-logo-cubo-dark.png) from the InfluxData docs repository. InfluxDB® is a trademark registered by InfluxData, and Telegraf™ is a trademark owned by InfluxData, which is not affiliated with, and does not endorse, this template.

@@ -35,7 +35,7 @@ Crawl4AI has no accounts. The token is the sign-in.
 - **No public address, on purpose.** Anyone with the token can make this Machine open any public web page. `/health`, the playground and the dashboard page load without a token, but only inside your organization.
 - **Private addresses are refused.** Crawl4AI answers "URL blocked" for `.internal` names and other private addresses. The test tried two.
 - **Some features start off.** Deep crawling, running your own JavaScript and hooks are off by default. `CRAWL4AI_ALLOW_DEEP_CRAWL`, `CRAWL4AI_EXECUTE_JS_ENABLED` and `CRAWL4AI_HOOKS_ENABLED` turn them on. Read [the security notes](https://docs.crawl4ai.com/core/self-hosting/) first.
-- **Model features need your key.** Run `fly secrets set OPENAI_API_KEY=<key> -a <app>`, or `ANTHROPIC_API_KEY` with `LLM_PROVIDER`. Markdown, screenshots and PDFs need no key.
+- **Model features need your key.** For OpenAI, run `fly secrets set OPENAI_API_KEY=<key> -a <app>`. For Anthropic, run `fly secrets set ANTHROPIC_API_KEY=<key> LLM_PROVIDER=anthropic/claude-sonnet-5-6 -a <app>`: without `LLM_PROVIDER`, Crawl4AI asks OpenAI. Markdown, screenshots and PDFs need no key.
 - **4 GB is the size.** Ten clients that asked for long Wikipedia pages at once had no errors and left 2.9 GB free. At 2 GB, two of 37 requests timed out.
 - **Some sites block cloud servers.** Crawl4AI crawls from the Machine's address. Follow each site's terms and `robots.txt`.
 - **Credit Crawl4AI in what you publish.** Its [license](https://github.com/unclecode/crawl4ai/blob/v0.9.7/LICENSE) requires this sentence where people can find it, such as an "About" page or a README:
@@ -54,6 +54,7 @@ Crawl4AI has no accounts. The token is the sign-in.
 ## Troubleshooting
 
 - **401 on every request.** The header must be `Authorization: Bearer <token>`.
+- **A model request gives an empty page or a 500 error.** Read the reason in `fly logs -a <app>`. A refused model key gives no other message.
 - **Another app can't connect.** Use `http://`, port 11235 and the `.internal` name. Both apps must be in the same organization.
 - **`fly proxy` says the port is in use.** Use `fly proxy 21235:11235 -a <app>` and port 21235.
 - **Don't unset the token.** Without it, Crawl4AI listens only inside its own Machine and nothing else can reach it.
@@ -63,7 +64,8 @@ Crawl4AI has no accounts. The token is the sign-in.
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 90 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 100 s |
 
-Requests with no token and with a wrong token got 401. With the token, pages came back as Markdown, a screenshot came back as a PNG, and a two-page crawl succeeded, through `fly proxy`. A second Machine reached it at its `.internal` address. Crawls worked again after a restart and after a redeploy. The app's `.fly.dev` name had no address.
+Requests with no token and with a wrong token got 401. With the token, pages came back as Markdown, a screenshot came back as a PNG, and a two-page crawl succeeded, through `fly proxy`. A second Machine reached it at its `.internal` address. Crawls worked again after a restart and after a redeploy. The app's `.fly.dev` name had no address. With the Anthropic command above and a made-up key, the model request reached Anthropic, which refused the key. A real model's answer was not tested.
 
 The logo is the [icon from crawl4ai.com](https://crawl4ai.com/assets/logo.72d11d7b.svg), the project's own site.

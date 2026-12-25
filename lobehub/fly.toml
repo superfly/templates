@@ -2,6 +2,7 @@
   image = "lobehub/lobehub:2.3.11@sha256:77e574894fa72ae986d232d172556b36961da627987ef54a64d07ab635cf2d24"
 
 [env]
+  DATABASE_POOL_MAX = "4"
   FTS_SEARCH_PROVIDER = "pg_like"
   INTERNAL_APP_URL = "http://localhost:3210"
   # Browsers upload straight to Tigris, which sends the CORS headers only when the bucket name is in the path.

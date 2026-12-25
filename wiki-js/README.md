@@ -19,7 +19,9 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 1. Save the admin password from the deploy's steps. Read it later with `fly ssh console -a <app> -C "printenv ADMIN_PASS"`.
 2. Open `https://<app>.fly.dev/login` and sign in with the email you typed at the launch.
 3. Select **Create the homepage** and choose an editor.
-4. In the **Administration Area**, open **Security** and turn on **Trust X-Forwarded-\* Proxy Headers**. Until you do, every visitor seems to come from Fly.io's proxy, so they share one limit on wrong passwords.
+4. Open `https://<app>.fly.dev/_admin/security`, turn on **Trust X-Forwarded-\* Proxy Headers**, and select **Apply**. Until you do, every visitor seems to come from Fly.io's proxy, so more than ten sign-ins in two minutes, right or wrong, lock everyone out for 15 minutes. Sign-in with Google, Microsoft or another provider needs it too.
+
+   The template can't turn it on for you: at its first start, Wiki.js writes this setting to its database as off, and no variable or file changes it.
 
 A new wiki is private: a visitor who isn't signed in gets the sign-in page. To open it to the public, change the rule of the **Guests** group from deny to allow.
 
@@ -28,6 +30,7 @@ A new wiki is private: a visitor who isn't signed in gets the sign-in page. To o
 - **Uploads count toward the database.** The Developer plan holds up to 5 GB, and a full disk takes the database down. For many files, add an S3 bucket or another target under **Storage** in the Administration Area.
 - **This is Wiki.js 3.** It needs an empty database and doesn't upgrade a Wiki.js 2 database in place.
 - **1 GB is the size.** It is the least that Wiki.js's docs ask for. About 590 MB stayed free with 10 visitors at once. A smaller size wasn't tried.
+- **Use long passwords.** With the proxy setting on, a script can fake the address that the limit on sign-ins counts.
 - **No email.** Wiki.js sends no mail until you add a mail server under **Mail** in the Administration Area.
 - **`ADMIN_EMAIL` and `ADMIN_PASS` are read once,** at the first start. Later, change the password in your profile.
 - Not tested: file uploads, sign-in providers, Git sync, a custom domain, and an upgrade.

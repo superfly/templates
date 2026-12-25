@@ -1,4 +1,4 @@
-Get a MySQL database for your app without putting it on the internet. MySQL is the open source SQL database behind WordPress, Laravel and a large part of the web, and almost every language, framework and hosting guide knows how to talk to it. Run your own and you get the whole server: as many databases as you like, a root user, and no charge per row or per query. It is a small, private alternative to Amazon RDS for a side project, a client site or a new product.
+Get a [MySQL](https://www.mysql.com) database for your app without putting it on the internet. MySQL is the open source SQL database behind WordPress, Laravel and a large part of the web, and almost every language, framework and hosting guide knows how to talk to it. Run your own and you get the whole server: as many databases as you like, a root user, and no charge per row or per query. It is a small, private alternative to Amazon RDS for a side project, a client site or a new product.
 
 This template gives you a private MySQL server on Fly.io with a database, a user and strong passwords already made, ready for your app to connect a few minutes after you choose Deploy.
 

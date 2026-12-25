@@ -1,4 +1,4 @@
-Get an idea out of your head and onto a whiteboard before the call is over. Excalidraw is a free, open source whiteboard that runs in your browser, with a hand-drawn look that keeps people talking about the idea and not the font. It is a lighter alternative to Miro and Figma's FigJam for architecture sketches, flowcharts and wireframes. People pick it because there is nothing to learn and nothing to sign up for: open the page, press R, and draw a box.
+Get an idea out of your head and onto a whiteboard before the call is over. [Excalidraw](https://excalidraw.com) is a free, open source whiteboard that runs in your browser, with a hand-drawn look that keeps people talking about the idea and not the font. It is a lighter alternative to Miro and Figma's FigJam for architecture sketches, flowcharts and wireframes. People pick it because there is nothing to learn and nothing to sign up for: open the page, press R, and draw a box.
 
 This template gives you a self-hosted Excalidraw at your own HTTPS address, for you, your team or your class, and your drawings never go to the server.
 

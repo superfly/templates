@@ -9,7 +9,7 @@ source = "https://github.com/ollama/ollama"
 
 [[steps]]
 title = "Connect from your terminal"
-text = "Leave this running. Ollama has no sign-in, so it stays private to your organization."
+text = "Leave this running. Ollama has no sign-in, so only your organization's admins can reach it."
 copy = "fly sprites proxy -s ${app.name} 11434"
 
 [[steps]]
@@ -21,6 +21,6 @@ copy = "curl http://localhost:11434/api/generate -d '{\"model\": \"gemma3:1b\", 
 recommended = "sprite"
 
 [targets.sprite]
-why = "Ollama has no sign-in, and a Sprite's address is private to your organization."
+why = "Ollama has no sign-in, and only your organization's admins can open a Sprite's address."
 setup = "sprite/setup.sh"
 auto_idle = true

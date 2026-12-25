@@ -28,7 +28,7 @@ On every other device, choose **Custom** and the same address when you sign in.
 
 - **The address is permanent.** Each account's public record points to `https://<app>.fly.dev`. Changing `PDS_HOSTNAME` after the first account breaks the accounts on it until each record is changed too.
 - **An account can't be fully erased.** Creating one writes an entry in the public directory, and other servers copy your posts.
-- **Handles under your own domain for other people,** such as `ana.example.com`, need `PDS_HOSTNAME` set to `example.com` before the first account, with DNS records and certificates for `example.com` and `*.example.com`. See [custom domains](https://docs.fly.io/networking/custom-domain).
+- **Several people can share one domain,** as `ana.example.com` and `ben.example.com`, with one DNS record for each handle. Only names that work without a record of their own need `PDS_HOSTNAME` set to `example.com` before the first account, with DNS records and certificates for `example.com` and `*.example.com`. See [custom domains](https://docs.fly.io/networking/custom-domain).
 - **No email until you add a mail server.** Bluesky can't confirm your address or send a password reset without it.
 - **A restored snapshot is behind the network,** and new posts can then fail to show up. [Bluesky explains the repair](https://github.com/bluesky-social/pds#fixing-a-relay-desync), which needs `sqlite3`. The image doesn't include it.
 - **Moving an existing account is risky.** Bluesky warns that a mistake can lock you out for good. Read [the migration guide](https://atproto.com/guides/account-migration) first, and try it with an account you can lose.

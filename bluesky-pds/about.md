@@ -56,11 +56,11 @@ Yes. Bluesky publishes it as open source software under the MIT and Apache 2.0 l
 
 ### How much does it cost to self-host Bluesky?
 
-{cost} The software costs nothing, so the cost is one Machine and a Volume for your posts and pictures. Data that leaves the server is billed too. The domain for your handle comes from a registrar and isn't included.
+{cost} The software costs nothing, so the cost is one Machine and a Volume for your posts and pictures. The domain for your handle comes from a registrar and isn't included.
 
 ### Do I need my own domain?
 
-Yes, for your handle. The server runs fine on its `fly.dev` address, but Bluesky can't check a handle under it and shows Invalid Handle. Any domain you own works, and one DNS record is enough. You can keep using that domain for your website.
+Yes, for your handle. The server runs fine on its `fly.dev` address, but Bluesky can't check a handle under it and shows Invalid Handle. Any domain you own works, with one DNS record for each handle, so a family can share one: `ana.example.com`, `ben.example.com`. You can keep using the domain for your website.
 
 ### Can people on bsky.social see and follow me?
 

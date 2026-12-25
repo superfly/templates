@@ -52,7 +52,7 @@ The deploy notes below cover updates, permissions, changing the password and sha
 
 ### Is OpenCode free?
 
-Yes. It is open source under the MIT license, and it comes with some free models that have a daily limit. For other models, the provider whose key you use bills the usage. Fly.io bills the server.
+Yes. It is open source under the MIT license, and it comes with some free models that have a daily limit. Several of them may learn from what you send, so use your own key for private code. For other models, the provider whose key you use bills the usage. Fly.io bills the server.
 
 ### How much does it cost to self-host OpenCode?
 

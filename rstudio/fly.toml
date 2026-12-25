@@ -1,0 +1,36 @@
+[build]
+  image = "docker.io/rocker/rstudio:4.6.2@sha256:23762dd13d008eaecb34c62bc3b16d00893b7594ae4714fcade82b4b4ebbadb6"
+
+[env]
+  R_LIBS = "/home/rstudio/R/library"
+  USERID = "1001"
+
+[[files]]
+  guest_path = "/etc/rstudio/rsession.conf"
+  local_path = "rsession.conf"
+
+[[mounts]]
+  source = "rstudio_home"
+  destination = "/home/rstudio"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 70
+  auto_extend_size_increment = "3gb"
+  auto_extend_size_limit = "30gb"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/auth-sign-in"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "2gb"

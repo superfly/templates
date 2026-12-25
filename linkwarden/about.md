@@ -1,4 +1,4 @@
-Save a link today and still be able to read it in ten years. [Linkwarden](https://linkwarden.app) is an open source bookmark manager that you host yourself, and a self-hosted alternative to Raindrop.io and to Pocket, which Mozilla shut down in 2025. Every time you save a page, it keeps a screenshot, a PDF, a clean reading copy and the page itself as one HTML file, so your bookmark still works after the site changes, moves behind a paywall or disappears. There is no plan to buy, and each person can keep tens of thousands of links.
+Save a link today and still be able to read it in ten years. [Linkwarden](https://linkwarden.app) is an open source bookmark manager that you host yourself, and a self-hosted alternative to Raindrop.io and to Pocket, which Mozilla shut down in 2025. Every time you save a page, it keeps a screenshot, a PDF, a clean reading copy and the page itself as one HTML file, so your bookmark still works after the site changes, moves behind a paywall or disappears. Hosting it yourself is free, for as many people as you like.
 
 This template runs Linkwarden on Fly.io with its own Postgres database, a disk for the saved pages and an HTTPS address, ready for your first link a few minutes after you choose Deploy.
 
@@ -15,7 +15,7 @@ This template runs Linkwarden on Fly.io with its own Postgres database, a disk f
 
 ### Linkwarden vs Raindrop.io
 
-Raindrop.io is a polished hosted bookmark manager with apps for every device and a generous free plan. Permanent copies of pages and search inside them are part of its paid plan, and everything is kept on its servers. Linkwarden keeps a copy of every page you save, in several formats, on a server you control. Pick Raindrop.io if you want nothing to run. Pick Linkwarden if the saved copy matters as much as the link.
+Raindrop.io is a polished hosted bookmark manager with apps for every device and a generous free plan. Permanent copies of pages and search inside them are part of its paid plan, and everything is kept on its servers. Linkwarden keeps a copy of every page you save, in several formats, on a server you control. Search here covers titles, descriptions and tags. To search the saved text too, connect Meilisearch, which has a Fly.io template of its own. Pick Raindrop.io if you want nothing to run. Pick Linkwarden if the saved copy matters as much as the link.
 
 ### Linkwarden vs Karakeep
 

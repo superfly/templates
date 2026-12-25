@@ -21,6 +21,8 @@ if [ ! -f "$SETTINGS" ]; then
     echo "FLASK_SECRET_KEY=$(openssl rand -hex 32)"
     [ -z "${API_KEY_OPENROUTER:-}" ] || echo "API_KEY_OPENROUTER=$API_KEY_OPENROUTER"
   } > "$SETTINGS")
+  [ -e "$DATA/.env" ] ||
+    (umask 077; echo "A0_PERSISTENT_RUNTIME_ID=$(openssl rand -hex 16)" > "$DATA/.env")
 fi
 
 sprite-env services delete http >/dev/null 2>&1 || true

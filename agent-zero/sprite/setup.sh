@@ -109,9 +109,10 @@ start() {
   sprite-env services create http --http-port "$PORT" --duration 1s --cmd /bin/bash \
     --args "-c,exec sudo env 'PATH=$PATH' bash '$BUNDLE/start.sh' '$1'" >/dev/null
   echo "Waiting for Agent Zero to start. This can take up to 5 minutes. Don't stop this command."
-  for _ in $(seq 300); do
+  local end=$((SECONDS + 300))
+  while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
+    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
   done
   return 1
 }

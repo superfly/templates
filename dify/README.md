@@ -8,6 +8,7 @@
 - **One Managed Postgres cluster** on the `dev-256` plan. It holds your apps, the plugin list and the search index for your documents, which uses the `vector` extension.
 - **One volume:** 10 GB at `/var/lib/dify`, for uploaded files, installed plugins and the queue of background jobs, so a restart loses no waiting job. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Generated secrets,** such as `INIT_PASSWORD`, which the first page asks for. Only nginx listens on the public address, and Valkey has a password.
+- **One open port on the private network:** other apps in your Fly.io organization can reach the code sandbox's API on port 8194. It runs code only for a caller with the generated key, and it refuses Dify's default key.
 
 Destroying the app also destroys the volume. The database is separate: `fly mpg destroy <cluster id>`.
 

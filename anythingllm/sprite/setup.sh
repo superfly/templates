@@ -20,7 +20,15 @@ if [ ! -x "$NODE/bin/node" ]; then
   curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz" | tar -xJ -C "$NODE.new" --strip-components=1
   mv "$NODE.new" "$NODE"
 fi
-export PATH="$NODE/bin:$PATH" PUPPETEER_SKIP_DOWNLOAD=true
+export PATH="$NODE/bin:$PATH"
+# From AnythingLLM's Dockerfile. Puppeteer's own address for Chrome can take 10 minutes.
+export PUPPETEER_DOWNLOAD_BASE_URL=https://storage.googleapis.com/chrome-for-testing-public
+
+CHROME_LIBS=(fonts-liberation libasound2t64 libgbm1 libgtk-3-0t64 libnss3)
+if ! dpkg -s "${CHROME_LIBS[@]}" >/dev/null 2>&1; then
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${CHROME_LIBS[@]}" >/dev/null
+fi
 
 [ -x "$YARN" ] || npm install --global --silent --prefix "$HOME/.local" yarn@1.22.22
 

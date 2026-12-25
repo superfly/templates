@@ -1,4 +1,4 @@
-Ask your own documents a question and get an answer that shows where it came from. AnythingLLM is a free, open source AI app that you host yourself, and a private alternative to ChatGPT for people who work with their own files. Upload contracts, manuals, research or meeting notes into a workspace, pick the AI model you like, and start asking. It works with OpenAI, Anthropic, Google's Gemini, OpenRouter, Ollama and dozens of other providers, and you can change your mind about the model without moving your files.
+Ask your own documents a question and get an answer that shows where it came from. [AnythingLLM](https://anythingllm.com) is a free, open source AI app that you host yourself, and a private alternative to ChatGPT for people who work with their own files. Upload contracts, manuals, research or meeting notes into a workspace, pick the AI model you like, and start asking. It works with OpenAI, Anthropic, Google's Gemini, OpenRouter, Ollama and dozens of other providers, and you can change your mind about the model without moving your files.
 
 This template runs AnythingLLM on Fly.io behind a private address and a password, with its document reader and search database already set up. You bring an API key and a file.
 
@@ -51,7 +51,7 @@ The setup installs the web page, the server and the document reader, creates the
 3. Create a workspace and upload a document.
 4. Ask it something you know the answer to, then something you don't.
 
-The first setup builds the app, which takes about 5 minutes, so start it and get a coffee. The deploy notes below cover updates, backups and changing the password.
+The first setup builds the app, which takes up to 10 minutes, so start it and get a coffee. The deploy notes below cover updates, backups and changing the password.
 
 ## Questions
 

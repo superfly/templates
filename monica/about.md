@@ -83,7 +83,7 @@ Not one from Monica's makers for this version. The website works on a phone. An 
 
 ### Which version of Monica is this?
 
-The stable release. Monica's website already shows the next one, which is still a preview, with vaults and a list of the things you own. Its makers have built an import for data from this release.
+The stable release, which is from 2024. Its makers now work on the next one, which is still a preview, with vaults and a list of the things you own. They have built an import for data from this release.
 
 ### What are the alternatives to Monica?
 

@@ -39,7 +39,7 @@ It runs on the CPU and has memory for small models. When you want a larger one, 
 
 - **Pay for the hours you use.** The Machine stops when requests stop and starts again on the next one.
 - **Download a model once.** Models stay on the Volume through stops and updates.
-- **A real address for your apps.** HTTPS is on from the start, so a website, a script or a phone app can call it.
+- **A real address for your apps.** HTTPS is on from the start, so your website's server, a script or another app can call it.
 - **Grow when you need to.** More memory and more disk are a change of settings, not a move to a new server.
 - **Your data stays put.** The model runs on the same Machine that holds your files, in the region you pick.
 
@@ -48,7 +48,7 @@ It runs on the CPU and has memory for small models. When you want a larger one, 
 1. Open the app and sign in with the API key from the launch.
 2. Under Models, install a small one, such as Alibaba's Qwen in its smallest size. Keep the tab open until it finishes.
 3. Say hello on the chat page.
-4. Point your app at your address with `/v1` on the end, and use the same key.
+4. Point your app at your address with `/v1` on the end, and use the same key. Keep the key on a server, never in a web page or a phone app, because it also controls the settings.
 
 The deploy notes below cover updates, backups, larger models and separate accounts for people.
 

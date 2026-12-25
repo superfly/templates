@@ -1,0 +1,33 @@
+format = 1
+
+name = "BookStack"
+summary = "A team wiki organized as shelves, books and pages, for guides and know-how"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.bookstackapp.com"
+source = "https://codeberg.org/bookstack/bookstack"
+
+[secrets]
+APP_KEY = "${random:32}"
+DB_PASSWORD = "${hex:24}"
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Change the default password"
+text = "Do this now. Sign in as admin@admin.com with the password password, and set your own. Until you do, anyone who knows BookStack's default login can sign in."
+link = "${app.url}/my-account/auth"
+link_text = "Change the password"
+
+[[steps]]
+title = "Set your own email"
+text = "It replaces admin@admin.com as your login."
+link = "${app.url}/my-account/profile"
+link_text = "Open your profile"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A team wiki must answer at any time, and its database runs next to it."

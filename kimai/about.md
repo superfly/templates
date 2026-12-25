@@ -21,6 +21,10 @@ Toggl Track has polished apps for Windows, Mac, iPhone and Android, and it can r
 
 Harvest is strong after the invoice is sent: customers can pay online, and it connects to accounting tools such as QuickBooks and Xero. Its free plan is for one person with two projects, and a team pays for each seat. Kimai makes the invoice and tracks if it is paid, but it doesn't collect the money. Pick Harvest if you want payments and accounting in the same place. Pick Kimai if you already have a way to get paid and don't want to pay for each seat.
 
+### Kimai vs Clockify
+
+Clockify is an easy free start for a handful of people, with apps for every device. After that, a team pays for each person, and invoices are part of a paid plan. Kimai has no limit on people, and rates, budgets and invoices are included from the first day. Pick Clockify for a small team that wants apps and no server. Pick Kimai if you bill customers from the hours, or if the team is growing.
+
 ### Kimai vs solidtime
 
 solidtime is another open source time tracker that you can host yourself, newer than Kimai, with a clean interface and a desktop app. Kimai has years of use behind it, invoice templates that you design in Word, detailed roles, and sign-in through SAML or LDAP. Pick solidtime if a desktop app and a simple timer matter most. Pick Kimai if you bill customers by the hour or have a larger team with different roles.

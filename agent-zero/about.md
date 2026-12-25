@@ -1,4 +1,4 @@
-Give an AI agent a whole computer and watch it work. Agent Zero is a free, open source AI agent with a Linux desktop, a browser, a terminal and office apps of its own. Ask for a spreadsheet, a small program or a morning of research, and it does the clicking and typing while you follow along on the screen. You can take the mouse at any moment.
+Give an AI agent a whole computer and watch it work. [Agent Zero](https://agent-zero.ai) is a free, open source AI agent with a Linux desktop, a browser, a terminal and office apps of its own. Ask for a spreadsheet, a small program or a morning of research, and it does the clicking and typing while you follow along on the screen. You can take the mouse at any moment.
 
 This template puts Agent Zero in the cloud, on a private computer behind a password, so it never runs on your laptop.
 

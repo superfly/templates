@@ -32,7 +32,7 @@ WeTransfer stores your file on its servers and gives you a link to send, so the 
 
 You can use PairDrop for free at pairdrop.net, and for a quick transfer that is a fine choice. It has one extra, a relay server that helps when strict networks block a direct connection.
 
-Your own copy has your own address, which you can give to an office, a school or a family without sending them to a public site. PairDrop's docs say that you have to trust the server that introduces the devices, and here that server is yours. You can add a relay of your own later.
+Your own copy has your own address, on a server small enough to fit in Fly.io's Free plan. Give it to an office, a school or a family without sending them to a public site. PairDrop's docs say that you have to trust the server that introduces the devices, and here that server is yours. You can add a relay of your own later.
 
 ## Hosting PairDrop on Fly.io
 
@@ -41,7 +41,7 @@ PairDrop needs HTTPS for its best features, and it has to see each visitor's rea
 ## Why run PairDrop on Fly.io
 
 - **Costs close to nothing at rest.** The Machine stops when the last tab closes, and there is no disk to pay for.
-- **Your files don't pass through it.** Browsers send them directly to each other, encrypted, so a large video doesn't use your server's data.
+- **Files go straight across.** Current browsers send them directly to each other, encrypted, so a large video doesn't use your server's data.
 - **Always the same address.** Save it to the home screen of each device, and it opens like an app.
 - **Nothing to back up or leak.** The server keeps no files and no accounts.
 
@@ -70,7 +70,7 @@ AirDrop, between Apple devices. LocalSend, for an app on your own devices. PsiTr
 
 ### Is PairDrop safe?
 
-Files are encrypted between the two browsers, and you have to accept each one. Anyone on your network who opens the page can see your device's nickname, so on hotel or office Wi-Fi accept files only from a device you expect.
+Files are encrypted between the two browsers, and you have to accept each one. Only a browser that lacks WebRTC, or has it blocked, sends them through your server, which can read them. Anyone on your network who opens the page can see your device's nickname, so on hotel or office Wi-Fi accept files only from a device you expect.
 
 ### Does it work between two different networks?
 

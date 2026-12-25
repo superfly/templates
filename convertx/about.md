@@ -15,7 +15,7 @@ This template runs ConvertX on Fly.io behind your own sign-in. It stops when you
 
 ### ConvertX vs CloudConvert
 
-CloudConvert is a polished service with fast servers, an API and careful output for office files. The free plan gives a few conversions a day, and after that you buy credits. ConvertX has no credits and no official API. Pick CloudConvert to add conversions to a product. Pick ConvertX for your own files, as many as you like.
+CloudConvert is a polished service with fast servers, an API and careful output for office files. The free plan gives a few conversions a day, and after that you buy credits. ConvertX has no credits, and runs on a server small enough to fit in Fly.io's Free plan. It has no official API. Pick CloudConvert to add conversions to a product. Pick ConvertX for your own files, as many as you like.
 
 ### ConvertX vs Convertio and Zamzar
 

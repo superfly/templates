@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-4x` with 2 GB, always on. The image runs the editor, the server, MongoDB, PostgreSQL and Redis together.
 - **One 5 GB volume** at `/appsmith-stacks`. It keeps your apps, users, saved connections and the key that encrypts them.
 
-It creates no separate database.
+It creates no separate database. Other apps in your Fly.io organization can read the web server's traffic metrics on port 2019 without a password. They can't change anything there.
 
 ## Monthly cost
 

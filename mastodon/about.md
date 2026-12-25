@@ -23,7 +23,7 @@ Bluesky feels like one site. You sign up, everyone is there, and custom feeds ar
 
 ### Mastodon vs Threads
 
-Threads is Meta's app, tied to an Instagram account. It can share posts with the fediverse if a person turns that on, so people on your server can follow some Threads accounts. You get the conversation without the Meta account.
+Threads is Meta's app, and most people join it with their Instagram account. It can share posts with the fediverse if a person turns that on, so people on your server can follow some Threads accounts. You get the conversation without the Meta account.
 
 ### Mastodon vs Discord
 
@@ -43,7 +43,7 @@ The encryption keys are made for your server alone at launch, and sign-up starts
 
 ## Why run Mastodon on Fly.io
 
-- **Posts move right away.** In a test, a new post reached a follower's open screen in about half a second, and a follower on another server in two to three.
+- **Posts move right away.** A new post shows up on a follower's open screen at once, and reaches people on other servers in seconds.
 - **Always on.** Other servers deliver to yours all day and all night, and the Machine is there to answer.
 - **The database has daily backups.** Managed Postgres makes them for you, and the media disk gets a snapshot each day.
 - **HTTPS from the first minute.** The fediverse needs it, and Fly.io makes and renews the certificate.

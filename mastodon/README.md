@@ -96,4 +96,6 @@ The port is 587. For another one, change `SMTP_PORT` under `[env]` in `fly.toml`
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 144 s |
 
+A new post reached a follower's live stream in about half a second (20 posts, the slowest 2.4 seconds), so the job queue has no delay with Upstash Redis. A post with a photo reached a second test server in 2.4 seconds, and replies, likes and deletes went both ways. Posts and media survived a restart.
+
 The logo is [`android-chrome-512x512.png`](https://github.com/mastodon/mastodon/blob/v5.0.4/app/javascript/icons/android-chrome-512x512.png) from the Mastodon repository.

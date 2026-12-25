@@ -1,0 +1,29 @@
+format = 1
+
+name = "Immich"
+summary = "Your own photo library with phone backup, albums, face and object search"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://immich.app"
+source = "https://github.com/immich-app/immich"
+
+[secrets]
+DB_PASSWORD = "${random:32}"
+
+[[steps]]
+title = "Create the admin account now"
+text = "The first person to open this page becomes the admin."
+link = "${app.url}/auth/register"
+link_text = "Create the admin account"
+
+[[steps]]
+title = "Back up your phone"
+text = "Install the Immich app, and type this address as the server."
+link = "${app.url}"
+link_text = "Open Immich"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Phones back up at any hour, and photos are processed in the background."

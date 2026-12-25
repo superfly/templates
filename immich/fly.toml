@@ -1,0 +1,39 @@
+container = "immich"
+machine_config = "containers.json"
+swap_size_mb = 2048
+kill_timeout = "60s"
+
+[build]
+  image = "ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907"
+
+[env]
+  # The volume is where the Postgres image keeps its data. The photos go beside it.
+  IMMICH_MEDIA_LOCATION = "/var/lib/postgresql/immich"
+  IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://127.0.0.1:3003"
+  DB_HOSTNAME = "127.0.0.1"
+  REDIS_HOSTNAME = "127.0.0.1"
+
+[[mounts]]
+  source = "immich_data"
+  destination = "/var/lib/postgresql"
+  initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "10GB"
+  auto_extend_size_limit = "100GB"
+
+[http_service]
+  internal_port = 2283
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/server/ping"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "180s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "4gb"

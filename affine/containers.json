@@ -1,0 +1,19 @@
+{
+  "containers": [
+    {
+      "name": "affine",
+      "image": ".",
+      "depends_on": [{ "name": "valkey", "condition": "started" }],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
+        { "env_var": "AFFINE_PRIVATE_KEY", "name": "AFFINE_PRIVATE_KEY" }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1" }
+    }
+  ]
+}

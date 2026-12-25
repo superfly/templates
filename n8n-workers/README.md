@@ -5,7 +5,7 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-2x` with 2 GB, always on, with three containers. `n8n` has the editor, webhooks and schedules. `worker` runs the workflows, up to 10 at a time. `valkey`, a free Redis-compatible store, holds the queue.
-- **One 1 GB volume** for Valkey, so waiting jobs are kept through a restart.
+- **One 1 GB volume** for Valkey. It writes each job there within a second, so waiting jobs are kept through a restart or a crash.
 - **One Managed Postgres cluster** on the Developer plan. Workflows, credentials, run history and files from workflows go there.
 - **One generated secret:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n. Both n8n containers use it.
 
@@ -63,8 +63,8 @@ The containers are in `containers.json` here. After a launch, they are in the `m
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 32 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 39 s |
 
-The first visitor made the owner account, and a second owner sign-up was refused. A webhook workflow with a Code node ran on the worker and saved a file. 10 callers sent 200 webhooks with no errors, and most got their answer within half a second. The Machine restarted with 25 slow jobs in the queue, and all 25 finished. With a second worker container and `--concurrency=20`, all 25 ran at the same time.
+The first visitor made the owner account, and a second owner sign-up was refused. A webhook workflow with a Code node ran on the worker and saved a file. 10 callers sent 200 webhooks with no errors, and most got their answer within half a second. With 300 slow jobs sent, Valkey was stopped hard and the Machine was restarted, and no job was lost. With a second worker container and `--concurrency=20`, all 25 ran at the same time.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

@@ -1,0 +1,47 @@
+container = "postiz"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/gitroomhq/postiz-app:v2.31.0@sha256:60ea50479116d319b1feda4a74398492c251a5cae0cc1b9a1889ca64aa017397"
+
+[deploy]
+  wait_timeout = "10m"
+
+[env]
+  BACKEND_INTERNAL_URL = "http://localhost:3000"
+  # The Postgres image trusts 127.0.0.1 without a password.
+  DATABASE_URL = "postgresql://postiz@127.0.0.1:5432/postiz"
+  REDIS_URL = "redis://127.0.0.1:6379"
+  TEMPORAL_ADDRESS = "127.0.0.1:7233"
+  IS_GENERAL = "true"
+  # Postiz still lets the first person sign up.
+  DISABLE_REGISTRATION = "true"
+  STORAGE_PROVIDER = "local"
+  UPLOAD_DIRECTORY = "/var/lib/postgresql/uploads"
+  NEXT_PUBLIC_UPLOAD_DIRECTORY = "/uploads"
+  API_LIMIT = "30"
+
+[[mounts]]
+  source = "postiz_data"
+  destination = "/var/lib/postgresql"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "4gb"

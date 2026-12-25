@@ -52,7 +52,7 @@ The encryption keys are made for your server alone at launch, and sign-up starts
 ## After you deploy
 
 1. Choose your address first. The part of a handle after the second `@` stays for good, so connect your own domain before you make an account.
-2. Run the command that makes your owner account. It prints your password once.
+2. Run the command that makes your owner account. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer, and it prints your password once.
 3. Sign in, name your server, and write its rules and a short description.
 4. Search for a few people by their full handle and follow them. That is how a new server meets the network.
 5. Add a mail server before you open sign-up, and make the push keys so phones get notifications.

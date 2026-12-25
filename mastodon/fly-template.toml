@@ -29,7 +29,7 @@ LOCAL_DOMAIN = "${app.host}"
 
 [[steps]]
 title = "Create your owner account"
-text = "Handles here end in ${app.host}, and that can't change later, so set up your own domain first if you want one. Then put your username and a real email address in this command and run it. It prints your password once."
+text = "Handles here end in ${app.host}, and that can't change later, so set up your own domain first if you want one. Then put your username and a real email address in this command and run it. It needs flyctl on your computer, and it prints your password once."
 copy = 'fly ssh console -a ${app.name} --container web -C "tootctl accounts create yourname --email you@example.com --confirmed --approve --role Owner"'
 
 [[steps]]

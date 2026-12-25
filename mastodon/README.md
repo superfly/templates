@@ -24,7 +24,7 @@ About $28.14 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres, $10 fo
 ## First sign-in
 
 1. **Decide on the address.** Handles look like `@you@<app>.fly.dev`, and Mastodon can't change that part later. For your own domain, follow [Your own domain](#your-own-domain) before you make an account.
-2. Make your owner account. Use an email address that can get mail, because Mastodon checks its domain:
+2. Make your owner account. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer. Use an email address that can get mail, because Mastodon checks its domain:
 
    ```sh
    fly ssh console -a <app> --container web -C "tootctl accounts create <username> --email <email> --confirmed --approve --role Owner"

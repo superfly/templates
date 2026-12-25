@@ -11,10 +11,15 @@ source = "https://github.com/monicahq/monica"
 APP_KEY = "${random:32}"
 HASH_SALT = "${random:32}"
 DB_PASSWORD = "${hex:24}"
+MAIL_MAILER = "log"
+MAIL_HOST = ""
+MAIL_PORT = "587"
+MAIL_USERNAME = ""
+MAIL_PASSWORD = ""
+MAIL_FROM_ADDRESS = "monica@${app.host}"
 
 [env]
 APP_URL = "${app.url}"
-MAIL_FROM_ADDRESS = "monica@${app.host}"
 
 [[steps]]
 title = "Create your account"

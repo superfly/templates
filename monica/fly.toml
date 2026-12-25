@@ -20,7 +20,6 @@ machine_config = "containers.json"
   SESSION_DRIVER = "database"
   QUEUE_CONNECTION = "sync"
   LOG_CHANNEL = "stderr"
-  MAIL_MAILER = "log"
   MARIADB_DATABASE = "monica"
   MARIADB_USER = "monica"
 

@@ -7,7 +7,13 @@
       "secrets": [
         { "env_var": "APP_KEY", "name": "APP_KEY" },
         { "env_var": "HASH_SALT", "name": "HASH_SALT" },
-        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" }
+        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_PORT", "name": "MAIL_PORT" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
       ]
     },
     {
@@ -38,7 +44,13 @@
       "secrets": [
         { "env_var": "APP_KEY", "name": "APP_KEY" },
         { "env_var": "HASH_SALT", "name": "HASH_SALT" },
-        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" }
+        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_PORT", "name": "MAIL_PORT" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
       ],
       "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
     }

@@ -36,7 +36,7 @@ Appsmith reaches databases in the same Fly.io organization over the private netw
 - **One Machine only.** The databases live on its volume.
 - **Appsmith collects usage data.** Turn it off under **Admin Settings > General**.
 - **The Community edition** has no audit logs, custom roles, workflows or SAML sign-in, and connects at most 3 private Git repositories.
-- Not tested: a custom domain, email, Google and GitHub sign-in, and Git.
+- Not tested: a custom domain, email, Google and GitHub sign-in, Git, and restoring a backup.
 
 ## Update and back up
 

@@ -1,4 +1,4 @@
-Search your own text, images and products by what they mean, and let the database do the work of understanding them. [Weaviate](https://weaviate.io) is an open source vector database that stores your data and its embeddings side by side. Send it plain text and it can call a model from OpenAI, Cohere or Google to turn that text into embeddings, for new records and for each search. That leaves less code for you to write than with most vector databases, and when you host it yourself, the bill is one small server.
+Search your own text, images and products by what they mean, and let the database do the work of understanding them. [Weaviate](https://weaviate.io) is an open source vector database, and an alternative to Pinecone that you can host yourself. It stores your data and its embeddings side by side. Send it plain text and it can call a model from OpenAI, Cohere or Google to turn that text into embeddings, for new records and for each search. That leaves less code for you to write than with most vector databases, and when you host it yourself, the bill is one small server.
 
 This template runs Weaviate on Fly.io with a disk for your data, an HTTPS address, the fast gRPC port open and an API key made for you, so you can connect a few minutes after you choose Deploy.
 
@@ -84,7 +84,7 @@ The server has an API and no web page. Weaviate Cloud's console has tools to bro
 
 ### How much memory does Weaviate need?
 
-It depends on how many vectors you store and how long they are, because Weaviate keeps its search index in memory. A small server holds tens of thousands of typical text embeddings. For more, raise the Machine's memory or turn on compression for the collection.
+It depends on how many vectors you store and how long they are, because Weaviate keeps its search index in memory. The server in this template suits a first project. For more, raise the Machine's memory or turn on compression for the collection.
 
 ### Does Weaviate work with LangChain and LlamaIndex?
 

@@ -10,6 +10,7 @@ PORT=3100
 DATA="$HOME/.paperclip"
 INSTANCE="$DATA/instances/default"
 SETTINGS="$HOME/.config/paperclip-sprite/settings.env"
+OPENCODE="$HOME/.local/bin/opencode"
 BUNDLE="$HOME/.bundle"
 NEW="$BUNDLE/versions/$VERSION"
 APP="$NEW/app"
@@ -119,8 +120,9 @@ start() {
   local run="'$BUNDLE/current/app/node_modules/.bin/paperclipai'"
   [ ! -f "$BUNDLE/versions/$1/app.sqfs" ] || run="'$BUNDLE/current/app/node/bin/node' $run"
   ln -sfn "versions/$1" "$BUNDLE/current"
-  mkdir -p "$HOME/.local/bin"
-  command -v opencode >/dev/null || ln -sfn "$BUNDLE/current/app/node_modules/.bin/opencode" "$HOME/.local/bin/opencode"
+  mkdir -p "$(dirname "$OPENCODE")"
+  [[ "$(readlink "$OPENCODE")" != "$HOME/.local/lib/paperclip-"* ]] || rm "$OPENCODE"
+  command -v opencode >/dev/null || ln -s "$BUNDLE/current/app/node_modules/.bin/opencode" "$OPENCODE" 2>/dev/null || true
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh' '$BUNDLE/current'; set -a; . '$SETTINGS'; set +a; exec $run onboard --yes --bind lan"
   echo "Waiting for Paperclip to start. This can take up to 5 minutes. Don't stop this command."

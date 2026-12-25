@@ -28,16 +28,17 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Known limits
 
-- **Keep the tab open while agents work.** A running process doesn't keep a Sprite awake, only an open connection does. Schedules and routines don't fire while it sleeps.
+- **Keep the tab open while agents work.** A running process doesn't keep a Sprite awake, only an open connection does. Schedules and routines don't fire while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
 - **Agents run commands on the Sprite.** Anyone who can assign them work can do the same, and spend your API keys.
 - **The keys are set on the first run only.** To change them, edit `~/.config/paperclip-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
 - **Usage reports are on.** Paperclip sends anonymous usage data to its makers. To stop it, add the line `PAPERCLIP_TELEMETRY_DISABLED=1` to the same file and restart the service.
-- Not tested: a real answer from a model (the tests used a placeholder key), and an upgrade.
+- Not tested: a real answer from a model (the tests used a placeholder key), an upgrade, and the two Sprites 2 commands on this page.
 
 ## Update and back up
 
 - **Update:** take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints), copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version> bash setup.sh` in the Sprite. Your companies and settings stay. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
 - **Back up:** a checkpoint saves the whole disk. Everything Paperclip keeps is in `~/.paperclip`, and its hourly database backups are in `~/.paperclip/instances/default/data/backups`. The key in `secrets/master.key` there decrypts the saved secrets, so keep a copy of it.
+- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
 - **Close sign-up:** when everyone has an account, add the line `PAPERCLIP_AUTH_DISABLE_SIGN_UP=true` to `settings.env` and restart the service.
 - **Use a Claude or ChatGPT subscription:** run `claude` or `codex` in `fly sprites console -s <name>` and sign in there.

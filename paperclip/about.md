@@ -19,11 +19,11 @@ OpenClaw is one assistant that you talk to in your chat apps. Paperclip is the o
 
 ### Paperclip vs CrewAI
 
-CrewAI is a framework for developers: you describe a crew of agents in Python and run it from your own code, and its hosted platform bills by workflow executions. Paperclip needs no code. You hire agents and assign tasks on a web page, and it runs the coding agents you already know. Pick CrewAI to build agents into a product. Pick Paperclip to manage agents that do ongoing work.
+CrewAI is a framework for developers: you describe a crew of agents in Python and run it from your own code, and its hosted platform bills by workflow executions. Paperclip needs no code. You hire agents and assign tasks on a web page, and it runs the coding agents you already know. Pick CrewAI to build agents into a product. Pick Paperclip to direct a team of agents from a web page.
 
 ### Paperclip vs Linear
 
-Linear is a polished issue tracker for product teams, billed for each user, and it lets you assign issues to agents. People stay at the center of it. Paperclip starts from the agents: they have managers, budgets and scheduled work, and the people review. Pick Linear if a human team plans the work and agents help. Pick Paperclip if agents do most of the work and you direct them.
+Linear is a polished issue tracker for product teams, billed for each user, and it lets you assign issues to agents. People stay at the center of it. Paperclip starts from the agents: they have managers, budgets and a shared goal, and the people review. Pick Linear if a human team plans the work and agents help. Pick Paperclip if agents do most of the work and you direct them.
 
 ## Hosting Paperclip on Fly.io
 
@@ -44,7 +44,7 @@ The template installs Paperclip, starts it with sign-in turned on, and hands it 
 1. Open Paperclip, create your account and claim the instance. The first person to claim it is the admin.
 2. Create a company and give it a goal.
 3. Hire your first agent. Choose Claude Code or Codex, and set its budget.
-4. Write a task, assign it, and watch the run.
+4. Write a task, assign it, and keep the tab open while it runs. The Sprite sleeps after you leave, and that interrupts the run.
 
 The deploy notes below cover teammates, model keys, updates and backups.
 
@@ -60,7 +60,7 @@ Yes. Paperclip is open source under the MIT license, and you don't need a Paperc
 
 ### Do agents keep working when I close the tab?
 
-No. The Sprite goes to sleep shortly after you leave, and that interrupts a run in progress. Keep Paperclip open while a task runs. A schedule doesn't fire while the Sprite is asleep either.
+No. Agents work while the Sprite is awake, and it goes to sleep shortly after you leave, which interrupts a run in progress. Keep Paperclip open while a task runs, or hold the Sprite awake for up to an hour with the command in the deploy notes. A schedule doesn't fire while the Sprite is asleep either.
 
 ### Which agents work with Paperclip?
 

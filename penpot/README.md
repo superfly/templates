@@ -84,7 +84,7 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 85 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 85 s |
 
 A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. The three update commands ran with the same version, and a setting from `--env` reached each container. The file and the image survived a restart and a redeploy.
 

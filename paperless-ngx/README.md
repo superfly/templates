@@ -25,7 +25,7 @@ About $14.14 in Ashburn (`iad`), plus Redis use: $13.39 for the Machine and $0.7
 ## Known limits
 
 - **SQLite, not Postgres.** The database is on the same volume as the documents, so one snapshot holds both. SQLite is Paperless-ngx's own default. Its docs recommend PostgreSQL for many users.
-- **OCR starts with English, German, Italian, Spanish and French.** English is the one in use. For another of these, set `PAPERLESS_OCR_LANGUAGE` in `[env]`, such as `"deu"` or `"deu+eng"`. For any other language, also set `PAPERLESS_OCR_LANGUAGES`, such as `"pol"`, which installs it at each start.
+- **OCR starts with English, German, Italian, Spanish and French.** English is the one in use. For another of these, run `fly machine update <machine id> -a <app> --env PAPERLESS_OCR_LANGUAGE=deu+eng`. For any other language, also add `--env PAPERLESS_OCR_LANGUAGES=pol`, which installs it at each start.
 - **Word, Excel and `.eml` files need two more services.** Tika and Gotenberg aren't in this template. PDFs, images and plain text work.
 - **No shared scanner folder.** The folder that Paperless-ngx watches is `/data/consume` on the Machine. A scanner can send documents by email or through the API.
 - **AI suggestions and document chat are off.** They need a model provider, and they send your documents' text to it. Turn them on with the `PAPERLESS_AI_*` settings in the app's docs.
@@ -35,18 +35,18 @@ About $14.14 in Ashburn (`iad`), plus Redis use: $13.39 for the Machine and $0.7
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version changes the database, and the old image doesn't change it back.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
-- **Keep a copy of your own.** Snapshots last 5 days. Run `fly ssh console -C "document_exporter /usr/src/paperless/export"`, then `fly ssh sftp get -R /usr/src/paperless/export export`. The first command writes every document with its tags and dates to a folder outside the volume, and the second one copies the folder to your computer. Paperless-ngx can import it into the same version only. For a very large archive, use the snapshots: that folder is on the Machine's own small disk.
-- **More space:** `fly volumes extend <volume id> -s <GB>`.
-- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `PAPERLESS_URL` in `fly.toml` to the new address, and deploy. Without the change, sign-in fails on the new address.
+- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version changes the database, and the old image doesn't change it back.
+- **Update:** `fly machine update <machine id> -a <app> --container paperless --image ghcr.io/paperless-ngx/paperless-ngx:<version>`.
+- **Keep a copy of your own.** Snapshots last 5 days. Run `fly ssh console -a <app> -C "document_exporter /usr/src/paperless/export"`, then `fly ssh sftp get -a <app> -R /usr/src/paperless/export export`. The first command writes every document with its tags and dates to a folder outside the volume, and the second one copies the folder to your computer. Paperless-ngx can import it into the same version only. For a very large archive, use the snapshots: that folder is on the Machine's own small disk.
+- **More space:** `fly volumes extend <volume id> -s <GB> -a <app>`.
+- **Your own domain:** run `fly certs add <domain> -a <app>`, point its DNS at the app, and run `fly machine update <machine id> -a <app> --env PAPERLESS_URL=https://<domain>`. Without it, sign-in fails on the new address.
 
 ## Troubleshooting
 
 - **`s6-overlay-suexec: fatal: can only run as pid 1` in the logs.** The image isn't running as a container. Keep `machine_config = "containers.json"` in `fly.toml`.
 - **"Bad Request (400)" on your own domain.** `PAPERLESS_URL` still holds the old address.
-- **A document has no text, or wrong letters.** The scan is in a language that OCR isn't set to. Set `PAPERLESS_OCR_LANGUAGE`, deploy, then reprocess the document from its **Actions** menu.
+- **A document has no text, or wrong letters.** The scan is in a language that OCR isn't set to. Set `PAPERLESS_OCR_LANGUAGE`, as above, then reprocess the document from its **Actions** menu.
 
 ## Last tested
 

@@ -85,7 +85,7 @@ Yes. The PeerTube app is on Google Play, the App Store and F-Droid. The site als
 
 ### Can I stream live with PeerTube?
 
-PeerTube can do it, but this template leaves live video off. If live shows are your main reason, look at Owncast.
+PeerTube can do it, but a stream needs a port that this template doesn't open. If live shows are your main reason, look at Owncast.
 
 ## Deploy PeerTube on Fly.io
 

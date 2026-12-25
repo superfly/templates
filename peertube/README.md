@@ -8,7 +8,7 @@
 - **One volume:** 10 GB at `/data`, for the videos, images, settings, database and queue. It grows by 10 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Generated secrets:** the admin's password, the database password, and `PEERTUBE_SECRET`, which signs and encrypts what PeerTube keeps private.
 
-It asks for your email. Nobody else can sign up until you allow it. Valkey listens on `127.0.0.1` only. Other apps in your organization can reach Postgres over the private network, and it refuses them without the password.
+It asks for your email. Nobody else can sign up until you open sign-up in **Administration**, then **Settings**, then **General**. Valkey listens on `127.0.0.1` only. Other apps in your organization can reach Postgres over the private network, and it refuses them without the password.
 
 ## Monthly cost
 
@@ -17,7 +17,7 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/login` and sign in as `root` with the password from the launch.
-2. Answer the questions about your site. You can change everything later in **Administration**.
+2. Answer the questions about your site. All three site types turn live video on, and it can't work here. For **Community-based** and **Private**, choose **No** for live streams. **Institutional** doesn't ask, so turn off **Allow live streaming** afterwards in **Administration**, then **Settings**, then **Live**. **Community-based** also lets people ask for an account, and you approve each one. You can change everything later in **Settings**.
 3. In your account's settings, change the password. PeerTube writes the first one to the app's log.
 4. Before the first video, decide on the address. See "Your own domain" below.
 5. Choose **Publish** and upload a video.
@@ -30,8 +30,8 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 - **Videos are on the volume.** It grows by itself up to 100 GB. For more, raise `auto_extend_size_limit` in `fly.toml` and deploy. PeerTube can use a bucket too, but the bucket must be public, so the template doesn't set one up.
 - **Only the original size at first.** To make smaller sizes for slow connections, turn them on in **Administration**, then **Settings**, then **VOD**. Each size takes more time and space.
 - **No email until you add a mail server.** Set `PEERTUBE_SMTP_HOSTNAME`, `PEERTUBE_SMTP_PORT`, `PEERTUBE_SMTP_USERNAME` and `PEERTUBE_SMTP_FROM` in `[env]`, run `fly secrets set --stage PEERTUBE_SMTP_PASSWORD=<password>`, and deploy. Password resets need it.
-- **Live video is off.** It needs port 1935 open, which the template doesn't do.
-- **Import from YouTube and other sites is off.** You can turn it on in **Administration**.
+- **No live video.** A stream comes in on TCP port 1935, and the template doesn't open it. That needs a public service for the port in `fly.toml`, and a dedicated IPv4 or an IPv6 address.
+- **Import from YouTube and other sites is off** until you turn it on, in the first questions or in **Administration**.
 - **One Machine only.** The videos and the database are on one volume.
 - Not tested: following other sites, sending email, live video, plugins and the phone app.
 
@@ -43,7 +43,16 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 - **Stay on Postgres 18.** A new major version can't read the old files.
 - **Keep a copy of your own.** Snapshots last 5 days.
   1. Write the database to a file: `fly ssh console -a <app> --container postgres -C "pg_dump -U peertube -d peertube -f /data/peertube.sql"`.
-  2. Copy everything to your computer, when no video is converting, because that makes the copy slow: `fly ssh sftp get -R /data --container peertube -a <app>`. To restore the database, use `peertube.sql`, not the files in `postgres`.
+  2. In an empty folder on your computer, copy that file, the settings and the videos. Do it when no video is converting, because that makes the copy slow.
+
+     ```sh
+     fly ssh sftp get /data/peertube.sql --container peertube -a <app>
+     fly ssh sftp get /data/local-production.json --container peertube -a <app>
+     for folder in streaming-playlists web-videos original-video-files thumbnails storyboards captions avatars uploads torrents; do
+       fly ssh sftp get -R /data/$folder --container peertube -a <app>
+     done
+     ```
+
   3. Delete the file from the volume: `fly ssh console -a <app> --container postgres -C "rm /data/peertube.sql"`.
 - **Keep the secret with the backup:** `fly ssh console -a <app> --container peertube -C "printenv PEERTUBE_SECRET"`.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `PEERTUBE_WEBSERVER_HOSTNAME` in `fly.toml` to the domain, and deploy. If the site already has videos, also run this command:
@@ -69,6 +78,6 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 53 s |
 
-Tested: sign-in, a wrong password, sign-up closed, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, and copying files off.
+Tested: sign-in, a wrong password, sign-up closed at first and opened in the settings, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, and copying files off.
 
 The logo is [`client/src/assets/images/logo.svg`](https://github.com/Chocobozzz/PeerTube/blob/7ecdc00c0f952fc834c0f772abbc77c78d629d58/client/src/assets/images/logo.svg) from the PeerTube repo, at v9.0.1.

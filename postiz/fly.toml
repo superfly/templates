@@ -18,6 +18,7 @@ machine_config = "containers.json"
   IS_GENERAL = "true"
   # Postiz still lets the first person sign up.
   DISABLE_REGISTRATION = "true"
+  ENCRYPTION_PROVIDER = "local"
   STORAGE_PROVIDER = "local"
   UPLOAD_DIRECTORY = "/var/lib/postgresql/uploads"
   NEXT_PUBLIC_UPLOAD_DIRECTORY = "/uploads"

@@ -11,6 +11,7 @@
       ],
       "secrets": [
         { "env_var": "JWT_SECRET", "name": "JWT_SECRET" },
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
         { "env_var": "X_API_KEY", "name": "X_API_KEY" },
         { "env_var": "X_API_SECRET", "name": "X_API_SECRET" },
         { "env_var": "LINKEDIN_CLIENT_ID", "name": "LINKEDIN_CLIENT_ID" },

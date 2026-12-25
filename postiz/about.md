@@ -6,7 +6,7 @@ This template runs Postiz on Fly.io with its scheduler, its database and an HTTP
 
 - **Plan the whole month on one calendar.** Write a post, pick the channels and the time, and drag it to another day when plans change. You see every channel side by side, so nothing goes out twice.
 - **Write once, fit each network.** Start with one text, then change it for each channel: short for X, longer for LinkedIn, with a picture for Instagram.
-- **Keep a team in step.** Add colleagues or clients, comment on a draft, and publish it when everyone is happy.
+- **Get an OK before you publish.** Add colleagues, send a client the link to a draft, collect the comments, and publish it when everyone is happy.
 - **Let your tools do the posting.** Postiz has an API, webhooks and a node for n8n, so a new blog article or product can post itself.
 - **Ask an AI agent to schedule for you.** Postiz has an MCP server, so Claude, ChatGPT and other agents can write a post and put it on your calendar.
 - **See what worked.** Views, likes and followers for your channels are in one place, for the networks that share them.
@@ -29,7 +29,7 @@ Mixpost is another scheduler that you can host yourself, built with PHP and Lara
 
 Postiz's makers run Postiz Cloud, with a price that depends on channels, posts and AI use. Its big advantage is approval: LinkedIn, Meta, TikTok and the others have already accepted Postiz Cloud, so you connect a channel with two clicks. See [Postiz Cloud's pricing](https://postiz.com/pricing).
 
-When you host Postiz yourself, you get the same features with no limit on channels, posts or people. In return, you make your own free developer app at each big network, once, and some of them take days or weeks to approve it. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr need none of that: you connect them with your own login or token. Running Postiz also means a database, a Redis store, a workflow engine called Temporal, file storage and HTTPS. This template sets them up.
+When you host Postiz yourself, you get the same features with no limit on channels, posts or people. In return, you make your own developer app at each big network, once, and some of them take days or weeks to approve it. Until TikTok approves yours, your posts there stay private. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr need none of that: you connect them with your own login or token. Running Postiz also means a database, a Redis store, a workflow engine called Temporal, file storage and HTTPS. This template sets them up.
 
 ## Hosting Postiz on Fly.io
 
@@ -41,7 +41,7 @@ This template runs Postiz on one VM that stays on, which Fly.io calls a Machine,
 - **A restart doesn't cost you a post.** The schedule is on the disk. A post that comes due during an update goes out as soon as Postiz is back.
 - **The price stays the same as you grow.** Ten channels or fifty, two people or twelve, it is one Machine.
 - **Only you get in.** Sign-up closes after the first account, and you open it when you want to add somebody.
-- **Your channels' access keys stay with you.** They are in your own database, on a disk that is encrypted at rest, not in a service that thousands of accounts share.
+- **Your channels' access keys stay with you.** They are in your own database, encrypted with a key that only your app has, not in a service that thousands of accounts share.
 
 ## After you deploy
 
@@ -56,7 +56,7 @@ The deploy notes below cover the keys for each network, adding people, email, up
 
 ### Is Postiz free?
 
-Yes. Postiz is open source under the AGPL license, and the self-hosted edition has no limit on channels, posts or people. Fly.io bills the Machine and the Volume. Some networks charge for the use of their API, and the AI features use your own OpenAI account.
+Yes. Postiz is open source under the AGPL license, and the self-hosted edition has no limit on channels, posts or people. Fly.io bills the Machine and the Volume. If you post to X, X bills you for each post. The AI features use your own OpenAI account.
 
 ### How much does it cost to self-host Postiz?
 
@@ -72,11 +72,11 @@ X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Reddit, B
 
 ### Do I need API keys for each network?
 
-For the big ones, yes. You make a free developer app at X, LinkedIn, Meta or TikTok and give its two keys to Postiz. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr work with your own login or token. Telegram needs only a bot, which takes a minute to make.
+For the big ones, yes. You make a developer app at LinkedIn, Meta, TikTok or X and give its two keys to Postiz. X charges for each post, and more for a post with a link. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr work with your own login or token. Telegram needs only a bot, which takes a minute to make.
 
 ### Can my team or my clients use it?
 
-Yes. Open sign-up for a moment, send each person a link, and close it again. You choose who is an admin and who is a member. Channels can be put in groups, one for each client.
+Yes. For your team, open sign-up for a moment, send each person a link, and close it again. You choose who is an admin and who is a member. Everyone on the team sees every channel, so send a client the preview link of a draft instead. They can read it and comment without an account.
 
 ### Does Postiz work with n8n, Claude or ChatGPT?
 
@@ -84,7 +84,7 @@ Yes. Postiz has an API with a key of its own, a node for n8n, and an MCP server 
 
 ### Is my data safe?
 
-Your posts and the access keys of your channels are on a Volume that is encrypted at rest, and the database takes no connection from outside the Machine. Fly.io takes a snapshot each day and keeps it for five days, so download a copy of the database now and then.
+Your posts and channels are on a Volume that is encrypted at rest, the access keys of your channels are encrypted again inside the database, and the database takes no connection from outside the Machine. Fly.io takes a snapshot each day and keeps it for five days, so download a copy of the database now and then.
 
 ## Deploy Postiz on Fly.io
 

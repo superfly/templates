@@ -9,6 +9,7 @@ source = "https://github.com/gitroomhq/postiz-app"
 
 [secrets]
 JWT_SECRET = "${random:64}"
+ENCRYPTION_KEY = "${random:43}"
 POSTGRES_PASSWORD = "${hex:24}"
 X_API_KEY = ""
 X_API_SECRET = ""

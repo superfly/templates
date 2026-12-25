@@ -15,8 +15,8 @@ About $14.89 in Ashburn (`iad`): $13.39 for the Machine and $1.50 for the volume
 
 ## First connection
 
-1. **Create the admin token** right after the launch: `fly ssh console -a <app> -C "influxdb3 create token --admin"`. InfluxDB prints it once, so save it. Until you do this, anyone in your Fly.io organization can create it instead of you.
-2. **Open a tunnel** from your computer, and leave it running: `fly proxy 8181 -a <app>`. You need [flyctl](https://docs.fly.io/flyctl/install).
+1. **Create the admin token** right after the launch: `fly ssh console -a <app> -C "influxdb3 create token --admin"`. You need [flyctl](https://docs.fly.io/flyctl/install). InfluxDB prints it once, so save it. Until you do this, anyone in your Fly.io organization can create it instead of you.
+2. **Open a tunnel** from your computer, and leave it running: `fly proxy 8181 -a <app>`.
 3. **Write a reading and read it back,** in a second terminal. The database `home` is created by the first write.
 
 ```sh

@@ -52,7 +52,7 @@ InfluxDB keeps fresh readings in memory before it writes them to files, and on a
 
 ## After you deploy
 
-1. Run the command that the deploy shows you to create the admin token, and save the token.
+1. Run the command that the deploy shows you to create the admin token, and save the token. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Open the tunnel, and write your first reading with one `curl` command.
 3. Point Telegraf, a script or an app at the database.
 4. Connect Grafana, and build a chart.

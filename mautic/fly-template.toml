@@ -1,0 +1,37 @@
+format = 1
+
+name = "Mautic"
+summary = "Email campaigns, forms, landing pages and lead scoring on your own server"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.mautic.org"
+source = "https://github.com/mautic/mautic"
+
+[secrets]
+MAUTIC_DB_PASSWORD = "${hex:24}"
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+ROLE_CRON = "mautic_cron"
+ROLE_WORKER = "mautic_worker"
+
+[[steps]]
+title = "Copy the database password"
+text = "The installer asks for it in the next step."
+copy = "${secrets.MAUTIC_DB_PASSWORD}"
+
+[[steps]]
+title = "Create your admin account now"
+text = "Until you do, anyone who opens the address can take the site. On the database page, paste the password and change nothing else."
+link = "${app.url}/installer"
+link_text = "Open the installer"
+
+[[steps]]
+title = "Connect your mail server"
+text = "Mautic can't send email until Email Settings has your provider's SMTP details."
+link = "${app.url}/s/config/edit"
+link_text = "Open the settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Mautic sends email on a schedule and counts visits all day, with its database next to it."

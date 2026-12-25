@@ -1,0 +1,175 @@
+{
+  "containers": [
+    {
+      "name": "mautic",
+      "image": ".",
+      "files": [
+        {
+          "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
+          "raw_value": "PD9waHAKCiRwYXRoc1snaW1hZ2VzX3Jvb3QnXSA9ICcvdmFyL3d3dy9odG1sL2NvbmZpZyc7Cgpmb3JlYWNoIChbJ21lZGlhL2ZpbGVzJywgJ21lZGlhL2ltYWdlcyddIGFzICRkaXIpIHsKICAgIGlmICghaXNfZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIpKSB7CiAgICAgICAgQG1rZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIsIDA3NzUsIHRydWUpOwogICAgfQp9Cg=="
+        },
+        {
+          "guest_path": "/etc/apache2/conf-enabled/fly.conf",
+          "raw_value": "TG9hZE1vZHVsZSBoZWFkZXJzX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX2hlYWRlcnMuc28KTG9hZE1vZHVsZSByZW1vdGVpcF9tb2R1bGUgL3Vzci9saWIvYXBhY2hlMi9tb2R1bGVzL21vZF9yZW1vdGVpcC5zbwoKUmVtb3RlSVBIZWFkZXIgRmx5LUNsaWVudC1JUApSZW1vdGVJUEludGVybmFsUHJveHkgMTcyLjE2LjAuMC8xMgpSZXF1ZXN0SGVhZGVyIHVuc2V0IENsaWVudC1JUApSZXF1ZXN0SGVhZGVyIHVuc2V0IFgtRm9yd2FyZGVkLUZvcgpSZXF1ZXN0SGVhZGVyIHVuc2V0IFgtRm9yd2FyZGVkClJlcXVlc3RIZWFkZXIgdW5zZXQgWC1DbHVzdGVyLUNsaWVudC1JUApSZXF1ZXN0SGVhZGVyIHVuc2V0IEZvcndhcmRlZC1Gb3IKUmVxdWVzdEhlYWRlciB1bnNldCBGb3J3YXJkZWQKClNldEVudklmIFgtRm9yd2FyZGVkLVByb3RvICJeaHR0cHMkIiBIVFRQUz1vbgpIZWFkZXIgZWRpdCBTZXQtQ29va2llICJeKCg/aSkoPyEuKjtccypzZWN1cmUpLiopJCIgIiQxOyBTZWN1cmUiIGVudj1IVFRQUwoKQWxpYXMgL21lZGlhL2ltYWdlcyAvdmFyL3d3dy9odG1sL2NvbmZpZy9tZWRpYS9pbWFnZXMKPERpcmVjdG9yeSAvdmFyL3d3dy9odG1sL2NvbmZpZy9tZWRpYS9pbWFnZXM+CiAgT3B0aW9ucyAtSW5kZXhlcwogIEFsbG93T3ZlcnJpZGUgTm9uZQogIFJlcXVpcmUgYWxsIGdyYW50ZWQKICBTZXRIYW5kbGVyIGRlZmF1bHQtaGFuZGxlcgogIHBocF9mbGFnIGVuZ2luZSBvZmYKPC9EaXJlY3Rvcnk+Cg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      },
+      "secrets": [
+        {
+          "env_var": "MAUTIC_DB_PASSWORD",
+          "name": "MAUTIC_DB_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "curl",
+              "-fsS",
+              "-o",
+              "/dev/null",
+              "http://127.0.0.1/robots.txt"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "cron",
+      "image": "docker.io/mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
+      "files": [
+        {
+          "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
+          "raw_value": "PD9waHAKCiRwYXRoc1snaW1hZ2VzX3Jvb3QnXSA9ICcvdmFyL3d3dy9odG1sL2NvbmZpZyc7Cgpmb3JlYWNoIChbJ21lZGlhL2ZpbGVzJywgJ21lZGlhL2ltYWdlcyddIGFzICRkaXIpIHsKICAgIGlmICghaXNfZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIpKSB7CiAgICAgICAgQG1rZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIsIDA3NzUsIHRydWUpOwogICAgfQp9Cg=="
+        },
+        {
+          "guest_path": "/opt/mautic/cron/mautic",
+          "raw_value": "U0hFTEw9L2Jpbi9iYXNoClBBVEg9L3Vzci9sb2NhbC9zYmluOi91c3IvbG9jYWwvYmluOi9zYmluOi9iaW46L3Vzci9zYmluOi91c3IvYmluCkJBU0hfRU5WPS90bXAvY3Jvbi5lbnYKCjAsMTUsMzAsNDUgKiAqICogKiBwaHAgL3Zhci93d3cvaHRtbC9iaW4vY29uc29sZSBtYXV0aWM6c2VnbWVudHM6dXBkYXRlIDI+JjEgfCB0ZWUgL3RtcC9zdGRvdXQKNSwyMCwzNSw1MCAqICogKiAqIHBocCAvdmFyL3d3dy9odG1sL2Jpbi9jb25zb2xlIG1hdXRpYzpjYW1wYWlnbnM6dXBkYXRlIDI+JjEgfCB0ZWUgL3RtcC9zdGRvdXQKMTAsMjUsNDAsNTUgKiAqICogKiBwaHAgL3Zhci93d3cvaHRtbC9iaW4vY29uc29sZSBtYXV0aWM6Y2FtcGFpZ25zOnRyaWdnZXIgMj4mMSB8IHRlZSAvdG1wL3N0ZG91dAoqLzUgKiAqICogKiBwaHAgL3Zhci93d3cvaHRtbC9iaW4vY29uc29sZSBtYXV0aWM6YnJvYWRjYXN0czpzZW5kIDI+JjEgfCB0ZWUgL3RtcC9zdGRvdXQKMS01OS81ICogKiAqICogcGhwIC92YXIvd3d3L2h0bWwvYmluL2NvbnNvbGUgbWF1dGljOmltcG9ydCAyPiYxIHwgdGVlIC90bXAvc3Rkb3V0CjItNTkvNSAqICogKiAqIHBocCAvdmFyL3d3dy9odG1sL2Jpbi9jb25zb2xlIG1hdXRpYzpjb250YWN0czpzY2hlZHVsZWRfZXhwb3J0IDI+JjEgfCB0ZWUgL3RtcC9zdGRvdXQKMy01OS81ICogKiAqICogcGhwIC92YXIvd3d3L2h0bWwvYmluL2NvbnNvbGUgbWF1dGljOnJlcG9ydHM6c2NoZWR1bGVyIDI+JjEgfCB0ZWUgL3RtcC9zdGRvdXQK"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      },
+      "secrets": [
+        {
+          "env_var": "MAUTIC_DB_PASSWORD",
+          "name": "MAUTIC_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOCKER_MAUTIC_ROLE",
+          "name": "ROLE_CRON"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "test",
+              "!",
+              "-O",
+              "/var/www/html/config"
+            ]
+          },
+          "interval": 2,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "docker.io/mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
+      "files": [
+        {
+          "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
+          "raw_value": "PD9waHAKCiRwYXRoc1snaW1hZ2VzX3Jvb3QnXSA9ICcvdmFyL3d3dy9odG1sL2NvbmZpZyc7Cgpmb3JlYWNoIChbJ21lZGlhL2ZpbGVzJywgJ21lZGlhL2ltYWdlcyddIGFzICRkaXIpIHsKICAgIGlmICghaXNfZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIpKSB7CiAgICAgICAgQG1rZGlyKCcvdmFyL3d3dy9odG1sL2NvbmZpZy8nLiRkaXIsIDA3NzUsIHRydWUpOwogICAgfQp9Cg=="
+        },
+        {
+          "guest_path": "/etc/supervisor/conf.d/supervisord.conf",
+          "raw_value": "W3N1cGVydmlzb3JkXQpub2RhZW1vbj10cnVlCmxvZ2ZpbGU9L2Rldi9udWxsCmxvZ2ZpbGVfbWF4Ynl0ZXM9MAp1c2VyPXJvb3QKCltwcm9ncmFtOm1lc3Nlbmdlci1jb25zdW1lLWVtYWlsXQpjb21tYW5kPXBocCAvdmFyL3d3dy9odG1sL2Jpbi9jb25zb2xlIG1lc3Nlbmdlcjpjb25zdW1lIGVtYWlsIC0tdGltZS1saW1pdD02MAp1c2VyPXd3dy1kYXRhCm51bXByb2NzPTIKc3RhcnRzZWNzPTAKYXV0b3N0YXJ0PXRydWUKYXV0b3Jlc3RhcnQ9dHJ1ZQpwcm9jZXNzX25hbWU9JShwcm9ncmFtX25hbWUpc18lKHByb2Nlc3NfbnVtKTAyZApzdGRvdXRfbG9nZmlsZT0vZGV2L251bGwKc3RkZXJyX2xvZ2ZpbGU9L2Rldi9mZC8yCnN0ZGVycl9sb2dmaWxlX21heGJ5dGVzPTAKCltwcm9ncmFtOm1lc3Nlbmdlci1jb25zdW1lLWhpdF0KY29tbWFuZD1waHAgL3Zhci93d3cvaHRtbC9iaW4vY29uc29sZSBtZXNzZW5nZXI6Y29uc3VtZSBoaXQgLS10aW1lLWxpbWl0PTYwCnVzZXI9d3d3LWRhdGEKc3RhcnRzZWNzPTAKYXV0b3N0YXJ0PXRydWUKYXV0b3Jlc3RhcnQ9dHJ1ZQpzdGRvdXRfbG9nZmlsZT0vZGV2L251bGwKc3RkZXJyX2xvZ2ZpbGU9L2Rldi9mZC8yCnN0ZGVycl9sb2dmaWxlX21heGJ5dGVzPTAK"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      },
+      "secrets": [
+        {
+          "env_var": "MAUTIC_DB_PASSWORD",
+          "name": "MAUTIC_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOCKER_MAUTIC_ROLE",
+          "name": "ROLE_WORKER"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mautic",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC92YXIvd3d3L2h0bWwvY29uZmlnL215c3FsL215c3FsZC5zb2NrCgpbbWFyaWFkYmRdCmRhdGFkaXIgPSAvdmFyL3d3dy9odG1sL2NvbmZpZy9teXNxbApwaWQtZmlsZSA9IC92YXIvd3d3L2h0bWwvY29uZmlnL215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "MAUTIC_DB_PASSWORD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "MARIADB_ROOT_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "cron",
+          "condition": "healthy"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/var/www/html/config/mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

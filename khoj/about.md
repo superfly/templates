@@ -1,8 +1,6 @@
-Ask your own notes a question and get an answer that shows which note it came from. [Khoj](https://khoj.dev) is an open source AI second brain that you host yourself: it reads your Markdown, PDF, Word and Org files, connects to Obsidian and Notion, and chats about all of it with the AI model you choose. If you like Google's NotebookLM but want your notes on your own server and a free choice of model, this is the app to try.
+Ask your own notes a question and get an answer that shows which note it came from. [Khoj](https://khoj.dev) is a free, open source AI second brain that you host yourself: it reads your Markdown, PDF, Word and Org files, connects to Obsidian and Notion, and chats about all of it with the AI model you choose. If you like Google's NotebookLM but want your notes on your own server and a free choice of model, this is the app to try.
 
-Khoj is finished software more than a moving target. It is in maintenance mode, which means bug fixes and only the odd new feature, and the team's new project is [Pipali](https://pipali.ai). Its hosted service, Khoj Cloud, has closed too, so self-hosting is the way to use it.
-
-This template sets Khoj up on Fly.io with its database, its search models and sign-in turned on. You bring an API key from OpenAI, Anthropic, Google or another provider.
+Khoj is in maintenance mode, so expect bug fixes more than new features. Its hosted service, Khoj Cloud, has closed, and self-hosting is the way to use it. This template sets Khoj up on Fly.io with its database, its search models and sign-in turned on. You bring an API key from OpenAI, Anthropic, Google or another provider.
 
 ## What you can do with Khoj
 
@@ -39,7 +37,7 @@ Your documents, chats and accounts go to Fly.io's hosted Postgres, called Manage
 - **Only the people you let in.** Khoj starts with sign-in on. Nobody can open it until you hand them a link from the admin panel.
 - **Keys kept safe.** Volumes are encrypted at rest, and Fly.io keeps your secrets encrypted in a vault.
 - **An address your apps can use.** Khoj gets its own `fly.dev` name with HTTPS, so your browser, your phone and the Obsidian plugin all reach the same notes. You can add your own domain.
-- **Close to you.** Pick a region near you from North America, South America, Europe, Africa, Asia or Australia.
+- **Close to you.** Pick the region nearest you in North America, Europe or Asia, for Khoj and its database together.
 
 ## After you deploy
 
@@ -70,7 +68,7 @@ No. The Khoj team closed it in 2026 and points people to the self-hosted version
 
 ### Is Khoj still maintained?
 
-Yes, in maintenance mode: expect bug fixes, not big new features. The latest major release came out in December 2026. The team now builds Pipali, an open source AI coworker that runs on your own computer. If you want a second brain that stays the way it is, that's no bad thing.
+Yes, in maintenance mode: expect bug fixes, not big new features. The latest major release came out in December 2026. The team now builds [Pipali](https://pipali.ai), an open source AI coworker that runs on your own computer. If you want a second brain that stays the way it is, that's no bad thing.
 
 ### Which AI models work with Khoj?
 

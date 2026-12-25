@@ -24,7 +24,9 @@ if [ ! -f "$SETTINGS" ]; then
 fi
 
 sprite-env services delete http >/dev/null 2>&1 || true
-if ! sprite-env services get docker >/dev/null 2>&1; then
+if [ -d /run/systemd/system ]; then
+  sudo systemctl enable --quiet --now docker
+elif ! sprite-env services get docker >/dev/null 2>&1; then
   sprite-env services create docker --no-stream --cmd /bin/bash \
     --args "-c,sudo rm -f /var/run/docker.pid; exec sudo dockerd"
 fi
@@ -35,7 +37,7 @@ sudo docker rm --force agent-zero >/dev/null 2>&1 || true
 sudo docker create --name agent-zero --env-file "$SETTINGS" \
   --publish "127.0.0.1:$PORT:80" --volume "$DATA:/a0/usr" "$IMAGE" >/dev/null
 
-sprite-env services create http --no-stream --needs docker --http-port "$PORT" --cmd /bin/bash \
+sprite-env services create http --no-stream --http-port "$PORT" --cmd /bin/bash \
   --args "-c,until sudo docker info >/dev/null 2>&1; do sleep 1; done; exec sudo docker start --attach agent-zero"
 
 for _ in $(seq 300); do

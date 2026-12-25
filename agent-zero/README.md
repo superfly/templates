@@ -46,7 +46,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 ## Troubleshooting
 
 - **The page doesn't load after a long sleep.** Give it a minute: Docker starts first, then Agent Zero.
-- **It still doesn't load.** Read the logs in the Sprite: `/.sprite/logs/services/docker.log`, then `/.sprite/logs/services/http.log`.
+- **It still doesn't load.** Read the logs in the Sprite: `/.sprite/logs/services/docker.log` (on Sprites 2, `sudo journalctl -u docker`), then `/.sprite/logs/services/http.log`.
 - **The agent doesn't answer.** Check the model and its key in Agent Zero's settings. The chat shows the provider's error.
 
 ## Last tested
@@ -56,5 +56,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 7 min, then 37 s for a restart |
 
 The page and the API sent a visitor with no sign-in to the login page, a wrong password was refused, and the right one opened the app. A file in the agent's work folder stayed after a restart and after a second run of the setup script. From outside, the Sprite's address asked for a Fly.io sign-in first.
+
+On Dec 25 the setup also ran on Sprites 2: healthy in 153 s, 35 s for a second run, and the first sign-in worked.
 
 The logo is [`webui/public/icon.svg`](https://github.com/agent0ai/agent-zero/blob/2b0b3a416d80638379dc575798a4174ab4d3e1d9/webui/public/icon.svg) from the Agent Zero repo, without its DOCTYPE line.

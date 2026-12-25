@@ -1,4 +1,4 @@
-Give an AI agent a whole computer and watch it work. [Agent Zero](https://agent-zero.ai) is a free, open source AI agent with a Linux desktop, a browser, a terminal and office apps of its own. Ask for a spreadsheet, a small program or a morning of research, and it does the clicking and typing while you follow along on the screen. You can take the mouse at any moment.
+Give an AI agent a whole computer and watch it work. [Agent Zero](https://agent-zero.ai) is a free, open source AI agent, and a self-hosted alternative to Manus, with a Linux desktop, a browser, a terminal and office apps of its own. Ask for a spreadsheet, a small program or a morning of research, and it does the clicking and typing while you follow along on the screen. You can take the mouse at any moment.
 
 This template puts Agent Zero in the cloud, on a private computer behind a password, so it never runs on your laptop.
 
@@ -12,6 +12,10 @@ This template puts Agent Zero in the cloud, on a private computer behind a passw
 - **Split up big tasks.** It hands parts of a job to other agents and puts their answers together.
 
 ## Agent Zero compared with other tools
+
+### Agent Zero vs Manus
+
+Manus is a hosted agent with a cloud computer of its own, so there is nothing to set up, and it works through a long task alone. Each task uses up credits from your plan. Agent Zero is open source, runs on a computer that is yours, and works with the model and the key you choose. Pick Manus if you want to hand over a task and walk away. Pick Agent Zero if you want to watch the work, step in and choose the model.
 
 ### Agent Zero vs OpenClaw
 
@@ -43,7 +47,7 @@ The template installs the official Agent Zero image, turns on its sign-in with a
 
 1. Save the password, open Agent Zero and sign in as admin.
 2. Send a first message, and pick your model provider when it asks.
-3. Open the Desktop or the Browser next to the chat, and give it something to do there.
+3. Open the Desktop or the Browser next to the chat, and give it something to do there. Keep the tab open while it works, because the Sprite sleeps after you leave.
 4. Start a project for each job that needs its own files and memory.
 
 The deploy notes below cover updates, backups and changing the password.
@@ -68,11 +72,11 @@ It runs real commands, so where it runs matters. Here that is a separate VM that
 
 ### Does Agent Zero keep working when I close the tab?
 
-No. The Sprite goes to sleep shortly after you leave, which interrupts the task. Keep the tab open during a long job. Scheduled tasks don't run while it sleeps either.
+No. The Sprite goes to sleep shortly after you leave, which interrupts the task. Keep the tab open during a long job, or hold the Sprite awake for up to an hour with the command in the deploy notes. Scheduled tasks don't run while it sleeps either.
 
 ### What are the alternatives to Agent Zero?
 
-OpenClaw or Hermes Agent, for an assistant in your chat apps. OpenCode or OpenHands, for coding. Paperclip, to manage several agents as a team.
+Manus, for a hosted agent with nothing to set up. OpenClaw or Hermes Agent, for an assistant in your chat apps. OpenCode or OpenHands, for coding. Paperclip, to manage several agents as a team.
 
 ### Can Agent Zero work with files on my own computer?
 

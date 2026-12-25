@@ -29,15 +29,16 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 ## Known limits
 
 - **The agent runs commands on the Sprite.** Anyone with the password can do the same, and spend your API key.
-- **Keep the tab open while the agent works.** A running process doesn't keep a Sprite awake, only an open connection does. Scheduled tasks don't run while it sleeps.
+- **Keep the tab open while the agent works.** A running process doesn't keep a Sprite awake, only an open connection does. Scheduled tasks don't run while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
 - **The first setup takes about 7 minutes.** Most of it is the image download.
 - **The launch password and key are for the first run.** Change them in Agent Zero's settings afterwards.
-- Not tested: a real answer from a model, and an upgrade.
+- Not tested: a real answer from a model, an upgrade, and the two Sprites 2 commands on this page.
 
 ## Update and back up
 
 - **Update:** copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version>@sha256:<digest> bash setup.sh` in the Sprite. The version and its digest are on [Docker Hub](https://hub.docker.com/r/agent0ai/agent-zero/tags). Your data and settings stay. Packages that the agent installed outside `/a0/usr` don't, because the update replaces the container.
 - **Back up:** take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) before a big change. It saves the whole disk. Projects, chats, memories and settings are in `~/agent-zero`.
+- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Change the password:** open Agent Zero's settings and save a new one under Authentication. It takes the place of the launch password. Don't clear the username there: without one, Agent Zero asks for no password.
 - **Change the model key:** add or change it in Agent Zero's model settings.
 - **Open a shell next to the agent:** in the Sprite, run `sudo docker exec -it agent-zero bash`.

@@ -1,0 +1,37 @@
+format = 1
+
+name = "OpenProject"
+summary = "Project management with Gantt charts, boards, wikis and time tracking"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.openproject.org"
+source = "https://github.com/opf/openproject"
+
+[env]
+OPENPROJECT_HOST__NAME = "${app.host}"
+
+[secrets]
+SECRET_KEY_BASE = "${random:64}"
+OPENPROJECT_SEED_ADMIN_USER_PASSWORD = "${random:24}"
+POSTGRES_PASSWORD = "${random:32}"
+# The images set these three. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+OPENPROJECT_RAILS__CACHE__STORE = "redis"
+PGDATA = "/var/openproject/postgres"
+# With the host 127.0.0.1, the image starts a Postgres of its own.
+DATABASE_URL = "postgres://postgres@localhost/openproject"
+
+[[steps]]
+title = "Copy your admin password"
+text = "The user name is admin. OpenProject asks for a new password at the first sign-in."
+copy = "${secrets.OPENPROJECT_SEED_ADMIN_USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+link = "${app.url}/login"
+link_text = "Open OpenProject"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Background jobs send reminders and make exports at any hour."

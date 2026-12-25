@@ -12,7 +12,7 @@
     },
     {
       "name": "worker",
-      "image": "docker.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+      "image": ".",
       "cmd": ["worker"],
       "env": {
         "QUEUE_HEALTH_CHECK_ACTIVE": "true",

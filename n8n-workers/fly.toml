@@ -10,7 +10,6 @@ kill_timeout = "40s"
   QUEUE_BULL_REDIS_HOST = "127.0.0.1"
   DB_TYPE = "postgresdb"
   N8N_DEFAULT_BINARY_DATA_MODE = "database"
-  # Community nodes live on the Machine's disk, which a deploy resets.
   N8N_REINSTALL_MISSING_PACKAGES = "true"
   # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, so the visitor is second from the right.
   N8N_PROXY_HOPS = "2"

@@ -33,7 +33,7 @@ Apache Answer is a question and answer site, like a small Stack Overflow, where 
 
 ## NodeBB's hosted plans or self-hosting
 
-The people who make NodeBB also [host it](https://nodebb.org/pricing/), with backups and support, and those plans count page views. That's a good choice if nobody on your team wants to think about a server, and it pays for the project's work. Host it yourself if you want every plugin, your own domain and your members' data in your own account, with no plan to outgrow. This template makes that a short job.
+The people who make NodeBB also [host it](https://nodebb.org/pricing/), with backups and support, and those plans count page views. That's a good choice if nobody on your team wants to think about a server, and it pays for the project's work. The smallest plan has no custom domain or extra plugins. Host it yourself if you want both from the start, and your members' data in your own account, with no page views to count. This template makes that a short job.
 
 ## Hosting NodeBB on Fly.io
 
@@ -81,7 +81,7 @@ Yes. Take away the guests' right to read, for the whole forum or for one categor
 
 ### How do I keep spam out?
 
-NodeBB holds the first posts of new members until a moderator approves them, and you can relax that rule. It also comes with a spam plugin that checks new accounts against services such as Akismet: turn it on and add your key. You can ban a member or an address at any time.
+NodeBB holds the first posts of new members until a moderator approves them, and you can relax that rule. It also comes with a spam plugin that checks posts with Akismet and new accounts with StopForumSpam: turn it on and add your keys. You can ban a member or an address at any time.
 
 ### Does NodeBB work with Mastodon?
 

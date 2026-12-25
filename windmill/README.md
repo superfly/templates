@@ -49,7 +49,7 @@ Nobody can sign up. Add people under Instance settings > Users, then add them to
   1. Run `fly ssh console --container postgres -C "pg_dumpall -U postgres -f /var/lib/postgresql/windmill.sql"`. Use `pg_dumpall`, not `pg_dump`, because Windmill also needs its database roles.
   2. Copy it off with `fly ssh sftp get --container postgres /var/lib/postgresql/windmill.sql`.
   3. Delete it from the volume with `fly ssh console --container postgres -C "rm /var/lib/postgresql/windmill.sql"`. The file holds your secrets and the key that opens them, so store it safely.
-- **Run two jobs at once:** in `containers.json`, copy the whole `windmill` container, name the copy `worker`, add `"env": { "MODE": "worker" }` to it, and deploy. Windmill advises one worker for each CPU, with 1 to 2 GB of memory each.
+- **Run two jobs at once:** copy the whole `windmill` container in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Name the copy `worker`, add `"env": { "MODE": "worker" }` to it, and run `fly deploy`. Windmill advises one worker for each CPU, with 1 to 2 GB of memory each.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, and change Base url under Instance settings > Core.
 
 ## Troubleshooting

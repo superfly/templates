@@ -25,7 +25,7 @@ pgvector adds vector search to Postgres, so your vectors sit beside your rows an
 
 ### Qdrant vs Weaviate
 
-Weaviate is open source too, and it can call a model provider for you, so you send text and it stores the embeddings. Qdrant leaves that step to your code, so there is less to set up on the server. Pick Weaviate if you want the database to make the embeddings. Pick Qdrant if your app already makes them, or if you want a small server with a plain API.
+Weaviate is open source too, and it can call a model provider for you, so you send text and it stores the embeddings. Qdrant leaves that step to your code, so there is less to set up on the server. Pick Weaviate if you want the database to make the embeddings. Pick Qdrant if your app already makes them, or if you want a small server with a plain API. Fly.io has a template for each.
 
 ### Qdrant vs Chroma
 

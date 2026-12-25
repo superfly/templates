@@ -178,13 +178,14 @@ A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. 
 | `${redis.url}` | The full Redis URL, with the password | yes |
 | `${storage.bucket}`, `${storage.endpoint}`, `${storage.region}` | The bucket's name, its S3 endpoint and its region | no |
 | `${storage.access_key_id}`, `${storage.secret_access_key}` | The bucket's key | yes |
-| `${secrets.NAME}` | The value of a secret or an input called NAME. In a step's `copy` only | yes |
+| `${secrets.NAME}` | The value of a secret or an input called NAME. In a step's `copy` or `text` only | yes |
+| `${inputs.NAME}` | The value of an input called NAME. In a step's `copy` or `text` only | yes |
 
 - **A secret value goes only in `[secrets]`.** A value marked "Secret: yes" is an error in `[env]`. `[env]` ends up in `fly.toml`, and the deployment's record keeps that text.
 - **On a Sprite,** `${app.url}` and `${app.host}` give the Sprite's address, the same as `PUBLIC_URL`.
 - **Text around a placeholder is allowed.** Libredesk's admin password must hold an uppercase letter, a lowercase letter, a digit and a symbol, so it is `"Ld1-${random:24}"`.
 - **Postgres means the direct address,** never a connection pooler. Some apps hold a session lock or prepare their queries, which a pooler breaks.
-- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so a step's `copy` is the only place where the user sees a generated value, once, when the launch ends. After that, the step shows the command that reads it: `fly ssh console -a <app> -C "printenv NAME"`. Name a secret that the user needs to sign in, and nothing else.
+- **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so a step is the only place where the user sees a generated value, once, when the launch ends. After that, a `copy` that is only the secret shows the command that reads it: `fly ssh console -a <app> -C "printenv NAME"`. Inside other text, the step shows `<NAME>` in its place. Name a secret that the user needs to sign in, and nothing else.
 
 ## Inputs
 
@@ -286,15 +287,23 @@ link_text = "Open Hermes Agent"
 | `link` | string | no | The URL that the step's button opens. |
 | `link_text` | string | with `link` | The button's text, such as `"Create account"`. |
 
-A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`. A `copy` can also be one `${secrets.NAME}`, with nothing around it.
+A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`, and so can `text`. A `copy` and a `text` can also hold `${secrets.NAME}` and `${inputs.NAME}`, alone or inside other text.
 
-**A value inside a command.** When a command on the Machine needs a secret or an input, write it as `$NAME` and let the Machine fill it in. HedgeDoc's step makes the first account with a generated password:
+**A value inside a command on the Machine.** When a command on the Machine needs a secret or an input, write it as `$NAME` and let the Machine fill it in. HedgeDoc's step makes the first account with a generated password:
 
 ```toml
 copy = "fly ssh console -a ${app.name} -C 'sh -c \"bin/manage_users --add you@example.com --pass $HEDGEDOC_FIRST_PASSWORD\"'"
 ```
 
-Every secret and input is an environment variable on the Machine, so the command itself never holds the value, and neither does the user's shell history. The single quotes keep the user's own shell from reading `$NAME`, and `sh -c` reads it on the Machine. For a value that only the user has, add an [input](#inputs) and use its name the same way. With several containers, the command runs in the one that `fly.toml` names in `container`, and that container must list the secret. This works only for a command that runs on the Machine, not for one that runs on the user's computer.
+Every secret and input is an environment variable on the Machine, so the command itself never holds the value, and neither does the user's shell history. The single quotes keep the user's own shell from reading `$NAME`, and `sh -c` reads it on the Machine. For a value that only the user has, add an [input](#inputs) and use its name the same way. With several containers, the command runs in the one that `fly.toml` names in `container`, and that container must list the secret. This works only for a command that runs on the Machine, in an image that has a shell.
+
+**A value inside any other command.** For a command that runs on the user's computer, or in an image with no shell, put `${secrets.NAME}` or `${inputs.NAME}` in it. Browserless's step takes a first screenshot with the generated token:
+
+```toml
+copy = "curl '${app.url}/screenshot?token=${secrets.TOKEN}' …"
+```
+
+The page fills in the value once, right after the launch, so the user copies a command that is ready to run. The command then holds the value, and so does the user's shell history. A value goes into a command only when it is letters, digits and `_@%+=:,./-`, because a shell reads other characters as more than text. If a user types a password with a space or a quote in it, the command shows `<NAME>` in its place. A `${random:N}` or `${hex:N}` value always fits.
 
 ## `about.md`
 

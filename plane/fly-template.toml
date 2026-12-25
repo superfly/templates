@@ -1,0 +1,38 @@
+format = 1
+
+name = "Plane"
+summary = "Project management with issues, cycles, modules, boards and docs for a team"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://plane.so"
+source = "https://github.com/makeplane/plane"
+
+postgres = "basic"
+storage = "tigris"
+
+[secrets]
+SECRET_KEY = "${hex:32}"
+LIVE_SERVER_SECRET_KEY = "${hex:32}"
+DATABASE_URL = "${postgres.url}"
+AMQP_URL = "amqp://plane:${postgres.password}@127.0.0.1:5672/plane"
+RABBITMQ_DEFAULT_PASS = "${postgres.password}"
+AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+DOMAIN_NAME = "${app.host}"
+AWS_REGION = "${storage.region}"
+AWS_S3_ENDPOINT_URL = "${storage.endpoint}"
+AWS_S3_BUCKET_NAME = "${storage.bucket}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens that page can."
+link = "${app.url}/god-mode/"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Live editing, notifications and background jobs need Plane to keep running."

@@ -53,10 +53,10 @@ This template runs AFFiNE's official image on one VM that stays on, which Fly.io
 
 1. Open the app and create the admin account at once, because the first visitor gets it.
 2. Open the workspace menu and choose Create workspace. The Demo Workspace you see first is saved only in your browser.
-3. Add your team in the admin panel, then send them an invite link. AFFiNE holds links back on an account's first day, and the deploy notes show how to change that.
+3. Add your team in the admin panel, then send them an invite link and approve them when they join.
 4. Install the desktop app and sign in to your own server from it.
 
-The deploy notes below cover a limit on new accounts, email, updates, backups and your own domain.
+The deploy notes below cover email, updates, backups and your own domain.
 
 ## Questions
 
@@ -86,7 +86,7 @@ It can, with a key from a model provider that you add in the admin panel. Until 
 
 ### Is my data safe on my own AFFiNE?
 
-Pages are in Managed Postgres and files are on an encrypted disk, all in your own Fly.io organization. Sign-up is closed until you set up email, and shared links show only the page that you publish. Use a long admin password, and keep an export of your most important pages.
+Pages are in Managed Postgres and files are on an encrypted disk, all in your own Fly.io organization. Sign-up is closed, so only an admin adds accounts, and shared links show only the page that you publish. Use a long admin password, and keep an export of your most important pages.
 
 ### Can I use my own domain?
 

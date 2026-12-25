@@ -8,6 +8,12 @@
       "secrets": [
         { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
         { "env_var": "AFFINE_PRIVATE_KEY", "name": "AFFINE_PRIVATE_KEY" }
+      ],
+      "files": [
+        {
+          "guest_path": "/root/.affine/config/config.json",
+          "raw_value": "eyJhdXRoIjogeyJhbGxvd1NpZ251cCI6IGZhbHNlLCAibmV3QWNjb3VudFNoYXJlQWN0aW9uRGVsYXkiOiAwfX0K"
+        }
       ]
     },
     {

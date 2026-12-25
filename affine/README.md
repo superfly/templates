@@ -8,6 +8,7 @@
 - **One volume:** 5 GB at `/root/.affine/storage`, for images and other files that people upload. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One Managed Postgres cluster** on the Developer plan, for accounts, pages and their history, with the `vector` extension.
 - **One generated secret:** `AFFINE_PRIVATE_KEY`, an Ed25519 key that AFFiNE signs and encrypts with. Without a fixed one, AFFiNE makes a new key at each start.
+- **One settings file** in the `affine` container, `/root/.affine/config/config.json`, from `containers.json`. It turns off sign-up and the 24-hour wait for new accounts. A value that you set in the admin panel wins over it.
 
 Each deploy first runs AFFiNE's own setup script on a temporary Machine, which prepares or updates the database.
 
@@ -22,7 +23,7 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 1. **Open `https://<app>.fly.dev` at once and create the admin account.** The first visitor becomes the admin. After that, the page is closed.
 2. **Create a workspace on the server.** The first step leaves you in the admin panel, so open `https://<app>.fly.dev` again. AFFiNE starts with a "Demo Workspace" that is saved only in your browser. Open the menu at its name, choose **Create workspace**, and keep the type **AFFiNE Self-hosted**.
 3. To add someone, open `https://<app>.fly.dev/admin`, choose **Accounts**, then **Add User**, and give them a password.
-4. To let them into the workspace, send them an invite link from its member settings. **AFFiNE blocks invite links and shared pages for an account's first 24 hours.** To use them now, open `https://<app>.fly.dev/admin`, **Settings**, **Auth**, and set `newAccountShareActionDelay` to `0`.
+4. To let them into the workspace, send them an invite link from its member settings. When they open it, AFFiNE asks you to approve them in the same member list.
 5. In the desktop app, add your server's address to sign in to it.
 
 ## Known limits
@@ -30,7 +31,8 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 - **Free for up to 10 members in a workspace.** This is AFFiNE's own limit for self-hosting, with 100 GB of storage and 100 MB for each file. More members need its paid Team plan.
 - **Read the license before you use it in a company.** AFFiNE's makers offer self-hosting free for up to 10 members. The editor is MIT. The server has [AFFiNE's own license](https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/backend/server/LICENSE), which asks for a subscription to use in production the parts that aren't in the Community Edition, and doesn't list those parts.
 - **Invitations by email were refused in the test,** with "Too many requests", also after the delay was set to `0`. Invite links worked.
-- **Nobody can sign up until you add a mail server.** With one, anyone can make an account by email. Turn off `allowSignup` first, in the admin panel under **Settings**, **Auth**.
+- **Nobody can sign up.** The template turns off `allowSignup`, so only an admin adds accounts, also after you add a mail server. To let people sign up by email, turn it on in the admin panel under **Settings**, **Auth**.
+- **New accounts can share at once.** By itself, AFFiNE blocks invite links and shared pages for an account's first 24 hours. That protects a public server, and here an admin makes each account, so the template sets `newAccountShareActionDelay` to `0`.
 - **AI needs a model provider's key,** which you add in the admin panel.
 - **The server's search index is off** (`AFFINE_INDEXER_ENABLED`). It needs another service, which this template doesn't have.
 - **Use a long admin password.** AFFiNE counts requests by the first address in `X-Forwarded-For`, which a visitor can set.
@@ -50,7 +52,6 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 ## Troubleshooting
 
 - **A page isn't on your other computer.** It is in the Demo Workspace, which only that browser has. AFFiNE has **Enable Cloud** in the workspace menu to move it to the server. That wasn't tested.
-- **"This feature is temporarily unavailable for you."** The account is less than 24 hours old. See step 4 above.
 - **"Email service is not configured" at sign-in.** The address has no account on this server. An admin adds it under **Accounts**.
 - **The deploy stops at the release command.** The setup script failed, and the old version keeps running. Read its lines with `fly logs -a <app>`.
 
@@ -59,7 +60,8 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.41 | `iad` | 2 min 5 s |
+| Dec 25, 2026 | `fly launch --template`, development build | `iad` | 2 min 2 s |
 
-The first visitor made the admin account, and a second try was refused. A page with an image, made in a browser, opened in a second, clean browser, also after a redeploy and a restart. A second account joined through an invite link, and a published page opened with no sign-in. Someone with no account couldn't sign up. The setup script ran with only Postgres. 10 readers at once on a page for 35 seconds gave no errors.
+The first visitor made the admin account, and a second try was refused. A page with an image, made in a browser, opened in a second, clean browser, also after a redeploy and a restart. A second account joined through an invite link, and a published page opened with no sign-in. Someone with no account couldn't sign up. On Dec 25, an account that was seconds old made an invite link and published a page, and the person who joined got in after approval. The setup script ran with only Postgres. 10 readers at once on a page for 35 seconds gave no errors.
 
 The logo is [`icon_stable_512x512.png`](https://github.com/toeverything/AFFiNE/blob/b4c8548c09da21b2898443559a5b846f0ccf5dd8/packages/frontend/apps/electron/resources/icons/icon_stable_512x512.png) from the AFFiNE repo.

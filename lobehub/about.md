@@ -29,7 +29,7 @@ AnythingLLM starts from the documents: you make a workspace, fill it, and chat i
 
 LobeHub's makers run a hosted version, LobeHub Cloud. It includes models without API keys of your own, cloud machines for agents and scheduled runs, with a free plan to try it and paid plans that set how much you can use. See [LobeHub's pricing](https://lobehub.com/pricing).
 
-Self-hosting gives you the same workspace with your own provider keys and no usage plan. Chats, agents and files stay in your own database and storage. Doing it by hand means a server, Postgres with the vector extension, S3 storage that browsers can upload to, HTTPS and encryption keys. This template prepares all of that.
+Self-hosting gives you the chat, the agents and the knowledge bases, with your own provider keys and no usage plan. Agents work while the page is open. Scheduled runs need one more service, which the deploy notes name. Chats, agents and files stay in your own database and storage. Doing it by hand means a server, Postgres with the vector extension, S3 storage that browsers can upload to, HTTPS and encryption keys. This template prepares all of that.
 
 ## Hosting LobeHub on Fly.io
 
@@ -60,7 +60,7 @@ Yes, to run yourself, also at work. Its community license is based on Apache 2.0
 
 ### How much does it cost to self-host LobeHub?
 
-{cost} That pays for one Machine and a Managed Postgres database, for as many people as you let in. Your model provider's bill comes on top, and depends on which models you use.
+{cost} The price covers one Machine and a Managed Postgres database, for as many people as you let in. Your model provider's bill comes on top, and depends on which models you use.
 
 ### What are the alternatives to LobeHub?
 
@@ -80,7 +80,7 @@ Yes. Add their email addresses, or your company's whole domain, and each person 
 
 ### Is there a desktop or phone app?
 
-LobeHub has a desktop app that can connect to your own server once you add a signing key. On a phone, open the site in the browser and add it to the home screen.
+LobeHub has a desktop app that can connect to your own server once you add a signing key. There are apps for iPhone and Android too, but LobeHub's docs describe them only with its hosted version. On a phone, open your own site in the browser and add it to the home screen.
 
 ### Is my data safe?
 

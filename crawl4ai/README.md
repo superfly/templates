@@ -38,6 +38,11 @@ Crawl4AI has no accounts. The token is the sign-in.
 - **Model features need your key.** Run `fly secrets set OPENAI_API_KEY=<key> -a <app>`, or `ANTHROPIC_API_KEY` with `LLM_PROVIDER`. Markdown, screenshots and PDFs need no key.
 - **4 GB is the size.** Ten clients that asked for long Wikipedia pages at once had no errors and left 2.9 GB free. At 2 GB, two of 37 requests timed out.
 - **Some sites block cloud servers.** Crawl4AI crawls from the Machine's address. Follow each site's terms and `robots.txt`.
+- **Credit Crawl4AI in what you publish.** Its [license](https://github.com/unclecode/crawl4ai/blob/v0.9.7/LICENSE) requires this sentence where people can find it, such as an "About" page or a README:
+
+  ```text
+  This product includes software developed by UncleCode (https://x.com/unclecode) as part of the Crawl4AI project (https://github.com/unclecode/crawl4ai).
+  ```
 
 ## Update and back up
 

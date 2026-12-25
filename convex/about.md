@@ -51,7 +51,7 @@ Your website can live anywhere: on Fly.io beside its backend, on Vercel or Netli
 
 ## After you deploy
 
-1. Run the command that prints your admin key, and keep the key in a password manager.
+1. Run the command that prints your admin key, and keep the key in a password manager. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Open the dashboard and paste it. Tables, functions, files, logs and variables are all there.
 3. Put the server's address and the key in your app's `.env.local` file.
 4. Run `npx convex dev`. Your functions are live, and they update each time you save.
@@ -60,13 +60,13 @@ The deploy notes below cover backups, updates, webhooks and your own domain.
 
 ## Questions
 
-### Is Convex open source?
+### Is Convex free?
 
-You can read, change and run all of the backend's code. The license is the Functional Source License: use it for your own apps, commercial ones too, but don't sell it as a rival to Convex. Each version becomes Apache 2.0 after two years.
+Yes, to run yourself. You can read, change and use all of the backend's code, for commercial apps too. The license is the Functional Source License: don't sell it as a rival to Convex. Each version becomes Apache 2.0 after two years.
 
 ### How much does it cost to self-host Convex?
 
-{cost} The price covers the Machine and its disk. There is no charge for each function call, developer or project. The disk grows with your data, and outbound traffic is extra.
+{cost} The price covers the Machine and its disk. There is no charge for each function call, developer or project. The disk grows with your data.
 
 ### Does self-hosted Convex work with Next.js, React and React Native?
 
@@ -78,7 +78,7 @@ Yes. `npx convex export` gives you a file with your tables and uploads, and `npx
 
 ### Is my backend safe on a public address?
 
-The dashboard and the admin API need the admin key, and nobody can deploy code or read tables without it. Your public functions are open to the internet, as on Convex Cloud, so check who is signed in inside each one that matters.
+The dashboard and the admin API need the admin key, and nobody can deploy code or read tables without it. Your public functions are open to the internet, as on Convex Cloud, so check who is signed in inside each one that matters. Convex works with sign-in services such as Clerk and Auth0, or with its own Convex Auth.
 
 ### Do I need Postgres?
 

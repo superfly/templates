@@ -15,7 +15,7 @@
 | `https://<app>.fly.dev/http` | The same HTTP actions, for services that only call port 443 |
 | `https://<app>.fly.dev:6791` | The dashboard |
 
-Nothing on the dashboard or in the admin API works without the admin key. Your public functions are open to anyone, as on Convex Cloud, so check who is signed in inside them.
+Nothing on the dashboard or in the admin API works without the admin key. Your public functions are open to anyone, as on Convex Cloud, so check who is signed in inside them. For sign-in, use a service such as Clerk or Auth0, or Convex Auth. Convex Auth needs its [manual setup](https://labs.convex.dev/auth/setup/manual) here, because its setup command doesn't support self-hosted servers yet.
 
 ## Monthly cost
 
@@ -23,7 +23,7 @@ About $13.84 in Ashburn (`iad`): $13.39 for the Machine and $0.45 for the volume
 
 ## First sign-in
 
-1. Get your admin key:
+1. Get your admin key. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer:
 
    ```sh
    fly ssh console -a <app> --container backend -C "sh -c 'cd /convex && ./generate_admin_key.sh'"

@@ -18,7 +18,7 @@ NEXT_PUBLIC_DEPLOYMENT_URL = "${app.url}"
 
 [[steps]]
 title = "Get your admin key"
-text = "Run this command. It prints the key that the dashboard and the Convex CLI ask for. Anyone with it controls the whole backend, so keep it in a password manager."
+text = "Run this command. It needs flyctl on your computer, and prints the key that the dashboard and the Convex CLI ask for. Anyone with it controls the whole backend, so keep it in a password manager."
 copy = '''fly ssh console -a ${app.name} --container backend -C "sh -c 'cd /convex && ./generate_admin_key.sh'"'''
 
 [[steps]]

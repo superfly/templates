@@ -31,7 +31,7 @@ To add people after that, sign in as the admin and add them under User Administr
 ## Known limits
 
 - **2 GB is the smallest size.** With 1 GB, six pages saved at once left about 60 MB free and a health check failed.
-- **Heavy pages take minutes.** Several news sites saved at once each took a few minutes, and some sites refuse a headless browser, so a format can be missing. Open the link and choose to preserve it again, or upload the copy from your browser with the extension.
+- **Heavy pages take minutes.** Several news sites saved at once each took a few minutes, and some sites refuse a headless browser, so a format can be missing. Open the link and choose to preserve it again, or upload a screenshot from your browser with the extension.
 - **Search covers names, addresses, descriptions and tags.** Search inside the saved text needs a Meilisearch server, which this template doesn't create. Set `MEILI_HOST` and `MEILI_MASTER_KEY` when you have one.
 - **AI tags are off** until you set a provider's key and model, such as `OPENAI_API_KEY` and `OPENAI_MODEL`.
 - **No email.** People sign in with a username, and nobody can reset a forgotten password until you add `EMAIL_FROM`, `EMAIL_SERVER` and `NEXT_PUBLIC_EMAIL_PROVIDER=true`.

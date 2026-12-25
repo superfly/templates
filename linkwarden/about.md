@@ -39,9 +39,9 @@ This template runs Linkwarden on one VM that stays on, which Fly.io calls a Mach
 
 - **Pages are saved while you do something else.** The Machine stays on, so the worker captures each link and checks your RSS feeds with no tab open.
 - **The server does the heavy work.** A busy news page takes a real browser to capture. That happens on Fly.io, not on your laptop or your phone.
-- **An archive you can count on.** The Volume with your saved pages gets a snapshot every day, and the database gets a backup every day.
+- **A copy every day.** The Volume with your saved pages gets a daily snapshot, and the database gets a daily backup.
 - **Your reading stays private.** What you save says a lot about you. The Volume and the database are encrypted at rest, and Fly.io keeps the secret key encrypted in a vault.
-- **Space that keeps up.** The Volume grows by itself as your library does, so a year of saved articles doesn't stop the next one.
+- **Space that keeps up.** The Volume grows by itself as your library does, up to a limit you can change.
 
 ## After you deploy
 
@@ -76,7 +76,7 @@ Yes, there are official apps for iPhone, iPad and Android. Sign in with your own
 
 ### Can it save pages behind a login?
 
-The server opens each page as a visitor, so it sees what a visitor sees. For a page that only you can open, use the browser extension to upload the copy that is on your screen.
+The server opens each page as a visitor, so it sees what a visitor sees. For a page that only you can open, use the browser extension, which can upload a screenshot of the page from your own browser.
 
 ### Can my team or family use it?
 

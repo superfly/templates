@@ -1,0 +1,49 @@
+kill_signal = "SIGTERM"
+kill_timeout = "120s"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/library/neo4j:2026.11.0-community@sha256:cc4a557fe6ca37e102b27f2955cacc761d5eb7429d1c7d44da85f3cf28f80fea"
+
+[env]
+  NEO4J_PLUGINS = '["apoc"]'
+  NEO4J_apoc_export_file_enabled = "true"
+  NEO4J_server_default__listen__address = "::"
+  NEO4J_server_memory_heap_initial__size = "512m"
+  NEO4J_server_memory_heap_max__size = "512m"
+  NEO4J_server_memory_pagecache_size = "512m"
+  NEO4J_server_jvm_additional = "-XX:+ExitOnOutOfMemoryError"
+
+[[mounts]]
+  source = "neo4j_data"
+  destination = "/data"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 7474
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/browser/"
+    grace_period = "45s"
+    interval = "15s"
+    timeout = "5s"
+
+[[services]]
+  internal_port = 7687
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 7687
+    handlers = ["tls"]
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

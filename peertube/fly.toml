@@ -1,0 +1,35 @@
+container = "peertube"
+swap_size_mb = 1024
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/chocobozzz/peertube:v9.0.1@sha256:1789335c3d32b1e082ae2527a0011eb0fbf59ba47b3993f4cea83bab71ca953d"
+
+[env]
+  PEERTUBE_TRUST_PROXY = '["loopback", "172.16.0.0/12", "66.241.124.0/23", "2a09:8280:1::/48"]'
+  PEERTUBE_REDIS_HOSTNAME = "127.0.0.1"
+  PEERTUBE_SIGNUP_ENABLED = "false"
+
+[[mounts]]
+  source = "peertube_data"
+  destination = "/data"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v1/ping"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-8x"
+  memory = "2gb"

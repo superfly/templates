@@ -1,0 +1,73 @@
+# PeerTube
+
+[PeerTube](https://joinpeertube.org) is a video site that you run yourself. You upload videos, make channels and playlists, and share them with a link or an embedded player. Your site can follow other PeerTube sites, and people on Mastodon can follow your channels. This template runs the official image, version 9.0.1, with Valkey for its job queue and Managed Postgres.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-8x` with 2 GB, always on. It runs two containers: PeerTube, and Valkey for the queue.
+- **One volume:** 10 GB at `/data`, for the videos, images, settings and queue. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One Managed Postgres cluster:** the Developer plan, for users, channels, comments and video details.
+- **Generated secrets:** the admin's password, and `PEERTUBE_SECRET`, which signs and encrypts what PeerTube keeps private.
+
+It asks for your email. Nobody else can sign up until you allow it. Valkey listens on `127.0.0.1` only.
+
+## Monthly cost
+
+About $23.05 in Ashburn (`iad`): $17.55 for the Machine, $1.50 for the volume and $4 for Managed Postgres. Outbound data is extra, and each view of a video counts as outbound data.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev/login` and sign in as `root` with the password from the launch.
+2. Answer the questions about your site. You can change everything later in **Administration**.
+3. In your account's settings, change the password. PeerTube writes the first one to the app's log.
+4. Before the first video, decide on the address. See "Your own domain" below.
+5. Choose **Publish** and upload a video.
+
+## Known limits
+
+- **Long videos take time to convert.** A 10-second clip was ready 24 s after the upload. A 15-minute film was ready after 23 minutes, with at least 780 MB of memory free. The CPU sets the speed: shared CPUs run at full speed for a short time and then slow down.
+- **If you publish many long videos,** set `size = "performance-1x"` under `[[vm]]` in `fly.toml` and deploy. Its CPU doesn't slow down, and the same film took 16 minutes. That Machine costs $33.00 a month instead of $17.55.
+- **Choose the domain first.** Other sites remember your videos by their address. A change later breaks those links.
+- **Videos are on the volume.** They fill it in time. Extend it with `fly volumes extend <volume id> --size <GB>`. PeerTube can use a bucket too, but the bucket must be public, so the template doesn't set one up.
+- **Only the original size at first.** To make smaller sizes for slow connections, turn them on in **Administration**, then **Settings**, then **VOD**. Each size takes more time and space.
+- **No email until you add a mail server.** Set `PEERTUBE_SMTP_HOSTNAME`, `PEERTUBE_SMTP_PORT`, `PEERTUBE_SMTP_USERNAME` and `PEERTUBE_SMTP_FROM` in `[env]`, run `fly secrets set --stage PEERTUBE_SMTP_PASSWORD=<password>`, and deploy. Password resets need it.
+- **Live video is off.** It needs port 1935 open, which the template doesn't do.
+- **Import from YouTube and other sites is off.** You can turn it on in **Administration**.
+- **One Machine only.** The videos are on one volume.
+- Not tested: following other sites, sending email, live video, plugins and the phone app.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** read the important notes in [PeerTube's changelog](https://github.com/Chocobozzz/PeerTube/blob/develop/CHANGELOG.md). Then make both copies:
+  - `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
+  - `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. PeerTube changes its database when it starts, and the old version can't read the new one.
+- **Copy the videos off:** `fly ssh sftp get -R /data --container peertube -a <app>`. The daily snapshots, kept 5 days, are a second copy. The Developer plan keeps its daily database backup for one day.
+- **Keep the secret with the backup:** `fly ssh console -a <app> --container peertube -C "printenv PEERTUBE_SECRET"`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `PEERTUBE_WEBSERVER_HOSTNAME` in `fly.toml` to the domain, and deploy. If the site already has videos, also run this command:
+
+  ```sh
+  fly ssh console -a <app> --container peertube -C "sh -c 'cd /app && gosu peertube npm run update-host'"
+  ```
+
+## Troubleshooting
+
+- **You lost the admin password:** run this command and type a new one:
+
+  ```sh
+  fly ssh console --pty -a <app> --container peertube -C "sh -c 'cd /app && gosu peertube npm run reset-password -- -u root'"
+  ```
+
+- **A video stays on "To transcode":** conversion runs one video at a time. **Administration**, then **System**, then **Jobs**, shows the queue and any error.
+- **An upload stops:** check the free space with `fly ssh console -a <app> --container peertube -C "df -h /data"`.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 25, 2026 | v0.5.41 | `iad` | 51 s |
+
+Tested: sign-in, a wrong password, sign-up closed, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, the password and domain commands, and copying files off.
+
+The logo is [`client/src/assets/images/logo.svg`](https://github.com/Chocobozzz/PeerTube/blob/7ecdc00c0f952fc834c0f772abbc77c78d629d58/client/src/assets/images/logo.svg) from the PeerTube repo, at v9.0.1.

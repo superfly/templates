@@ -1,0 +1,55 @@
+{
+  "containers": [
+    {
+      "name": "peertube",
+      "image": ".",
+      "secrets": [
+        { "env_var": "NODE_CONFIG_DIR", "name": "NODE_CONFIG_DIR" },
+        { "env_var": "PEERTUBE_LOCAL_CONFIG", "name": "PEERTUBE_LOCAL_CONFIG" },
+        { "env_var": "PEERTUBE_SECRET", "name": "PEERTUBE_SECRET" },
+        { "env_var": "PEERTUBE_ADMIN_EMAIL", "name": "PEERTUBE_ADMIN_EMAIL" },
+        { "env_var": "PT_INITIAL_ROOT_PASSWORD", "name": "PT_INITIAL_ROOT_PASSWORD" },
+        { "env_var": "PEERTUBE_DB_HOSTNAME", "name": "PEERTUBE_DB_HOSTNAME" },
+        { "env_var": "PEERTUBE_DB_NAME", "name": "PEERTUBE_DB_NAME" },
+        { "env_var": "PEERTUBE_DB_USERNAME", "name": "PEERTUBE_DB_USERNAME" },
+        { "env_var": "PEERTUBE_DB_PASSWORD", "name": "PEERTUBE_DB_PASSWORD" },
+        { "env_var": "PEERTUBE_SMTP_PASSWORD", "name": "PEERTUBE_SMTP_PASSWORD" }
+      ],
+      "depends_on": [
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "healthchecks": [
+        {
+          "http": {
+            "port": 9000,
+            "method": "GET",
+            "path": "/api/v1/ping",
+            "scheme": "http"
+          },
+          "interval": 10,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 18
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": {
+        "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --appendonly yes --appenddirname valkey --save \"\""
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["valkey-cli", "ping"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 6
+        }
+      ]
+    }
+  ]
+}

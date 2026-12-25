@@ -8,10 +8,12 @@
 - **Managed Postgres,** Developer plan, for accounts and posts.
 - **Upstash Redis,** Fixed 250 MB, for the job queue and the home feeds.
 - **One volume:** 5 GB at `/opt/mastodon/public/system`, for photos, videos and avatars. It grows by 5 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Four generated secrets:** `SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys. Keep them as they are: Mastodon can't read its encrypted data with other ones.
-- **Two push keys and four mail settings,** also as secrets, with placeholder values until you set them.
+- **Five generated secrets:** `SECRET_KEY_BASE`, the three `ACTIVE_RECORD_ENCRYPTION_*` keys and `VAPID_PRIVATE_KEY`. Keep them as they are. Mastodon can't read its encrypted data with other ones, and phones and browsers get no more notifications after a new `VAPID_PRIVATE_KEY`, until each person signs in again.
+- **Four mail settings,** also as secrets, with placeholder values until you set them.
 
 **Why nginx:** the web app and the live updates are two programs, and browsers want both at one address. The nginx settings are the `files` entry in `containers.json`, in base64.
+
+**Why its own `config/vapid.yml`:** phone and browser notifications need a pair of push keys. Mastodon reads the pair from this file, and the template's version computes the public key from `VAPID_PRIVATE_KEY`, so notifications work from the start. The file is in `containers.json` too, for `web` and `sidekiq`.
 
 **Why a volume and not a bucket:** other servers and visitors load media straight from its address, and the bucket a template makes is private.
 
@@ -44,17 +46,6 @@ Do this before you make the first account.
 
 Mastodon then answers only at the new address. Leave the word "Mastodon" out of the domain: its [trademark policy](https://joinmastodon.org/trademark) doesn't allow it there. In a subdomain or an app name, it asks for a line in the footer that says the server isn't affiliated with Mastodon.
 
-## Phone notifications
-
-The apps need a pair of push keys. Make them once:
-
-```sh
-fly ssh console -a <app> --container web -C "sh -c 'cd /opt/mastodon && bundle exec rails mastodon:webpush:generate_vapid_key'"
-fly secrets set -a <app> VAPID_PRIVATE_KEY=<private key> VAPID_PUBLIC_KEY=<public key>
-```
-
-Wait five minutes, then sign out of the phone app and in again. Don't change the keys later, or everyone must do that again.
-
 ## Email
 
 Until you connect a mail server, Mastodon sends no email. New people can't confirm their address, so they can't join, and nobody can reset a password. The rest works.
@@ -80,7 +71,7 @@ The port is 587. For another one, change `SMTP_PORT` under `[env]` in `fly.toml`
 - **Back up before an update:** run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day. For the media, run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID).
 - **Update:** read the [release notes](https://github.com/mastodon/mastodon/releases) first. Then change the version and its `@sha256` digest in three places: the `image` line in `fly.toml`, and the `sidekiq` and `streaming` images. Run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Your own copy of the database:** run `fly mpg proxy <cluster id>`, then `pg_dump` against it on your computer.
-- **Keep the secrets with your backups.** Run `fly ssh console -a <app> --container web -C "printenv"` and save `SECRET_KEY_BASE`, the three `ACTIVE_RECORD_ENCRYPTION_*` values and the two `VAPID_*` keys.
+- **Keep the secrets with your backups.** Run `fly ssh console -a <app> --container web -C "printenv"` and save `SECRET_KEY_BASE`, the three `ACTIVE_RECORD_ENCRYPTION_*` values and `VAPID_PRIVATE_KEY`.
 - **More memory:** change `memory` in `fly.toml`, then run `fly deploy`. For a server with many follows, also raise `SIDEKIQ_CONCURRENCY` under `[env]` from its default of 5.
 
 ## Troubleshooting
@@ -96,6 +87,6 @@ The port is 587. For another one, change `SMTP_PORT` under `[env]` in `fly.toml`
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 144 s |
 
-A new post reached a follower's live stream in about half a second (20 posts, the slowest 2.4 seconds), so the job queue has no delay with Upstash Redis. A post with a photo reached a second test server in 2.4 seconds, and replies, likes and deletes went both ways. Posts and media survived a restart.
+A new post reached a follower's live stream in about half a second (20 posts, the slowest 2.4 seconds), so the job queue has no delay with Upstash Redis. A post with a photo reached a second test server in 2.4 seconds, and replies, likes and deletes went both ways. With the keys from the launch, a mention reached a client of Mozilla's push service in 2.3 seconds. Posts and media survived a restart.
 
 The logo is [`android-chrome-512x512.png`](https://github.com/mastodon/mastodon/blob/v5.0.4/app/javascript/icons/android-chrome-512x512.png) from the Mastodon repository.

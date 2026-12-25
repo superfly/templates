@@ -10,6 +10,12 @@
         "-C",
         "config/puma.rb"
       ],
+      "files": [
+        {
+          "guest_path": "/opt/mastodon/config/vapid.yml",
+          "raw_value": "PCUga2V5ID0gRU5WLmZldGNoKCdWQVBJRF9QUklWQVRFX0tFWScpICU+CjwlIHBvaW50ID0gT3BlblNTTDo6UEtleTo6RUM6Okdyb3VwLm5ldygncHJpbWUyNTZ2MScpLmdlbmVyYXRvci5tdWwoT3BlblNTTDo6Qk4ubmV3KGtleSwgMTYpKSAlPgpzaGFyZWQ6CiAgcHJpdmF0ZV9rZXk6IDwlPSBCYXNlNjQudXJsc2FmZV9lbmNvZGU2NChba2V5XS5wYWNrKCdIKicpKS50b19qc29uICU+CiAgcHVibGljX2tleTogPCU9IEJhc2U2NC51cmxzYWZlX2VuY29kZTY0KHBvaW50LnRvX29jdGV0X3N0cmluZyg6dW5jb21wcmVzc2VkKSkudG9fanNvbiAlPgo="
+        }
+      ],
       "secrets": [
         {
           "env_var": "DATABASE_URL",
@@ -54,10 +60,6 @@
         {
           "env_var": "VAPID_PRIVATE_KEY",
           "name": "VAPID_PRIVATE_KEY"
-        },
-        {
-          "env_var": "VAPID_PUBLIC_KEY",
-          "name": "VAPID_PUBLIC_KEY"
         }
       ]
     },
@@ -73,6 +75,12 @@
         "signal": "SIGTERM",
         "timeout": "30s"
       },
+      "files": [
+        {
+          "guest_path": "/opt/mastodon/config/vapid.yml",
+          "raw_value": "PCUga2V5ID0gRU5WLmZldGNoKCdWQVBJRF9QUklWQVRFX0tFWScpICU+CjwlIHBvaW50ID0gT3BlblNTTDo6UEtleTo6RUM6Okdyb3VwLm5ldygncHJpbWUyNTZ2MScpLmdlbmVyYXRvci5tdWwoT3BlblNTTDo6Qk4ubmV3KGtleSwgMTYpKSAlPgpzaGFyZWQ6CiAgcHJpdmF0ZV9rZXk6IDwlPSBCYXNlNjQudXJsc2FmZV9lbmNvZGU2NChba2V5XS5wYWNrKCdIKicpKS50b19qc29uICU+CiAgcHVibGljX2tleTogPCU9IEJhc2U2NC51cmxzYWZlX2VuY29kZTY0KHBvaW50LnRvX29jdGV0X3N0cmluZyg6dW5jb21wcmVzc2VkKSkudG9fanNvbiAlPgo="
+        }
+      ],
       "secrets": [
         {
           "env_var": "DATABASE_URL",
@@ -117,10 +125,6 @@
         {
           "env_var": "VAPID_PRIVATE_KEY",
           "name": "VAPID_PRIVATE_KEY"
-        },
-        {
-          "env_var": "VAPID_PUBLIC_KEY",
-          "name": "VAPID_PUBLIC_KEY"
         }
       ]
     },

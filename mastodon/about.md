@@ -55,7 +55,7 @@ The encryption keys are made for your server alone at launch, and sign-up starts
 2. Run the command that makes your owner account. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer, and it prints your password once.
 3. Sign in, name your server, and write its rules and a short description.
 4. Search for a few people by their full handle and follow them. That is how a new server meets the network.
-5. Add a mail server before you open sign-up, and make the push keys so phones get notifications.
+5. Add a mail server before you open sign-up.
 
 The deploy notes below have each command.
 
@@ -79,7 +79,7 @@ Yes. Mastodon can point your old account to the new one, and your followers move
 
 ### Do the Mastodon phone apps work?
 
-Yes. The official apps for iPhone and Android, and others such as Ivory and Tusky, ask for your server's address when you sign in. Notifications need a pair of push keys, which take two commands to make.
+Yes. The official apps for iPhone and Android, and others such as Ivory and Tusky, ask for your server's address when you sign in. Notifications are set up from the start.
 
 ### Do I need a mail server?
 

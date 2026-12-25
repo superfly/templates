@@ -1,4 +1,4 @@
-Ask a question of millions of rows and read the answer before you lose your train of thought. [ClickHouse](https://clickhouse.com) is an open source analytics database that you query with SQL, made for the data that piles up fastest: page views, events, logs, metrics and sales. People pick it because a report that takes minutes in an app's main database can come back in a second here, and because it squeezes data into little disk space. Run your own, and nobody charges you for each query or each row.
+Ask a question of millions of rows and read the answer before you lose your train of thought. [ClickHouse®](https://clickhouse.com) is an open source analytics database that you query with SQL, made for the data that piles up fastest: page views, events, logs, metrics and sales. People pick it because a report that takes minutes in an app's main database can come back in a second here, and because it squeezes data into little disk space. Run your own, and nobody charges you for each query or each row.
 
 This template gives you a ClickHouse server on Fly.io with a database, a user and a strong password already made, and a page in the browser where you can run your first query a few minutes after you choose Deploy.
 
@@ -108,3 +108,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [ClickHouse Cloud pricing](https://clickhouse.com/pricing)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)
+
+ClickHouse is a registered trademark of ClickHouse, Inc. <https://clickhouse.com>

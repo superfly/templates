@@ -1,6 +1,6 @@
 # ClickHouse
 
-[ClickHouse](https://clickhouse.com) is an analytics database that answers SQL questions over millions of rows. This template runs the official image, version 26.8, a long-term support (LTS) release.
+[ClickHouse®](https://clickhouse.com) is an analytics database that answers SQL questions over millions of rows. This template runs the official image, version 26.8, a long-term support (LTS) release.
 
 ## What it creates
 
@@ -101,4 +101,4 @@ fly ssh console -C "clickhouse-client -q \"RESTORE DATABASE app FROM File('app.z
 
 A query without a password, with a wrong one, or as `default` was refused over HTTPS and over the native port. The query page, `clickhouse-client` through the tunnel, and another app on the private network all worked. Tables, a materialized view and a read-only user survived a restart, a redeploy and an update from 26.3 to 26.8, and a backup restored on a second server.
 
-The logo is [`logo.svg`](https://github.com/ClickHouse/ClickHouse/blob/8a35a39cd3d10ff911d36d1c6d17fad258ef011e/docker/server/README.src/logo.svg) from ClickHouse's repository.
+The logo is [`logo.svg`](https://github.com/ClickHouse/ClickHouse/blob/8a35a39cd3d10ff911d36d1c6d17fad258ef011e/docker/server/README.src/logo.svg) from the ClickHouse repository. ClickHouse is a registered trademark of ClickHouse, Inc. <https://clickhouse.com>

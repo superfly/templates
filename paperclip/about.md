@@ -1,4 +1,4 @@
-Run a team of AI agents the way you would run a team of people. Paperclip is a free, open source app where you write down a goal, hire agents such as Anthropic's Claude Code and OpenAI's Codex, and hand them tasks. It looks like a task manager, with an org chart, budgets and approvals behind it. If you have ever lost track of which terminal was doing what, this is the tool for you.
+Run a team of AI agents the way you would run a team of people. [Paperclip](https://paperclip.ing) is a free, open source app where you write down a goal, hire agents such as Anthropic's Claude Code and OpenAI's Codex, and hand them tasks. It looks like a task manager, with an org chart, budgets and approvals behind it. If you have ever lost track of which terminal was doing what, this is the tool for you.
 
 This template sets up Paperclip on a private computer in the cloud, with the coding agents already on it, so you can manage the work from a browser or your phone.
 

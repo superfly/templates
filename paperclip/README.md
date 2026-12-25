@@ -52,8 +52,8 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 3 min, then 27 s for a restart |
+| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 4 min, then 26 s for a restart |
 
-A visitor with no account was refused. The first account claimed the instance, and a second account got neither the claim nor the first one's company. A company, an agent and a task stayed after a restart and after a second run of the setup script.
+A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
 The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.

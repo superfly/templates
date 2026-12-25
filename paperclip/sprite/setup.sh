@@ -4,7 +4,7 @@ shopt -s nullglob
 
 IMAGE_VERSION=2026.1221.0-2
 VERSION="${VERSION:-$IMAGE_VERSION}"
-IMAGE_SHA256=77675067a3ea50b5a9806fdbf74ce9fae86a8dd341144d7f36bedc9d2168a3aa
+IMAGE_SHA256=66a8878acf8d9a44ebbf5bc77ac28a311c666e5db0124fce3438e184f2572b8e
 IMAGES=https://fly-template-images.t3.tigrisfiles.io/images
 PORT=3100
 DATA="$HOME/.paperclip"
@@ -30,10 +30,30 @@ install_app() {
 }
 JSON
   npm install --prefix "$APP.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
-    "paperclipai@${VERSION%-*}" || return 1
+    "paperclipai@${VERSION%-[0-9]}" || return 1
+  stop
   ! mountpoint -q "$APP" || sudo umount -R "$APP" || return 1
   rm -rf "$APP" "$NEW"/app.sqfs* "$NEW/packages"
   mv "$APP.new" "$APP"
+}
+
+stop() {
+  local signal dir
+  # The service manager starts the app again when it ends, so first move away what the service starts.
+  for dir in "$HOME"/.local/lib/paperclip-*[0-9]; do
+    rm -rf "$BUNDLE/versions/npm/app"
+    mv "$dir" "$BUNDLE/versions/npm/app"
+  done
+  [ ! -L "$BUNDLE/current" ] || mv -T "$BUNDLE/current" "$BUNDLE/stopped"
+  pkill -f "${RUNNING%%|*}" || true
+  for signal in 0 INT KILL; do
+    pkill -"$signal" -f "$RUNNING" || break
+    for _ in $(seq 50); do
+      pgrep -f "$RUNNING" >/dev/null || break
+      sleep 0.2
+    done
+  done
+  sprite-env services delete http >/dev/null 2>&1 || true
 }
 
 if [ "${1:-}" = install ]; then
@@ -68,7 +88,7 @@ fetch_packages() {
   while read -r dir url sum; do
     fetch_package "$dir" "$url" "$sum" &
     pids+=($!)
-  done < <(grep "$1.* https://" "$APP/launch-packages.txt")
+  done < <(grep https:// "$APP/launch-packages.txt" | grep "$@")
   for pid in "${pids[@]}"; do wait "$pid" || return 1; done
 }
 
@@ -81,9 +101,10 @@ use_image() {
   [ ! -f "$NEW/packages/ready" ] || return 0
   fetch_packages @cursor/ || return 1
   {
-    fetch_packages @anthropic-ai/ & sdks=$!
+    fetch_packages -v @cursor/ & others=$!
+    rm -rf "$APP/node_modules/@paperclipai/server/provider-assets"/*
     "$APP/node/bin/node" "$APP/node_modules/@paperclipai/server/scripts/install-copilot-assets.mjs" >/dev/null &&
-      wait "$sdks" && touch "$NEW/packages/ready"
+      wait "$others" && touch "$NEW/packages/ready"
   } &
   packages=$!
 }
@@ -94,35 +115,19 @@ install_without_image() {
   install_app
 }
 
-stop() {
-  local signal dir
-  # The service manager starts the app again when it ends, so first move away what the service starts.
-  for dir in "$HOME"/.local/lib/paperclip-*[0-9]; do
-    rm -rf "$BUNDLE/versions/npm/app"
-    mv "$dir" "$BUNDLE/versions/npm/app"
-  done
-  [ ! -L "$BUNDLE/current" ] || mv -T "$BUNDLE/current" "$BUNDLE/stopped"
-  pkill -f "${RUNNING%%|*}" || true
-  for signal in 0 INT KILL; do
-    pkill -"$signal" -f "$RUNNING" || break
-    for _ in $(seq 50); do
-      pgrep -f "$RUNNING" >/dev/null || break
-      sleep 0.2
-    done
-  done
-  sprite-env services delete http >/dev/null 2>&1 || true
-}
-
 start() {
   local run="'$BUNDLE/current/app/node_modules/.bin/paperclipai'"
   [ ! -f "$BUNDLE/versions/$1/app.sqfs" ] || run="'$BUNDLE/current/app/node/bin/node' $run"
   ln -sfn "versions/$1" "$BUNDLE/current"
+  mkdir -p "$HOME/.local/bin"
+  command -v opencode >/dev/null || ln -sfn "$BUNDLE/current/app/node_modules/.bin/opencode" "$HOME/.local/bin/opencode"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh' '$BUNDLE/current'; set -a; . '$SETTINGS'; set +a; exec $run onboard --yes --bind lan"
   echo "Waiting for Paperclip to start. This can take up to 5 minutes. Don't stop this command."
-  for _ in $(seq 300); do
+  local end=$((SECONDS + 300))
+  while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
+    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
   done
   return 1
 }
@@ -130,7 +135,6 @@ start() {
 launch() {
   start "$VERSION" && wait $packages && return
   [ -f "$NEW/app.sqfs" ] || return 1
-  stop
   install_without_image && start "$VERSION"
 }
 

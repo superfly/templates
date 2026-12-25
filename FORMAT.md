@@ -313,13 +313,14 @@ It starts with the lead, which has no heading of its own, then has these heading
 | `## Hosting <Name> on Fly.io` | What the template sets up so the reader has nothing to configure: the Machine or Sprite, its database or Volume, its address and its secrets. |
 | `## Why run <Name> on Fly.io` | 3 to 5 reasons that hold for this app, at least one of them not true of every app. |
 | `## After you deploy` | The 2 to 4 first steps that show how quick the start is, then one line that the deploy notes below, the README, cover updates and backups. |
-| `## Questions` | 5 to 8 questions people search for: is it free, what does it cost to self-host, the alternatives, moving from the hosted version, their own domain, whether their data is safe. Each is a `###` heading that ends in `?`, with the answer in two or three sentences under it. |
+| `## Questions` | 5 to 8 questions people search for: is it free, what does it cost to self-host, the alternatives, moving from the hosted version, their own domain, whether their data is safe. Each is a `###` heading that ends in `?`, with the answer in two or three sentences under it. The cost question, `### How much does it cost to …?`, starts its answer with `{cost}`. |
 | `## Deploy <Name> on Fly.io` | A short close: what happens when the reader chooses Deploy, and what they do first. |
 | `## Links` | The app's website, source and docs, the hosted plan's pricing page if there is one, and the Fly.io docs that apply. |
 
 - **1,000 to 1,500 words,** counting headings and link text, not URLs.
 - **No price and no list of services or sizes.** The page shows those from the catalog, so they stay right when the template changes. Link a vendor's pricing page instead of typing its prices.
-- **No secrets and no placeholders** such as `${app.url}`.
+- **The cost answer starts with `{cost}`.** The page puts the template's cost from the catalog in its place: about what a Machine costs a month in Ashburn (`iad`), with what is extra, and what a Sprite costs for each hour it is awake. After it, say what the cost covers and what else is billed, such as a model provider, without repeating it.
+- **No secrets and no placeholders** such as `${app.url}`. `{cost}` is the one exception.
 - **Steps, caveats and test numbers go in the README.** Its `## Update and back up` section holds the steps for updates, backups, keys and lost passwords, so nothing is lost when a page moves to v2. The page keeps one command at most, for a custom domain.
 - **True, and easy to check.** No invented feature, wrong price or claim a reader could disprove in a minute on the app's site, a rival's site or [docs.fly.io](https://docs.fly.io). Compare tools fairly: say when the other one is the better pick.
 - **Plain words.** Say what the app does for the reader, not words that any app could claim, such as "powerful" or "seamless".

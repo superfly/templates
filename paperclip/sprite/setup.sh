@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s nullglob
 
 IMAGE_VERSION=2026.1221.0-2
 VERSION="${VERSION:-$IMAGE_VERSION}"
@@ -7,14 +8,15 @@ IMAGE_SHA256=77675067a3ea50b5a9806fdbf74ce9fae86a8dd341144d7f36bedc9d2168a3aa
 IMAGES=https://fly-template-images.t3.tigrisfiles.io/images
 PORT=3100
 DATA="$HOME/.paperclip"
+INSTANCE="$DATA/instances/default"
 SETTINGS="$HOME/.config/paperclip-sprite/settings.env"
 BUNDLE="$HOME/.bundle"
 NEW="$BUNDLE/versions/$VERSION"
 APP="$NEW/app"
-RUNNING='bin/paperclipai onboard|@embedded-postgres/.*/bin/postgres'
+RUNNING="bin/paperclipai'? onboard|@embedded-postgres/.*/bin/postgres"
 
 install_app() {
-  rm -rf "$APP" "$APP.new"
+  rm -rf "$APP.new"
   mkdir -p "$APP.new"
   # npm ignores Paperclip's own overrides, and then its agents are too old for their default models: https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/package.json#L131
   cat > "$APP.new/package.json" <<'JSON'
@@ -28,8 +30,10 @@ install_app() {
 }
 JSON
   npm install --prefix "$APP.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
-    "paperclipai@${VERSION%-*}" &&
-    mv "$APP.new" "$APP"
+    "paperclipai@${VERSION%-*}" || return 1
+  ! mountpoint -q "$APP" || sudo umount -R "$APP" || return 1
+  rm -rf "$APP" "$NEW"/app.sqfs* "$NEW/packages"
+  mv "$APP.new" "$APP"
 }
 
 if [ "${1:-}" = install ]; then
@@ -38,24 +42,23 @@ if [ "${1:-}" = install ]; then
 fi
 
 fetch_image() {
-  local url="$IMAGES/paperclip/$IMAGE_VERSION/x86_64/app.sqfs" size part i pids=()
-  size=$(curl -fsSI --connect-timeout 10 "$url" | awk 'tolower($1) == "content-length:" {print $2 + 0}') || return 1
+  local url="$IMAGES/paperclip/$IMAGE_VERSION/x86_64/app.sqfs" file="$NEW/app.sqfs.part" size part i
+  size=$(curl -fsSI --connect-timeout 10 --max-time 20 "$url" | awk 'tolower($1) == "content-length:" {print $2 + 0}') || return 1
   part=$((size / 8 + 1))
-  rm -f "$NEW/app.sqfs"
+  rm -f "$file"
   for i in 0 1 2 3 4 5 6 7; do
-    curl -fsS --connect-timeout 10 --speed-limit 100000 --speed-time 20 \
+    curl -fsS --connect-timeout 10 --speed-limit 500000 --speed-time 20 \
       -r "$((i * part))-$(((i + 1) * part - 1))" "$url" |
-      dd of="$NEW/app.sqfs" bs=1M iflag=fullblock oflag=seek_bytes seek="$((i * part))" conv=notrunc status=none &
-    pids+=($!)
+      dd of="$file" bs=1M iflag=fullblock oflag=seek_bytes seek="$((i * part))" conv=notrunc status=none &
   done
-  for i in "${pids[@]}"; do wait "$i" || return 1; done
-  echo "$IMAGE_SHA256  $NEW/app.sqfs" | sha256sum -c --status
+  wait
+  echo "$IMAGE_SHA256  $file" | sha256sum -c --status && mv "$file" "$NEW/app.sqfs"
 }
 
 fetch_package() {
   local dir=$1 url=$2 sum=$3 file
   file=$(mktemp)
-  curl -fsS --connect-timeout 10 --speed-limit 100000 --speed-time 20 -o "$file" "$url" &&
+  curl -fsS --connect-timeout 10 --speed-limit 500000 --speed-time 20 -o "$file" "$url" &&
     echo "$sum  $file" | sha256sum -c --status &&
     tar xzf "$file" -C "$NEW/packages/$dir" --strip-components=1 && rm "$file"
 }
@@ -71,7 +74,7 @@ fetch_packages() {
 
 # Paperclip doesn't start without @cursor/sdk, so it comes first.
 use_image() {
-  if [ ! -f "$NEW/packages/ready" ]; then
+  if [ ! -f "$NEW/app.sqfs" ]; then
     [ "$VERSION" = "$IMAGE_VERSION" ] && fetch_image || return 1
   fi
   bash "$BUNDLE/mount.sh" "$NEW" || return 1
@@ -87,20 +90,27 @@ use_image() {
 
 install_without_image() {
   packages=
-  echo "The prebuilt image isn't available, so this installs Paperclip from npm. It takes a few minutes longer."
-  { ! mountpoint -q "$APP" || sudo umount -R "$APP"; } && rm -rf "$NEW" && mkdir -p "$NEW" && install_app
+  echo "The prebuilt image isn't available, so this installs Paperclip from npm. That takes longer."
+  install_app
 }
 
 stop() {
-  local signal
-  sprite-env services delete http >/dev/null 2>&1 || true
+  local signal dir
+  # The service manager starts the app again when it ends, so first move away what the service starts.
+  for dir in "$HOME"/.local/lib/paperclip-*[0-9]; do
+    rm -rf "$BUNDLE/versions/npm/app"
+    mv "$dir" "$BUNDLE/versions/npm/app"
+  done
+  [ ! -L "$BUNDLE/current" ] || mv -T "$BUNDLE/current" "$BUNDLE/stopped"
+  pkill -f "${RUNNING%%|*}" || true
   for signal in 0 INT KILL; do
-    pkill -"$signal" -f "$RUNNING" || return 0
-    for _ in $(seq 25); do
-      pgrep -f "$RUNNING" >/dev/null || return 0
+    pkill -"$signal" -f "$RUNNING" || break
+    for _ in $(seq 50); do
+      pgrep -f "$RUNNING" >/dev/null || break
       sleep 0.2
     done
   done
+  sprite-env services delete http >/dev/null 2>&1 || true
 }
 
 start() {
@@ -109,6 +119,7 @@ start() {
   ln -sfn "versions/$1" "$BUNDLE/current"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh' '$BUNDLE/current'; set -a; . '$SETTINGS'; set +a; exec $run onboard --yes --bind lan"
+  echo "Waiting for Paperclip to start. This can take up to 5 minutes. Don't stop this command."
   for _ in $(seq 300); do
     sleep 1
     if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
@@ -123,29 +134,42 @@ launch() {
   install_without_image && start "$VERSION"
 }
 
+restore_data() {
+  rm -rf "$BUNDLE/failed"
+  [ ! -d "$INSTANCE/db" ] || mv "$INSTANCE/db" "$BUNDLE/failed"
+  [ ! -f "$BUNDLE/before/config.json" ] || mv "$BUNDLE/before/config.json" "$INSTANCE/"
+  mv "$BUNDLE/before/db" "$INSTANCE/db"
+  rm -rf "$BUNDLE/failed"
+}
+
 update() {
-  local dir instance="$DATA/instances/default"
+  local dir
   rm -rf "$BUNDLE/before"
   mkdir "$BUNDLE/before"
-  if ! cp -a "$instance/db" "$instance/config.json" "$BUNDLE/before/"; then
+  if ! cp -a "$INSTANCE/db" "$INSTANCE/config.json" "$BUNDLE/before/"; then
     start "$old"
     return 1
   fi
   if ! start "$VERSION"; then
     stop
-    rm -rf "$instance/db"
-    cp -a "$BUNDLE/before/." "$instance/"
-    start "$old" && echo "$old runs again, with its data from before the update." >&2
+    restore_data
+    start "$old" && echo "The version from before the update runs again, with its data." >&2
     return 1
   fi
+  rm -rf "$BUNDLE/before"
   for dir in "$BUNDLE"/versions/*; do
-    [ "$dir" != "$NEW" ] && [ "$dir" != "$BUNDLE/versions/$old" ] || continue
+    [ "$dir" != "$NEW" ] || continue
     ! mountpoint -q "$dir/app" || sudo umount -R "$dir/app" || continue
     rm -rf "$dir"
   done
 }
 
-old=$(readlink "$BUNDLE/current" || true)
+for dir in "$HOME"/.local/lib/paperclip-*[0-9]; do
+  mkdir -p "$BUNDLE/versions/npm"
+  ln -sfn "$dir" "$BUNDLE/versions/npm/app"
+  ln -sfn versions/npm "$BUNDLE/current"
+done
+old=$(readlink "$BUNDLE/current" || readlink "$BUNDLE/stopped" || true)
 old=${old#versions/}
 if [ -f "$SETTINGS" ] && [ "$old" != "$VERSION" ]; then
   sprite-env checkpoint create --comment "Before Paperclip $VERSION" >/dev/null
@@ -184,6 +208,7 @@ if [ -n "$old" ] && [ "$old" != "$VERSION" ]; then
   wait $packages || install_without_image
 fi
 stop
+[ -d "$INSTANCE/db" ] || [ ! -d "$BUNDLE/before/db" ] || restore_data
 if ! "$next"; then
   echo "Paperclip $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
   exit 1

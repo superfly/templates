@@ -8,7 +8,7 @@ Paperclip's official image is too large for a Machine. The launch stops with "No
 
 ## What it creates
 
-- **One Sprite** at the default size, with Paperclip as a service and sign-in turned on. `sprite/setup.sh` downloads Paperclip already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Paperclip from npm, which takes a few minutes longer. Fly.io makes the file from the official npm package, unchanged, except that the script gets the Claude and Cursor SDKs from npm and has Paperclip prepare its Copilot files at the launch. Paperclip's own team doesn't make it.
+- **One Sprite** at the default size, with Paperclip as a service and sign-in turned on. `sprite/setup.sh` downloads Paperclip already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Paperclip from npm, which takes longer. Fly.io makes the file from the official npm package, unchanged, except that the script gets the Claude and Cursor SDKs from npm and has Paperclip prepare its Copilot files at the launch. Paperclip's own team doesn't make it.
 - **Node.js 24 for Paperclip only,** in the same file. Your agents use the Node.js that comes with the Sprite.
 - **Paperclip's own Postgres,** on the Sprite's disk, with a backup every hour next to it. Paperclip can use an outside database through `DATABASE_URL`. The template keeps the built-in one, because the agents' files are on the same disk and one checkpoint saves both.
 
@@ -40,9 +40,9 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Update and back up
 
-- **Update:** download this template's newest [`setup.sh`](https://github.com/superfly/templates/blob/main/paperclip/sprite/setup.sh) and run `fly sprites exec -o <org> -s <name> --file setup.sh:/home/sprite/setup.sh -- bash /home/sprite/setup.sh`. It makes a checkpoint, downloads the new version while the old one runs, then switches. Your companies and settings stay. If the new version doesn't start within 5 minutes, the old one runs again with its data from before the update.
+- **Update:** download this template's newest [`setup.sh`](https://github.com/superfly/templates/blob/main/paperclip/sprite/setup.sh) and run `fly sprites exec -o <org> -s <name> --file setup.sh:/home/sprite/setup.sh -- bash /home/sprite/setup.sh`. It makes a checkpoint, downloads the new version while the old one runs, switches, and deletes the old one. Your companies and settings stay. If the new version doesn't start within 5 minutes, the old one runs again with its data from before the update.
 - **Update to a version this template doesn't have yet:** add `-e VERSION=<version>` before the `--` in that command. It installs that version from npm, so it takes a few minutes. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
-- **Go back after an update:** `fly sprites checkpoint list` shows the [checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) "Before Paperclip <version>", and `fly sprites restore` returns the whole Sprite to it. What you did after the update is lost.
+- **Go back after an update:** `fly sprites checkpoint list -o <org> -s <name>` shows the ID of the [checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) `Before Paperclip <version>`, and `fly sprites restore -o <org> -s <name> <checkpoint ID>` returns the whole Sprite to it. What you did after the update is lost.
 - **Back up:** a checkpoint saves the whole disk. Everything Paperclip keeps is in `~/.paperclip`, and its hourly database backups are in `~/.paperclip/instances/default/data/backups`. The key in `secrets/master.key` there decrypts the saved secrets, so keep a copy of it.
 - **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
@@ -53,7 +53,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **"Claim this instance" doesn't show.** Someone has claimed it. Ask them for an invite.
 - **An agent stops at once.** Its key or sign-in is missing. The run's log in Paperclip names what it needs.
-- **The launch says that the prebuilt image isn't available.** The script installs Paperclip in its place. Wait for the line "Paperclip 2026.1221.0-2 is ready."
 - **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested

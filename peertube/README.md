@@ -17,7 +17,7 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/login` and sign in as `root` with the password from the launch.
-2. Answer the questions about your site. All three site types turn live video on, and it can't work here. For **Community-based** and **Private**, choose **No** for live streams. **Institutional** doesn't ask, so turn off **Allow live streaming** afterwards in **Administration**, then **Settings**, then **Live**. **Community-based** also lets people ask for an account, and you approve each one. You can change everything later in **Settings**.
+2. Answer the questions about your site. **Community-based** lets people ask for an account, and you approve each one. PeerTube may ask for your password again to install its live chat plugin. You can change everything later in **Settings**, except live video, which this template keeps off.
 3. In your account's settings, change the password. PeerTube writes the first one to the app's log.
 4. Before the first video, decide on the address. See "Your own domain" below.
 5. Choose **Publish** and upload a video.
@@ -30,7 +30,7 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 - **Videos are on the volume.** It grows by itself up to 100 GB. For more, raise `auto_extend_size_limit` in `fly.toml` and deploy. PeerTube can use a bucket too, but the bucket must be public, so the template doesn't set one up.
 - **Only the original size at first.** To make smaller sizes for slow connections, turn them on in **Administration**, then **Settings**, then **VOD**. Each size takes more time and space.
 - **No email until you add a mail server.** Set `PEERTUBE_SMTP_HOSTNAME`, `PEERTUBE_SMTP_PORT`, `PEERTUBE_SMTP_USERNAME` and `PEERTUBE_SMTP_FROM` in `[env]`, run `fly secrets set --stage PEERTUBE_SMTP_PASSWORD=<password>`, and deploy. Password resets need it.
-- **No live video.** A stream comes in on TCP port 1935, and the template doesn't open it. That needs a public service for the port in `fly.toml`, and a dedicated IPv4 or an IPv6 address.
+- **No live video.** A stream comes in on TCP port 1935, and the template doesn't open it, so `PEERTUBE_LIVE_ENABLED = "false"` in `fly.toml` keeps live video off, also when the first questions say yes. To use it, remove that line, add a public service for the port, and give the app a dedicated IPv4 or an IPv6 address.
 - **Import from YouTube and other sites is off** until you turn it on, in the first questions or in **Administration**.
 - **One Machine only.** The videos and the database are on one volume.
 - Not tested: following other sites, sending email, live video, plugins and the phone app.
@@ -78,6 +78,6 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 53 s |
 
-Tested: sign-in, a wrong password, sign-up closed at first and opened in the settings, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, and copying files off.
+Tested: sign-in, a wrong password, sign-up closed at first and opened in the settings, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, live video staying off with each of the three site types, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, and copying files off.
 
 The logo is [`client/src/assets/images/logo.svg`](https://github.com/Chocobozzz/PeerTube/blob/7ecdc00c0f952fc834c0f772abbc77c78d629d58/client/src/assets/images/logo.svg) from the PeerTube repo, at v9.0.1.

@@ -59,14 +59,14 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 29 s to 34 s (four runs) |
-| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 37 s to 47 s (four runs) |
-| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 99 s to 127 s (five runs) |
-| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 152 s and 164 s (two runs) |
+| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 26 s to 32 s (five runs) |
+| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 41 s to 65 s, and 90 s on a slow disk (five runs) |
+| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 99 s to 127 s (six runs) |
+| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 152 s to 190 s (three runs) |
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
-With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI.
+With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI. Paperclip's check of an OpenCode agent started OpenCode and stopped only at the sign-in.
 
 An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update whose health check failed went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
 

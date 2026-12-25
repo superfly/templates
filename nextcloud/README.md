@@ -38,12 +38,12 @@ About $18.89 in Ashburn (`iad`): $13.39 for the Machine, $1.50 for the 10 GB vol
 
 ## Update and back up
 
-- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Back up both parts before an update.** For the files, run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. For the database, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
-- **Update one major version at a time.** Nextcloud refuses to start if you skip one, and it can't go back. Run `fly machine update <machine id> -a <app> --container nextcloud --image docker.io/library/nextcloud:<version>-apache`. When Nextcloud is back, run the same command with `--container cron`.
+- **Update one major version at a time.** Nextcloud refuses to start if you skip one, and it can't go back. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Keep a copy of your own.** Volume snapshots last 5 days, and the Developer plan keeps its daily database backup for one day. The desktop app keeps a full copy of the folders it syncs.
 - **Run Nextcloud's admin tool:** `fly ssh console -a <app> --container nextcloud -C "su -s /bin/sh www-data -c 'php /var/www/html/occ status'"`. Put another `occ` command in place of `status`, such as `user:resetpassword admin`.
-- **Your own domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Run `fly machine update <machine id> -a <app> --env OVERWRITECLIURL=https://<domain>`. Then trust the domain with the `occ` command `config:system:set trusted_domains 2 --value=<domain>`.
+- **Your own domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Add `OVERWRITECLIURL = "https://<domain>"` under `[env]` in `fly.toml` and run `fly deploy`. Then trust the domain with the `occ` command `config:system:set trusted_domains 2 --value=<domain>`.
 
 ## Troubleshooting
 

@@ -35,14 +35,23 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 
 `PENPOT_FLAGS` is one list that turns features on and off. `fly secrets set` replaces the whole list, so keep the flags you still need. The [configuration page](https://help.penpot.app/technical-guide/configuration/) has all of them.
 
-- **Email,** for invitations and password resets. Set the password and the flags, then the mail server. `fly machine list -a <app>` shows the machine ID.
+- **Email,** for invitations and password resets. Set the password and the flags:
 
   ```
-  fly secrets set PENPOT_SMTP_PASSWORD=<password> PENPOT_FLAGS='enable-smtp disable-registration disable-email-verification disable-admin-console enable-prepl-server' -a <app>
-  fly machine update <machine id> -a <app> --env PENPOT_SMTP_HOST=<host> --env PENPOT_SMTP_PORT=587 --env PENPOT_SMTP_TLS=true --env PENPOT_SMTP_USERNAME=<user> --env PENPOT_SMTP_DEFAULT_FROM=<address>
+  fly secrets set --stage PENPOT_SMTP_PASSWORD=<password> PENPOT_FLAGS='enable-smtp disable-registration disable-email-verification disable-admin-console enable-prepl-server' -a <app>
   ```
 
-- **Sign-in with Google, GitHub, GitLab or your own provider:** the configuration page has the flags and values. Set the values with `fly machine update --env`, as for email. People in your Fly.io organization can read a value set this way.
+  Then add the mail server under `[env]` in `fly.toml`, and run `fly deploy`. If you don't have that file, see Update and back up.
+
+  ```
+  PENPOT_SMTP_HOST = "<host>"
+  PENPOT_SMTP_PORT = "587"
+  PENPOT_SMTP_TLS = "true"
+  PENPOT_SMTP_USERNAME = "<user>"
+  PENPOT_SMTP_DEFAULT_FROM = "<address>"
+  ```
+
+- **Sign-in with Google, GitHub, GitLab or your own provider:** the configuration page has the flags and values. Set the values under `[env]` in `fly.toml`, as for email. People in your Fly.io organization can read a value set this way.
 - **Webhooks and API tokens:** add `enable-webhooks` and `enable-access-tokens` to `PENPOT_FLAGS`.
 - **No welcome questions:** add `disable-onboarding` to `PENPOT_FLAGS`.
 
@@ -57,18 +66,11 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 
 ## Update and back up
 
-- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
-- **Update:** read the [update notes](https://help.penpot.app/technical-guide/getting-started/docker/#update-penpot), and go up in small steps. All three Penpot containers must have the same version, so run the three commands one after the other. Each one restarts the app, which takes about 35 seconds. Penpot updates its database when it starts.
-
-  ```
-  fly machine update <machine id> -a <app> --container exporter --image docker.io/penpotapp/exporter:<version>
-  fly machine update <machine id> -a <app> --container backend --image docker.io/penpotapp/backend:<version>
-  fly machine update <machine id> -a <app> --container frontend --image docker.io/penpotapp/frontend:<version>
-  ```
-
+- **Update:** read the [update notes](https://help.penpot.app/technical-guide/getting-started/docker/#update-penpot), and go up in small steps. All three Penpot images must have the same version. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, and for `backend` and `exporter` in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Then run `fly deploy`. A new tag with the old digest deploys the old version. Penpot updates its database when it starts.
 - **Your own copy:** `fly mpg proxy <cluster id>` opens the database for `pg_dump`. The images are in the bucket, which `fly storage dashboard <bucket>` opens. A person can also download a file from its menu as `.penpot`.
-- **Use a custom domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Then run `fly machine update <machine id> -a <app> --env PENPOT_PUBLIC_URI=https://<domain>`.
+- **Use a custom domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Then set `PENPOT_PUBLIC_URI` to `https://<domain>` under `[env]` in `fly.toml`, and run `fly deploy`.
 
 ## Troubleshooting
 

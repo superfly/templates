@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 1 GB and 512 MB of swap, always on.
 - **One volume:** 3 GB at `/data/db`, for accounts, chats and the search index. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One private Tigris bucket,** for the images and files that people upload.
-- **Five generated secrets:** `CREDS_KEY` and `CREDS_IV`, which encrypt the API keys that people save, `JWT_SECRET` and `JWT_REFRESH_SECRET` for sign-ins, and `MEILI_MASTER_KEY` for the search index. MongoDB listens only inside the Machine.
+- **Seven generated secrets:** `CREDS_KEY` and `CREDS_IV`, which encrypt the API keys that people save, `JWT_SECRET` and `JWT_REFRESH_SECRET` for sign-ins, `MEILI_MASTER_KEY` for the search index, and two for MongoDB: `MONGO_URI`, with the password that LibreChat uses, and `MONGO_INITDB_ROOT_PASSWORD`. MongoDB asks for a password on every connection, and nothing outside the Machine can reach it.
 
 It asks for four API keys: OpenRouter, OpenAI, Anthropic and Google. All are optional.
 
@@ -32,6 +32,7 @@ About $7.15 in Ashburn (`iad`): $6.70 for the Machine and $0.45 for the volume. 
 - **No code interpreter.** It needs a service of its own.
 - **1 GB fits a small group.** Making a user with the script below, during a chat, slowed the site enough to fail one health check. For a team, use 2 GB, about $13.17 a month.
 - **Never change `CREDS_KEY` or `CREDS_IV`.** The API keys that people saved become unreadable.
+- **Never change `MONGO_URI` or `MONGO_INITDB_ROOT_PASSWORD`.** MongoDB reads them on its first start only, so a new one locks LibreChat out.
 - Not tested: an answer from a real model, real mail, a custom domain, and an upgrade.
 
 ## Update and back up
@@ -42,7 +43,7 @@ About $7.15 in Ashburn (`iad`): $6.70 for the Machine and $0.45 for the volume. 
 - **Snapshot before an update:** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Update LibreChat:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Update Meilisearch:** a new version can't read the old index. Delete it with `fly ssh console --container meilisearch -C "rm -rf /data/db/meili"`, then deploy the new version. LibreChat builds the index again from the chats when it starts.
-- **Back up:** run `fly ssh console --container mongodb`, then `mongodump --db LibreChat --archive=/data/db/librechat.archive --gzip`. Copy it off with `fly ssh sftp get /data/db/librechat.archive`, and delete it from the volume. Uploaded files are in the bucket.
+- **Back up:** run `fly ssh console --container mongodb`, then `mongodump --uri="$MONGO_URI" --archive=/data/db/librechat.archive --gzip`. Copy it off with `fly ssh sftp get /data/db/librechat.archive`, and delete it from the volume. Uploaded files are in the bucket.
 - **Other providers:** `raw_value` in `containers.json` is LibreChat's settings file, `librechat.yaml`, in base64. Read it with `fly ssh console -C "cat /app/librechat.yaml"`, change it by LibreChat's [guide](https://www.librechat.ai/docs/configuration/librechat_yaml), put the new base64 text in `raw_value`, and deploy. Keep `fileStrategy: s3`, or uploads disappear at the next deploy.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `DOMAIN_CLIENT` and `DOMAIN_SERVER` in `fly.toml` to `https://<domain>` and deploy.
 
@@ -56,8 +57,8 @@ About $7.15 in Ashburn (`iad`): $6.70 for the Machine and $0.45 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.41 | `iad` | 1 min 54 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 2 min |
 
-The first account was the admin and the second was not. Chats, an uploaded image and the search index survived a restart and a redeploy, and a sign-up was refused after sign-ups closed.
+The first account was the admin and the second was not. Chats, an uploaded image and the search index survived a restart and a redeploy, and a sign-up was refused after sign-ups closed. MongoDB refused connections without the password, and nothing answered on its port from another Machine in the organization.
 
 The logo is [`logo.svg`](https://github.com/LibreChat-AI/LibreChat/blob/d4e85d2205c78413ee27d631d7e3b7313556f21d/client/public/assets/logo.svg) from the LibreChat repo.

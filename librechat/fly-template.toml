@@ -10,6 +10,8 @@ source = "https://github.com/LibreChat-AI/LibreChat"
 storage = "tigris"
 
 [secrets]
+MONGO_URI = "mongodb://librechat:${hex:24}@127.0.0.1:27017/LibreChat"
+MONGO_INITDB_ROOT_PASSWORD = "${hex:24}"    # MongoDB reads both on its first start only
 CREDS_KEY = "${hex:32}"    # must be exactly 64 hex characters
 CREDS_IV = "${hex:16}"     # must be exactly 32 hex characters
 JWT_SECRET = "${hex:32}"

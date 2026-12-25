@@ -9,7 +9,7 @@ machine_config = "containers.json"
   image = "ghcr.io/librechat-ai/librechat:v0.8.9@sha256:4a3967a47031c1fdba8302a6a341be7671101e40b617f7934ba25aac69fcea2b"
 
 [env]
-  MONGO_URI = "mongodb://127.0.0.1:27017/LibreChat"
+  MONGO_INITDB_ROOT_USERNAME = "root"
   SEARCH = "true"
   MEILI_HOST = "http://127.0.0.1:7700"
   MEILI_DB_PATH = "/data/db/meili"

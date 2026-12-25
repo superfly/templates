@@ -152,6 +152,7 @@ In `containers.json`:
 ```
 
 - **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
+- **`[[files]]` in `fly.toml` doesn't reach a container,** and nothing warns. Put the file in the container's own `files`, such as `"files": [{ "guest_path": "/etc/app.conf", "raw_value": "…" }]`, with its contents in Base64.
 - **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
 - **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
 - **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.

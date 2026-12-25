@@ -42,7 +42,7 @@ This template runs Joplin Server on one VM that stays on, which Fly.io calls a M
 - **Your phone syncs from anywhere.** The app has a public HTTPS address from the first minute, with no router to open and no computer at home to leave on.
 - **It is there when you are.** The Machine stays on, so each device syncs when you open it, and published notes always load.
 - **No known password, ever.** The admin password is generated before the server first starts, so there is no moment when a stranger could sign in with the usual one.
-- **Private notes stay private.** The database is encrypted at rest and reached over a private network, the bucket has no public access, and Fly.io keeps the passwords encrypted in a vault.
+- **Private notes stay private.** The database is encrypted at rest and reached over your organization's private network, the bucket has no public access, and Fly.io keeps the passwords encrypted in a vault.
 - **Room for attachments.** The bucket grows with your scans and photos, and there is no disk to resize.
 
 ## After you deploy

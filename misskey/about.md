@@ -48,7 +48,7 @@ Sign-up starts closed. The first visitor makes the admin account and says who th
 - **Always on.** Other servers send their posts all day and all night, and the Machine is there to take them.
 - **The queue survives a restart.** It is saved on the disk, so posts on their way to other servers still go out.
 - **The database has daily backups.** Managed Postgres makes them for you, and the disk with the uploads gets a snapshot each day.
-- **HTTPS from the first minute.** The fediverse needs it, and Fly.io makes and renews the certificate.
+- **A certificate from the start.** Other servers talk to yours only over HTTPS, and Fly.io makes and renews the certificate.
 - **Room to grow.** Change one line for more memory when your community takes off.
 
 ## After you deploy
@@ -97,7 +97,7 @@ Mastodon, for a calmer place with more apps. GoToSocial, for a very light server
 
 ## Deploy Misskey on Fly.io
 
-Choose Deploy, pick the region nearest your people and a name you'd like to see in everyone's handle. A few minutes later, make your account, post your first note, and send your friends an invitation.
+Choose Deploy, pick a region close to your friends, and choose a name that looks good after the second `@`. A few minutes later, make your account, post your first note, and send your friends an invitation.
 
 ## Links
 

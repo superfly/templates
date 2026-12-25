@@ -1,14 +1,15 @@
 # Agent Zero
 
-[Agent Zero](https://agent-zero.ai) is an AI agent with a Linux desktop, a browser and a terminal of its own. This template runs the official image, v2.16, on a Sprite, so you use it from a browser.
+[Agent Zero](https://agent-zero.ai) is an AI agent with a Linux desktop, a browser and a terminal of its own. This template installs v2.16 on a Sprite, so you use it from a browser.
 
 ## Why only a Sprite
 
-The official image is too large for a Machine. The launch stops with "Not enough space to unpack image", because a Machine takes at most 8 GiB unpacked. A Sprite has a bigger disk, so the setup script runs the image there with Docker.
+The official Docker image is too large for a Machine. The launch stops with "Not enough space to unpack image", because a Machine takes at most 8 GiB unpacked. A Sprite has a bigger disk, and it is a full Linux computer, so Agent Zero runs there without Docker.
 
 ## What it creates
 
-- **One Sprite** at the default size. `sprite/setup.sh` installs Docker, downloads the image and starts it as a service.
+- **One Sprite** at the default size, with Agent Zero as a service. `sprite/setup.sh` downloads Agent Zero already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs the same version from GitHub and PyPI, which takes longer. Fly.io makes the file from the official source, with the app's code unchanged. Agent Zero's own team doesn't make it. The licenses are in its `THIRD_PARTY_NOTICES`. Parts under the GPL and the AGPL, such as the search service SearXNG, come from their own sources at the launch.
+- **A desktop, office apps and a browser.** Agent Zero installs them itself after its first start.
 - **Your data on the Sprite's disk,** in `~/agent-zero`. Agent Zero sees it as `/a0/usr`.
 
 It asks for the password (leave it empty to get a generated one) and an OpenRouter API key. The key is optional: you can connect OpenRouter or another provider in Agent Zero.
@@ -30,33 +31,38 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **The agent runs commands on the Sprite.** Anyone with the password can do the same, and spend your API key.
 - **Keep the tab open while the agent works.** A running process doesn't keep a Sprite awake, only an open connection does. Scheduled tasks don't run while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
-- **The first setup takes about 7 minutes.** Most of it is the image download.
+- **The desktop is not ready at once.** You can chat right away. The desktop, the office apps and the browser install in the background, in about 3 minutes on Sprites 2 and 6 minutes on Sprites 1. This goes on only while the page is open, and continues at the next start if the Sprite sleeps in between.
+- **Web search can come back empty.** The search engines behind SearXNG often block cloud addresses. The agent can still open pages in its browser.
 - **The launch password and key are for the first run.** Change them in Agent Zero's settings afterwards.
-- Not tested: a real answer from a model, an upgrade, and the two Sprites 2 commands on this page.
+- Not tested: a real answer from a model, and the two Sprites 2 commands on this page.
 
 ## Update and back up
 
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version>@sha256:<digest> bash setup.sh` in the Sprite. The version and its digest are on [Docker Hub](https://hub.docker.com/r/agent0ai/agent-zero/tags). Your data and settings stay. Packages that the agent installed outside `/a0/usr` don't, because the update replaces the container.
+- **Update:** download this template's newest [`setup.sh`](https://github.com/superfly/templates/blob/main/agent-zero/sprite/setup.sh) and run `fly sprites exec -o <org> -s <name> --file setup.sh:/home/sprite/setup.sh -- bash /home/sprite/setup.sh`. It makes a checkpoint, downloads the new version while the old one runs, then switches. Agent Zero is down for about half a minute, or a minute on Sprites 1. If the new version doesn't start within 5 minutes, the old one runs again. If it does, the old one is deleted, and the checkpoint is the way back. Your data, your settings and the desktop stay. Python packages that the agent installed don't.
+- **Another version:** in the Sprite, run `VERSION=<tag> bash setup.sh`, with a tag from the [Agent Zero releases](https://github.com/agent0ai/agent-zero/releases). Without a ready file for that version, the script installs it from GitHub and PyPI.
+- **Agent Zero's own updater** works too. It makes a backup of your data first, and changes only the installed copy. A later `setup.sh` with a newer version replaces that copy. Don't run a `setup.sh` that is older than the version you updated to: older code may not read newer data.
+- **Go back after an update:** `fly sprites checkpoint list -o <org> -s <name>` shows the checkpoint `Before Agent Zero <version>` and its ID, and `fly sprites restore -o <org> -s <name> <checkpoint ID>` returns the whole Sprite to it. What you did after the update is lost.
 - **Back up:** take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) before a big change. It saves the whole disk. Projects, chats, memories and settings are in `~/agent-zero`.
 - **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Change the password:** open Agent Zero's settings and save a new one under Authentication. It takes the place of the launch password. Don't clear the username there: without one, Agent Zero asks for no password.
 - **Change the model key:** add or change it in Agent Zero's model settings.
-- **Open a shell next to the agent:** in the Sprite, run `sudo docker exec -it agent-zero bash`.
+- **Open a shell next to the agent:** in the Sprite, run `sudo nsenter --all --target "$(pgrep -fo run_ui.py)" bash`. The app's folder `/a0` exists only there.
 
 ## Troubleshooting
 
-- **The page doesn't load after a long sleep.** Give it a minute: Docker starts first, then Agent Zero.
-- **It still doesn't load.** Read the logs in the Sprite: `/.sprite/logs/services/docker.log` (on Sprites 2, `sudo journalctl -u docker`), then `/.sprite/logs/services/http.log`.
+- **The page doesn't load after a long sleep.** Give Agent Zero a minute to start.
+- **It still doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 - **The agent doesn't answer.** Check the model and its key in Agent Zero's settings. The chat shows the provider's error.
 
 ## Last tested
 
-| Target | Date | flyctl | Time to healthy |
+| Target | Date | flyctl | Create to ready |
 |---|---|---|---|
-| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 7 min, then 37 s for a restart |
+| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 39 s to 45 s, and 59 s for the first download of the file (eight runs) |
+| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 42 s to 63 s, and 82 s when the Sprite itself took 35 s to come up (eight runs) |
+| Sprite (Sprites 2), installed without the file | Dec 25, 2026 | v0.5.42 | 90 s |
+| Sprite (Sprites 1), installed without the file | Dec 25, 2026 | v0.5.42 | 149 s |
 
-The page and the API sent a visitor with no sign-in to the login page, a wrong password was refused, and the right one opened the app. A file in the agent's work folder stayed after a restart and after a second run of the setup script. From outside, the Sprite's address asked for a Fly.io sign-in first.
-
-On Dec 25 the setup also ran on Sprites 2: healthy in 153 s, 35 s for a second run, and the first sign-in worked.
+On both, the page and the API sent a visitor with no sign-in to the login page, a wrong password was refused, and the right one opened the app and made a chat. After a restart, a file in the agent's work folder was there and nothing was installed again. After a cold stop on Sprites 2, Agent Zero was ready 24 s after the start. An update from v2.15 to v2.16 kept the data and the sign-in, with Agent Zero down for 22 s on Sprites 2 and 30 s on Sprites 1, or 62 s while the desktop was installing. An update to a version that couldn't start went back to the old one by itself. Agent Zero's own updater went from v2.15 to v2.16 on Sprites 2.
 
 The logo is [`webui/public/icon.svg`](https://github.com/agent0ai/agent-zero/blob/2b0b3a416d80638379dc575798a4174ab4d3e1d9/webui/public/icon.svg) from the Agent Zero repo, without its DOCTYPE line.

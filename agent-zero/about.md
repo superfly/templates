@@ -33,7 +33,7 @@ OpenHands is made for software teams. It runs coding agents, connects to GitHub,
 
 An agent this capable needs somewhere safe to be. Its makers advise running it in an isolated environment, and never handing it your home folder. This template gives it a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites.
 
-The template installs the official Agent Zero image, turns on its sign-in with a password you choose or one it generates, and passes on your model key if you give one. The address is private too: the browser asks for your Fly.io sign-in before Agent Zero asks for its password. You don't need Docker on your computer, or a server to look after.
+The template installs Agent Zero, turns on its sign-in with a password you choose or one it generates, and passes on your model key if you give one. The address is private too: the browser asks for your Fly.io sign-in before Agent Zero asks for its password. You don't need Docker on your computer, or a server to look after.
 
 ## Why run Agent Zero on Fly.io
 

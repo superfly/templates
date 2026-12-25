@@ -8,6 +8,7 @@
 - **One volume:** 3 GB at `/config`, for the database, pictures, attachments and themes. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Two generated secrets:** `APP_KEY`, which protects sessions and two-factor codes, and `DB_PASSWORD`. MariaDB listens only inside the Machine.
 - **One setting that differs from BookStack's default:** `STORAGE_TYPE = "local_secure"`. A picture needs a sign-in, the same as the page it is on. By default, anyone with a picture's address can open it.
+- **One open port on the private network:** the image always starts memcached, a cache that BookStack doesn't use here. Other apps in your Fly.io organization can reach it on port 11211 without a password. It holds none of your data.
 
 ## Monthly cost
 

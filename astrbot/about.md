@@ -1,4 +1,4 @@
-Put an AI assistant in the chat apps your friends, community or team already use. AstrBot is a free, open source AI chatbot that you host yourself, for Telegram, Discord, Slack, LINE, WeChat, QQ, Lark and more. Mention it in a group or message it directly, and it answers with the model you choose, from OpenAI, Anthropic, Google, DeepSeek or a server of your own. You set all of it up from a web dashboard, with no bot code to write, and thousands of community plugins add the rest.
+Put an AI assistant in the chat apps your friends, community or team already use. [AstrBot](https://astrbot.app) is a free, open source AI chatbot that you host yourself, for Telegram, Discord, Slack, LINE, WeChat, QQ, Lark and more. Mention it in a group or message it directly, and it answers with the model you choose, from OpenAI, Anthropic, Google, DeepSeek or a server of your own. You set all of it up from a web dashboard, with no bot code to write, and thousands of community plugins add the rest.
 
 This template runs AstrBot on Fly.io, always on, with a disk for its data and an HTTPS address for the dashboard, so your first bot is a few minutes away.
 

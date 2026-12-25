@@ -1,4 +1,4 @@
-Read a scientific paper in your own language, with the formulas, charts and tables still where they belong. PDFMathTranslate is a free, open source PDF translator made for research papers. Most translators hand you back plain text or a page with broken equations. This one puts the translation into the original layout, and also gives you a side-by-side PDF with both languages, so you can check a sentence against the source. You may know it by its short name, `pdf2zh`.
+Read a scientific paper in your own language, with the formulas, charts and tables still where they belong. [PDFMathTranslate](https://pdf2zh-next.com) is a free, open source PDF translator made for research papers. Most translators hand you back plain text or a page with broken equations. This one puts the translation into the original layout, and also gives you a side-by-side PDF with both languages, so you can check a sentence against the source. You may know it by its short name, `pdf2zh`.
 
 This template runs the project's web page on Fly.io at a private address. Upload a paper, choose the languages and download the result, with no Python to install.
 

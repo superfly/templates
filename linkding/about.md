@@ -1,4 +1,4 @@
-Save a link in one click, and find it again years later. linkding is a free, open source bookmark manager that you host yourself: a fast, plain list of everything you've saved, with tags, notes and a search that works. It's a self-hosted alternative to Raindrop.io and Pinboard, and a new home for links from Pocket, which closed in 2025. It works from any browser and any phone, so your bookmarks no longer belong to one device.
+Save a link in one click, and find it again years later. [linkding](https://linkding.link) is a free, open source bookmark manager that you host yourself: a fast, plain list of everything you've saved, with tags, notes and a search that works. It's a self-hosted alternative to Raindrop.io and Pinboard, and a new home for links from Pocket, which closed in 2025. It works from any browser and any phone, so your bookmarks no longer belong to one device.
 
 This template runs linkding on Fly.io with a disk for its data and an HTTPS address. You choose a username and a password when you deploy, and the first link goes in a few minutes later.
 

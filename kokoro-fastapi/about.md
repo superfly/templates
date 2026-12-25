@@ -1,4 +1,4 @@
-Turn as much text as you like into natural speech, without paying by the character. Kokoro-FastAPI is a free, open source text-to-speech server built on Kokoro, a small open voice model that sounds far better than its size suggests. It speaks the same API as OpenAI's text-to-speech, so apps made for OpenAI can use it by changing one address. For audiobooks, voice-overs and prototypes, it's a self-hosted alternative to ElevenLabs.
+Turn as much text as you like into natural speech, without paying by the character. [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) is a free, open source text-to-speech server built on Kokoro, a small open voice model that sounds far better than its size suggests. It speaks the same API as OpenAI's text-to-speech, so apps made for OpenAI can use it by changing one address. For audiobooks, voice-overs and prototypes, it's a self-hosted alternative to ElevenLabs.
 
 This template runs Kokoro-FastAPI on Fly.io with the voice model already downloaded, plus a web player where you type a sentence and hear it. No GPU, no API key and no account with a voice company.
 

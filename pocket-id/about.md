@@ -1,4 +1,4 @@
-Sign in to all your self-hosted apps with a fingerprint, and never type a password for them again. Pocket ID is a certified OpenID Connect (OIDC) provider that uses passkeys: any app that supports OIDC sends people to it, and they get in with Face ID, a fingerprint or a security key. It is a small, open source alternative to Keycloak and Authentik, made for people who want single sign-on for a homelab, a family or a small team without running an enterprise identity system.
+Sign in to all your self-hosted apps with a fingerprint, and never type a password for them again. [Pocket ID](https://pocket-id.org) is a certified OpenID Connect (OIDC) provider that uses passkeys: any app that supports OIDC sends people to it, and they get in with Face ID, a fingerprint or a security key. It is a small, open source alternative to Keycloak and Authentik, made for people who want single sign-on for a homelab, a family or a small team without running an enterprise identity system.
 
 This template runs Pocket ID on Fly.io with an HTTPS address and its own encrypted disk, so you can connect your first app a few minutes after you choose Deploy.
 

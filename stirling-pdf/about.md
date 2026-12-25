@@ -1,4 +1,4 @@
-Merge, split, shrink and sign PDFs without uploading your contracts to a website. Stirling PDF is a self-hosted PDF toolbox, and a free alternative to Adobe Acrobat, Smallpdf and iLovePDF for everyday jobs. More than 50 tools open in one browser tab. Nothing asks for a subscription, and no file ends up on a stranger's server.
+Merge, split, shrink and sign PDFs without uploading your contracts to a website. [Stirling PDF](https://www.stirlingpdf.com) is a self-hosted PDF toolbox, and a free alternative to Adobe Acrobat, Smallpdf and iLovePDF for everyday jobs. More than 50 tools open in one browser tab. Nothing asks for a subscription, and no file ends up on a stranger's server.
 
 This template runs a private Stirling PDF on Fly.io. Only people in your Fly.io organization can open it, through an encrypted tunnel, so payslips and medical papers stay where they belong.
 

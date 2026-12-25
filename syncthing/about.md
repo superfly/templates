@@ -1,4 +1,4 @@
-Keep the same folders on all your computers and your phone, without giving the files to a cloud company. Syncthing is a free, open source alternative to Dropbox for sync. Your devices send changes straight to each other over encrypted connections, with no account and no storage plan. It has one weak spot. Two devices only sync while both are on.
+Keep the same folders on all your computers and your phone, without giving the files to a cloud company. [Syncthing](https://syncthing.net) is a free, open source alternative to Dropbox for sync. Your devices send changes straight to each other over encrypted connections, with no account and no storage plan. It has one weak spot. Two devices only sync while both are on.
 
 This template fixes that. It runs Syncthing on Fly.io as the device that never sleeps, so your laptop's changes are ready when your phone wakes up.
 

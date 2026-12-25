@@ -1,4 +1,4 @@
-Let everyone in the company answer their own questions about the data. Metabase is an open source business intelligence tool, and a self-hosted alternative to Looker, Tableau and Microsoft's Power BI. Connect your database, click together a question such as "new customers by month", and get a chart. Put the charts on a dashboard, and send it to the team every Monday. People who know SQL can write it, and nobody else has to.
+Let everyone in the company answer their own questions about the data. [Metabase](https://www.metabase.com) is an open source business intelligence tool, and a self-hosted alternative to Looker, Tableau and Microsoft's Power BI. Connect your database, click together a question such as "new customers by month", and get a chart. Put the charts on a dashboard, and send it to the team every Monday. People who know SQL can write it, and nobody else has to.
 
 This template runs Metabase on Fly.io with its own managed Postgres database, always on, so dashboards load and reports go out on time.
 

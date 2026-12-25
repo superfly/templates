@@ -1,4 +1,4 @@
-Keep the factory growing even when the friend who hosts it goes to bed. This is a dedicated Factorio server of your own: the map stays online, and anyone you invite can drop in for an hour, lay some rail and leave. It costs nothing per player, plays Space Age or the base game, and takes mods. It uses the free server program from Wube, Factorio's makers, in a well-known open source image from the factoriotools community. Each player needs their own copy of the game.
+Keep the factory growing even when the friend who hosts it goes to bed. This is a dedicated [Factorio](https://factorio.com) server of your own: the map stays online, and anyone you invite can drop in for an hour, lay some rail and leave. It costs nothing per player, plays Space Age or the base game, and takes mods. It uses the free server program from Wube, Factorio's makers, in a well-known open source image from the factoriotools community. Each player needs their own copy of the game.
 
 This template runs the server on Fly.io with an address of its own and a disk for your saves, ready to join a few minutes after you choose Deploy.
 

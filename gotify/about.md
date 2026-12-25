@@ -1,4 +1,4 @@
-Send yourself a push notification from any script with one REST call, on a small server of your own. Gotify is a free, open source notification server that you host yourself, and a simple self-hosted alternative to Pushover for Android users. Your scripts and services send it messages over HTTP, and they show up at once in the Gotify Android app and on its web page, where they stay until you delete them. The Android app gets messages over its own connection, with no Google push service in between.
+Send yourself a push notification from any script with one REST call, on a small server of your own. [Gotify](https://gotify.net) is a free, open source notification server that you host yourself, and a simple self-hosted alternative to Pushover for Android users. Your scripts and services send it messages over HTTP, and they show up at once in the Gotify Android app and on its web page, where they stay until you delete them. The Android app gets messages over its own connection, with no Google push service in between.
 
 This template runs Gotify on Fly.io with a disk for its messages and an HTTPS address, and creates your admin account with a generated password.
 

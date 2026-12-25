@@ -1,4 +1,4 @@
-Get an AI API of your own, with no charge per token and no prompts sent to an AI company. LocalAI is a free, open source server that runs open models and answers in the same format as OpenAI and Anthropic, so apps written for those APIs can use it by changing one address. Think of it as a self-hosted alternative to the OpenAI API, with chat, embeddings, speech and images behind one key.
+Get an AI API of your own, with no charge per token and no prompts sent to an AI company. [LocalAI](https://localai.io) is a free, open source server that runs open models and answers in the same format as OpenAI and Anthropic, so apps written for those APIs can use it by changing one address. Think of it as a self-hosted alternative to the OpenAI API, with chat, embeddings, speech and images behind one key.
 
 This template gives you LocalAI on the internet with HTTPS and an API key, ready for you to install a first model from its gallery.
 

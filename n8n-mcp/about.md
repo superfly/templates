@@ -1,4 +1,4 @@
-Ask your AI assistant for an n8n workflow and get one that uses real nodes, with the right settings. n8n-MCP is a free, open source MCP server that teaches assistants such as Anthropic's Claude and Cursor how n8n works. It gives them the documentation for thousands of nodes, a library of workflow templates and tools that check a workflow before it runs. Connect it to your own n8n, and the assistant can also build, change, test and repair workflows there.
+Ask your AI assistant for an n8n workflow and get one that uses real nodes, with the right settings. [n8n-MCP](https://www.n8n-mcp.com) is a free, open source MCP server that teaches assistants such as Anthropic's Claude and Cursor how n8n works. It gives them the documentation for thousands of nodes, a library of workflow templates and tools that check a workflow before it runs. Connect it to your own n8n, and the assistant can also build, change, test and repair workflows there.
 
 This template puts n8n-MCP on Fly.io at one HTTPS address, protected by a token, so every assistant you use can share it.
 

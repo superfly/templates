@@ -1,4 +1,4 @@
-Build an AI agent by connecting boxes, test it in a chat, and call it from your app the same afternoon. Langflow is an open source visual builder for AI agents and RAG apps, and a low-code alternative to writing LangChain code from the start. Drag in a model, a prompt, your documents and some tools, and you can see and test each step. When you need something special, you open a component and change its Python. Each flow is also an API and a tool for other agents, with no extra work.
+Build an AI agent by connecting boxes, test it in a chat, and call it from your app the same afternoon. [Langflow](https://www.langflow.org) is an open source visual builder for AI agents and RAG apps, and a low-code alternative to writing LangChain code from the start. Drag in a model, a prompt, your documents and some tools, and you can see and test each step. When you need something special, you open a component and change its Python. Each flow is also an API and a tool for other agents, with no extra work.
 
 This template runs Langflow on Fly.io with sign-in turned on, a disk for your flows and an HTTPS address, so your team and your apps can use it from anywhere.
 

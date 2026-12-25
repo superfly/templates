@@ -1,4 +1,4 @@
-Let an AI assistant answer your community, your customers and your team in the chat apps they already open every day. LangBot is an open source platform for AI chatbots on Discord, Telegram, Slack, LINE, WeChat, QQ, Lark and more, and a self-hosted alternative to hosted bot builders. You pick the model, load your documents, connect a channel and watch every conversation from one dashboard. The software is free, with no charge per bot and no message limit.
+Let an AI assistant answer your community, your customers and your team in the chat apps they already open every day. [LangBot](https://langbot.app/en) is an open source platform for AI chatbots on Discord, Telegram, Slack, LINE, WeChat, QQ, Lark and more, and a self-hosted alternative to hosted bot builders. You pick the model, load your documents, connect a channel and watch every conversation from one dashboard. The software is free, with no charge per bot and no message limit.
 
 This template runs LangBot on Fly.io, always on, with a disk for its data and an HTTPS address, ready for your first bot a few minutes after you choose Deploy.
 

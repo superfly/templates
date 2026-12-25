@@ -1,4 +1,4 @@
-Give your coding agents a computer of their own, and run them from a browser tab. T3 Code is a free, open source app that puts Anthropic's Claude Code, OpenAI's Codex, OpenCode and other coding agents behind one fast chat interface. It uses the agents and subscriptions you already have, so there is no new plan to buy and no markup on tokens. People pick it as an open alternative to Conductor and to the agent makers' own desktop apps.
+Give your coding agents a computer of their own, and run them from a browser tab. [T3 Code](https://t3.codes) is a free, open source app that puts Anthropic's Claude Code, OpenAI's Codex, OpenCode and other coding agents behind one fast chat interface. It uses the agents and subscriptions you already have, so there is no new plan to buy and no markup on tokens. People pick it as an open alternative to Conductor and to the agent makers' own desktop apps.
 
 This template runs T3 Code on a private server that you open in your browser, with Claude Code and Codex already installed. Start a task, watch it work, and leave your laptop out of it.
 

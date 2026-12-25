@@ -1,0 +1,17 @@
+{
+  "containers": [
+    {
+      "name": "nextcloud",
+      "image": ".",
+      "secrets": [
+        { "env_var": "NEXTCLOUD_ADMIN_PASSWORD", "name": "NEXTCLOUD_ADMIN_PASSWORD" },
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" }
+      ]
+    },
+    {
+      "name": "cron",
+      "image": ".",
+      "entrypoint": ["/cron.sh"]
+    }
+  ]
+}

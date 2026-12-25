@@ -1,0 +1,38 @@
+format = 1
+
+name = "Nextcloud"
+summary = "Your own cloud storage: file sync and sharing, plus apps you add"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://nextcloud.com"
+source = "https://github.com/nextcloud/server"
+
+postgres = "dev-256"
+
+[secrets]
+NEXTCLOUD_ADMIN_PASSWORD = "${random:24}"
+POSTGRES_PASSWORD = "${postgres.password}"
+
+[env]
+POSTGRES_HOST = "${postgres.host}"
+POSTGRES_DB = "${postgres.database}"
+POSTGRES_USER = "${postgres.user}"
+NEXTCLOUD_TRUSTED_DOMAINS = "${app.host}"
+OVERWRITECLIURL = "${app.url}"
+
+[[steps]]
+title = "Save your password"
+text = "Your username is admin."
+copy = "${secrets.NEXTCLOUD_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "The first start takes a few minutes."
+link = "${app.url}"
+link_text = "Open Nextcloud"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your devices sync at any hour, and scheduled jobs run on time."

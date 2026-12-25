@@ -53,7 +53,7 @@ Expenses, holidays, custom fields and the CSV importer are plugins, from [Kimai'
    ```
 
 2. The folder must have the plugin's plain name. If it ends in a version, such as `CustomCSSBundle-2.2.0`, rename it: `fly ssh console -a <app> --container kimai -C "mv /opt/kimai/var/plugins/CustomCSSBundle-2.2.0 /opt/kimai/var/plugins/CustomCSSBundle"`.
-3. Load it with `fly machine restart -a <app>`, then make its tables: `fly ssh console -a <app> --container kimai -C "/opt/kimai/bin/console kimai:plugins --install"`.
+3. Load it with `fly apps restart <app>`, then make its tables: `fly ssh console -a <app> --container kimai -C "/opt/kimai/bin/console kimai:plugins --install"`.
 
 ## Known limits
 

@@ -54,9 +54,9 @@ link_text = "Set up Dify"
 
 [[steps]]
 title = "Connect a model"
-text = "Under Settings, open Model Provider, install a provider such as OpenAI or Anthropic, and paste your API key. The provider bills your usage."
-link = "${app.url}"
-link_text = "Open Dify"
+text = "Under Integrations, open Model Provider, install a provider such as OpenAI or Anthropic, and paste your API key. The provider bills your usage."
+link = "${app.url}/integrations/model-provider"
+link_text = "Open Model Provider"
 
 [targets]
 recommended = "machine"

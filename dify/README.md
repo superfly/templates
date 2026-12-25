@@ -19,7 +19,7 @@ About $32.29 in Ashburn (`iad`): $26.79 for the Machine, $4.00 for Postgres and 
 
 1. Copy the setup password from the first step. `fly ssh console -a <app> --container api -C "printenv INIT_PASSWORD"` also shows it.
 2. Open `https://<app>.fly.dev/install`, paste it, and make the admin account. Nobody can make it without that password.
-3. In **Settings > Model Provider**, install a provider and paste its API key.
+3. In **Integrations > Model Provider**, install a provider and paste its API key.
 
 ## What the code sandbox can do
 

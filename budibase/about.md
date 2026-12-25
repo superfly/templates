@@ -23,7 +23,7 @@ Appsmith is open source too, and it suits developers: you wire widgets to querie
 
 ### Budibase vs ToolJet
 
-ToolJet is another open source builder, with a visual canvas, its own database and AI help for building apps. The two are close. Budibase leans toward forms, approvals and automations that non-developers can keep running, and ToolJet leans toward free-form dashboards. Pick the one whose editor feels right after an hour, since both are free to host yourself.
+ToolJet is another open source builder, with a visual canvas, its own database and AI help for building apps. The two are close. Budibase leans toward forms, approvals and automations that non-developers can keep running, and ToolJet leans toward free-form dashboards. Pick ToolJet if you want to lay out dashboards freely. Pick Budibase if forms, approvals and automations are most of the work. Both are free to host yourself.
 
 ### Budibase vs NocoDB
 

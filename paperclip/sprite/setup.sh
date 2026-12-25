@@ -6,6 +6,7 @@ PORT=3100
 DATA="$HOME/.paperclip"
 SETTINGS="$HOME/.config/paperclip-sprite/settings.env"
 DEST="$HOME/.local/lib/paperclip-$VERSION"
+OPENCODE="$HOME/.local/bin/opencode"
 
 if [ ! -x "$DEST/node_modules/.bin/paperclipai" ]; then
   rm -rf "$DEST" "$DEST.new"
@@ -25,7 +26,10 @@ JSON
     "paperclipai@$VERSION"
   mv "$DEST.new" "$DEST"
 fi
-mkdir -p "$DATA" "$(dirname "$SETTINGS")"
+mkdir -p "$DATA" "$(dirname "$SETTINGS")" "$(dirname "$OPENCODE")"
+
+[[ "$(readlink "$OPENCODE")" != "$HOME/.local/lib/paperclip-"* ]] || rm "$OPENCODE"
+command -v opencode >/dev/null || ln -s "$DEST/node_modules/.bin/opencode" "$OPENCODE" 2>/dev/null || true
 
 if [ ! -f "$SETTINGS" ]; then
   : "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"

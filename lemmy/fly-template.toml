@@ -1,0 +1,28 @@
+format = 1
+
+name = "Lemmy"
+summary = "Your own forum and link community, connected to the fediverse"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://join-lemmy.org"
+source = "https://github.com/LemmyNet/lemmy"
+
+[secrets]
+POSTGRES_PASSWORD = "${random:32}"
+PICTRS_API_KEY = "${hex:32}"
+
+[env]
+LEMMY_HOSTNAME = "${app.host}"
+LEMMY_UI_LEMMY_EXTERNAL_HOST = "${app.host}"
+
+[[steps]]
+title = "Create your admin account now"
+text = "The first person who opens the site becomes the admin. Names end in ${app.host}, and that can't change later, so set up your own domain first if you want one."
+link = "${app.url}/setup"
+link_text = "Set up Lemmy"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Posts and votes from other servers arrive all day, and Lemmy sends yours out."

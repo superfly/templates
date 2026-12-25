@@ -1,0 +1,27 @@
+[build]
+  image = "ghcr.io/khoj-ai/khoj-cloud:2.0.0@sha256:6c215e1d57b754e58a292cb38616864d409e506f1a540345a7e145121aa5f8ee"
+
+[env]
+  GUNICORN_WORKERS = "1"
+
+[[mounts]]
+  source = "khoj_models"
+  destination = "/root/.cache/huggingface"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 42110
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

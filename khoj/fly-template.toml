@@ -1,0 +1,65 @@
+format = 1
+
+name = "Khoj"
+summary = "An AI second brain that answers from your notes, documents and the web"
+category = "ai"
+logo = "logo.svg"
+website = "https://khoj.dev"
+source = "https://github.com/khoj-ai/khoj"
+
+# The app's own database user can't turn this extension on.
+postgres = { plan = "dev-256", extensions = ["vector"] }
+
+[inputs.KHOJ_ADMIN_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "In lowercase. You sign in to Khoj and its admin panel with it."
+
+[inputs.SERPER_DEV_API_KEY]
+label = "Serper API key"
+type = "password"
+max_bytes = 512
+link = "https://serper.dev/api-keys"
+link_text = "Get a key"
+help = "Optional. Khoj searches the web with it. Notes and documents work without it."
+
+[secrets]
+KHOJ_ADMIN_PASSWORD = "${random:24}"
+KHOJ_DJANGO_SECRET_KEY = "${random:50}"
+POSTGRES_PASSWORD = "${postgres.password}"
+
+[env]
+KHOJ_DOMAIN = "${app.host}"
+POSTGRES_HOST = "${postgres.host}"
+POSTGRES_PORT = "${postgres.port}"
+POSTGRES_DB = "${postgres.database}"
+POSTGRES_USER = "${postgres.user}"
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.KHOJ_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Add your AI model"
+text = "Sign in with your email and that password. Add your API key under Ai model apis, then add a model that uses it under Chat models."
+link = "${app.url}/server/admin/"
+link_text = "Open the admin panel"
+
+[[steps]]
+title = "Ask for a sign-in code"
+text = "Choose Get started for free, then Continue with Email, and enter your email. Khoj doesn't send one: the next step shows your link."
+link = "${app.url}"
+link_text = "Open Khoj"
+
+[[steps]]
+title = "Open your sign-in link"
+text = "Within 5 minutes, tick your user, choose Get email login URL, then Run. Paste the address it shows into your browser."
+link = "${app.url}/server/admin/database/khojuser/"
+link_text = "Get the link"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Khoj keeps its search models in memory, so answers start right away."

@@ -7,6 +7,12 @@ logo = "logo.svg"
 website = "https://www.openproject.org"
 source = "https://github.com/opf/openproject"
 
+[inputs.OPENPROJECT_SEED_ADMIN_USER_MAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "For your admin account. OpenProject sends its notices and password resets there, once you connect a mail server."
+
 [env]
 OPENPROJECT_HOST__NAME = "${app.host}"
 

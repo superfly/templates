@@ -1,4 +1,4 @@
-Build a chatbot that knows your documents, or a workflow that reads, decides and writes, without a team of engineers. [Dify](https://dify.ai) is a platform for building AI apps in the browser. You draw the steps on a canvas, connect the model you like, add your own files, and publish the result as a web page or an API.
+Build a chatbot that knows your documents, or a workflow that reads, decides and writes, without a team of engineers. [Dify](https://dify.ai) is a self-hosted platform for building LLM apps in the browser. You draw the steps on a canvas, connect the model you like, add your own files, and publish the result as a web page or an API. People pick it because prompts, document search (RAG), logs and the published app are in one place.
 
 This template gives you your own Dify on Fly.io, with its database, document search and plugins ready. It suits a company that wants AI tools for its staff, a developer who needs an AI backend this week, and an agency that builds assistants for one client at a time.
 
@@ -29,7 +29,7 @@ Open WebUI is a private chat page for a team, much like ChatGPT, and people pick
 
 ## Dify Cloud or self-hosting
 
-The makers of Dify run Dify Cloud, with a free plan to try it and paid plans for teams. The plans set how many runs, members, apps and documents you get, and Dify looks after the servers.
+The makers of Dify run Dify Cloud, with a free plan to try it and paid plans for teams. The plans set how many runs, members, apps and documents you get, and Dify looks after the servers. See [Dify's pricing page](https://dify.ai/pricing) for the plans.
 
 With your own copy, none of those plan limits apply. You add as many members, apps and documents as the server can hold, and your documents and conversations stay in your own database. You pay for the server and for the models you use. You also look after updates.
 
@@ -73,9 +73,9 @@ Most of them. The Marketplace has providers for OpenAI, Anthropic, Google, Mistr
 
 Yes. Publish the app, copy the code that Dify shows, and paste it into your page. Visitors see a chat bubble.
 
-### What can't the code sandbox do?
+### Can Dify answer from my own documents (RAG)?
 
-It has no network and no access to files, and a run stops after 15 seconds. Python has most of its standard library and Jinja. Libraries such as requests and pandas don't work there.
+Yes. Upload PDFs, Word files or web pages to a knowledge base, and add it to an app. Dify finds the parts that match each question, the model answers from them, and the answer names its sources.
 
 ### Can several teams use it?
 
@@ -97,5 +97,6 @@ Deploy the template, make your account and connect one model. Then upload a docu
 
 - [Dify website](https://dify.ai)
 - [Documentation](https://docs.dify.ai)
+- [Dify Cloud pricing](https://dify.ai/pricing)
 - [Marketplace](https://marketplace.dify.ai)
 - [Source code](https://github.com/langgenius/dify)

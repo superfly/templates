@@ -17,6 +17,9 @@ SALT = "${hex:32}"
 ENCRYPTION_KEY = "${hex:32}"    # must be exactly 64 hex characters
 AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
 AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+AUTH_DISABLE_SIGNUP = "true"
+SMTP_CONNECTION_URL = ""
+EMAIL_FROM_ADDRESS = ""
 
 [env]
 NEXTAUTH_URL = "${app.url}"

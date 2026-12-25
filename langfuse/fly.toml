@@ -24,7 +24,6 @@ machine_config = "containers.json"
   LANGFUSE_INIT_ORG_NAME = "My organization"
   LANGFUSE_INIT_PROJECT_ID = "main"
   LANGFUSE_INIT_PROJECT_NAME = "My project"
-  AUTH_DISABLE_SIGNUP = "true"
   TELEMETRY_ENABLED = "false"
 
 [[mounts]]

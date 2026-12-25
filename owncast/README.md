@@ -37,7 +37,7 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 - **A large audience:** connect S3-compatible object storage under **Server Setup**, and viewers load the video from there. You can't add a second Machine to share the load.
 - **Chat with accounts only:** require authentication under **Configuration > Chat**.
 - **Change the admin password** in the admin page, under **Configuration**, **Server Setup**. `ADMIN_PASSWORD` counts only at the first start, so the new one stays.
-- **Change the stream key:** `fly secrets set STREAM_KEY=<new key> -a <app>`, which restarts the app. While `STREAM_KEY` is set, keys from the admin page don't work. To use those instead, for example one key for each person, first replace `abc123` there, then run `fly secrets unset STREAM_KEY -a <app>`.
+- **Change the stream key:** `fly secrets set STREAM_KEY=<new key> -a <app>`, which restarts the app. While `STREAM_KEY` is set, keys from the admin page don't work. To use those instead, for example one key for each person, run `fly secrets unset STREAM_KEY -a <app>`, then right away open **Configuration**, **Server Setup**, **Stream Keys** and replace `abc123`. Until you do, anyone can stream to your page with it.
 - **A lost admin password:** when you aren't live, run `cd /app && ./owncast -adminpassword '<new password>'` in `fly ssh console`. It saves the password, then stops with an "address already in use" error, as expected. Run `fly apps restart <app>` to make the new password work.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change the Server URL under **Configuration > General**.
 
@@ -49,10 +49,10 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.38 | `iad` | 25 s |
+| Dec 24, 2026 | v0.5.38 | `iad` | 22 s |
 | Dec 18, 2026 | v0.5.38 | `iad` | 23 s |
 
-On Dec 24, the generated password signed in and `abc123` got 401. A password changed in the admin page survived a restart and a redeploy. A stream with `abc123` was rejected, and one with the generated key went live. A new `STREAM_KEY` replaced the old one, and a key from the admin page worked after `STREAM_KEY` was removed.
+On Dec 24, the generated password signed in and `abc123` got 401. A password changed in the admin page survived a restart and a redeploy. A stream with `abc123` was rejected, and one with the generated key went live. A new `STREAM_KEY` replaced the old one, and after `STREAM_KEY` was removed, `abc123` worked until a new key in the admin page replaced it.
 
 On Dec 18, a 720p test stream went live, and the HLS segments played back. During the stream, 49 playlist requests a second for 30 seconds all answered 200, and the Machine kept 225 MB of 460 MB free.
 

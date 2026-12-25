@@ -3,7 +3,7 @@
 
 [experimental]
   entrypoint = ["/bin/sh", "-c", """
-[ -e data/owncast.db ] || set -- -adminpassword "${ADMIN_PASSWORD:?}"
+[ -e data/metrics ] || set -- -adminpassword "${ADMIN_PASSWORD:?}"
 exec /app/owncast -streamkey "$STREAM_KEY" "$@"
 """]
 

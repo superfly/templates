@@ -28,6 +28,17 @@ About $5.19 in Ashburn (`iad`): $3.69 for the Machine and $1.50 for the 10 GB vo
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: the phone apps, podcast downloads, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** turn on automatic backups under **Settings > Backups**, because they are off at first. They hold users, progress, book details and covers, but not your audio. Copy them off with `fly ssh sftp get -R /data/metadata/backups`, and the books with `fly ssh sftp get -R /data/audiobooks`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Copy a large collection:** use one folder for each author, and run `fly ssh sftp put -R <folder> /data/audiobooks` before that folder exists on the Volume. Then add a library with the folder `/data/audiobooks` and scan it.
+- **More room:** `fly volumes extend <volume id> -s <size in GB>`. A Volume can grow but not shrink.
+- **Keep the root password safe.** No admin can reset it, and a lost one means editing the database.
+- **Who can upload:** normal users can listen and download, and only admins can upload until you allow others. A share link or an open RSS feed works for anyone who has the link.
+
 ## Troubleshooting
 
 - **A library shows no books.** The folder isn't under `/data`, or the files are still being scanned. Open the library's menu and choose **Scan**.

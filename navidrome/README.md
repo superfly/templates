@@ -35,6 +35,19 @@ At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, an
 - **The volume holds the music.** To store more, extend it: `fly volumes extend <volume id> -s <GB> -a <app>`.
 - Not tested: transcoding and the phone apps.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open Navidrome so the Machine runs, then run `fly ssh console -C "/app/navidrome backup create -d /data/backups"` and `fly ssh sftp get -R /data/backups`. This leaves out the music, so keep your own copy of the files. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Copy a large collection:** keep Navidrome open in a browser tab until the copy ends, because a copy alone doesn't keep the Machine running. After the first copy, run `fly apps restart <app>`. Navidrome then scans the folder, and finds later copies by itself.
+- **More room:** `fly volumes extend <volume id> -s <size in GB>`. A Volume can grow but not shrink.
+- **Scans and scrobbles:** Navidrome scans the music folder each time it starts and watches it while it runs. Unsent scrobbles wait in the database. A scan or backup that you schedule runs only if the Machine is up at that time.
+- **ListenBrainz and Last.fm:** each person adds their own ListenBrainz token under **Personal** settings. Last.fm needs your own API key and secret first, set with `fly secrets set` as `ND_LASTFM_APIKEY` and `ND_LASTFM_SECRET`.
+- **Share links:** every user can make them, and they last a year by default. To stop sharing, set `ND_ENABLESHARING = "false"` under `[env]` in `fly.toml` and deploy.
+- **A lost admin password:** open Navidrome so the Machine starts. In `fly ssh console`, run `/app/navidrome user edit --user <name> --set-password` and type a new password twice. If sign-in fails, wait a minute: all visitors share 5 tries in 20 seconds.
+
 ## Troubleshooting
 
 - **No albums after you copy music.** Start a scan from the **Activity** panel. Check that the files are under `/data/music`.

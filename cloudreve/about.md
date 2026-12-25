@@ -1,56 +1,87 @@
-Cloudreve is a cloud drive you host yourself. People sign in to upload, preview and share files in a browser, and each account has a storage quota. The community edition is open source under the GPL-3.0 license, and a paid Pro edition adds single sign-on and activity logs.
+Have a cloud drive with your name on it, and decide yourself who gets how much space. Cloudreve is a self-hosted alternative to Google Drive and Dropbox for files. People sign in, drop in files, look at them in the browser and share them by link. You set the storage for each group, and the files sit on your own disk or in a bucket that you pay for directly.
+
+This template runs Cloudreve on Fly.io, always on, with a disk for the files and an HTTPS address, so a link you share works at any hour.
 
 ## What you can do with Cloudreve
 
-- Share a file or a folder by link, with a password or an end date if you want. Whoever opens it needs no account.
-- Give a family or a team their own accounts, with a quota for each group.
-- Play video and music, read PDF and ePub files, and edit text in the browser. Word and Excel files open in Google's or Microsoft's online viewer, which fetches the file through a temporary link.
-- Go back to an older version of a file. Cloudreve keeps up to 10 by default, and they count toward the quota.
-- Keep files in an S3-compatible bucket instead of on the server, with a storage policy.
+- **Send a client a folder, not ten attachments.** Share it by link, with a password or an end date, and they need no account.
+- **Give everyone their own space.** Family, team or club members each get a drive, with a storage quota for each group.
+- **Look before you download.** Play video and music, read PDF and ePub files, and edit text in the browser.
+- **Undo a bad save.** Cloudreve keeps older versions of a file, and you can go back to one.
+- **Use cheap storage.** Keep files in an S3-compatible bucket or in Microsoft's OneDrive, behind the same page.
+- **Open it like a disk.** Connect a computer or a phone app over WebDAV.
+
+## Cloudreve compared with other tools
+
+### Cloudreve vs Google Drive
+
+Google Drive comes with Docs and Sheets, where people write together, and with good apps for each phone and computer. Its storage is shared with Gmail and Photos, and you pay by the month for more. Cloudreve is only the drive, on your own server, with your own rules. Pick Google Drive if you live in Google Docs. Pick Cloudreve if you want to store and share files under your own address.
+
+### Cloudreve vs Dropbox
+
+Dropbox is known for sync. A folder on your computer stays the same everywhere, without a thought. Cloudreve is mainly used in the browser, and its Windows sync client is part of the paid Pro edition. Pick Dropbox for sync. Pick Cloudreve for a shared web drive with many accounts and no price per person. For free sync between your own devices, look at Syncthing, which has a Fly.io template too.
+
+### Cloudreve vs Nextcloud
+
+Nextcloud is a whole office, with files, calendar, contacts, chat and hundreds of add-ons. It also asks for more memory, more setup and more care at each update. Cloudreve does files, and feels quick on a small server. Pick Nextcloud to replace a full office suite. Pick Cloudreve when you only need the drive.
 
 ## Hosting Cloudreve on Fly.io
 
-Cloudreve is one process with a web port. It keeps its SQLite database, its settings file and the uploaded files in one data folder.
-
-This template runs Cloudreve on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open `/session/signup` on your app and create your account right away. The first account becomes the admin, whoever makes it.
-2. Open the Dashboard. When it asks you to confirm the site URL, select "Set as primary site URL". Until then, download and share links point to `localhost` and don't work.
-3. Sign-up stays open to everyone. To close it, turn off "Accept new signups" under Settings > User session, then add people under Users.
-4. New users get a 1 GB quota and no WebDAV. Change both under Groups, in the User group.
-5. For a backup, first copy the live database: in `fly ssh console`, run `python3 -c "import sqlite3; sqlite3.connect('/cloudreve/data/cloudreve.db').backup(sqlite3.connect('/cloudreve/data/backup.db'))"`. Then, on your computer, run `fly ssh sftp get -R /cloudreve/data` to download that copy, the settings and the files. To restore, use `backup.db` as `cloudreve.db`.
-6. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+A drive needs a server that is always there, a disk, and HTTPS for every link you send. This template runs Cloudreve from its official image on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the files, the settings and the database. The app gets an HTTPS address, and you choose the region where the files are kept. There is no separate database to run.
 
 ## Why run Cloudreve on Fly.io
 
-- **Shared links open at any hour.** The Machine stays on.
-- **Files sit on an encrypted disk in the region you pick.** The uploads and the database are on a Volume encrypted at rest. Fly.io snapshots it daily and keeps each snapshot for 5 days.
+- **Links that open at 3 AM.** The Machine stays on, so a client in another time zone gets the file without waiting for you.
+- **You know where the files are.** They are on an encrypted Volume in the region you picked, not spread over everyone's personal accounts.
+- **Space for what you use.** Start small and make the Volume larger when the drive fills up.
+- **A copy every day.** Fly.io takes a snapshot of the Volume each day and keeps it for 5 days.
+
+## After you deploy
+
+1. Open the sign-up page right away and create your account. The first account is the admin.
+2. In the Dashboard, confirm the site URL, so that share links use your address.
+3. Turn off new sign-ups, unless strangers are welcome, and add your people under Users.
+4. Upload a file and share it by link.
+
+The deploy notes below cover quotas, WebDAV, updates and backups.
 
 ## Questions
 
-### How big a file can I upload to Cloudreve?
+### Is Cloudreve free?
 
-Cloudreve sets no limit by default, so the user's quota and the free space on the Volume decide. The quota doesn't follow the size of the Volume: the admin group starts with 1 TB. To add space, run `fly volumes extend <volume id> -s <size in GB>`. A Volume can't shrink.
+Yes. The Community edition is free and open source under the GPL-3.0 license, for work too. A paid Pro edition adds single sign-on, activity logs and a sync client. Fly.io bills for the server.
 
-### Can the Cloudreve admin see everyone's files?
+### Do I need Cloudreve Pro?
 
-Yes. An admin can open any file under Files in the Dashboard.
+Most families and small teams don't. The free edition has uploads, sharing, previews, quotas, file versions and storage in buckets. Look at Pro when you need single sign-on, a log of who did what, or a folder on Windows that syncs by itself.
 
-### Can I use Cloudreve from my computer or phone?
+### How much does it cost to self-host Cloudreve?
 
-Yes, in the browser or over WebDAV. An admin first turns on WebDAV for the user's group. Then make a WebDAV account, with its own password, under Connect & Mount. The iPhone app needs a paid subscription, and the Windows sync client the Pro edition.
+The software costs nothing, so the cost is one small Machine and a Volume the size of your files, whatever the number of accounts. This page shows that monthly cost before you deploy. Data that people download is billed too.
 
-### What if I lose the Cloudreve admin password?
+### What are the alternatives to Cloudreve?
 
-Another admin can set a new one under Users, so put a second account in the Admin group now. The reset email needs a mail server.
+Google Drive or Dropbox, for a hosted drive with sync and apps. Nextcloud, for a complete self-hosted office. PsiTransfer, if you only send files by link. Syncthing, if you only want your own devices in sync.
 
-### Can I use my own domain for Cloudreve?
+### How big a file can I upload?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then make it the site URL under Settings > Basic, because share and download links use it.
+Cloudreve sets no limit at first, so the user's quota and the free space on the Volume decide. Large uploads go in pieces and can continue after a lost connection.
+
+### Can I use Cloudreve on my phone?
+
+Yes. The web page works on a phone, and you can add it to the home screen. Any app that speaks WebDAV can connect too, once you turn that on for the group. The iPhone app needs a paid subscription.
+
+### Are my files private?
+
+People see only their own files and what others share with them. An admin of the server can open every file, so be the admin yourself. Files travel over HTTPS and rest on an encrypted disk.
+
+### Can I use my own domain?
+
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and make it the site URL in Cloudreve's settings, because share links use it.
+
+## Deploy Cloudreve on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you create the admin account and share your first file.
 
 ## Links
 
@@ -58,5 +89,4 @@ Yes. Run `fly certs add <domain>` and point its DNS at the app. Then make it the
 - [Cloudreve source on GitHub](https://github.com/cloudreve/cloudreve)
 - [Cloudreve docs](https://docs.cloudreve.org/en/)
 - [Storage policies](https://docs.cloudreve.org/en/usage/storage/)
-- [Manage Fly Volumes](https://docs.fly.io/volumes/volume-manage)
-- [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain)
+- [Fly Volumes](https://docs.fly.io/volumes/overview)

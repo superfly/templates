@@ -1,0 +1,27 @@
+# MySQL ignores SIGINT, the default. Without SIGTERM it is cut off when the Machine stops.
+kill_signal = "SIGTERM"
+kill_timeout = "60s"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/library/mysql:9.7.4@sha256:5f4a2cb7e07ec00c119d129fea05b4f6013017ff1967eec9754c33dbb076be96"
+
+[env]
+  MYSQL_DATABASE = "app"
+  MYSQL_USER = "app"
+
+[[mounts]]
+  source = "mysql_data"
+  destination = "/var/lib/mysql"
+  initial_size = "3gb"
+
+[checks.mysql]
+  type = "tcp"
+  port = 3306
+  grace_period = "60s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

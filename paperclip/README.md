@@ -4,11 +4,12 @@
 
 ## Why only a Sprite
 
-Paperclip's official image is too large for a Machine. The launch stops with "Not enough space to unpack image", because a Machine takes at most 8 GiB unpacked. A Sprite installs the same version from npm, and already has Claude Code, Codex and Gemini CLI on it.
+Paperclip's official image is too large for a Machine. The launch stops with "Not enough space to unpack image", because a Machine takes at most 8 GiB unpacked. A Sprite runs the same version, and already has Claude Code, Codex and Gemini CLI on it.
 
 ## What it creates
 
-- **One Sprite** at the default size. `sprite/setup.sh` installs Paperclip from npm and starts it as a service, with sign-in turned on.
+- **One Sprite** at the default size, with Paperclip as a service and sign-in turned on. `sprite/setup.sh` downloads Paperclip already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Paperclip from npm, which takes a few minutes longer. Fly.io makes the file from the official npm package, unchanged, except that the script gets the Claude and Cursor SDKs from npm and has Paperclip prepare its Copilot files at the launch. Paperclip's own team doesn't make it.
+- **Node.js 24 for Paperclip only,** in the same file. Your agents use the Node.js that comes with the Sprite.
 - **Paperclip's own Postgres,** on the Sprite's disk, with a backup every hour next to it. Paperclip can use an outside database through `DATABASE_URL`. The template keeps the built-in one, because the agents' files are on the same disk and one checkpoint saves both.
 
 **Paperclip needs one model key or subscription.** Its setup stops at **Connect a model** until you sign in with a subscription, such as Claude or ChatGPT, or paste an API key. The launch also asks for an Anthropic and an OpenAI key, for your agents. You can leave those empty, because the setup asks again either way.
@@ -33,13 +34,15 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **Keep the tab open while agents work.** A running process doesn't keep a Sprite awake, only an open connection does. Schedules and routines don't fire while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
 - **Agents run commands on the Sprite.** Anyone who can assign them work can do the same, and spend your API keys.
 - **The keys are set on the first run only.** To change them, edit `~/.config/paperclip-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
-- **A restart takes about 25 seconds,** and up to about a minute soon after the launch.
+- **A restart takes 20 to 35 seconds,** also after the Sprite sleeps for a long time.
 - **Usage reports are on.** Paperclip sends anonymous usage data to its makers. To stop it, add the line `PAPERCLIP_TELEMETRY_DISABLED=1` to the same file and restart the service.
-- Not tested: the end of **Connect a model** and a real answer from a model (the tests had no real key), an upgrade, and the two Sprites 2 commands on this page.
+- Not tested: the end of **Connect a model** and a real answer from a model (the tests had no real key), and the two Sprites 2 commands on this page.
 
 ## Update and back up
 
-- **Update:** take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints), copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version> bash setup.sh` in the Sprite. Your companies and settings stay. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
+- **Update:** download this template's newest [`setup.sh`](https://github.com/superfly/templates/blob/main/paperclip/sprite/setup.sh) and run `fly sprites exec -o <org> -s <name> --file setup.sh:/home/sprite/setup.sh -- bash /home/sprite/setup.sh`. It makes a checkpoint, downloads the new version while the old one runs, then switches. Your companies and settings stay. If the new version doesn't start within 5 minutes, the old one runs again with its data from before the update.
+- **Update to a version this template doesn't have yet:** add `-e VERSION=<version>` before the `--` in that command. It installs that version from npm, so it takes a few minutes. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
+- **Go back after an update:** `fly sprites checkpoint list` shows the [checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) "Before Paperclip <version>", and `fly sprites restore` returns the whole Sprite to it. What you did after the update is lost.
 - **Back up:** a checkpoint saves the whole disk. Everything Paperclip keeps is in `~/.paperclip`, and its hourly database backups are in `~/.paperclip/instances/default/data/backups`. The key in `secrets/master.key` there decrypts the saved secrets, so keep a copy of it.
 - **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
@@ -50,16 +53,20 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **"Claim this instance" doesn't show.** Someone has claimed it. Ask them for an invite.
 - **An agent stops at once.** Its key or sign-in is missing. The run's log in Paperclip names what it needs.
+- **The launch says that the prebuilt image isn't available.** The script installs Paperclip in its place. Wait for the line "Paperclip 2026.1221.0 is ready."
 - **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 4 min, then 26 s for a restart |
+| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 29 s to 35 s (five runs) |
+| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 44 s to 80 s (five runs; the slowest had a slow disk) |
+| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 110 s and 119 s (two runs) |
+| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 5 min 16 s |
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
-On Dec 25 the setup also ran on Sprites 2: healthy in 107 s, and the sign-up, the claim and the sign-in worked.
+An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update to a version that couldn't start went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
 
 The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.

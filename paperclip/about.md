@@ -29,7 +29,7 @@ Linear is a polished issue tracker for product teams, billed for each user, and 
 
 Agents that write code run real commands, install packages and leave files behind, so they need a computer that isn't yours. This template gives them a Linux VM of their own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites.
 
-The template installs Paperclip, starts it with sign-in turned on, and hands it your Anthropic or OpenAI key if you give one. Claude Code and Codex are already there. Paperclip brings its own database and backs it up every hour, so there is nothing else to create. The address is private: the browser asks for your Fly.io sign-in before Paperclip asks for its own.
+Paperclip arrives already installed, so it is ready about a minute after you deploy, with sign-in turned on and your Anthropic or OpenAI key in place if you give one. Claude Code and Codex are already there. Paperclip brings its own database and backs it up every hour, so there is nothing else to create. The address is private: the browser asks for your Fly.io sign-in before Paperclip asks for its own.
 
 ## Why run Paperclip on Fly.io
 

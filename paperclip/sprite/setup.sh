@@ -1,19 +1,159 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${VERSION:-2026.1221.0}"
+IMAGE_VERSION=2026.1221.0
+VERSION="${VERSION:-$IMAGE_VERSION}"
+IMAGE_SHA256=da0142fab50e063d9995a9643ec334c8adc8310161334fd8d6283942eda67363
+IMAGES=https://fly-template-images.t3.tigrisfiles.io/images
 PORT=3100
 DATA="$HOME/.paperclip"
 SETTINGS="$HOME/.config/paperclip-sprite/settings.env"
-DEST="$HOME/.local/lib/paperclip-$VERSION"
+BUNDLE="$HOME/.bundle"
+NEW="$BUNDLE/versions/$VERSION"
+APP="$NEW/app"
+RUNNING='bin/paperclipai onboard|@embedded-postgres/.*/bin/postgres'
 
-if [ ! -x "$DEST/bin/paperclipai" ]; then
-  rm -rf "$DEST" "$DEST.new"
-  npm install --global --prefix "$DEST.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
-    --allow-scripts=@embedded-postgres/linux-x64,@paperclipai/server,opencode-ai "paperclipai@$VERSION"
-  mv "$DEST.new" "$DEST"
+install_app() {
+  rm -rf "$APP" "$APP.new"
+  npm install --global --prefix "$APP.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
+    --allow-scripts=@embedded-postgres/linux-x64,@paperclipai/server,opencode-ai "paperclipai@${VERSION%-*}" &&
+    mv "$APP.new" "$APP"
+}
+
+if [ "${1:-}" = install ]; then
+  install_app
+  exit
 fi
-mkdir -p "$DATA" "$(dirname "$SETTINGS")"
+
+fetch_image() {
+  local url="$IMAGES/paperclip/$IMAGE_VERSION/x86_64/app.sqfs" size part i pids=()
+  size=$(curl -fsSI --connect-timeout 10 "$url" | awk 'tolower($1) == "content-length:" {print $2 + 0}') || return 1
+  part=$((size / 8 + 1))
+  rm -f "$NEW/app.sqfs"
+  for i in 0 1 2 3 4 5 6 7; do
+    curl -fsS --connect-timeout 10 --speed-limit 100000 --speed-time 20 \
+      -r "$((i * part))-$(((i + 1) * part - 1))" "$url" |
+      dd of="$NEW/app.sqfs" bs=1M iflag=fullblock oflag=seek_bytes seek="$((i * part))" conv=notrunc status=none &
+    pids+=($!)
+  done
+  for i in "${pids[@]}"; do wait "$i" || return 1; done
+  echo "$IMAGE_SHA256  $NEW/app.sqfs" | sha256sum -c --status
+}
+
+fetch_package() {
+  local dir=$1 url=$2 sum=$3 file
+  file=$(mktemp)
+  curl -fsS --connect-timeout 10 --speed-limit 100000 --speed-time 20 -o "$file" "$url" &&
+    echo "$sum  $file" | sha256sum -c --status &&
+    tar xzf "$file" -C "$NEW/packages/$dir" --strip-components=1 && rm "$file"
+}
+
+fetch_packages() {
+  local dir url sum pid pids=()
+  while read -r dir url sum; do
+    fetch_package "$dir" "$url" "$sum" &
+    pids+=($!)
+  done < <(grep "$1.* https://" "$APP/launch-packages.txt")
+  for pid in "${pids[@]}"; do wait "$pid" || return 1; done
+}
+
+# Paperclip doesn't start without @cursor/sdk, so it comes first.
+use_image() {
+  if [ ! -f "$NEW/packages/ready" ]; then
+    [ "$VERSION" = "$IMAGE_VERSION" ] && fetch_image || return 1
+  fi
+  bash "$BUNDLE/mount.sh" "$NEW" || return 1
+  [ ! -f "$NEW/packages/ready" ] || return 0
+  fetch_packages @cursor/ || return 1
+  {
+    fetch_packages @anthropic-ai/ & sdks=$!
+    "$APP/node/bin/node" "$APP/lib/node_modules/paperclipai/node_modules/@paperclipai/server/scripts/install-copilot-assets.mjs" >/dev/null &&
+      wait "$sdks" && touch "$NEW/packages/ready"
+  } &
+  packages=$!
+}
+
+install_without_image() {
+  packages=
+  echo "The prebuilt image isn't available, so this installs Paperclip from npm. It takes a few minutes longer."
+  { ! mountpoint -q "$APP" || sudo umount -R "$APP"; } && rm -rf "$NEW" && mkdir -p "$NEW" && install_app
+}
+
+stop() {
+  local signal
+  sprite-env services delete http >/dev/null 2>&1 || true
+  for signal in 0 INT KILL; do
+    pkill -"$signal" -f "$RUNNING" || return 0
+    for _ in $(seq 25); do
+      pgrep -f "$RUNNING" >/dev/null || return 0
+      sleep 0.2
+    done
+  done
+}
+
+start() {
+  local run="'$BUNDLE/current/app/bin/paperclipai'"
+  [ ! -f "$BUNDLE/versions/$1/app.sqfs" ] || run="'$BUNDLE/current/app/node/bin/node' $run"
+  ln -sfn "versions/$1" "$BUNDLE/current"
+  sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
+    --args "-c,bash '$BUNDLE/mount.sh' '$BUNDLE/current'; set -a; . '$SETTINGS'; set +a; exec $run onboard --yes --bind lan"
+  for _ in $(seq 300); do
+    sleep 1
+    if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
+  done
+  return 1
+}
+
+launch() {
+  start "$VERSION" && wait $packages && return
+  [ -f "$NEW/app.sqfs" ] || return 1
+  stop
+  install_without_image && start "$VERSION"
+}
+
+update() {
+  local dir instance="$DATA/instances/default"
+  rm -rf "$BUNDLE/before"
+  mkdir "$BUNDLE/before"
+  if ! cp -a "$instance/db" "$instance/config.json" "$BUNDLE/before/"; then
+    start "$old"
+    return 1
+  fi
+  if ! start "$VERSION"; then
+    stop
+    rm -rf "$instance/db"
+    cp -a "$BUNDLE/before/." "$instance/"
+    start "$old" && echo "$old runs again, with its data from before the update." >&2
+    return 1
+  fi
+  for dir in "$BUNDLE"/versions/*; do
+    [ "$dir" != "$NEW" ] && [ "$dir" != "$BUNDLE/versions/$old" ] || continue
+    ! mountpoint -q "$dir/app" || sudo umount -R "$dir/app" || continue
+    rm -rf "$dir"
+  done
+}
+
+old=$(readlink "$BUNDLE/current" || true)
+old=${old#versions/}
+if [ -f "$SETTINGS" ] && [ "$old" != "$VERSION" ]; then
+  sprite-env checkpoint create --comment "Before Paperclip $VERSION" >/dev/null
+fi
+
+mkdir -p "$APP" "$DATA" "$(dirname "$SETTINGS")"
+cat > "$BUNDLE/mount.sh" <<'SH'
+set -e
+cd "$1"
+[ -f app.sqfs ] || exit 0
+mountpoint -q app || sudo mount -o ro,nodev,nosuid app.sqfs app
+while read -r dir _; do
+  mkdir -p "packages/$dir"
+  mountpoint -q "app/$dir" || sudo mount --bind "packages/$dir" "app/$dir"
+done < app/launch-packages.txt
+SH
+packages=
+if [ -f "$NEW/app.sqfs" ] || [ ! -x "$APP/bin/paperclipai" ]; then
+  use_image || install_without_image
+fi
 
 if [ ! -f "$SETTINGS" ]; then
   : "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"
@@ -26,17 +166,14 @@ if [ ! -f "$SETTINGS" ]; then
   } > "$SETTINGS")
 fi
 
-sprite-env services delete http >/dev/null 2>&1 || true
-sprite-env services create http --http-port "$PORT" --dir "$DATA" --cmd /bin/bash \
-  --args "-c,set -a; . '$SETTINGS'; exec '$DEST/bin/paperclipai' onboard --yes --bind lan"
-sprite-env services restart http
-
-for _ in $(seq 300); do
-  sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then
-    echo "Paperclip $VERSION is ready."
-    exit 0
-  fi
-done
-echo "Paperclip did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
-exit 1
+next=launch
+if [ -n "$old" ] && [ "$old" != "$VERSION" ]; then
+  next=update
+  wait $packages || install_without_image
+fi
+stop
+if ! "$next"; then
+  echo "Paperclip $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
+  exit 1
+fi
+echo "Paperclip $VERSION is ready."

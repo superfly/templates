@@ -1,6 +1,6 @@
 # FileBrowser Quantum
 
-[FileBrowser Quantum](https://filebrowserquantum.com) is a file manager in the browser. You upload, preview, edit, search and share files, and give each person their own rights. It's the maintained successor of File Browser, made as a fork of it. This template runs the official image, version 2.1.1.
+[FileBrowser Quantum](https://filebrowserquantum.com) is a file manager in the browser. You upload, preview, edit, search and share files, and give each person their own rights. It's a maintained fork of File Browser, which was archived in September 2026. This template runs the official image, version 2.1.1.
 
 ## What it creates
 

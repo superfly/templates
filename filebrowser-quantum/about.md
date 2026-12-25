@@ -1,4 +1,4 @@
-Put your files on a server, open them in any browser, and send a link to the people who need one. [FileBrowser Quantum](https://filebrowserquantum.com) is a self-hosted web file manager. It shows your folders with thumbnails, finds a file while you type its name, and lets you upload, preview, edit and share from one page. It's the maintained successor of File Browser. People pick it because it does one job, files, and leaves out the calendar, the chat and the office suite.
+Put your files on a server, open them in any browser, and send a link to the people who need one. [FileBrowser Quantum](https://filebrowserquantum.com) is a self-hosted web file manager. It shows your folders with thumbnails, finds a file while you type its name, and lets you upload, preview, edit and share from one page. It's a maintained fork of File Browser, which was archived in September 2026. People pick it because it does one job, files, and leaves out the calendar, the chat and the office suite.
 
 This template runs FileBrowser Quantum on Fly.io with an admin account made for you, an HTTPS address, and a disk for the files.
 
@@ -27,9 +27,9 @@ Nextcloud replaces an office suite, with calendars, contacts, chat, video calls 
 
 Cloudreve feels like a cloud drive. People sign up, get their storage, and the files can sit in a bucket. FileBrowser Quantum works on plain folders. A file you copy in with another tool shows up under its own name, and a file you upload is an ordinary file on the disk. Pick Cloudreve to run a drive for many members. Pick FileBrowser Quantum to put a good page on folders you already have. Both have a Fly.io template.
 
-### FileBrowser Quantum vs Syncthing
+### FileBrowser Quantum vs File Browser
 
-Syncthing keeps the same folder on several devices, with no page for guests and no links to send. FileBrowser Quantum keeps the files in one place, and you visit them. Pick Syncthing if your laptop and your desktop must match. Pick FileBrowser Quantum if you want to reach and share files from a computer that isn't yours.
+File Browser is the original. It was archived in September 2026, so it gets no more fixes, security fixes included, and its makers say not to put it directly on the internet. FileBrowser Quantum began as a fork of it and is still maintained. It adds search while you type, two-factor sign-in, WebDAV and more control over each link. Keep File Browser only on a private network. Pick FileBrowser Quantum for files that you want to reach from anywhere.
 
 ## Hosting FileBrowser Quantum on Fly.io
 

@@ -1,4 +1,4 @@
-Let your app search by meaning, and stop paying for every query. Qdrant is an open source vector database that you host yourself, and a popular alternative to Pinecone. It stores the embeddings that AI models make from your text, images or products, and finds the closest matches with filters on your own fields. Developers pick it because it is free under the Apache 2.0 license, keeps company data on their own server, and has official clients for Python, TypeScript, Go, Rust, Java and .NET.
+Let your app search by meaning, and stop paying for every query. [Qdrant](https://qdrant.tech) is an open source vector database that you host yourself, and a popular alternative to Pinecone. It stores the embeddings that AI models make from your text, images or products, and finds the closest matches with filters on your own fields. Developers pick it because it is free under the Apache 2.0 license, keeps company data on their own server, and has official clients for Python, TypeScript, Go, Rust, Java and .NET.
 
 This template runs Qdrant on Fly.io with a disk for your vectors, an HTTPS address and an API key made for you, so your first search is a few minutes away.
 

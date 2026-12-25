@@ -4,7 +4,7 @@ name = "Hoppscotch"
 summary = "An open source alternative to Postman for building, testing and sharing APIs"
 category = "self-hosted"
 logo = "logo.png"
-website = "https://hoppscotch.io"
+website = "https://hoppscotch.com"
 source = "https://github.com/hoppscotch/hoppscotch"
 
 postgres = "dev-256"

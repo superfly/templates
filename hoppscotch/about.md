@@ -1,4 +1,4 @@
-Test your APIs in the browser, and share the requests with your whole team without paying for each person. Hoppscotch is an open source API client, and a popular alternative to Postman. You type an address, press Send and read the response. When it works, you save it in a collection that the rest of the team can open. Developers choose it because it runs in a browser tab and has no charge per user when they host it themselves.
+Test your APIs in the browser, and share the requests with your whole team without paying for each person. [Hoppscotch](https://hoppscotch.com) is an open source API client, and a popular alternative to Postman. You type an address, press Send and read the response. When it works, you save it in a collection that the rest of the team can open. Developers choose it because it runs in a browser tab and has no charge per user when they host it themselves.
 
 This template runs Hoppscotch on Fly.io with its own Postgres database, an HTTPS address and the keys it needs made for you. You can send your first request a few minutes after you choose Deploy.
 

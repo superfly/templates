@@ -20,6 +20,7 @@ IT-Tools has no accounts. Open `https://<app>.fly.dev` and pick a tool. Anyone w
 - **The first visit after a quiet time waits.** The Machine stops after a few minutes with no visitors, and the next page took about 3 seconds.
 - **256 MB holds it.** Ten clients at once for 60 seconds, each loading the app's 0.9 MB main script, made 776 requests with no errors, and 159 MB stayed free.
 - **Favorites stay in the browser** that marked them, and don't follow you to another computer.
+- **The ASCII Art Text Generator shows only an error.** It loads its font from an address on unpkg.com that gives a 404. The makers' own site, it-tools.tech, fails the same way.
 - **Releases are rare.** The newest version is from October 2024. The `nightly` tag is newer, but it is a development build.
 - Not tested: an upgrade.
 

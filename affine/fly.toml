@@ -10,7 +10,7 @@ kill_timeout = "30s"
   # AFFiNE can't start without this step. The command is from its Compose file.
   release_command = "node ./scripts/self-host-predeploy.js"
 
-  # A release command gets 512 MB by default, half of what AFFiNE's server gets.
+  # A release command gets 512 MB by default.
   [deploy.release_command_vm]
     size = "shared-cpu-2x"
     memory = "2gb"

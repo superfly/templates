@@ -1,0 +1,69 @@
+format = 1
+
+name = "PrestaShop"
+summary = "Open your own online store, with a catalog, a cart, checkout and no fee per sale"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.prestashop-project.org"
+source = "https://github.com/PrestaShop/PrestaShop"
+
+[inputs.ADMIN_MAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "You sign in to the store's admin with it."
+
+# PrestaShop loads localization/<value>.xml, and those file names are in small letters.
+[inputs.PS_COUNTRY]
+label = "Your store's country"
+type = "select"
+options = [
+  { label = "Australia", value = "au" },
+  { label = "Belgium", value = "be" },
+  { label = "Canada", value = "ca" },
+  { label = "France", value = "fr" },
+  { label = "Germany", value = "de" },
+  { label = "Ireland", value = "ie" },
+  { label = "Italy", value = "it" },
+  { label = "Netherlands", value = "nl" },
+  { label = "Poland", value = "pl" },
+  { label = "Portugal", value = "pt" },
+  { label = "Spain", value = "es" },
+  { label = "United Kingdom", value = "gb" },
+  { label = "United States", value = "us" },
+]
+default = "us"
+help = "It sets the currency and the taxes. You can add others later."
+
+# The image sets its own value for most of these names, and only a secret replaces it in a container.
+[secrets]
+ADMIN_PASSWD = "${random:24}"
+DB_PASSWD = "${random:32}"
+DB_SERVER = "127.0.0.1"
+DB_USER = "prestashop"
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+PS_DOMAIN = "${app.host}"
+PS_ENABLE_SSL = "1"
+PS_INSTALL_AUTO = "1"
+
+[[steps]]
+title = "Save your admin password"
+text = "PrestaShop made your account when it started. You sign in with your email."
+copy = "${secrets.ADMIN_PASSWD}"
+
+[[steps]]
+title = "Find your admin page"
+text = "PrestaShop gives its admin folder a random name. This command shows it. The page is at your store's address, a slash and that name."
+copy = "fly ssh console -a ${app.name} --container prestashop -C 'find /var/www/html -maxdepth 1 -name admin[0-9]*'"
+
+[[steps]]
+title = "Open your store"
+text = "It has sample products. Before you sell, set the time zone and a mail server in the admin. The README says where."
+link = "${app.url}"
+link_text = "Open the store"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A store has to answer at any hour, and the database runs next to it."

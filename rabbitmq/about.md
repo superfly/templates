@@ -48,7 +48,7 @@ RabbitMQ's newest release line turned off an old kind of queue that earlier vers
 - **Web app, workers and broker side by side.** Put all three in one Fly.io organization, and they talk on a private network with no open port and no certificate to arrange.
 - **Workers where the work is.** Start more worker Machines when the queue is long, and stop them when it's empty. The broker holds the jobs in between.
 - **See the jam before your customers do.** The management page shows which queue is growing and which consumer went quiet.
-- **A deploy doesn't lose the jobs.** Durable queues live on the Volume. It is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
+- **A deploy keeps the jobs you mark to keep.** Durable queues and persistent messages live on the Volume, and Celery uses both from the start. The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
 - **It grows with one line.** Give the Machine more memory and processors in `fly.toml` when the jobs outgrow it.
 
 ## After you deploy
@@ -68,7 +68,7 @@ Yes. RabbitMQ is open source under the Mozilla Public License 2.0, for commercia
 
 ### How much does it cost to self-host RabbitMQ?
 
-{cost} The software itself costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. A quiet queue and a busy one cost the same.
+{cost} The software itself costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. A quiet queue and a busy one cost the same. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### Does RabbitMQ work with Celery?
 
@@ -84,7 +84,7 @@ The job goes back to the queue, and another worker gets it. That works when your
 
 ### What if the queue fills up?
 
-RabbitMQ asks the senders to wait before its memory or disk runs out, and goes on when the workers catch up. The jobs already in durable queues stay on disk.
+RabbitMQ asks the senders to wait before its memory or disk runs out, and goes on when the workers catch up. Persistent jobs that are already in durable queues stay on disk.
 
 ### Should I use a classic queue or a quorum queue?
 

@@ -1,15 +1,28 @@
 {
   "packages": {
-    "@github/copilot-linux-x64": "GitHub Copilot CLI License",
-    "@img/sharp-libvips-linux-x64": "LGPL-3.0-or-later",
-    "opencode-linux-x64": "MIT",
-    "opencode-linux-x64-baseline": "MIT"
+    "@github/copilot-linux-x64": { "SEE LICENSE IN LICENSE.md": "GitHub Copilot CLI License" },
+    "@img/sharp-libvips-linux-x64": { "LGPL-3.0-or-later": "LGPL-3.0-or-later" }
   },
   "parts": {
     "Node.js 24.24.0": {
       "license": "MIT, and the licenses in its license text",
       "source": "https://github.com/nodejs/node/tree/v24.24.0",
       "file": "node/LICENSE"
+    },
+    "Codex 0.177.4, in @openai/codex": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/openai/codex/tree/rust-v0.177.4",
+      "text": ["https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/NOTICE"]
+    },
+    "bubblewrap (bwrap), in @openai/codex-linux-x64": {
+      "license": "LGPL-2.0-or-later",
+      "source": "https://github.com/openai/codex/tree/rust-v0.177.4/codex-rs/vendor/bubblewrap",
+      "text": ["https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/vendor/bubblewrap/COPYING"]
+    },
+    "GStreamer, GLib and the libraries with them, in @openai/codex-linux-x64": {
+      "license": "LGPL-2.1-or-later, and the licenses in node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/licenses",
+      "source": "the links in node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/sources.json",
+      "file": "node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/NOTICE.md"
     },
     "libvips and the libraries in it, in @img/sharp-libvips-linux-x64": {
       "license": "LGPL-3.0-or-later, and the licenses in its README.md",

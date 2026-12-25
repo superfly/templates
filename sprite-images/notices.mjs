@@ -18,7 +18,8 @@ function statedLicense({ license, licenses }) {
 }
 
 function isApproved(license) {
-  return license.split(" OR ").some((choice) => choice.split(" AND ").every((l) => APPROVED.has(l.replace(/[()]/g, ""))));
+  const choices = license.replace(/^\(([^()]*)\)$/, "$1").split(" OR ");
+  return choices.some((choice) => choice.split(" AND ").every((l) => APPROVED.has(l)));
 }
 
 for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
@@ -28,8 +29,9 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   if (basename(dirname(scope)) !== "node_modules") continue;
   const meta = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
   const id = `${meta.name} ${meta.version}`;
-  const license = reviewed.packages[meta.name] ?? statedLicense(meta);
-  if (!(meta.name in reviewed.packages) && !isApproved(license)) problems.push(`${id}: check its license, "${license}"`);
+  const stated = statedLicense(meta);
+  const license = reviewed.packages[meta.name]?.[stated] ?? stated;
+  if (!reviewed.packages[meta.name]?.[stated] && !isApproved(stated)) problems.push(`${id}: check its license, "${license}"`);
   const files = readdirSync(dir).filter((f) => /licen[cs]e|copying|notice/i.test(f) && !/\.[cm]?js$/.test(f));
   const found = packages.get(id) ?? { ...meta, license, files: [] };
   found.files.push(...files.map((f) => relative(root, join(dir, f))));

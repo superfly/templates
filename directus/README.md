@@ -36,6 +36,19 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **No geometry fields.** The image has no Spatialite, so map fields are limited.
 - Not tested: email, extensions and the license key.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the [breaking changes](https://directus.com/docs/releases/breaking-changes) first.
+- **Back up:** open `fly ssh console` and run `node -e "new (require('node:sqlite').DatabaseSync)('/data/database.sqlite').exec(\"VACUUM INTO '/data/backup.sqlite'\")"`. Then copy the folder with `fly ssh sftp get -R /data`, and delete `backup.sqlite` before the next one. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **A token for your website:** add a user whose policy allows reading but not app access, and create a static token on its page. Keep the token on your server.
+- **Public content:** the public role starts with every permission off. On the Core tier, a permission covers a whole collection, so public read on posts shows drafts too, and public read on files lets anyone list and download every upload.
+- **Add a second admin.** After 25 wrong passwords, even a stranger's, Directus suspends an account until another admin sets it active.
+- **A lost admin password:** in `fly ssh console`, run `node /directus/cli.js users passwd --email <email> --password <new password>`.
+- **Postgres instead of SQLite:** choose it before you add content. Setting `DB_CLIENT` to `pg` and `DB_CONNECTION_STRING` to your database starts an empty Directus there.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `PUBLIC_URL` in `fly.toml` to the new address and deploy. A license key is tied to the address, so deactivate it first and enter it again after.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

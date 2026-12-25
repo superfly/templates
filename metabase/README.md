@@ -29,6 +29,16 @@ About $17.39 in Ashburn (`iad`): $13.39 for the Machine and $4 for Postgres. Out
 - **Too many wrong passwords block an address for a while.** `MB_SOURCE_ADDRESS_HEADER = "Fly-Client-IP"` in `fly.toml` makes Metabase count each visitor's own address.
 - Not tested: an upgrade, a custom domain, email, a real data source, and many users.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. Metabase changes its database when it starts, and the safe way back is that backup. The Developer plan keeps its daily backup for 1 day, so keep a `pg_dump` of your own too.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. For a major upgrade, go straight to the latest minor version of the major you want.
+- **Keep the encryption key:** `fly ssh console -C "printenv MB_ENCRYPTION_SECRET_KEY"`. Without it, or with another key, Metabase won't start.
+- **Email and Slack:** set them up under **Admin > Settings**. Until you do, no alert or subscription goes out, an invite gives you a temporary password to pass on, and only an admin can reset a password.
+- **Memory:** Metabase asks for 1 GB to start, plus 2 GB and one CPU for every 20 people using it at once.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change the site URL under **Admin > Settings > General**.
+
 ## Troubleshooting
 
 - **The deploy fails while Metabase still starts.** Check that `[[vm]]` has two CPUs, and keep `wait_timeout = "10m"`.

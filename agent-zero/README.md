@@ -60,8 +60,8 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 |---|---|---|---|
 | Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 39 s to 45 s, and 59 s for the first download of the file (eight runs) |
 | Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 42 s to 63 s, and 82 s when the Sprite itself took 35 s to come up (eight runs) |
-| Sprite (Sprites 2), installed without the file | Dec 25, 2026 | v0.5.42 | 90 s |
-| Sprite (Sprites 1), installed without the file | Dec 25, 2026 | v0.5.42 | 149 s |
+| Sprite (Sprites 2), installed without the file | Dec 25, 2026 | v0.5.42 | 83 s to 91 s (three runs) |
+| Sprite (Sprites 1), installed without the file | Dec 25, 2026 | v0.5.42 | 140 s to 161 s (three runs) |
 
 On both, the page and the API sent a visitor with no sign-in to the login page, a wrong password was refused, and the right one opened the app and made a chat. After a restart, a file in the agent's work folder was there and nothing was installed again. After a cold stop on Sprites 2, Agent Zero was ready 24 s after the start. An update from v2.15 to v2.16 kept the data and the sign-in, with Agent Zero down for 22 s on Sprites 2 and 30 s on Sprites 1, or 62 s while the desktop was installing. An update to a version that couldn't start went back to the old one by itself. Agent Zero's own updater went from v2.15 to v2.16 on Sprites 2.
 

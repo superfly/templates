@@ -6,6 +6,8 @@ machine_config = "containers.json"
   image = "docker.io/library/sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc"
 
 [env]
+  # Without it, SonarQube waits after an update until someone starts the database update at /setup.
+  SONAR_AUTODATABASEUPGRADE = "true"
   SONAR_PATH_DATA = "/opt/sonarqube/extensions/data"
   SONAR_TELEMETRY_ENABLE = "false"
 

@@ -66,7 +66,7 @@ SonarQube Community Build is free and open source under the LGPL license, also f
 
 ### How much does it cost to self-host SonarQube?
 
-{cost} The price covers the Machine, its disk and Managed Postgres. There is no charge for each line of code, project or person.
+{cost} The price covers the Machine, its disk and Managed Postgres. There is no charge for each line of code, project or person. You need a paid Fly.io plan, because the Free plan doesn't include a database of this size.
 
 ### Which languages does SonarQube support?
 

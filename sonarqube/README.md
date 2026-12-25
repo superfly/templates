@@ -73,15 +73,13 @@ stage('Quality gate') {
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, with the container in its `machine_config` line, and the commands below read it.
 - **Back up:** everything that matters is in Postgres. Managed Postgres makes backups by itself, and `fly mpg backup create <cluster id>` makes one now (`fly mpg list` shows the ID). SonarQube builds the search index again from the database.
-- **Update:** make a backup. Pick a version that ends in `-community` from [Docker Hub](https://hub.docker.com/_/sonarqube/tags), change it and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
-- **After an update, open `https://<app>.fly.dev/setup`,** choose **Continue**, then **Start update**. SonarQube waits for this before it works again. Anyone can open this page, so do it at once.
+- **Update:** make a backup. Pick a version that ends in `-community` from [Docker Hub](https://hub.docker.com/_/sonarqube/tags), change it and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. SonarQube updates its database by itself. A new tag with the old digest deploys the old version.
 - **Plugins:** install them under **Administration > Marketplace**, then restart with `fly apps restart <app>`. They stay after an update. Check first that they work with the new version.
 - **Your own domain:** run `fly certs add <domain> -a <app>`, add the DNS records that it shows, and change `SONAR_CORE_SERVERBASEURL` in `fly.toml`.
 - **More memory:** change `memory` in `fly.toml`, then run `fly deploy`. Keep the `kernel_args` line.
 
 ## Troubleshooting
 
-- **Every page says that SonarQube is under maintenance.** It waits for the database upgrade after an update. Open `/setup`, as above.
 - **`max virtual memory areas vm.max_map_count [65530] is too low` in the log.** The `kernel_args` line is missing from `fly.toml`. Put it back and run `fly deploy`.
 - **A scan ends with `401 Unauthorized`.** The token is wrong or has ended. Make a new one under **My Account > Security**.
 - **The result of a scan doesn't show.** Look at **Administration > Projects > Background tasks**. A big project can take a minute or more.
@@ -93,6 +91,6 @@ stage('Quality gate') {
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 65 s |
 
-The setup went as the steps say. Three scans of a project with 75,000 lines at the same time, with a script that opened pages as eight people, finished with no error, and each report took less than a minute. A Jenkins pipeline scanned a project and waited for the quality gate, and a gate that failed stopped the build. Projects, issues, tokens and the quality gates survived a restart and a redeploy. An update from 26.11 through `/setup` kept the results and a plugin from the Marketplace.
+The setup went as the steps say. Three scans of a project with 75,000 lines at the same time, with a script that opened pages as eight people, finished with no error, and each report took less than a minute. A Jenkins pipeline scanned a project and waited for the quality gate, and a gate that failed stopped the build. Projects, issues, tokens and the quality gates survived a restart and a redeploy. Updates from 26.11 kept the results and a plugin from the Marketplace, and the database updated by itself.
 
 The logo is the Sonar mark from [Sonar's logo page](https://www.sonarsource.com/logos-and-usage/), unchanged. SonarQube™ is a registered trademark of SonarSource SA. This template is not a Sonar™ product.

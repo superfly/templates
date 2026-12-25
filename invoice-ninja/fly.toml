@@ -57,4 +57,4 @@ machine_config = "containers.json"
 
 [[vm]]
   size = "shared-cpu-2x"
-  memory = "2gb"
+  memory = "4gb"

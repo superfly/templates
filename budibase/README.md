@@ -5,14 +5,14 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-8x` with 4 GB and 1 GB of swap, always on. The image runs everything Budibase needs, with its own databases and file storage. With 2 GB, the page only gave errors. With two CPUs, a restart after 200 automation runs took almost 8 minutes.
-- **One volume:** 5 GB at `/data`, for your apps, their data, uploaded files and accounts. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One volume:** 5 GB at `/data`, for your apps, their data, uploaded files and accounts. It grows by 5 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Your admin account,** from the email you enter and a generated password.
 - **Generated secrets** for sign-in sessions, encryption, and each internal service.
 - **One small fix for version 4.6.0,** the `[[files]]` entry in `fly.toml`. The image starts its AI service, LiteLLM, with a variable named `NODE_CHANNEL_FD`, and Node.js 26 stops with an error when it sees it. Without the fix, Budibase takes 2 minutes longer to start and has no AI. The entry is one line of Python that removes the variable for LiteLLM only. It does no harm in a later version, and you can delete it when Budibase fixes the problem.
 
 ## Monthly cost
 
-About $30.30 in Ashburn (`iad`): $29.55 for the Machine and $0.75 for the volume. Outbound data is extra.
+About $30.30 in Ashburn (`iad`): $29.55 for the Machine and $0.75 for the volume. Each 5 GB that the volume grows adds $0.75. Outbound data is extra.
 
 ## First sign-in
 
@@ -64,14 +64,13 @@ It keeps Budibase's own list, without the range that Fly.io private networks use
 - **"Too Many Requests" (429).** All visitors share one limit of 500 requests a second. Raise `PROXY_RATE_LIMIT_API_PER_SECOND` in `fly.toml`.
 - **Five wrong passwords lock an account** for 15 minutes.
 - **"Host is blocked or could not be resolved safely".** The database has a private address. See [Databases on your private network](#databases-on-your-private-network).
-- **The volume fills up.** Run `fly volumes extend <volume id> --size <GB>`.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 204 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 147 s |
 
-The admin account from the launch worked in a browser, a wrong password was refused, and nobody else could make an admin. A table, a row, an uploaded file and a published app stayed after a restart and a redeploy from a saved `fly.toml`. From another Machine on the same private network, CouchDB didn't answer, and Redis and MinIO refused a request without a password. 300 requests, 60 at a time, all got an answer. After 200 automation runs and a restart, the page was back in 95 s, and all the runs that had waited in the queue finished. With the `BLACKLIST_IPS` line, Budibase tried an address on the private network and still refused the other private ranges.
+The admin account from the launch worked in a browser, a wrong password was refused, and nobody else could make an admin. A table, a row, an uploaded file and a published app stayed after a restart and a redeploy from a saved `fly.toml`. From another Machine on the same private network, CouchDB didn't answer, and Redis and MinIO refused a request without a password. 300 requests, 60 at a time, all got an answer. After 200 automation runs and a restart, the page was back in 95 s, and all the runs that had waited in the queue finished. At 85% full, the volume grew from 5 GB to 10 GB in seconds, with no restart. With the `BLACKLIST_IPS` line, Budibase tried an address on the private network and still refused the other private ranges.
 
 The logo is the project's own [emblem](https://github.com/Budibase/budibase/blob/master/packages/builder/assets/bb-emblem.svg).

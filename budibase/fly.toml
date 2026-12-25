@@ -18,6 +18,9 @@ swap_size_mb = 1024
   source = "budibase_data"
   destination = "/data"
   initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
 
 [http_service]
   internal_port = 80

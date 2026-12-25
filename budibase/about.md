@@ -67,7 +67,7 @@ Yes. Budibase is open source under the GPL v3 license, and the free self-hosted 
 
 ### How much does it cost to self-host Budibase?
 
-{cost} The price covers the Machine and the disk for your apps and data. It doesn't grow with each person you add. If you use AI, your model provider bills you separately.
+{cost} The price covers the Machine and the disk for your apps and data. It doesn't grow with each person you add. The disk grows by itself when your data fills it, and only that part of the price goes up. If you use AI, your model provider bills you separately.
 
 ### What are the alternatives to Budibase?
 

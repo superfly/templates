@@ -32,7 +32,16 @@ if [ ! -f "$APP/.installed" ]; then
   if [ ! -f "$SRC/.next/standalone/server.js" ]; then
     rm -rf "$SRC"
     git clone -q --depth 1 --branch "v$VERSION" https://github.com/ItzCrazyKns/Vane.git "$SRC"
-    (cd "$SRC" && npx --yes yarn@1.22.22 install --frozen-lockfile --network-timeout 600000 && npx --yes yarn@1.22.22 build)
+    (cd "$SRC" && npx --yes yarn@1.22.22 install --frozen-lockfile --network-timeout 600000)
+    for try in 1 2 3; do
+      (cd "$SRC" && npx --yes yarn@1.22.22 build) && break
+      if [ "$try" = 3 ]; then
+        echo "Vane's build failed 3 times. The build needs fonts.googleapis.com to answer: run the script again later." >&2
+        exit 1
+      fi
+      echo "Vane's build failed. Trying again in 20 seconds." >&2
+      sleep 20
+    done
   fi
   rm -rf "$APP"
   cp -r "$SRC/.next/standalone" "$APP"

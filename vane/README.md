@@ -23,7 +23,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Known limits
 
-- **The first setup takes about 12 minutes.** It builds Vane from source. A second run of the script reuses the build.
+- **The first setup takes 5 to 15 minutes.** It builds Vane from source. The build gets a font from Google Fonts, so if it fails, the script tries it again, up to 3 times. A second run of the script reuses the build.
 - **Some search engines refuse the Sprite.** In the test, DuckDuckGo and Wolfram Alpha didn't answer; the other engines gave 20 results for one query.
 - **Playwright doesn't support the Sprite's Ubuntu 26.04 yet.** The script sets `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64` so that Chromium installs and runs.
 - **The API keys are in `~/vane/data/config.json`** in the Sprite, as Vane keeps them.
@@ -44,11 +44,11 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 25, 2026 | `fly launch --template`, development build | 5 min 26 s |
-| Sprite (Sprites 1) | Dec 25, 2026 | `fly launch --template`, development build | 14 min 6 s |
+| Sprite (Sprites 2) | Dec 25, 2026 | `fly launch --template`, development build | 5 min 19 s |
+| Sprite (Sprites 1) | Dec 25, 2026 | `fly launch --template`, development build | 8 min 36 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 12 min 11 s, most of it the build |
 
-On Dec 25, Vane's page opened at the Sprite's private address, SearXNG returned results, and a second run of the setup script kept the build, on both.
+On Dec 25, Vane's page opened at the Sprite's private address, SearXNG returned results, and a second run of the setup script kept the build, on both. With Google Fonts blocked for the first build, the second build worked and the launch took 5 min 42 s.
 
 On Dec 18, SearXNG returned results in the Sprite, Chromium opened a page, and Vane answered on its own address. A provider added in Vane stayed after a second run of the setup script, which took 24 s.
 

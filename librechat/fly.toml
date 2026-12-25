@@ -2,7 +2,6 @@ container = "librechat"
 swap_size_mb = 512
 kill_timeout = "30s"
 
-# Its "files" entry is librechat.yaml in base64. It keeps uploads in the bucket, and adds OpenRouter.
 machine_config = "containers.json"
 
 [build]
@@ -15,7 +14,9 @@ machine_config = "containers.json"
   MEILI_DB_PATH = "/data/db/meili"
   MEILI_ENV = "production"
   MEILI_NO_ANALYTICS = "true"
-  ALLOW_REGISTRATION = "true"
+  # A new version of Meilisearch stops at an older index without this. The name changed after 1.50.
+  MEILI_UPGRADE_DB = "true"
+  MEILI_EXPERIMENTAL_DUMPLESS_UPGRADE = "true"
   # LibreChat turns scheduled chats off unless it has Redis or this promise of one process.
   SCHEDULES_SINGLE_PROCESS = "true"
   # LibreChat limits sign-ins by address. With 1, the default, it reads the proxy's.

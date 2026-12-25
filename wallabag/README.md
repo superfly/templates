@@ -7,6 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 256 MB, always on, so pages you save from a phone are fetched at once.
 - **One 1 GB volume** at `/var/www/wallabag/data`, for the SQLite database.
 - **One generated secret,** `SYMFONY__ENV__SECRET`, which replaces the image's public default.
+- **One settings file,** in `fly.toml`: Wallabag's own `parameters_addons.yml` with one more line. The line puts the key for site logins beside the database, because Wallabag can't write to the folder it uses by default.
 
 ## Monthly cost
 
@@ -22,13 +23,7 @@ Sign-up is closed. To add people, open **Users management** in the account menu.
 
 ## Save paywalled articles
 
-Wallabag can sign in to sites that you pay for. It keeps the key for those logins in the data folder, which the app can't write to on a new volume, so run this once:
-
-```
-fly ssh console -C "chown nobody /var/www/wallabag/data"
-```
-
-Then open **Internal Settings** in the account menu, set **Enable authentication for paywalled websites** to `1`, and add each login under **Site credentials**.
+Wallabag can sign in to sites that you pay for. Open **Internal Settings** in the account menu, set **Enable authentication for paywalled websites** to `1`, and add each login under **Site credentials**.
 
 ## Known limits
 
@@ -43,12 +38,13 @@ Then open **Internal Settings** in the account menu, set **Enable authentication
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Then update the database, which Wallabag doesn't do by itself:
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Then update the database. Wallabag doesn't do this by itself, and a deploy can't do it either, because the database is on the volume and only the running app reaches it:
 
   ```
   fly ssh console -C "su -s /bin/sh nobody -c 'php /var/www/wallabag/bin/console doctrine:migrations:migrate --env=prod --no-interaction'"
   ```
 
+- **On an update,** also compare `parameters_addons.yml` in `fly.toml` with the new version's own file, and keep the last line.
 - **Back up:** export all articles as JSON from the **Export** menu above the list, or copy the database with `fly ssh sftp get /var/www/wallabag/data/db/wallabag.sqlite`. Fly.io's daily snapshots, kept 5 days, are a second copy.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `SYMFONY__ENV__DOMAIN_NAME` in `fly.toml` to `https://<domain>` and run `fly deploy`.
 
@@ -60,14 +56,13 @@ Then open **Internal Settings** in the account menu, set **Enable authentication
   fly ssh console -C "su -s /bin/sh nobody -c 'php /var/www/wallabag/bin/console fos:user:change-password <username> <password> --env=prod'"
   ```
 
-- **A 500 error when you add a site login, or `site-credentials-secret-key.txt` in the logs.** Run the `chown` command under "Save paywalled articles".
 - **The page has no style, or links go to another address.** `SYMFONY__ENV__DOMAIN_NAME` doesn't match the address in the browser.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 40 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 53 s |
 
 The default login worked once, the password change stopped it, and a wrong password was refused. A stranger was sent to the sign-in page. Articles from five sites came in with their text. A Pocket export file came in with its tags. A client of the phone apps' API saved articles, and a call without a token was refused. The articles, the password and a site login survived a restart and a redeploy. The `migrate` and password commands above ran. Ten people loading the list for 30 seconds had no errors, with about 80 MB free.
 

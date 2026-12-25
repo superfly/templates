@@ -17,13 +17,13 @@
     path = "/api/v1/health"
     interval = "15s"
     timeout = "10s"
-    grace_period = "300s"
+    grace_period = "60s"
 
 [mounts]
   source = "data"
   destination = "/appsmith-stacks"
-  initial_size = "10gb"
+  initial_size = "5gb"
 
 [[vm]]
-  size = "shared-cpu-2x"
+  size = "shared-cpu-4x"
   memory = "2gb"

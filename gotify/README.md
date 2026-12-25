@@ -26,6 +26,15 @@ About $2.34 in Ashburn (`iad`) when it runs all the time: $2.19 for the Machine 
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Gotify.
 - Not tested: the Android app, plugins and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Android:** sign in to the app with your app's address, and turn off battery optimization for Gotify, or Android can stop it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** stay signed in to Gotify in a browser tab so the Machine runs. In `fly ssh console`, run `apt-get update && apt-get install -y sqlite3`, then `sqlite3 /app/data/gotify.db ".backup /tmp/gotify.db"`. Copy it off with `fly ssh sftp get /tmp/gotify.db`. Fly.io also snapshots the Volume daily and keeps each snapshot for 5 days.
+- **A lost admin password:** load Gotify's page to start the Machine. In `fly ssh console`, run `cd /app && ./gotify-app user set-password admin` and type a new one. Then run `fly apps restart <app>`, because Gotify's docs warn against changing users under a running server.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

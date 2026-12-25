@@ -58,6 +58,14 @@ Keep the prefix, organization and volume together. Don't scale out or attach an 
 
 Rotation is manual. Request a replacement Sprites token with the same restrictions before expiry (90 days or sooner if the parent expires first). Replace only `SPRITE_TOKEN` in the Fly dashboard, wait for `connected`, test a new Orb and then revoke the old token by ID. If you replace the Amp provider token, update `AMP_ORB_PROVIDER_TOKEN` too. The installer's `--rotate-credential` and `--destroy` need local installation records that this template doesn't create.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** pick a newer version from [the dispatcher's images](https://github.com/superfly/amp-orbs-on-sprites/pkgs/container/amp-orbs-on-sprites), change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy --ha=false`. Check that the provider shows as connected in Amp.
+- **Back up:** the volume holds only the dispatcher's records of its Sprites. Fly.io takes a snapshot each day and keeps it for 5 days. The work itself is on each Orb's Sprite, so push it to Git.
+- **Renew the Sprites token** before it expires, in 90 days or less. The steps are in Known limits.
+
 ## Troubleshooting
 
 - **The Machine restarts.** Check `fly logs -a "$app"` and `fly secrets list -a "$app"`. Confirm all four names are present and the organization is on Sprites 2.

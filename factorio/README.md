@@ -33,6 +33,18 @@ About $15.69 in Ashburn (`iad`): $13.39 for the Machine, $0.30 for the volume an
 - **Big factories need more.** An empty map used about 600 MB and almost no CPU, because Factorio pauses when nobody is on. A large base may need `fly scale vm performance-2x -a <app>`.
 - Not tested: a real game client and mods.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Players need exactly the server's version, so update when Steam updates the game. `fly ssh console -C "rcon /version"` shows the server's.
+- **Back up, also before an update:** run `fly ssh console -C "rcon /server-save"`, then `fly ssh sftp get -R /factorio/saves <new folder>`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Make yourself an admin:** `fly ssh console -C "rcon /promote <name>"`.
+- **Use your own save:** run `fly ssh sftp put mymap.zip /factorio/saves/mymap.zip`. Under `[env]` in `fly.toml`, set `SAVE_NAME = "mymap"` and `LOAD_LATEST_SAVE = "false"`, then run `fly deploy`. Once it runs, remove both lines and deploy again, so each start opens the newest save.
+- **Play without Space Age, or start from a preset:** the server starts with Space Age on, and then everyone needs the expansion. Under `[env]`, set `DLC_SPACE_AGE = "false"`, `GENERATE_NEW_SAVE = "true"`, `LOAD_LATEST_SAVE = "false"` and `SAVE_NAME = "base"`, and add `PRESET = "rail-world"` if you want a preset. Run `fly deploy` to start the new map. Once it runs, remove all but `DLC_SPACE_AGE` and deploy again.
+- **Add mods:** upload each ZIP with `fly ssh sftp put <file> /factorio/mods/<file>`, then run `fly apps restart <app>`.
+- **Keep the factory running when nobody plays:** in `fly ssh console`, run `sed -i 's/"auto_pause": true/"auto_pause": false/' /factorio/config/server-settings.json`, then run `fly apps restart <app>` on your computer.
+- **Your own domain:** add an A record with the IPv4 address that `fly ips list` shows. It needs no certificate.
+
 ## Troubleshooting
 
 - **The game can't connect.** Check that `fly ips list -a <app>` shows a dedicated `v4` address, and that `<app>.fly.dev` resolves to it.

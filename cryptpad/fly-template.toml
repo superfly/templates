@@ -19,7 +19,7 @@ link_text = "Create account"
 
 [[steps]]
 title = "Make yourself the admin"
-text = "In CryptPad's Settings, under Account, copy your Public Signing Key. Put it between the quotes of this command. The app restarts, and your menu shows Administration."
+text = "In CryptPad's Settings, under Account, copy your Public Signing Key. Put it between the quotes of this command, which needs flyctl on your computer. The app restarts, and your menu shows Administration."
 copy = "fly secrets set CRYPTPAD_ADMIN_KEYS='' -a ${app.name}"
 
 [[steps]]

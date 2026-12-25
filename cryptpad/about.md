@@ -37,12 +37,12 @@ CryptPad's makers run cryptpad.fr, with free accounts and [paid plans](https://c
 
 The hard part of CryptPad is its second address. It draws its pages in a sandbox on another address, so that a bug in the editor can't reach your keys. Most guides ask for two domains, two certificates and a long proxy file, and a small mistake leaves you with a blank page.
 
-Here, both addresses are ready on the first deploy. CryptPad runs on a small virtual server of its own, which Fly.io calls a Machine, with a disk, a Volume, for the documents. Fly.io holds the certificate for the site and for the sandbox, and passes live edits straight through. CryptPad has a page that checks its own setup, and this template passes its security tests in Chrome and Firefox.
+Here, both addresses are ready on the first deploy. CryptPad runs on a small virtual server of its own, which Fly.io calls a Machine, with a disk, a Volume, for the documents. Fly.io holds the certificate for the site and for the sandbox, and passes live edits straight through. CryptPad has a page that checks its own setup, and this template passes its tests after the first steps.
 
 ## Why run CryptPad on Fly.io
 
 - **The sandbox works at once.** One app, one hostname, two secure addresses, and no proxy to write.
-- **Close to your team.** Choose the region where your people are, and the server and its disk are there too. In a test with 40 people typing at the same time, a change showed up for the others in about a tenth of a second.
+- **Close to your team.** Choose the region where your people are. The server and its disk are there too, so what one person types shows up for the others almost at once.
 - **Kept apart from everyone else.** Each Machine is a hardware-isolated virtual machine, so your CryptPad shares no operating system with other customers.
 - **A snapshot every day.** Fly.io saves that disk each day and keeps each snapshot for five days.
 - **No charge for each person.** Invite the whole club or company. You pay for the server, not for seats.
@@ -50,7 +50,7 @@ Here, both addresses are ready on the first deploy. CryptPad runs on a small vir
 ## After you deploy
 
 1. Create your account and save the password. It is the key to your documents, so nobody can reset it for you.
-2. Copy your public key from the settings and make yourself the admin with one command.
+2. Copy your public key from the settings, and make yourself the admin with one command. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 3. Close registration, and send invitation links to the people you want.
 4. Start a document, share the link, and write the first line together.
 

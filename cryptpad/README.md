@@ -19,7 +19,7 @@ About $7.84 in Ashburn (`iad`): $7.39 for the Machine and $0.45 for the volume. 
 ## First sign-in
 
 1. Open `https://<app>.fly.dev/register/` and create your account. **Save the password.** It encrypts your documents, and nobody can reset it, the admin included.
-2. Make yourself the admin. In **Settings**, under **Account**, copy your **Public Signing Key**, and run this with the key between the quotes:
+2. Make yourself the admin. In **Settings**, under **Account**, copy your **Public Signing Key**, and run this with the key between the quotes. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer:
 
    ```sh
    fly secrets set CRYPTPAD_ADMIN_KEYS='[you@<app>.fly.dev/...=]' -a <app>

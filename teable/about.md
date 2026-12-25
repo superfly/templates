@@ -9,6 +9,7 @@ This template runs Teable on Fly.io with its own Postgres database, Redis, a dis
 - **Collect answers without copying them.** Share a form for job applications or event sign-ups, and each reply lands as a row.
 - **Plan content on a calendar.** Give each post a date and a status, and switch between the calendar, the board and the grid.
 - **Settle who changed what.** Comment on a record, look through its history, and undo a mistake.
+- **Check the numbers from your phone.** Teable's iPhone and Android apps can sign in to your own server.
 - **Build on your own data.** Read and write every table over the API, or point a dashboard tool at the Postgres database underneath.
 
 ## Teable compared with other tools
@@ -46,7 +47,7 @@ This template runs Teable on one VM that stays on, which Fly.io calls a Machine,
 ## After you deploy
 
 1. Open the app and create your account right away. The first account is the admin.
-2. In System Admin, under Instance settings, turn off "Allow creating new accounts" once your team is in.
+2. In System Admin, under Instance settings, turn off "Allow creating new accounts". Turn it on for a moment when someone new joins.
 3. Make a space, then import a CSV or Excel file, or start with an empty table.
 4. Add a second view of the same table, such as a kanban board by status.
 
@@ -84,7 +85,7 @@ Yes. Each table you make in Teable is a table in Postgres, so any Postgres clien
 
 ### Is my data safe?
 
-Your tables are in Managed Postgres, encrypted at rest and backed up every day, and attachments are on an encrypted Volume with a daily snapshot. Close sign-ups after your team has joined, and only people with an account can get in.
+Your tables are in Managed Postgres, encrypted at rest and backed up every day, and attachments are on an encrypted Volume with a daily snapshot. Close sign-ups, and only people with an account can get in.
 
 ## Deploy Teable on Fly.io
 

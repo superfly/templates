@@ -3,6 +3,7 @@
 
 [env]
   UNLEASH_DEFAULT_ADMIN_USERNAME = "admin"
+  SECURE_HEADERS = "true"
 
 [http_service]
   internal_port = 4242

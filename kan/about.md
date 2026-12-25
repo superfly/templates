@@ -21,11 +21,11 @@ Trello, from Atlassian, is where most people first met a kanban board. It has ph
 
 ### Kan vs Planka
 
-Planka is another self-hosted take on Trello, with a longer history. Both are quick to learn, and boards in both update live. Kan has an MCP server for AI agents and a public page for a board, and it uses the AGPL license, while Planka has a source-available license of its own. Pick Planka if you like its look and its notification options. Pick Kan if an OSI-approved license matters to you, or you want to connect an AI agent.
+Planka is another self-hosted take on Trello, with a longer history. Both are quick to learn, and boards in both update live. Kan has an MCP server for AI agents and a public page for a board, and it uses the AGPL license, while Planka has a source-available license of its own. Pick Planka if you like its look and its notification options. Pick Kan if an OSI-approved license matters to you, or you want to connect an AI agent. Fly.io has a template for each.
 
 ### Kan vs Wekan
 
-Wekan has been an open source kanban board for many years, and it has a setting for almost everything, such as swimlanes, rules and card limits. That depth comes with a busier screen and a MongoDB database to run. Pick Wekan if you need swimlanes and detailed rules. Pick Kan if you want a board that new people understand without a tour.
+Wekan has been an open source kanban board for many years, and it has a setting for almost everything, such as swimlanes, rules and card limits. That depth comes with a busier screen and more to learn. Pick Wekan if you need swimlanes and detailed rules. Pick Kan if you want a board that new people understand without a tour.
 
 ### Kan vs Jira
 

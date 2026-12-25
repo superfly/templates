@@ -28,6 +28,7 @@ A Sprite-only template has no `fly.toml`.
 | [pg_pinecone](pg-pinecone) | Postgres with Pinecone's vector search, reached through a tunnel | Machine | $4.14 | Dec 17, 2026 |
 | [Browserless](browserless) | Headless Chrome behind an API, for screenshots, PDFs and Playwright | Machine | at most $25.39 | Dec 24, 2026 |
 | [OpenClaw](openclaw) | A personal AI agent for your chat apps, with a private web page | Machine | $13.54 | Dec 24, 2026 |
+| [Agent Zero](agent-zero) | An AI agent with a Linux desktop, a browser and a terminal of its own | Sprite | about 3 cents an hour awake | Dec 24, 2026 |
 
 Prices are for Ashburn (`iad`), always on, without outbound data or the AI provider's own bill. "Last tested" is the last real deploy. A template that changed after it says so in its README.
 

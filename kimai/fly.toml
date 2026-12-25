@@ -14,7 +14,7 @@ machine_config = "containers.json"
 
 [[mounts]]
   source = "kimai_data"
-  destination = "/opt/kimai/var/data"
+  destination = "/opt/kimai/var"
   initial_size = "3gb"
 
 [http_service]

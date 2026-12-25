@@ -33,11 +33,11 @@ solidtime is another open source time tracker that you can host yourself, newer 
 
 Kimai's makers run Kimai Cloud, with servers in Germany, updates and support included, and a price for each user. Its larger plan adds vacation and sick leave, overtime accounts, expenses and custom fields. See [Kimai Cloud's pricing](https://www.kimai.org/en/pricing).
 
-The self-hosted edition is the full open source app: time tracking, rates, budgets, invoices, reports, teams and the API, for any number of people. The extras from the larger cloud plan are plugins, and most of them are paid. This template is for the app itself, and plugins don't stay after a restart. Hosting Kimai yourself normally means a server, a MySQL or MariaDB database, HTTPS, secrets and backups. This template sets them up.
+The self-hosted edition is the full open source app: time tracking, rates, budgets, invoices, reports, teams and the API, for any number of people. The extras from the larger cloud plan are plugins that you can add, and most of them are paid. They live on your disk, so they are still there after a restart or an update. Hosting Kimai yourself normally means a server, a MySQL or MariaDB database, HTTPS, secrets and backups. This template sets them up.
 
 ## Hosting Kimai on Fly.io
 
-This template runs Kimai on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database, your invoices and your invoice templates. The database is MariaDB. It runs next to Kimai in the same Machine and doesn't listen on the network. The launch makes your admin account and its password, the key that signs sessions, and the HTTPS address, and it tells Kimai which address to answer on. You give it your email, and that is all.
+This template runs Kimai on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database, your invoices, your invoice templates and your plugins. The database is MariaDB. It runs next to Kimai in the same Machine and doesn't listen on the network. The launch makes your admin account and its password, the key that signs sessions, and the HTTPS address, and it tells Kimai which address to answer on. You give it your email, and that is all.
 
 ## Why run Kimai on Fly.io
 

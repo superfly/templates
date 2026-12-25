@@ -57,7 +57,7 @@ The deploy notes below cover updates, backups, email and your own domain.
 
 ### Is Teable free?
 
-Yes, to host yourself. The community edition is open source under the AGPL-3.0, and the official image runs without a license key, with no price per seat. Paid licenses add automations, finer permissions and audit logs. On Fly.io you pay only for the server, the database and Redis.
+Yes, to host yourself. The community edition is open source under the AGPL-3.0, and the official image runs without a license key, with no price per seat. The ready-made image also holds Teable's paid parts, which aren't open source. Paid licenses add automations, finer permissions and audit logs. On Fly.io you pay only for the server, the database and Redis.
 
 ### How much does it cost to self-host Teable?
 

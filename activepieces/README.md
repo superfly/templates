@@ -32,6 +32,7 @@ For a first test, use the **Webhook** trigger with a **Return Response** step, p
 - **One run at a time.** Others wait in the queue. Raise `AP_WORKER_CONCURRENCY` in `[env]`, with more memory.
 - **A run can take up to 10 minutes.** `AP_FLOW_TIMEOUT_SECONDS` changes it.
 - **Paid features are off.** The free edition has no SSO, SCIM, custom roles, audit logs, branding, Git sync or secret managers. They need a license from Activepieces, and its Enterprise edition doesn't run on the embedded database.
+- **Two marks on the Health page are normal.** **Platform Admin > Health** shows **Needs attention** for disk, because Activepieces asks for 30 GB. The volume has 5 GB, and about 0.7 GB was in use right after setup. `fly volumes extend` makes it larger. It shows the same for the version when a newer one is out: the template stays on a tested version until you [update](#update-and-back-up).
 - **No email yet.** Invitations and password resets need SMTP: `AP_SMTP_HOST`, `AP_SMTP_PORT`, `AP_SMTP_USERNAME`, `AP_SMTP_PASSWORD`, `AP_SMTP_SENDER_EMAIL` and `AP_SMTP_SENDER_NAME`, with `fly secrets set`.
 - Not tested: connections to other apps, AI steps, invitations, SMTP and a custom domain.
 

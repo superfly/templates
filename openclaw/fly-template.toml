@@ -1,0 +1,33 @@
+format = 1
+
+name = "OpenClaw"
+summary = "A personal AI agent that works from WhatsApp, Telegram, Slack and Discord"
+category = "agents"
+logo = "logo.svg"
+website = "https://openclaw.ai"
+source = "https://github.com/openclaw/openclaw"
+
+[secrets]
+OPENCLAW_GATEWAY_TOKEN = "${hex:32}"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running."
+copy = "fly proxy 3000 -a ${app.name}"
+
+[[steps]]
+title = "Save your token"
+text = "Whoever has it controls the agent."
+copy = "${secrets.OPENCLAW_GATEWAY_TOKEN}"
+
+[[steps]]
+title = "Open OpenClaw and connect a model"
+text = "Paste the token as the Gateway secret, then choose Set up a model."
+link = "http://localhost:3000"
+link_text = "Open OpenClaw"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "It must stay awake to answer in chat apps and run its scheduled jobs."

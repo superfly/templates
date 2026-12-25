@@ -26,6 +26,13 @@ Big-AGI has no accounts. Anyone in your Fly.io organization can open it the same
 - **Shared chat links need a database,** which this template doesn't set up.
 - Not tested: a chat with a real API key, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Run `fly proxy` again after the deploy.
+- **Nothing to back up on the server.** Chats, personas and keys are in each person's browser, and clearing the browser's data for `localhost` deletes them. Export the chats you want to keep from Big-AGI's menu.
+- **Use the same port each time.** The browser keeps separate data for each port, so chats made on `localhost:3000` don't show on `localhost:13000`.
+
 ## Troubleshooting
 
 - **`fly proxy` says the port is in use.** Another program has port 3000. Use `fly proxy 13000:3000 -a <app>` and open `http://localhost:13000`.

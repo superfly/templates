@@ -25,6 +25,19 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, sign-in through an identity provider, label printing, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open **Collection**, then **Tools**, and choose **Start Backup**. The ZIP holds the items, photos and documents, and restores into an empty collection. Download it, because Homebox deletes it after a week. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Invite someone:** open **Collection**, then **Invites**, and create a link. It works with sign-up closed.
+- **Reminders:** add a notifier under **Collection**, then **Notifiers**. Homebox sends maintenance reminders between 8 and 9 in the morning UTC, and a `TZ` setting doesn't move the hour.
+- **Forgotten password:** `fly ssh console -C "/app/api reset-password --email=<your email>"` prints a path. Add it to the end of your app's address and open it within an hour.
+- **Files over 10 MB:** set `HBOX_WEB_MAX_UPLOAD_SIZE = "50"` under `[env]` in `fly.toml` and run `fly deploy`. The number is in megabytes.
+- **Move from the original Homebox (hay-kot):** on the old server, replace the image with `ghcr.io/sysadminsmedia/homebox` and set `HBOX_AUTH_API_KEY_PEPPER` to a long random value. It upgrades the data when it starts. Make a backup there, and restore it here into a collection with no items.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Do it before you print labels, because each QR code holds the address you printed it from.
+
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you set `HBOX_OPTIONS_ALLOW_REGISTRATION=false`. Each stranger gets their own empty inventory and can't see yours.

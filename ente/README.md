@@ -18,6 +18,8 @@
 | `https://<app>.fly.dev:3002` | Albums that you share with a link |
 | `https://<app>.fly.dev:3004` | Albums on a TV |
 
+Other apps in your organization can also reach port 2112, which shows the server's request counts without a password, and ports 3003, 3005, 3006, 3008, 3009 and 3010, the web image's other apps.
+
 Destroying the app leaves Postgres and the bucket, which keep costing money until you destroy them too.
 
 ## Monthly cost

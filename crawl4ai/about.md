@@ -1,4 +1,4 @@
-Give your AI apps the live web, in a form they can read. [Crawl4AI](https://docs.crawl4ai.com) is a free, open source web crawler that opens a page in a real browser and hands back clean Markdown, with scripts, menus and most of the clutter left out. It is a self-hosted alternative to Firecrawl for retrieval (RAG), research agents and data pipelines, with tens of thousands of stars on GitHub.
+Give your AI apps the live web, in a form they can read. [Crawl4AI](https://docs.crawl4ai.com) is a free, open source web crawler that opens a page in a real browser and hands back clean Markdown, with scripts, menus and most of the clutter left out. It is a self-hosted alternative to Firecrawl for retrieval (RAG), research agents and data pipelines. People pick it because no one charges them for each page, and because the pages they collect stay on their own server.
 
 This template runs Crawl4AI as a private API on Fly.io. Your other apps call it over the private network, and nobody else can.
 
@@ -33,7 +33,7 @@ Self-hosting gives you the open source crawler with no credits to count, and you
 
 ## Hosting Crawl4AI on Fly.io
 
-The template runs the official Docker image on one VM that stays on, which Fly.io calls a Machine, with the 4 GB of memory that the project recommends. The Machine has no public address. Your apps in the same Fly.io organization reach the API by name over a private network, and you reach it from your laptop with `fly proxy`. The launch also generates an API token and keeps it as a Fly.io secret, so a crawl needs both a place on your network and the token. You choose the region, and there is nothing else to configure.
+The template runs the official Docker image on one VM that stays on, which Fly.io calls a Machine, with the 4 GB of memory that the project recommends. The Machine has no public address. Your apps in the same Fly.io organization reach the API by name over a private network, and you reach it from your laptop with `fly proxy`. The launch also generates an API token and keeps it as a Fly.io secret, so a crawl needs both a place on your network and the token. Fly.io keeps that token encrypted in a vault. You choose the region, and there is nothing else to configure.
 
 ## Why run Crawl4AI on Fly.io
 
@@ -46,7 +46,7 @@ The template runs the official Docker image on one VM that stays on, which Fly.i
 ## After you deploy
 
 1. Save the API token that the launch shows you.
-2. Run the `fly proxy` command and turn your first page into Markdown.
+2. Install [flyctl](https://docs.fly.io/flyctl/install), Fly.io's command line tool, run the `fly proxy` command and turn your first page into Markdown.
 3. Give the token to your app as a secret, and call Crawl4AI at its `.internal` address.
 4. If you want a model to extract data, add your OpenAI or Anthropic key.
 
@@ -56,7 +56,7 @@ The deploy notes below cover the optional features, updates and larger sizes.
 
 ### Is Crawl4AI free?
 
-Yes. Crawl4AI is open source under the Apache 2.0 license, and the self-hosted server has no page limit or paid tier. On Fly.io you pay for the Machine it runs on.
+Yes. Crawl4AI is open source under the Apache 2.0 license, and the self-hosted server has no page limit or paid tier. The license asks you to credit Crawl4AI in anything public you build with it. On Fly.io you pay for the Machine it runs on.
 
 ### How much does it cost to self-host Crawl4AI?
 

@@ -12,7 +12,7 @@ CRAWL4AI_API_TOKEN = "${random:32}"
 
 [[steps]]
 title = "Save your API token"
-text = "Every crawl request needs it. Fly.io can't show it again."
+text = "Every crawl request needs it."
 copy = "${secrets.CRAWL4AI_API_TOKEN}"
 
 [[steps]]

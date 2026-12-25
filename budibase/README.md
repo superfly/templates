@@ -4,11 +4,11 @@
 
 ## What it creates
 
-- **One Machine:** `shared-cpu-2x` with 4 GB and 1 GB of swap, always on. The image runs everything Budibase needs, with its own databases and file storage. With 2 GB, it stops answering.
+- **One Machine:** `shared-cpu-2x` with 4 GB and 1 GB of swap, always on. The image runs everything Budibase needs, with its own databases and file storage. With 2 GB, the page only gave errors.
 - **One volume:** 5 GB at `/data`, for your apps, their data, uploaded files and accounts. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Your admin account,** from the email you enter and a generated password.
 - **Generated secrets** for sign-in sessions, encryption, and each internal service.
-- **One small file,** `litellm-fly.pth`. In version 4.6.0, a variable that the image's process manager sets stops Budibase's AI service from starting. The file removes that variable for the AI service only.
+- **One small fix for version 4.6.0,** the `[[files]]` entry in `fly.toml`. The image starts its AI service, LiteLLM, with a variable named `NODE_CHANNEL_FD`, and Node.js 26 stops with an error when it sees it. Without the fix, Budibase takes 2 minutes longer to start and has no AI. The entry is one line of Python that removes the variable for LiteLLM only. It does no harm in a later version, and you can delete it when Budibase fixes the problem.
 
 ## Monthly cost
 
@@ -52,10 +52,10 @@ It keeps Budibase's own list, without the range that Fly.io private networks use
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it. Copy [`litellm-fly.pth`](litellm-fly.pth) into the same folder, because `fly deploy` needs it.
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Back up everything:** find the volume with `fly volumes list`, then run `fly volumes snapshots create <volume id>`.
 - **Back up one workspace:** export it under **Settings**, **General**. You can include the rows and set a password on the file.
-- **Update Budibase:** take a snapshot first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Budibase fixes security problems often, so watch its [releases](https://github.com/Budibase/budibase/releases).
+- **Update Budibase:** the version is pinned, so nothing updates by itself. Take a snapshot first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Budibase fixes security problems often, so watch its [releases](https://github.com/Budibase/budibase/releases).
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `PLATFORM_URL` to `https://<domain>` in `fly.toml` and run `fly deploy`.
 
 ## Troubleshooting
@@ -70,8 +70,8 @@ It keeps Budibase's own list, without the range that Fly.io private networks use
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 190 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 149 s |
 
-The admin account from the launch worked in a browser, a wrong password was refused, and nobody else could make an admin. A table, a row, an uploaded file and a published app stayed after a restart and a redeploy. From another Machine on the same private network, CouchDB didn't answer, and Redis and MinIO refused a request without a password. 300 requests, 60 at a time, all got an answer. With the `BLACKLIST_IPS` line, Budibase tried an address on the private network and still refused the other private ranges.
+The admin account from the launch worked in a browser, a wrong password was refused, and nobody else could make an admin. A table, a row, an uploaded file and a published app stayed after a restart and a redeploy from a saved `fly.toml`. From another Machine on the same private network, CouchDB didn't answer, and Redis and MinIO refused a request without a password. 300 requests, 60 at a time, all got an answer. With the `BLACKLIST_IPS` line, Budibase tried an address on the private network and still refused the other private ranges.
 
 The logo is the project's own [emblem](https://github.com/Budibase/budibase/blob/master/packages/builder/assets/bb-emblem.svg).

@@ -1,1 +1,0 @@
-import os; os.environ.pop("NODE_CHANNEL_FD", None)

@@ -10,7 +10,7 @@
 - **One Tigris bucket** for attachments, images and avatars.
 - **Two generated secrets:** `SECRET_KEY`, which signs sessions and encrypts the settings you save in the admin area, and `LIVE_SERVER_SECRET_KEY`, which live editing uses.
 
-RabbitMQ's queue and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. RabbitMQ gets the same generated password as the Postgres user.
+RabbitMQ and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. RabbitMQ gets the same generated password as the Postgres user.
 
 Destroying the app leaves the Postgres cluster and the bucket, which keep costing money until you destroy them too.
 
@@ -62,9 +62,9 @@ Plane opens a new database connection for each request and each background job. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 5 min 46 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 5 min 41 s |
 
-The first visitor made the admin account in a browser. A work item, its history, an uploaded file and a page survived a restart and a redeploy. Two browsers edited one page together. A stranger couldn't sign up, and an invited person joined with a copied link. A published board opened without an account.
+The first visitor made the admin account in a browser. A work item, its history, an uploaded file and a page survived a restart and a redeploy. Two browsers edited one page together. A stranger couldn't sign up, and an invited person joined with a copied link. A published board opened without an account. 60 jobs that waited in RabbitMQ were all done after a restart. From another Machine in the organization, every port of RabbitMQ and Valkey refused the connection.
 
 Load: ten people who listed and created work items without a pause for 45 seconds got 583 answers with no error, 95% of them in 1.1 seconds or less. A third of the memory stayed free.
 

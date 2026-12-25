@@ -22,6 +22,9 @@
       "env": {
         "RABBITMQ_NODENAME": "rabbit@localhost",
         "RABBITMQ_NODE_IP_ADDRESS": "127.0.0.1",
+        "RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS": "-kernel inet_dist_use_interface {127,0,0,1}",
+        "RABBITMQ_ENABLED_PLUGINS": "",
+        "ERL_EPMD_ADDRESS": "127.0.0.1",
         "RABBITMQ_DEFAULT_USER": "plane",
         "RABBITMQ_DEFAULT_VHOST": "plane"
       },

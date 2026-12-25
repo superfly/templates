@@ -7,7 +7,7 @@ Host Plane on Fly.io and skip the hard part. It needs a database, a job queue, a
 - **Run sprints without the ceremony.** Put two weeks of work in a cycle, and the burn-down chart shows by Wednesday whether Friday is realistic.
 - **See the same work your way.** An engineer drags cards on a board, a manager opens the timeline, and support sorts a spreadsheet. It's one set of work items in five layouts.
 - **Ship big things in pieces.** Group everything for "New checkout" in a module with its own lead, dates and progress, even when the work spans several sprints.
-- **Write next to the work.** Draft the spec in a page, edit it together live, and turn a line of it into a work item.
+- **Write next to the work.** Draft the spec in a page, edit it together live, and keep it in the same project as the work.
 - **Sort requests before they hit the backlog.** Bugs and ideas land in Intake, where someone accepts, declines or snoozes each one.
 - **Show your roadmap.** Publish a project's board at a public link, so customers can follow along without an account.
 - **Connect your own tools.** A REST API and webhooks let a deploy script close a work item, or n8n post new bugs to your chat.
@@ -79,7 +79,7 @@ Not with the Community edition. Plane's importers are in its cloud and its Comme
 
 ### What are the alternatives to Plane?
 
-Linear and Jira are the hosted tools most teams weigh it against. To host your own, OpenProject suits classic project plans, and Vikunja is a lighter app for tasks and lists.
+Linear and Jira are the hosted tools most teams weigh it against. To host your own, OpenProject suits classic project plans, and Vikunja is a lighter app for tasks and lists. Fly.io has a template for Vikunja.
 
 ### Can clients or contractors use my Plane?
 

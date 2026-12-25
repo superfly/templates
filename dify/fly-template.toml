@@ -24,7 +24,7 @@ DB_PASSWORD = "${postgres.password}"
 PGVECTOR_PASSWORD = "${postgres.password}"
 REDIS_PASSWORD = "${postgres.password}"
 CELERY_BROKER_URL = "redis://:${postgres.password}@127.0.0.1:6379/1"
-VALKEY_EXTRA_FLAGS = "--bind 127.0.0.1 --requirepass ${postgres.password}"
+VALKEY_EXTRA_FLAGS = "--bind 127.0.0.1 --requirepass ${postgres.password} --dir /var/lib/dify --appendonly yes --appenddirname valkey"
 SMTP_PASSWORD = "not-set"
 
 [env]

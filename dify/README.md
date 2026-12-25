@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-4x` with 4 GB and 1 GB of swap, always on. Its containers are nginx in front, Dify's web page, API, worker, scheduler, plugin service and code sandbox, a proxy for outgoing requests, and Valkey for the queue.
 - **One Managed Postgres cluster** on the `dev-256` plan. It holds your apps, the plugin list and the search index for your documents, which uses the `vector` extension.
-- **One volume:** 10 GB at `/var/lib/dify`, for uploaded files and installed plugins. Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One volume:** 10 GB at `/var/lib/dify`, for uploaded files, installed plugins and the queue of background jobs, so a restart loses no waiting job. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Generated secrets,** such as `INIT_PASSWORD`, which the first page asks for. Only nginx listens on the public address, and Valkey has a password.
 
 Destroying the app also destroys the volume. The database is separate: `fly mpg destroy <cluster id>`.
@@ -63,7 +63,7 @@ The list of allowed system calls is `ALLOWED_SYSCALLS` on the `sandbox` containe
 
 ## Known limits
 
-- **One Machine only.** A deploy stops Dify for a minute or two.
+- **One Machine only.** A deploy stops Dify for a minute or two. Soon after a launch or a busy hour it can take 8 minutes, because the shared CPU has used up its credit.
 - **Dify and its plugin service share one database.** Dify's own setup uses two, but the database user of a Managed Postgres cluster can't create a second one. Their tables have different names.
 - **Dify's new Agent preview is off.** It needs three more services, and one of them gives a model a Linux shell. The Agent under **More basic app types** is there.
 - Not tested: real mail, a paid model, agents, and an upgrade.

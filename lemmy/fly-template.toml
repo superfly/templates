@@ -10,6 +10,8 @@ source = "https://github.com/LemmyNet/lemmy"
 [secrets]
 POSTGRES_PASSWORD = "${random:32}"
 PICTRS_API_KEY = "${hex:32}"
+# A container can't start without a secret that it lists.
+LEMMY_EMAIL = ""
 
 [env]
 LEMMY_HOSTNAME = "${app.host}"

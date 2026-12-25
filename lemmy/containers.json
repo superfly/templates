@@ -97,7 +97,7 @@
       "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
       "env": {
         "NGINX_ENVSUBST_OUTPUT_DIR": "/var/lib/postgresql",
-        "NGINX_ENVSUBST_FILTER": "^(LEMMY_HOSTNAME|PICTRS_API_KEY|POSTGRES_PASSWORD)$"
+        "NGINX_ENVSUBST_FILTER": "^(LEMMY_EMAIL|LEMMY_HOSTNAME|PICTRS_API_KEY|POSTGRES_PASSWORD)$"
       },
       "secrets": [
         {
@@ -107,12 +107,16 @@
         {
           "env_var": "PICTRS_API_KEY",
           "name": "PICTRS_API_KEY"
+        },
+        {
+          "env_var": "LEMMY_EMAIL",
+          "name": "LEMMY_EMAIL"
         }
       ],
       "files": [
         {
           "guest_path": "/etc/nginx/templates/lemmy/config.hjson.template",
-          "raw_value": "ewogIGhvc3RuYW1lOiAiJHtMRU1NWV9IT1NUTkFNRX0iCiAgYmluZDogIjEyNy4wLjAuMSIKICBkYXRhYmFzZTogewogICAgdXJpOiAicG9zdGdyZXNxbDovL2xlbW15OiR7UE9TVEdSRVNfUEFTU1dPUkR9QDEyNy4wLjAuMTo1NDMyL2xlbW15IgogICAgcG9vbF9zaXplOiA1CiAgfQogIHBpY3RyczogewogICAgdXJsOiAiaHR0cDovLzEyNy4wLjAuMTo4MDgwLyIKICAgIGFwaV9rZXk6ICIke1BJQ1RSU19BUElfS0VZfSIKICB9Cn0K"
+          "raw_value": "ewogIGhvc3RuYW1lOiAiJHtMRU1NWV9IT1NUTkFNRX0iCiAgYmluZDogIjEyNy4wLjAuMSIKICBkYXRhYmFzZTogewogICAgdXJpOiAicG9zdGdyZXNxbDovL2xlbW15OiR7UE9TVEdSRVNfUEFTU1dPUkR9QDEyNy4wLjAuMTo1NDMyL2xlbW15IgogICAgcG9vbF9zaXplOiA1CiAgfQogIHBpY3RyczogewogICAgdXJsOiAiaHR0cDovLzEyNy4wLjAuMTo4MDgwLyIKICAgIGFwaV9rZXk6ICIke1BJQ1RSU19BUElfS0VZfSIKICB9CiAgJHtMRU1NWV9FTUFJTH0KfQo="
         },
         {
           "guest_path": "/etc/nginx/conf.d/default.conf",

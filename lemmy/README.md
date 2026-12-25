@@ -7,6 +7,7 @@
 - **One Machine:** `shared-cpu-2x` with 1 GB, always on, with five containers: `lemmy` (the server), `lemmy-ui` (the website), `pictrs` (images), `postgres` (the database) and `nginx`. Only nginx takes requests from outside. The others listen on `127.0.0.1`.
 - **One volume:** 5 GB at `/var/lib/postgresql`, for the database (`data` in it) and the images (`pictrs`). It grows by 5 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Two generated secrets:** `POSTGRES_PASSWORD`, for the database, and `PICTRS_API_KEY`, which lets Lemmy delete images.
+- **One secret for email,** `LEMMY_EMAIL`, empty until you connect a mail server.
 
 nginx sends browsers to the website, and apps and other servers to Lemmy, with the routes from Lemmy's own Docker setup. At each start it also writes Lemmy's settings file, `lemmy/config.hjson` on the volume, from this template and the secrets:
 
@@ -22,6 +23,7 @@ nginx sends browsers to the website, and apps and other servers to Lemmy, with t
     url: "http://127.0.0.1:8080/"
     api_key: "${PICTRS_API_KEY}"
   }
+  ${LEMMY_EMAIL}
 }
 ```
 
@@ -53,22 +55,19 @@ Do this before you make the first account.
 
 ## Email
 
-Lemmy works without email, but then nobody gets a link to reset a password. To send email:
+Lemmy works without email, but then nobody gets a link to reset a password. To send email, put your mail server's settings in one secret, and the app restarts with them:
 
-1. Add this block to the settings file above, inside the outer braces:
+```sh
+fly secrets set -a <app> LEMMY_EMAIL='email: {
+  smtp_server: "smtp.example.com:587"
+  smtp_login: "<login>"
+  smtp_password: "<password>"
+  smtp_from_address: "lemmy@example.com"
+  tls_type: "starttls"
+}'
+```
 
-   ```hjson
-   email: {
-     smtp_server: "smtp.example.com:587"
-     smtp_login: "<login>"
-     smtp_from_address: "lemmy@example.com"
-     tls_type: "starttls"
-   }
-   ```
-
-2. Run `base64 < config.hjson | tr -d '\n'`, and paste the result as the `raw_value` of `config.hjson.template`.
-3. Add `"secrets": [{"env_var": "LEMMY_SMTP_PASSWORD", "name": "LEMMY_SMTP_PASSWORD"}]` to the `lemmy` container.
-4. Run `fly secrets set LEMMY_SMTP_PASSWORD=<password> --stage -a <app>`, then `fly deploy`.
+For a server on port 465, `tls_type` is `"tls"`. A mistake in this text stops Lemmy until you set it again. `fly logs -a <app>` then says `Failed to load settings file`, with the line. To turn email off, run `fly secrets set -a <app> LEMMY_EMAIL=""`.
 
 ## Known limits
 
@@ -78,8 +77,8 @@ Lemmy works without email, but then nobody gets a link to reset a password. To s
 - **The size fits a small community.** With 24 visitors reading and searching without a pause, and an admin on the Reports page, no request failed, most answers took about 0.24 seconds, and 259 MB of memory stayed free.
 - **Subscriptions fill the volume.** Lemmy saves the posts and comments of each community that someone here follows, and small previews of linked pages.
 - **Posts reach other servers in up to half a minute.** Lemmy looks for new ones to send every 30 seconds.
-- **One Machine only.** The database is on its volume. A deploy or a restart stops Lemmy for about 2 to 6 seconds.
-- Not tested: a certificate for a custom domain, a mail server, servers that run other software than Lemmy, phone apps, and an upgrade to a new version.
+- **One Machine only.** The database is on its volume. A deploy or a restart stops Lemmy for about 10 seconds.
+- Not tested: a certificate for a custom domain, email with `starttls`, servers that run other software than Lemmy, phone apps, and an upgrade to a new version.
 
 ## Update and back up
 
@@ -107,6 +106,6 @@ Lemmy works without email, but then nobody gets a link to reset a password. To s
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 42 s |
 
-Tested with two Lemmy servers: a person on one subscribed to a community on the other, and a post with a picture, a comment, votes and a delete each went across in 30 seconds or less. A new person's application waited for the admin. After a restart and a deploy, the posts and a picture were the same, and Postgres had shut down cleanly. When one Postgres process was killed, Lemmy went on without a failed request. A copy of the database was restored on a computer.
+Tested with two Lemmy servers: a person on one subscribed to a community on the other, and a post with a picture, a comment, votes and a delete each went across in 30 seconds or less. A new person's application waited for the admin. After a restart and a deploy, the posts and a picture were the same, and Postgres had shut down cleanly. When one Postgres process was killed, Lemmy went on without a failed request. A copy of the database was restored on a computer. After the one email command, a password reset link arrived through a mail server that asks for a password, on port 465 with TLS and on port 587 without it, and the link worked.
 
 The logo is [`favicon.svg`](https://github.com/LemmyNet/lemmy-ui/blob/0.19.22/src/assets/icons/favicon.svg) from the lemmy-ui repository.

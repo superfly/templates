@@ -31,6 +31,13 @@ swap_size_mb = 512
     timeout = "5s"
     grace_period = "60s"
 
+  [[http_service.checks]]
+    method = "GET"
+    path = "/robots.txt"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
 [[vm]]
   size = "shared-cpu-2x"
   memory = "1gb"

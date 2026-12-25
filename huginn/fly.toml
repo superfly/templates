@@ -10,8 +10,6 @@ machine_config = "containers.json"
   DATABASE_ADAPTER = "postgresql"
   DO_NOT_CREATE_DATABASE = "true"
   FORCE_SSL = "true"
-  # Puma takes zero as one web process.
-  WEB_CONCURRENCY = "0"
   TIMEZONE = "UTC"
 
 [http_service]
@@ -25,9 +23,9 @@ machine_config = "containers.json"
     path = "/users/sign_in"
     interval = "15s"
     timeout = "10s"
-    grace_period = "180s"
+    grace_period = "1m"
     headers = { X-Forwarded-Proto = "https" }
 
 [[vm]]
   size = "shared-cpu-2x"
-  memory = "1gb"
+  memory = "2gb"

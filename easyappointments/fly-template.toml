@@ -1,0 +1,54 @@
+format = 1
+
+name = "Easy!Appointments"
+summary = "A booking page for your services, with staff calendars and email notices"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://easyappointments.org"
+source = "https://github.com/alextselegidis/easyappointments"
+
+[inputs.MAIL_SMTP_HOST]
+label = "Mail server (SMTP)"
+type = "text"
+default = "127.0.0.1"
+help = "Optional. Booking emails go out through it, on port 587 with TLS. Without one, bookings work and no email is sent."
+
+[inputs.MAIL_SMTP_USER]
+label = "Mail username"
+type = "text"
+default = "none"
+
+[inputs.MAIL_SMTP_PASS]
+label = "Mail password"
+type = "password"
+default = "none"
+max_bytes = 512
+help = "It can't contain a single quote (')."
+
+# The image sets its own value for each of these names, and only a secret replaces it in a container.
+[secrets]
+BASE_URL = "${app.url}"
+DB_HOST = "127.0.0.1"
+DB_USERNAME = "easyappointments"
+MAIL_PROTOCOL = "smtp"
+MAIL_SMTP_AUTH = "1"
+MYSQL_PASSWORD = "${hex:24}"    # MySQL reads both passwords on its first start only
+MYSQL_ROOT_PASSWORD = "${hex:24}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the address can."
+link = "${app.url}"
+link_text = "Set up Easy!Appointments"
+
+[[steps]]
+title = "Add what people can book"
+text = "Change the sample service and the sample provider, Jane Doe, to your own, and set the working hours. Then share your booking page."
+link = "${app.url}/index.php/services"
+link_text = "Open services"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A booking page must answer at any time, and its database runs next to it."

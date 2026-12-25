@@ -7,10 +7,22 @@ DATA="$HOME/.paperclip"
 SETTINGS="$HOME/.config/paperclip-sprite/settings.env"
 DEST="$HOME/.local/lib/paperclip-$VERSION"
 
-if [ ! -x "$DEST/bin/paperclipai" ]; then
+if [ ! -x "$DEST/node_modules/.bin/paperclipai" ]; then
   rm -rf "$DEST" "$DEST.new"
-  npm install --global --prefix "$DEST.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
-    --allow-scripts=@embedded-postgres/linux-x64,@paperclipai/server,opencode-ai "paperclipai@$VERSION"
+  mkdir -p "$DEST.new"
+  # npm ignores Paperclip's own overrides, and then its agents are too old for their default models: https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/package.json#L131
+  cat > "$DEST.new/package.json" <<'JSON'
+{
+  "private": true,
+  "allowScripts": { "@embedded-postgres/linux-x64": true, "@paperclipai/server": true, "opencode-ai": true },
+  "overrides": {
+    "@agentclientprotocol/claude-agent-acp@0.73.0": { "@anthropic-ai/claude-agent-sdk": "0.3.328" },
+    "@agentclientprotocol/codex-acp@1.6.2": { "@openai/codex": "0.177.4" }
+  }
+}
+JSON
+  npm install --prefix "$DEST.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
+    "paperclipai@$VERSION"
   mv "$DEST.new" "$DEST"
 fi
 mkdir -p "$DATA" "$(dirname "$SETTINGS")"
@@ -28,7 +40,7 @@ fi
 
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$DATA" --cmd /bin/bash \
-  --args "-c,set -a; . '$SETTINGS'; exec '$DEST/bin/paperclipai' onboard --yes --bind lan"
+  --args "-c,set -a; . '$SETTINGS'; exec '$DEST/node_modules/.bin/paperclipai' onboard --yes --bind lan"
 sprite-env services restart http
 
 for _ in $(seq 300); do

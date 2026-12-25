@@ -32,7 +32,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **Keep the tab open while agents work.** A running process doesn't keep a Sprite awake, only an open connection does. Schedules and routines don't fire while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
 - **Agents run commands on the Sprite.** Anyone who can assign them work can do the same, and spend your API keys.
-- **A Claude agent on the default model fails its first run.** Paperclip 2026.1221.0 brings Claude Code 2.1.257, and Claude Opus 5.5 needs 2.1.280 or newer. To fix it, open the agent, choose **Harness / Runtime**, set **Execution engine** to **Claude CLI** and save. The agent then runs the newer Claude Code that is already on the Sprite.
 - **The keys are set on the first run only.** To change them, edit `~/.config/paperclip-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
 - **A restart takes about 25 seconds,** and up to about a minute soon after the launch.
 - **Usage reports are on.** Paperclip sends anonymous usage data to its makers. To stop it, add the line `PAPERCLIP_TELEMETRY_DISABLED=1` to the same file and restart the service.
@@ -61,6 +60,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
-On Dec 25 the setup also ran on Sprites 2: healthy in 107 s, and the sign-up, the claim and the sign-in worked.
+On Dec 25 the setup ran again on new Sprites: healthy in 100 s on Sprites 2 and in 158 s on Sprites 1. The sign-up, the claim and the sign-in worked. With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI.
 
 The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.

@@ -8,7 +8,7 @@ This template runs RStudio Server on Fly.io from the Rocker Project's image, the
 - **Turn an analysis into a report.** Write R Markdown or Quarto, press one button, and get a web page or a Word file with the charts in it.
 - **Keep heavy work off your laptop.** Load the big file on the server, and let the laptop's fan rest.
 - **Build a Shiny app.** Run it from the editor, try it in the next tab, and change it while it runs.
-- **Teach R without the setup hour.** Give each student an RStudio of their own, with a link and a password. Nobody loses the first lesson to an installer.
+- **Start somebody on R without the setup hour.** Deploy an RStudio for a new colleague or a student, send the link and the password, and they write their first line at once.
 - **Get packages fast.** CRAN packages arrive ready-built, so tidyverse installs in about a minute, with nothing to compile.
 
 ## RStudio Server compared with other tools
@@ -19,7 +19,7 @@ It's the same editor, with the same panes, shortcuts and projects. Desktop runs 
 
 ### RStudio Server vs Posit Cloud
 
-Posit Cloud is the hosted service from the makers of RStudio. It opens at once, and it is very good for classes, because a teacher can hand out projects. Its free plan has 25 compute hours a month and stops a run after an hour. Your own server has no hour limit, and you choose its memory and its region. Pick Posit Cloud to try R or to teach a class. Pick your own server for a project that you open every day.
+Posit Cloud is the hosted service from the makers of RStudio. It opens at once, and it is very good for classes, because a teacher can hand out projects. Its free plan has 25 compute hours a month and up to 1 GB of memory, and a run goes on for up to an hour after you close the tab. Your own server has no monthly limit, and you choose its memory and its region. Keep the tab open during a long run, or tell the server to stay on. Pick Posit Cloud to try R or to teach a class. Pick your own server for a project that you open every day.
 
 ### RStudio Server vs JupyterLab
 
@@ -45,7 +45,7 @@ The Machine stops a few minutes after you close the tab. RStudio saves your sess
 - **Your session waits for you.** Close the lid on Friday, open the page on Monday, sign in, and the data frame is back.
 - **More room when the data grows.** Raise the Machine's memory for a big join, then lower it again. Your files stay where they are.
 - **Close to you or to your data.** Pick the region at launch, and typing feels local.
-- **A safe place for code from strangers.** A script from a forum runs in an isolated VM, not next to your email.
+- **A safer place for code from strangers.** A script from a forum runs in an isolated VM, not next to your email. If your data is private, try the script in a second, empty RStudio.
 
 ## After you deploy
 
@@ -54,7 +54,7 @@ The Machine stops a few minutes after you close the tab. RStudio saves your sess
 3. In the console, type `install.packages("tidyverse")`.
 4. Choose File, New File, R Markdown, and press Knit. That's your first report.
 
-Keep the tab open during a long run, because the server stops when nobody is connected. The deploy notes below cover larger images, updates, backups and limits.
+Keep the tab open during a long run, because the server stops when nobody is connected. The deploy notes below have the setting that keeps it on, and they cover larger images, updates, backups and limits.
 
 ## Questions
 
@@ -64,7 +64,7 @@ Yes. RStudio Server is open source under the AGPL license, and R itself is free 
 
 ### How much does it cost to self-host RStudio Server?
 
-{cost} The price covers a Machine that runs all month and its disk. The Machine stops when you don't use it, so most people pay for a fraction of those hours.
+{cost} The price covers a Machine that runs all month and its disk. The Machine stops when you don't use it, so most people pay for a fraction of those hours. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a server that sleeps between sessions can fit in it.
 
 ### Will I lose my packages and data when the server stops?
 

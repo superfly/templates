@@ -12,7 +12,7 @@
 
 ## Monthly cost
 
-About $15.23 in Ashburn (`iad`) if it runs all month: $14.78 for the Machine and $0.45 for the volume. While it is stopped, only the volume costs. Outbound data is extra.
+About $15.23 in Ashburn (`iad`) if it runs all month: $14.78 for the Machine and $0.45 for the volume. While it is stopped, only the volume costs. Outbound data is extra. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) allows volumes of up to 5 GB, and this one grows in steps of 3 GB.
 
 ## First sign-in
 

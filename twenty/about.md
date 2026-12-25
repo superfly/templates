@@ -37,7 +37,7 @@ Twenty's own cloud service is billed for each user, and Twenty runs it for you. 
 
 ## Hosting Twenty on Fly.io
 
-This template runs Twenty from its official Docker image on one VM that stays on, which Fly.io calls a Machine. The web app and the background worker run side by side on it. The launch creates a Managed Postgres database for your records, an Upstash Redis database for the job queue and a Tigris bucket for attachments, and connects them over your organization's private network. It also generates the encryption key and gives the app an HTTPS address. You choose a name and a region.
+This template runs Twenty from its official Docker image on one VM that stays on, which Fly.io calls a Machine. The web app and the background worker run side by side on it. The launch creates a Managed Postgres database for your records, an Upstash Redis database for the job queue and a Tigris bucket for attachments. The app reaches both databases over your organization's private network. It also generates the encryption key and gives the app an HTTPS address. You choose a name and a region.
 
 ## Why run Twenty on Fly.io
 
@@ -65,11 +65,11 @@ The self-hosted version is free, with no limit on users or records. Most of the 
 
 ### How much does it cost to self-host Twenty?
 
-{cost} That covers the app, the worker, the database and Redis, for as many users as you invite.
+{cost} The price covers the app, the worker, the database and Redis, for as many users as you invite.
 
 ### Is Twenty a good alternative to HubSpot or Salesforce?
 
-For contacts, companies, deals and workflows, yes, and it is easier to change. It doesn't replace HubSpot's marketing tools or Salesforce's app marketplace. If your team mostly tracks deals, you'll miss little.
+For contacts, companies, deals and workflows, yes, and it is easier to change. It doesn't replace HubSpot's marketing tools or Salesforce's app marketplace. If your team mostly tracks deals, you'll miss little. Attio is the closest hosted tool, and EspoCRM is a lighter one to host yourself.
 
 ### Can I import my data from another CRM?
 

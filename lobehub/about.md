@@ -46,7 +46,7 @@ This template runs LobeHub on one VM that stays on, which Fly.io calls a Machine
 ## After you deploy
 
 1. Create your account with the email address you entered at launch.
-2. Open Settings, choose your AI provider and paste its API key, unless you gave an OpenAI key at launch.
+2. Say hello in a new chat, which answers right away if you gave an OpenAI key at launch. For another provider, open Settings, paste its API key and pick one of its models.
 3. To use knowledge bases and image generation, add a signing key as the second step shows. LobeHub's docs have a button that makes one.
 4. Make your first agent, and give it a file to read.
 
@@ -60,7 +60,7 @@ Yes, to run yourself, also at work. Its community license is based on Apache 2.0
 
 ### How much does it cost to self-host LobeHub?
 
-{cost} The price covers one Machine and a Managed Postgres database, for as many people as you let in. Your model provider's bill comes on top, and depends on which models you use.
+{cost} The price covers one Machine and a Managed Postgres database, for as many people as you let in. Upstash Redis is billed for each command, and LobeHub sends none while nobody uses it. Your model provider's bill comes on top, and depends on which models you use.
 
 ### What are the alternatives to LobeHub?
 

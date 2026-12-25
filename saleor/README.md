@@ -28,7 +28,7 @@ About $30.28 in Ashburn (`iad`): $14.78 for the Machine, $10.00 for Redis, $4.00
 
 ## First sign-in
 
-1. Make your staff account, with the email address that you gave and the password in `DJANGO_SUPERUSER_PASSWORD`:
+1. Make your staff account, with the email address that you gave and the password in `DJANGO_SUPERUSER_PASSWORD`. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer:
 
    ```
    fly ssh console -a <app> --container api -C "python /app/manage.py createsuperuser --noinput"
@@ -47,7 +47,8 @@ Your storefront talks to `https://<app>.fly.dev/graphql/`. Saleor's [Next.js sto
   fly secrets set --stage EMAIL_URL='smtp://<user>:<password>@<host>:587/?tls=True' -a <app>
   ```
 
-- **Email to your customers,** such as order confirmations. Saleor sends these with its [SMTP app](https://docs.saleor.io/developer/app-store/apps/smtp/overview), a small service from its [apps repo](https://github.com/saleor/apps) that you run beside the store. Payments with [Stripe](https://docs.saleor.io/developer/app-store/apps/stripe/overview) work the same way. Install an app with its manifest address, under **Extensions** in the dashboard.
+- **Email to your customers,** such as order confirmations. Saleor sends these with its [SMTP app](https://docs.saleor.io/developer/app-store/apps/smtp/overview), a small service from its [apps repo](https://github.com/saleor/apps) that you run beside the store. Install an app with its manifest address, under **Extensions** in the dashboard.
+- **Payments.** This template has no payment app. Saleor's makers publish the code of [one for Stripe](https://docs.saleor.io/developer/app-store/apps/stripe/overview), also in the apps repo. It needs a DynamoDB table on AWS. The repo has no Dockerfiles for production, so a developer has to build each app.
 - **Usage data is off.** Without `SEND_USAGE_TELEMETRY = "False"` in `[env]`, Saleor sends [usage data](https://docs.saleor.io/setup/usage-telemetry) to its makers each day.
 - **Every other setting** is in Saleor's [configuration page](https://docs.saleor.io/setup/configuration). A setting under `[env]` in `fly.toml` reaches all containers. A secret reaches only the containers that list it.
 

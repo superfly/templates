@@ -40,7 +40,7 @@ ALLOWED_CLIENT_HOSTS = "${app.host}"
 
 [[steps]]
 title = "Make your staff account"
-text = "Run this in a terminal. It uses the email address that you gave."
+text = "Run this in a terminal. It needs flyctl on your computer, and uses the email address that you gave."
 copy = "fly ssh console -a ${app.name} --container api -C \"python /app/manage.py createsuperuser --noinput\""
 
 [[steps]]

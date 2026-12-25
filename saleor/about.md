@@ -53,9 +53,10 @@ The dashboard and the API share one address with HTTPS. Your storefront can run 
 
 ## After you deploy
 
-1. Make your staff account with the command from the first step, sign in to the dashboard, and change your password.
+1. Make your staff account with the command from the first step, which needs [flyctl](https://docs.fly.io/flyctl/install) on your computer. Then sign in to the dashboard, and change your password.
 2. Create a channel with your currency and country, then add a warehouse and your first product.
 3. Point a storefront at your API address.
+4. Set up a payment app before you open the shop.
 
 The deploy notes below cover email, updates, backups and your own domain.
 
@@ -75,7 +76,7 @@ No, and that is the point of a headless platform. Saleor publishes a storefront 
 
 ### Which payment providers work with Saleor?
 
-Saleor takes payments through apps, which are small services that you run beside it. Saleor's makers publish [one for Stripe](https://docs.saleor.io/developer/app-store/apps/stripe/overview), and a developer can write one for another provider.
+Saleor takes payments through apps, and this template doesn't include one. Saleor's makers publish the code of [one for Stripe](https://docs.saleor.io/developer/app-store/apps/stripe/overview). A developer builds it, runs it beside your store and gives it a DynamoDB table on AWS. They can also write an app for another provider.
 
 ### Can one Saleor run several shops?
 

@@ -1,0 +1,24 @@
+{
+  "containers": [
+    {
+      "name": "museum",
+      "image": ".",
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "ENTE_DB_PASSWORD" },
+        { "env_var": "ENTE_KEY_ENCRYPTION" },
+        { "env_var": "ENTE_KEY_HASH" },
+        { "env_var": "ENTE_JWT_SECRET" },
+        { "env_var": "ENTE_S3_B2_EU_CEN_KEY" },
+        { "env_var": "ENTE_S3_B2_EU_CEN_SECRET" },
+        { "env_var": "ENTE_SMTP_PASSWORD" }
+      ]
+    },
+    {
+      "name": "web",
+      "image": "ghcr.io/ente/web:b8e87d0b705a6c0ca19d0719e94adc4424da4c03@sha256:9e3daeb32c14115d428d8cddb927250a24c438dd40ec0cdd5ee25d5374e136af",
+      "stop": { "signal": "SIGQUIT", "timeout": "10s" },
+      "secrets": [{ "env_var": "ENTE_API_ORIGIN" }]
+    }
+  ]
+}

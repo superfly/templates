@@ -1,4 +1,4 @@
-Answer customers, send order updates and run a chatbot on WhatsApp, from any code that can make an HTTP request. [Evolution API](https://evolutionfoundation.com.br) is an open source WhatsApp API that you host yourself. Your bot, CRM or workflow sends messages with one request and gets every reply on a webhook, and no provider adds a fee on top.
+Answer customers, send order updates and run a chatbot on WhatsApp, from any code that can make an HTTP request. [Evolution API](https://evolutionfoundation.com.br) is a WhatsApp API that you host yourself. Your bot, CRM or workflow sends messages with one request and gets every reply on a webhook, and no provider adds a fee on top.
 
 There are two ways to connect a number:
 
@@ -70,7 +70,7 @@ With a QR code, yes. WhatsApp forbids bulk and automated messages from ordinary 
 
 ### Is Evolution API the official WhatsApp API?
 
-No. It is an independent open source project, and Meta doesn't support it. It can send through Meta's official Cloud API, though, and that is the route to choose for a business. You need a Meta business account, a phone number for the API and an access token.
+No. It is an independent project, and Meta doesn't support it. It can send through Meta's official Cloud API, though, and that is the route to choose for a business. You need a Meta business account, a phone number for the API and an access token.
 
 ### Can I connect Evolution API to n8n?
 

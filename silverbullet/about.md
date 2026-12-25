@@ -30,10 +30,6 @@ Logseq is an outliner: every line is a block that you fold, move and link. It is
 
 Trilium Notes, which has a Fly.io template too, sorts notes into a deep tree, has a rich text editor and keeps everything in a database. SilverBullet keeps Markdown files and finds things by links, tags and queries. Pick Trilium to file a large archive with the mouse. Pick SilverBullet to write in Markdown and script the rest.
 
-## Hosted SilverBullet or self-hosting
-
-SilverBullet's site lists companies that run the server for you. PikaPods, for one, installs the updates too, and part of what you pay goes to the project. Hosting it yourself gives you the server, the files and the choice of region, and an update is one changed line and a deploy. Your notes are the same Markdown files either way, so you can start with one and move to the other.
-
 ## Hosting SilverBullet on Fly.io
 
 This template runs SilverBullet from its official image on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for your pages, their history and your accounts. The next visit starts it again. There is no database to set up and nothing to fill in before the launch.

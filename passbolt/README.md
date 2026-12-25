@@ -6,7 +6,9 @@
 
 - **One Machine:** `shared-cpu-2x` with 1 GB and 512 MB of swap, always on.
 - **One volume:** 3 GB at `/etc/passbolt/jwt`, for the database (`mysql`), the server's OpenPGP key and the keys for the phone apps. Passbolt makes the keys on its first start. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Three generated secrets:** `DB_PASSWORD`, `DB_ROOT_PASSWORD` and `SECURITY_SALT`. MariaDB listens only inside the Machine.
+- **Three generated secrets:** `DB_PASSWORD`, `DB_ROOT_PASSWORD` and `SECURITY_SALT`.
+
+MariaDB listens only inside the Machine. On the private network, other apps in your organization can reach Passbolt on port 8080, and also on port 4433: the same sign-in page over HTTPS, with a certificate that the image makes. Port 4433 isn't on the public address.
 
 Destroying the app also destroys the volume.
 
@@ -75,6 +77,12 @@ An invitation that waits in the queue goes out after you save the email settings
 
   ```
   fly ssh console -a <app> --container passbolt -C "/usr/share/php/passbolt/bin/cake passbolt recover_user -c -u bob@example.com"
+  ```
+
+- **`cake passbolt healthcheck` shows FAIL lines about the server key.** A new shell doesn't have the settings that Passbolt makes at its start. This form loads them first:
+
+  ```
+  fly ssh console -a <app> --container passbolt -C "bash -c '. /etc/environment 2>/dev/null; /usr/share/php/passbolt/bin/cake passbolt healthcheck'"
   ```
 
 - **Every page asks for the browser extension.** Add it, then reload the page.

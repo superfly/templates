@@ -11,7 +11,7 @@ It asks for nothing at launch and creates no secrets. Destroying the app destroy
 
 ## Monthly cost
 
-About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. A stopped Machine costs only the volume.
+About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. While it is stopped, you pay only for the volume and for the space that SilverBullet's image takes, both at $0.15 per GB a month.
 
 ## First sign-in
 

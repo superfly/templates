@@ -42,9 +42,9 @@ A live server has two doors. OBS sends video over RTMP, which isn't a web protoc
 
 ## After you deploy
 
-1. Save the admin password that the deploy shows. It is made for your server alone.
-2. Put the server address and your stream key into OBS.
-3. Sign in to the admin page, and add your name, logo and links.
+1. Open the admin page right away and change the admin password and the stream key. Both start with a default that anyone can look up, so until you change them, anyone can sign in or stream to your page.
+2. Put the server address and your new key into OBS.
+3. Add your name, logo and links.
 4. Start a test stream and open your page on a phone.
 
 The deploy notes below cover video quality, updates and backups.
@@ -85,7 +85,7 @@ Yes. Run `fly certs add <domain>`, point its DNS at the app, and set the new add
 
 ## Deploy Owncast on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the IPv4 address and the HTTPS page. A few minutes later you paste your stream key, press Start Streaming in OBS and see yourself live.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the IPv4 address and the HTTPS page. A few minutes later you change the passwords, press Start Streaming in OBS and see yourself live.
 
 ## Links
 

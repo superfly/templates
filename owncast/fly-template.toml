@@ -8,29 +8,16 @@ website = "https://owncast.online"
 source = "https://github.com/owncast/owncast"
 ipv4 = "dedicated"
 
-[secrets]
-ADMIN_PASSWORD = "${random:24}"
-STREAM_KEY = "${random:24}"
-
 [[steps]]
-title = "Save your admin password"
-copy = "${secrets.ADMIN_PASSWORD}"
+title = "Change the admin password and stream key now"
+text = "Until you change them, anyone can sign in as admin with abc123, or stream with it. Under Configuration, Server Setup, set a password, add your own stream key and delete the default one."
+link = "${app.url}/admin"
+link_text = "Open the admin"
 
 [[steps]]
 title = "Point OBS at your server"
-text = "In OBS, choose Settings, Stream, Custom, and use this as the server."
+text = "In OBS, choose Settings, Stream, Custom. Use this server and your new stream key."
 copy = "rtmp://${app.host}/live"
-
-[[steps]]
-title = "Put your stream key in OBS"
-text = "In the same place. Anyone who has it can stream to your server."
-copy = "${secrets.STREAM_KEY}"
-
-[[steps]]
-title = "Sign in as admin with that password"
-text = "Set your stream's name, logo and video quality here."
-link = "${app.url}/admin"
-link_text = "Open the admin"
 
 [targets]
 recommended = "machine"

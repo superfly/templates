@@ -7,7 +7,6 @@
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on.
 - **One volume:** 5 GB at `/app/data`, for the settings database, chat and the live video segments. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **A dedicated IPv4 address.** OBS sends video over raw TCP on port 1935, which Fly.io's shared IPv4 can't carry.
-- **Two generated secrets:** `ADMIN_PASSWORD`, which becomes the admin password at the first start, and `STREAM_KEY`, which OBS needs. Owncast's own default for both, `abc123`, doesn't work here.
 
 ## Monthly cost
 
@@ -15,10 +14,9 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 
 ## First sign-in
 
-1. Save the admin password and the stream key that the deploy shows. To read them later: `fly ssh console -a <app> -C "printenv ADMIN_PASSWORD"`, and the same with `STREAM_KEY`.
-2. In OBS, choose **Settings**, **Stream**, **Custom**. Set the server to `rtmp://<app>.fly.dev/live` and the stream key to yours.
+1. **Change the admin password and the stream key now.** Both start as `abc123`, so until you change them, anyone can sign in as admin or stream to your page. Open `https://<app>.fly.dev/admin` and sign in as `admin` with `abc123`. Under **Configuration**, **Server Setup**, set a new admin password. Then open the **Stream Keys** tab, add your own key, and delete the one called "Default stream key". While it is in the list, `abc123` still works.
+2. In OBS, choose **Settings**, **Stream**, **Custom**. Set the server to `rtmp://<app>.fly.dev/live` and the stream key to your new key.
 3. Start streaming, then open `https://<app>.fly.dev` to watch.
-4. To change your page, open `https://<app>.fly.dev/admin` and sign in as `admin` with the password.
 
 ## Known limits
 
@@ -36,24 +34,21 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 - **The stream from OBS isn't encrypted.** RTMP sends the video and the stream key as plain text. Use this key nowhere else, and replace it if someone else could have it. The web pages use HTTPS.
 - **A large audience:** connect S3-compatible object storage under **Server Setup**, and viewers load the video from there. You can't add a second Machine to share the load.
 - **Chat with accounts only:** require authentication under **Configuration > Chat**.
-- **Change the admin password** in the admin page, under **Configuration**, **Server Setup**. `ADMIN_PASSWORD` counts only at the first start, so the new one stays.
-- **Change the stream key:** `fly secrets set STREAM_KEY=<new key> -a <app>`, which restarts the app. While `STREAM_KEY` is set, keys from the admin page don't work. To use those instead, for example one key for each person, run `fly secrets unset STREAM_KEY -a <app>`, then right away open **Configuration**, **Server Setup**, **Stream Keys** and replace `abc123`. Until you do, anyone can stream to your page with it.
 - **A lost admin password:** when you aren't live, run `cd /app && ./owncast -adminpassword '<new password>'` in `fly ssh console`. It saves the password, then stops with an "address already in use" error, as expected. Run `fly apps restart <app>` to make the new password work.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change the Server URL under **Configuration > General**.
 
 ## Troubleshooting
 
-- **OBS can't connect.** Check that `fly ips list -a <app>` shows a dedicated `v4` address, and that the stream key is the value of `STREAM_KEY`. The log says `invalid streaming key` for a wrong key.
+- **OBS can't connect.** Check that `fly ips list -a <app>` shows a dedicated `v4` address, and that the stream key is the new one. The log says `invalid streaming key` for a wrong key.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.38 | `iad` | 22 s |
 | Dec 18, 2026 | v0.5.38 | `iad` | 23 s |
 
-On Dec 24, the generated password signed in and `abc123` got 401. A password changed in the admin page survived a restart and a redeploy. A stream with `abc123` was rejected, and one with the generated key went live. A new `STREAM_KEY` replaced the old one, and after `STREAM_KEY` was removed, `abc123` worked until a new key in the admin page replaced it.
+The admin signed in with `abc123` and changed the password and the stream key; afterwards `abc123` got 401. A stream with the old key was rejected. A 720p test stream with the new key went live, and the HLS segments played back. During the stream, 49 playlist requests a second for 30 seconds all answered 200, and the Machine kept 225 MB of 460 MB free. The password and stream key survived a restart and a redeploy.
 
-On Dec 18, a 720p test stream went live, and the HLS segments played back. During the stream, 49 playlist requests a second for 30 seconds all answered 200, and the Machine kept 225 MB of 460 MB free.
+On Dec 24, in local Docker, a stream with `abc123` was accepted after a new key was added, and rejected after the default key was deleted.
 
 The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo.

@@ -17,7 +17,7 @@ People usually weigh Docmost against the hosted tools they pay for now, and agai
 
 ### Docmost vs Confluence
 
-Confluence is Atlassian's wiki, with deep ties to Jira, a large marketplace of add-ons and a price for each user. Docmost has the parts most teams use every day, spaces, permissions, comments, page history and diagrams, in a lighter editor, and its community edition has no price per user. Pick Confluence if your work lives in Jira and its add-ons. Pick Docmost if you want a wiki that everyone in the company can open.
+Confluence is Atlassian's wiki, with deep ties to Jira, a large marketplace of add-ons and a price for each user. Docmost has the parts most teams use every day, spaces, permissions, comments, page history and diagrams, in a lighter editor, and its community edition has no price per user. Pick Confluence if your work lives in Jira and its add-ons. Pick Docmost if you want to open the wiki to the whole company without counting seats.
 
 ### Docmost vs Notion
 

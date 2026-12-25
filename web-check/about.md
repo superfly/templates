@@ -29,7 +29,7 @@ BuiltWith is about technology: what a site runs, what it ran years ago, and paid
 
 You can try Web-Check for free at its maker's site, web-check.xyz. A copy of your own gives you scans that don't share a public server with strangers, room for your own API keys, and an API you can call from your scripts.
 
-This template runs the official image on one VM that stays on, which Fly.io calls a Machine, with no disk of its own, because Web-Check saves nothing. The Machine has enough memory for the browser that takes the screenshots. Web-Check has no sign-in, and a scanner that is open to the world soon scans things for strangers. So the template gives it no public address: you open it through a private tunnel from your computer, with one command. There is nothing else to configure.
+This template runs the official image on one VM that stays on, which Fly.io calls a Machine, with no disk of its own, because Web-Check saves nothing. The Machine has enough memory for the browser that takes the screenshots. Web-Check has no sign-in, and a scanner that is open to the world soon scans things for strangers. So the template gives it no public address: you open it through a private tunnel from your computer, with one command from Fly.io's command line tool.
 
 ## Why run Web-Check on Fly.io
 
@@ -41,7 +41,7 @@ This template runs the official image on one VM that stays on, which Fly.io call
 
 ## After you deploy
 
-1. Run the one `fly proxy` command from the deploy's first step and leave it open.
+1. Install [flyctl](https://docs.fly.io/flyctl/install), Fly.io's command line tool, then run the `fly proxy` command from the deploy's first step and leave it open.
 2. Open `http://localhost:3000`, enter your own domain and wait for the cards to fill in.
 3. Start with the Advisory card at the top, which sorts the findings into warnings and passes.
 4. Fix one thing, and scan again.
@@ -56,7 +56,7 @@ Yes. It is open source under the MIT license, with no paid tier and no account. 
 
 ### How much does it cost to self-host Web-Check?
 
-{cost} The software costs nothing, so the cost is the server: here, one Machine with enough memory to run a browser, billed by Fly.io. It stays on, so you can start a scan at any time, and you can run as many as you like.
+{cost} The software costs nothing, so the cost is the server: here, one Machine with enough memory to run a browser, billed by Fly.io. It stays on, so you can start a scan at any time, and you can run as many as you like, one after another.
 
 ### Which checks work without API keys?
 

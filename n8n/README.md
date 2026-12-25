@@ -9,7 +9,7 @@
   - `runners`: n8n's task runner, where the code in Code nodes runs. It doesn't get the encryption key or the database password.
 - **One Managed Postgres cluster** on the Developer plan.
 - **Two generated secrets:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n, and `N8N_RUNNERS_AUTH_TOKEN`, which the runner uses to connect to n8n.
-- **One empty secret:** `N8N_SMTP_PASS`, for the password of your SMTP server.
+- **Six email secrets,** `N8N_SMTP_HOST` and the others in [Set up email](#set-up-email). They hold no mail server until you set one.
 
 Destroying the app leaves the Postgres cluster, which keeps costing money until you destroy it too.
 
@@ -25,21 +25,21 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 
 ## Set up email
 
-With an SMTP server, n8n sends password resets and invites.
+With an SMTP server, n8n sends password resets and invites. One command turns it on, and n8n restarts with the new settings:
 
-1. Add your server's settings to `[env]` in `fly.toml`. If you launched from the dashboard, run `fly config save -a <app>` in an empty folder to get the file.
+```sh
+fly secrets set -a <app> \
+  N8N_SMTP_HOST=smtp.example.com \
+  N8N_SMTP_PORT=587 \
+  N8N_SMTP_SSL=false \
+  N8N_SMTP_USER='<user>' \
+  N8N_SMTP_PASS='<password>' \
+  N8N_SMTP_SENDER='n8n <n8n@example.com>'
+```
 
-   ```toml
-   N8N_SMTP_HOST = "smtp.example.com"
-   N8N_SMTP_USER = "<user>"
-   N8N_SMTP_SENDER = "n8n <n8n@example.com>"
-   ```
+For port 465, use `N8N_SMTP_PORT=465` and `N8N_SMTP_SSL=true`.
 
-   n8n uses port 465 with SSL. For port 587, also add `N8N_SMTP_PORT = "587"` and `N8N_SMTP_SSL = "false"`.
-2. Set the password: `fly secrets set --stage N8N_SMTP_PASS=<password> -a <app>`
-3. Run `fly deploy`.
-
-**Any other secret needs one more edit.** A container gets only the secrets it lists, so also add the secret's name to the `secrets` of the `n8n` container, in `containers.json`, or on the `machine_config` line of `fly.toml` after a dashboard launch.
+**Any other secret needs one more edit.** A container gets only the secrets it lists, so also add the secret's name to the `secrets` of the `n8n` container, in `containers.json`, or on the `machine_config` line of `fly.toml` after a dashboard launch. Then run `fly deploy`.
 
 ## Move an older install to the runner
 
@@ -47,7 +47,7 @@ An install whose `fly.toml` has no `machine_config` line runs Code nodes inside 
 
 1. Back up the database: `fly mpg backup create <cluster id>`.
 2. Get the app's `fly.toml`. If you launched from the dashboard, run `fly config save -a <app>` in an empty folder.
-3. Copy this folder's [`containers.json`](containers.json) next to `fly.toml`. Run `fly secrets list -a <app>`, and add each secret you set yourself to the `n8n` container's `secrets`. n8n stops getting any secret you leave out.
+3. Copy this folder's [`containers.json`](containers.json) next to `fly.toml`. Run `fly secrets list -a <app>`, and make the `n8n` container's `secrets` match it: add each secret you set yourself, and delete each `N8N_SMTP_` line your app has no secret for. n8n stops getting any secret you leave out.
 4. In `fly.toml`, add these lines above the first `[section]`:
 
    ```toml
@@ -64,7 +64,7 @@ An install whose `fly.toml` has no `machine_config` line runs Code nodes inside 
    ```
 
    Then replace the `image` line with the one in this folder's [`fly.toml`](fly.toml).
-5. Create the runner's token: `fly secrets set --stage N8N_RUNNERS_AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`. If the app has no `N8N_SMTP_PASS`, create an empty one: `fly secrets set --stage N8N_SMTP_PASS= -a <app>`. Without both, the deploy fails and the old version keeps running.
+5. Create the runner's token: `fly secrets set --stage N8N_RUNNERS_AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`. Without it, the deploy fails and the old version keeps running.
 6. Run `fly deploy`.
 
 ## Known limits
@@ -112,6 +112,6 @@ On Dec 25, a new launch in `iad` was healthy in 2 min 23 s. A JavaScript Code no
 
 On Dec 24, one address asked for password resets until it was refused. Another address was still answered, and a faked address header didn't get around the limit.
 
-On Dec 25, n8n signed in to a test mail server with the password from `fly secrets set`, and sent a password reset.
+On Dec 25, the one command in [Set up email](#set-up-email) made n8n sign in to a test mail server and send a password reset.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

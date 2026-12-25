@@ -7,7 +7,12 @@
         { "env_var": "N8N_ENCRYPTION_KEY", "name": "N8N_ENCRYPTION_KEY" },
         { "env_var": "DB_POSTGRESDB_PASSWORD", "name": "DB_POSTGRESDB_PASSWORD" },
         { "env_var": "N8N_RUNNERS_AUTH_TOKEN", "name": "N8N_RUNNERS_AUTH_TOKEN" },
-        { "env_var": "N8N_SMTP_PASS", "name": "N8N_SMTP_PASS" }
+        { "env_var": "N8N_SMTP_HOST", "name": "N8N_SMTP_HOST" },
+        { "env_var": "N8N_SMTP_PORT", "name": "N8N_SMTP_PORT" },
+        { "env_var": "N8N_SMTP_SSL", "name": "N8N_SMTP_SSL" },
+        { "env_var": "N8N_SMTP_USER", "name": "N8N_SMTP_USER" },
+        { "env_var": "N8N_SMTP_PASS", "name": "N8N_SMTP_PASS" },
+        { "env_var": "N8N_SMTP_SENDER", "name": "N8N_SMTP_SENDER" }
       ]
     },
     {

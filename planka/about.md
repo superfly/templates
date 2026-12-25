@@ -1,4 +1,4 @@
-Put the whole team's work on one board, without counting heads. Planka is a kanban board that you host yourself, a self-hosted alternative to Trello that will feel familiar in the first minute. You make a project, add lists, and drag cards across as work gets done. Everyone who has the board open sees the card move. Teams choose it because it looks good, because there is no cap on boards and no fee for each person, and because their files stay on infrastructure they control.
+Put the whole team's work on one board, without counting heads. [Planka](https://planka.app) is a kanban board that you host yourself, a self-hosted alternative to Trello that will feel familiar in the first minute. You make a project, add lists, and drag cards across as work gets done. Everyone who has the board open sees the card move. Teams choose it because it looks good, because there is no cap on boards and no fee for each person, and because their files stay on infrastructure they control.
 
 This template gives you Planka on Fly.io with its database, its file storage and an HTTPS address already connected. A few minutes after you choose Deploy, you're dragging your first card.
 

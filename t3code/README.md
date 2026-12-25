@@ -43,6 +43,12 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 - **T3 Code sends pseudonymous usage data.** To turn it off, add `--env DO_NOT_TRACK=1` to `sprite-env services create` in `setup.sh` and run it again. The [telemetry page](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/telemetry.md) lists what it sends.
 - Not tested: a real agent answer (the test signed in to no provider), a browser sign-in through the private URL with a Fly.io sign-in, `arm64`, T3 Connect, the mobile app, and an upgrade.
 
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your threads, projects and paired browsers.
+- **Back up:** push your branches to Git. Projects are in `~/work`, and threads are in `~/.t3`. To copy a folder to your computer, run `fly sprites file pull -s <sprite> -r work ./t3-work`.
+
 ## Troubleshooting
 
 - **The pairing page says the link is invalid.** It was used already or is over an hour old. Make a new one.

@@ -38,6 +38,11 @@ Anyone in your Fly.io organization can open it the same way.
 - **It may stay awake for a while.** In the test it was still awake 7 minutes after the last request, so a wake from sleep wasn't measured.
 - Not tested: an upgrade.
 
+## Update and back up
+
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It downloads the model again for the new version. The old version stays in `~/.local/lib/kokoro-fastapi-<old version>`: delete that folder when the new one works.
+- **Back up:** the Sprite holds nothing of yours. Keep the audio files that you download.
+
 ## Troubleshooting
 
 - **`fly sprites proxy` says the port is in use.** Use another port, such as `fly sprites proxy -s <sprite> 18880:8880`, and open `http://localhost:18880/web`.

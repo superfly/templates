@@ -1,0 +1,33 @@
+format = 1
+
+name = "Miniflux"
+summary = "A fast, minimalist RSS reader that works with popular phone apps"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://miniflux.app"
+source = "https://github.com/miniflux/v2"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+ADMIN_PASSWORD = "${random:24}"
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "The username is admin. Then add your first feed, or import your feeds from an OPML file."
+link = "${app.url}"
+link_text = "Open Miniflux"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Miniflux checks your feeds all day, so it needs to keep running."

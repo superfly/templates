@@ -5,7 +5,7 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-4x` with 4 GB and 512 MB of swap, always on, with four containers. `postiz` has the site, the API and the worker that publishes. `temporal` keeps the schedule and starts each post at its time. `postgres` holds the data of both. `valkey`, a free Redis-compatible store, holds sign-ins to networks that are in progress.
-- **One volume:** 5 GB at `/var/lib/postgresql`, for the database (`18`) and your images and videos (`uploads`). Fly.io takes a snapshot each day and keeps it for 5 days.
+- **One volume:** 5 GB at `/var/lib/postgresql`, for the database (`18`) and your images and videos (`uploads`). It grows by 5 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Three generated secrets:** `JWT_SECRET`, which signs sessions, `ENCRYPTION_KEY`, which encrypts the access tokens of your channels in the database, and a password for Postgres.
 - **27 empty secrets:** one for each key in the table below, and `OPENAI_API_KEY` and `RESEND_API_KEY`. A container can't start without a secret that it lists, so they exist from the start, and you fill in only those you need.
 
@@ -18,12 +18,12 @@ Destroying the app also destroys the volume.
 
 ## Monthly cost
 
-About $27.54 in Ashburn (`iad`): $26.79 for the Machine and $0.75 for the volume. Outbound data is extra. [X charges for each post](https://docs.x.com/x-api/getting-started/pricing), and OpenAI bills you for the AI features.
+About $27.54 in Ashburn (`iad`): $26.79 for the Machine and $0.75 for the volume. Each 5 GB that the volume grows adds $0.75. Outbound data is extra. [X charges for each post](https://docs.x.com/x-api/getting-started/pricing), and OpenAI bills you for the AI features.
 
 ## First sign-in
 
 1. **Create your account at once,** with an email and a password. The first person who signs up owns this Postiz. After that, sign-up is closed. The Google button works only with the YouTube keys from the table below.
-2. Choose **Add Channel**. These ask only for your own login, a token or a key from your profile: Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy, Nostr and Listmonk.
+2. Choose **Add Channel**. These ask only for your own login, a token or a key from your profile: Bluesky, WordPress, Dev.to, Hashnode, Lemmy, Nostr and Listmonk.
 3. For the other networks, set up their keys first: see below.
 4. Choose **Create Post**, pick a channel and a time.
 
@@ -131,8 +131,8 @@ New accounts then have to confirm their address first.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 56 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 3 min 9 s |
 
-The test signed up the first owner in a browser, saw the next visitor refused, and invited two teammates. It connected a WordPress site and published posts at their time, one with an image. Posts that came due during a restart and during a stop went out once each when Postiz was back. The account, an upload and the schedule survived redeploys. In the database, a channel's token was encrypted. A draft's link opened without an account, and a visitor's comment was saved. The password reset and the database copy above worked, and five people working without a pause for 25 seconds had no errors.
+The test signed up the first owner in a browser, saw the next visitor refused, and invited two teammates. It connected a WordPress site and published posts at their time, one with an image. Posts that came due during a restart and during a stop went out once each when Postiz was back. The account, an upload and the schedule survived redeploys. The volume grew from 5 GB to 10 GB in under a minute when it was more than 80% full, with no restart. In the database, a channel's token was encrypted. A draft's link opened without an account, and a visitor's comment was saved. The password reset and the database copy above worked, and five people working without a pause for 25 seconds had no errors.
 
 The logo is [`postiz.svg`](https://github.com/gitroomhq/postiz-app/blob/326cae9e8efc97794a8d75a42301b92425e0de50/apps/frontend/public/postiz.svg) from the Postiz repo.

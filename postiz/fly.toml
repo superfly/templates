@@ -28,6 +28,9 @@ machine_config = "containers.json"
   source = "postiz_data"
   destination = "/var/lib/postgresql"
   initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
 
 [http_service]
   internal_port = 5000

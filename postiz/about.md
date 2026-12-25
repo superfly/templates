@@ -29,7 +29,7 @@ Mixpost is another scheduler that you can host yourself, built with PHP and Lara
 
 Postiz's makers run Postiz Cloud, with a price that depends on channels, posts and AI use. Its big advantage is approval: LinkedIn, Meta, TikTok and the others have already accepted Postiz Cloud, so you connect a channel with two clicks. See [Postiz Cloud's pricing](https://postiz.com/pricing).
 
-When you host Postiz yourself, you get the same features with no limit on channels, posts or people. In return, you make your own developer app at each big network, once, and some of them take days or weeks to approve it. Until TikTok approves yours, your posts there stay private. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr need none of that: you connect them with your own login or token. Running Postiz also means a database, a Redis store, a workflow engine called Temporal, file storage and HTTPS. This template sets them up.
+When you host Postiz yourself, you get the same features with no limit on channels, posts or people. In return, you make your own developer app at each big network, once, and some of them take days or weeks to approve it. Until TikTok approves yours, your posts there stay private. Bluesky, WordPress, Dev.to, Hashnode, Lemmy and Nostr need none of that: you connect them with your own login or token. Running Postiz also means a database, a Redis store, a workflow engine called Temporal, file storage and HTTPS. This template sets them up.
 
 ## Hosting Postiz on Fly.io
 
@@ -60,7 +60,7 @@ Yes. Postiz is open source under the AGPL license, and the self-hosted edition h
 
 ### How much does it cost to self-host Postiz?
 
-{cost} The price covers one Machine that runs Postiz, its scheduler and its database, and a Volume for your files. It is the same for one channel and for fifty.
+{cost} The price covers one Machine that runs Postiz, its scheduler and its database, and a Volume for your files. It is the same for one channel and for fifty. The Volume's part grows with your files.
 
 ### What are the alternatives to Postiz?
 
@@ -68,11 +68,11 @@ Buffer, Hootsuite, Later and Metricool are hosted schedulers that charge by chan
 
 ### Which social networks work with Postiz?
 
-X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Reddit, Bluesky, Mastodon, Discord, Slack, Telegram, Google Business Profile and more than a dozen others, along with blogs on WordPress, Medium, Dev.to and Hashnode.
+X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Reddit, Bluesky, Mastodon, Discord, Slack, Telegram, Google Business Profile and more than a dozen others, along with blogs on WordPress, Dev.to and Hashnode.
 
 ### Do I need API keys for each network?
 
-For the big ones, yes. You make a developer app at LinkedIn, Meta, TikTok or X and give its two keys to Postiz. X charges for each post, and more for a post with a link. Bluesky, WordPress, Dev.to, Hashnode, Medium, Lemmy and Nostr work with your own login or token. Telegram needs only a bot, which takes a minute to make.
+For the big ones, yes. You make a developer app at LinkedIn, Meta, TikTok or X and give its two keys to Postiz. X charges for each post, and more for a post with a link. Bluesky, WordPress, Dev.to, Hashnode, Lemmy and Nostr work with your own login or token. Telegram needs only a bot, which takes a minute to make.
 
 ### Can my team or my clients use it?
 

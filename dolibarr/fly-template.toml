@@ -32,7 +32,7 @@ options = [
   { label = "United States", value = "US" },
 ]
 default = "US"
-help = "It sets the tax rates and the company fields that your country uses."
+help = "It sets the currency, the tax rates and the company fields that your country uses."
 
 [inputs.DOLI_ADMIN_LOGIN]
 label = "Your user name"
@@ -58,7 +58,7 @@ copy = "${secrets.DOLI_ADMIN_PASSWORD}"
 
 [[steps]]
 title = "Sign in"
-text = "Use the user name you chose, or admin. Then open Setup. Under Company/Organization, set your currency, address and logo, because Dolibarr starts with euros. Under Emails, add your mail server."
+text = "Use the user name you chose, or admin. Then open Setup. Under Company/Organization, set your address and logo. Under Emails, add your mail server."
 link = "${app.url}"
 link_text = "Open Dolibarr"
 

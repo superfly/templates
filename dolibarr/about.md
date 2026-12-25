@@ -47,7 +47,7 @@ This template runs Dolibarr on one VM that stays on, which Fly.io calls a Machin
 ## After you deploy
 
 1. Copy the admin password from the first step. The launch shows it once.
-2. Sign in, open Setup, Company/Organization, and set your currency, address and logo.
+2. Sign in, open Setup, Company/Organization, and set your address and logo. The currency is already your country's.
 3. Add your mail server under Setup, Emails, so that quotes and invoices can go to customers.
 4. Add a customer and a product, and write your first quote.
 5. Add your team under Users & Groups, and give each person permissions.
@@ -70,7 +70,7 @@ Odoo, if you want more apps and a partner to set them up. ERPNext, for manufactu
 
 ### Is Dolibarr hard to set up?
 
-Not with this template. You type your company's name, choose a country and a region, and wait about two minutes. Then you set the currency and the logo. On a server of your own you would install PHP and a database, run the installer and add a scheduled job.
+Not with this template. You type your company's name, choose a country and a region, and wait about two minutes. Then you add your address and logo. On a server of your own you would install PHP and a database, run the installer and add a scheduled job.
 
 ### Can I do my accounting in Dolibarr?
 

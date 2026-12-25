@@ -24,7 +24,7 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 
 ## Known limits
 
-- **Long videos take time to convert.** A 10-second clip was ready 24 s after the upload. A 15-minute film was ready after about 23 minutes. The CPU sets the speed: shared CPUs run at full speed for a short time and then slow down.
+- **Long videos take time to convert.** A 10-second clip was ready 24 s after the upload. A 15-minute film was ready after 23 minutes in one test and 33 in another. The CPU sets the speed: shared CPUs run at full speed for a short time and then slow down.
 - **If you publish many long videos,** set `size = "performance-1x"` under `[[vm]]` in `fly.toml` and deploy. Its CPU doesn't slow down, and the same film took 16 minutes. That Machine costs $33.00 a month instead of $17.55.
 - **Choose the domain first.** Other sites remember your videos by their address. A change later breaks those links.
 - **Videos are on the volume.** It grows by itself up to 100 GB. For more, raise `auto_extend_size_limit` in `fly.toml` and deploy. PeerTube can use a bucket too, but the bucket must be public, so the template doesn't set one up.
@@ -43,7 +43,7 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 - **Stay on Postgres 18.** A new major version can't read the old files.
 - **Keep a copy of your own.** Snapshots last 5 days.
   1. Write the database to a file: `fly ssh console -a <app> --container postgres -C "pg_dump -U peertube -d peertube -f /data/peertube.sql"`.
-  2. Copy everything to your computer: `fly ssh sftp get -R /data --container peertube -a <app>`. To restore the database, use `peertube.sql`, not the files in `postgres`.
+  2. Copy everything to your computer, when no video is converting, because that makes the copy slow: `fly ssh sftp get -R /data --container peertube -a <app>`. To restore the database, use `peertube.sql`, not the files in `postgres`.
   3. Delete the file from the volume: `fly ssh console -a <app> --container postgres -C "rm /data/peertube.sql"`.
 - **Keep the secret with the backup:** `fly ssh console -a <app> --container peertube -C "printenv PEERTUBE_SECRET"`.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `PEERTUBE_WEBSERVER_HOSTNAME` in `fly.toml` to the domain, and deploy. If the site already has videos, also run this command:

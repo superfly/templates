@@ -1,0 +1,48 @@
+container = "monica"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# It has two settings files in base64. Monica's makes Apache read the visitor's address from Fly-Client-IP,
+# because the image trusts X-Real-IP, which a visitor can fake. MariaDB's puts the database on the volume.
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/monica:4.1.2-apache@sha256:65095821c17843a0af17ddc9d6594084b15d824ca5bc1409037c9ccccb8e8318"
+
+[env]
+  APP_ENV = "production"
+  APP_DISABLE_SIGNUP = "true"
+  SESSION_SECURE_COOKIE = "true"
+  DB_HOST = "127.0.0.1"
+  DB_DATABASE = "monica"
+  DB_USERNAME = "monica"
+  CACHE_DRIVER = "database"
+  SESSION_DRIVER = "database"
+  QUEUE_CONNECTION = "sync"
+  LOG_CHANNEL = "stderr"
+  MAIL_MAILER = "log"
+  MARIADB_DATABASE = "monica"
+  MARIADB_USER = "monica"
+
+[[mounts]]
+  source = "monica_data"
+  destination = "/var/www/html/storage"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/login"
+    grace_period = "120s"
+    interval = "30s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

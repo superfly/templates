@@ -19,7 +19,7 @@ MailHog was the usual choice for years, and its last release is from 2020. Mailp
 
 ### Mailpit vs Mailtrap
 
-Mailtrap's Email Sandbox is a hosted service with separate inboxes for projects, team access and ready reports. Its plans set how many test emails you can send in a month. Mailpit has no monthly count and no price per inbox, and the messages stay on your server. Pick Mailtrap if you want separate inboxes for each client and nothing to run. Pick Mailpit if one shared inbox is enough.
+Mailtrap's Email Sandbox is a hosted service with separate inboxes for projects, team access and ready reports. Its plans set how many test emails you can send in a month. Mailpit has no monthly count and no price per inbox, and the messages stay on your own server, one small enough to fit in Fly.io's Free plan. Pick Mailtrap if you want separate inboxes for each client and nothing to run. Pick Mailpit if one shared inbox is enough.
 
 ### Mailpit vs a real mail provider's test mode
 

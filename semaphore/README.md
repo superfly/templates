@@ -39,6 +39,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **Terraform and OpenTofu state:** give them a remote backend, such as an S3 bucket. Without one, a restart deletes the state file, which sits in `/tmp`.
 - **Time zone:** schedules use UTC. To change that, set `SEMAPHORE_SCHEDULE_TIMEZONE` under `[env]` in `fly.toml` and deploy.
 - **Servers on a closed network:** install a runner, a copy of Semaphore, inside that network. Set `SEMAPHORE_USE_REMOTE_RUNNER = "true"` under `[env]`, deploy, and add the runner under **Runners**. Every job then runs on a runner.
+- **Add people:** nobody can sign up. Add each person under **Users**, then to a project under **Team**.
 - **Who can run what:** a Task Runner can only start the task templates that exist. A Manager or an Owner can change what a template runs, so they can run any command on that project's servers and on this Machine, where `config.json` and the database unlock every project's keys.
 - **A lost admin password:** in `fly ssh console`, run `semaphore user change-by-login --login admin --password <new password> --config /var/lib/semaphore/config/config.json`.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change `SEMAPHORE_WEB_ROOT` in `fly.toml` and deploy.

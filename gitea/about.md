@@ -15,7 +15,7 @@ This template runs Gitea on Fly.io with a disk for your repositories and an HTTP
 
 ### Gitea vs GitHub
 
-GitHub is where most open source lives, and nothing matches its community, its marketplace and its hosted CI. Gitea gives you the same way of working on a server you control, with no per-user plan and no rules but your own. Pick GitHub if you want outside contributors to find you. Pick Gitea for private work, for code that has to stay on your own server, or as a second home for repositories you can't afford to lose.
+GitHub is where most open source lives, and nothing matches its community, its marketplace and its hosted CI. Gitea gives you the same way of working on a server you control, with no per-user plan and no rules but your own, on a server small enough to fit in Fly.io's Free plan. Pick GitHub if you want outside contributors to find you. Pick Gitea for private work, for code that has to stay on your own server, or as a second home for repositories you can't afford to lose.
 
 ### Gitea vs GitLab
 

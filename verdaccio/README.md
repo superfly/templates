@@ -15,7 +15,7 @@ At most $4.14 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 
 ## First sign-in
 
-1. Create your account right after the deploy: `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the URL can make it. After the first account, Verdaccio refuses new ones.
+1. Create your account right after the deploy: `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the URL can make it. After the first account, Verdaccio refuses new ones. Choose a long password: Verdaccio accepts one of three characters.
 2. Use the registry: `npm config set registry https://<app>.fly.dev`, or put `registry=https://<app>.fly.dev` in a project's `.npmrc`. Public packages still install: Verdaccio fetches them from npmjs.com.
 3. Publish with `npm publish`.
 

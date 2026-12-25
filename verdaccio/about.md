@@ -15,7 +15,7 @@ This template runs Verdaccio on Fly.io, closed to strangers, with a disk for you
 
 ### Verdaccio vs npm private packages
 
-npm's own paid plans let you publish private packages next to the public ones. There is nothing to run, access is per user and team, and you pay for each member. Verdaccio has no price per person and keeps the packages on your server. Pick npm if you want zero upkeep and have a small team. Pick Verdaccio if many people or build servers need access, or if you want the cached copies too.
+npm's own paid plans let you publish private packages next to the public ones. There is nothing to run, access is per user and team, and you pay for each member. Verdaccio has no price per person and keeps the packages on your own server, one small enough to fit in Fly.io's Free plan. Pick npm if you want zero upkeep and have a small team. Pick Verdaccio if many people or build servers need access, or if you want the cached copies too.
 
 ### Verdaccio vs GitHub Packages
 

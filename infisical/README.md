@@ -20,6 +20,7 @@ About $27.39 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres and $10
 1. Copy the setup token: `fly ssh console -a <app> -C "printenv INSTANCE_SETUP_TOKEN"`
 2. Open `https://<app>.fly.dev/admin/signup` now, before you store anything. Create the Super Admin and paste the token. Nobody can make this account without it.
 3. Name your organization, and leave **Invite only** on.
+4. Save the encryption key somewhere outside Infisical: `fly ssh console -a <app> -C "printenv ENCRYPTION_KEY"`
 
 Then create a project, add a secret, and read it with the [Infisical CLI](https://infisical.com/docs/cli/overview). Set `INFISICAL_DOMAIN=https://<app>.fly.dev` so the CLI uses your server and not Infisical's own.
 

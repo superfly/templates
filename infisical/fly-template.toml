@@ -32,6 +32,11 @@ text = "Paste the setup token when the form asks for it."
 link = "${app.url}/admin/signup"
 link_text = "Create account"
 
+[[steps]]
+title = "Save the encryption key"
+text = "This command prints it. Keep it outside Infisical: without it, nobody can read your secrets, not even from a backup."
+copy = "fly ssh console -a ${app.name} -C \"printenv ENCRYPTION_KEY\""
+
 [targets]
 recommended = "machine"
 

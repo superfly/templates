@@ -1,4 +1,4 @@
-Take your API keys out of Slack messages, shared .env files and old CI settings, and keep them in one place. [Infisical](https://infisical.com) is an open source secrets manager: people look up what they need in a dashboard, and your apps fetch their secrets when they start. When you rotate a key, you change it once. When someone leaves, you remove one account instead of wondering what they still have.
+Take your API keys out of Slack messages, shared .env files and old CI settings, and keep them in one place. [Infisical](https://infisical.com) is an open source secrets manager, a self-hosted alternative to Doppler and HashiCorp Vault: people look up what they need in a dashboard, and your apps fetch their secrets when they start. When you rotate a key, you change it once. When someone leaves, you remove one account instead of wondering what they still have.
 
 Self-host Infisical on Fly.io and your secrets sit in a database you own, on an address you choose, with no fee for each person or server that uses them. This template sets up Infisical, Postgres, Redis and HTTPS, and it protects the first admin account with a setup token that only you can see.
 
@@ -63,7 +63,7 @@ Yes. The core is open source under the MIT license, with no limit on people, pro
 
 ### How much does it cost to self-host Infisical?
 
-{cost} That covers the server, the database and Redis, for as many people and apps as you connect.
+{cost} The price covers the server, the database and Redis, for as many people and apps as you connect.
 
 ### Is Infisical a good alternative to HashiCorp Vault?
 
@@ -85,9 +85,9 @@ Yes. The Infisical operator for Kubernetes copies secrets from your server into 
 
 Yes. Drop a .env file on an environment in the dashboard, and Infisical reads each line as a secret. You can also set them in bulk with the CLI.
 
-### Does Infisical need Redis?
+### What are the alternatives to Infisical?
 
-Yes, for its job queue and rate limits. This template creates it for you, on a plan that doesn't throw away keys when it fills up.
+Doppler, if you want a hosted service. AWS Secrets Manager, if everything you run is on AWS. HashiCorp Vault or OpenBao, if a platform team needs database logins made on demand.
 
 ## Deploy Infisical on Fly.io
 

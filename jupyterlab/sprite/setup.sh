@@ -7,7 +7,7 @@ DATA="$HOME/jupyter"
 SETTINGS="$HOME/.jupyter/settings.env"
 
 uv tool install --quiet --force --python 3.13 "jupyterlab==$VERSION" \
-  --with ipykernel --with numpy --with pandas --with matplotlib --with scipy
+  --with ipykernel --with numpy --with pandas --with matplotlib --with scipy --with pip
 
 if [ ! -f "$SETTINGS" ]; then
   : "${JUPYTER_TOKEN:?Pass JUPYTER_TOKEN}"

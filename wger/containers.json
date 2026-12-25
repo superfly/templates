@@ -1,0 +1,112 @@
+{
+  "containers": [
+    {
+      "name": "wger",
+      "image": ".",
+      "user": "root",
+      "secrets": [
+        {
+          "env_var": "CSRF_TRUSTED_ORIGINS",
+          "name": "CSRF_TRUSTED_ORIGINS"
+        },
+        {
+          "env_var": "DJANGO_DB_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        },
+        {
+          "env_var": "EMAIL_HOST_PASSWORD",
+          "name": "EMAIL_HOST_PASSWORD"
+        },
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "SITE_URL",
+          "name": "SITE_URL"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "wget",
+              "-q",
+              "-O",
+              "/dev/null",
+              "http://127.0.0.1:8000/api/v2/version/"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 240,
+          "failure_threshold": 12
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "env": {
+        "POSTGRES_USER": "wger",
+        "POSTGRES_DB": "wger",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        {
+          "env_var": "POSTGRES_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "pg_isready",
+              "-h",
+              "127.0.0.1",
+              "-U",
+              "wger",
+              "-d",
+              "wger"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "nginx",
+      "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "depends_on": [
+        {
+          "name": "wger",
+          "condition": "healthy"
+        }
+      ],
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "c2VydmVyIHsKICBsaXN0ZW4gODA7CiAgY2xpZW50X21heF9ib2R5X3NpemUgMTAwTTsKCiAgbG9jYXRpb24gLyB7CiAgICBwcm94eV9wYXNzIGh0dHA6Ly8xMjcuMC4wLjE6ODAwMDsKICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICBwcm94eV9yZWFkX3RpbWVvdXQgMjQwczsKICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaG9zdDsKICAgIHByb3h5X3NldF9oZWFkZXIgWC1SZWFsLUlQICRodHRwX2ZseV9jbGllbnRfaXA7CiAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkaHR0cF9mbHlfY2xpZW50X2lwOwogICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkaHR0cF94X2ZvcndhcmRlZF9wcm90bzsKICAgIHByb3h5X2Nvb2tpZV9mbGFncyB+IHNlY3VyZTsKICB9CgogIGxvY2F0aW9uIC9zdGF0aWMvIHsKICAgIGFsaWFzIC92YXIvbGliL3Bvc3RncmVzcWwvd2dlci9zdGF0aWMvOwogICAgYWRkX2hlYWRlciBDYWNoZS1Db250cm9sICJuby1jYWNoZSIgYWx3YXlzOwoKICAgIGxvY2F0aW9uIH4gIl4vc3RhdGljLyguK1wuWzAtOWEtZl17MTJ9XC5bXi4vXSspJCIgewogICAgICBhbGlhcyAvdmFyL2xpYi9wb3N0Z3Jlc3FsL3dnZXIvc3RhdGljLyQxOwogICAgICBhZGRfaGVhZGVyIENhY2hlLUNvbnRyb2wgInB1YmxpYywgbWF4LWFnZT0zMTUzNjAwMCwgaW1tdXRhYmxlIiBhbHdheXM7CiAgICB9CiAgfQoKICBsb2NhdGlvbiAvbWVkaWEvIHsKICAgIGFsaWFzIC92YXIvbGliL3Bvc3RncmVzcWwvd2dlci9tZWRpYS87CiAgfQp9Cg=="
+        }
+      ]
+    }
+  ]
+}

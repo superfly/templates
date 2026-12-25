@@ -11,7 +11,7 @@ trap 'cd / && sudo umount "$root"' EXIT
 cd "$root"
 
 content() {
-  find . -type f ! -name '*.pyc' -print0 | xargs -0 -P "$(nproc)" -n 200 grep "$@" >> "$found" || true
+  find . -type f ! -name '*.pyc' -print0 | xargs -0 -P "$(nproc)" -n 200 sh -c 'grep "$@" || [ $? = 1 ]' grep "$@" >> "$found"
 }
 
 find . -type f \( -name '.env' -o -name '.env.*' -o -name '*_history' -o -name .netrc -o -name .npmrc \

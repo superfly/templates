@@ -29,7 +29,7 @@ InvoiceShelf is a smaller invoicing app that you can also host yourself, and it 
 
 Invoice Ninja's makers run a hosted service with a free plan for a handful of clients. The Pro plan lifts that limit, and the Enterprise plan adds more users, permissions and file uploads. They look after the server and the updates. See [Invoice Ninja's pricing](https://invoiceninja.com/pricing-plans/).
 
-The self-hosted edition includes the Pro and Enterprise features. One thing is held back: PDFs and the client portal carry the Invoice Ninja name until you buy a yearly white-label license. Running it yourself normally means a web server, a database, a queue, a scheduler, a way to make PDFs, HTTPS and a set of secrets. This template sets them up.
+The self-hosted edition includes the Pro and Enterprise features. Two things need a yearly license from the makers: taking the Invoice Ninja name off PDFs and the client portal, and sending e-invoices over the Peppol network. Running it yourself normally means a web server, a database, a queue, a scheduler, a way to make PDFs, HTTPS and a set of secrets. This template sets them up.
 
 ## Hosting Invoice Ninja on Fly.io
 
@@ -56,7 +56,7 @@ The deploy notes below cover email, updates, backups, your own domain and a lost
 
 ### Is Invoice Ninja free?
 
-Hosting it yourself has no license fee, and clients, users and invoices aren't limited. The code is public under the Elastic License, which lets you run it for your business but not resell it as a service. An optional yearly license removes the Invoice Ninja name from what your clients see. Fly.io bills the Machine and the Volume, and your payment provider takes its usual fee.
+Hosting it yourself has no license fee, and clients, users and invoices aren't limited. The code is public under the Elastic License, which lets you run it for your business but not resell it as a service. An optional yearly license removes the Invoice Ninja name from what your clients see, and lets your server send e-invoices over Peppol. Fly.io bills the Machine and the Volume, and your payment provider takes its usual fee.
 
 ### How much does it cost to self-host Invoice Ninja?
 
@@ -78,13 +78,17 @@ Stripe, PayPal, Square, GoCardless, Mollie, Authorize.net, Braintree, Razorpay a
 
 Yes, for iPhone and Android, and there are apps for computers too. Choose the self-hosted option when you sign in, and type your app's address. The website also works in a phone's browser.
 
+### Does Invoice Ninja support e-invoices?
+
+Yes. It makes e-invoices in formats such as ZUGFeRD and Facturae, and you download the file from a normal invoice. To send them over the Peppol network, a self-hosted server needs the makers' yearly license and a registration with them.
+
 ### Is my financial data safe?
 
 Your data is on a Volume that is encrypted at rest, and the database takes no connection from outside the Machine. The keys for your payment provider are encrypted again by the app. Fly.io takes a snapshot each day and keeps it for five days, so download a copy of the database now and then.
 
 ## Deploy Invoice Ninja on Fly.io
 
-Choose Deploy, enter your email and pick a region. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and shows your admin password. Sign in, add a client, and send the invoice you have been putting off.
+Choose Deploy, enter your email and pick a region. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and shows your admin password. Sign in, connect your mail server, add a client, and send the invoice you have been putting off.
 
 ## Links
 

@@ -30,13 +30,22 @@ Nobody can sign up. Add people under **Settings > User Management**.
 - **A restart or a deploy takes the site down for about 30 seconds.** Emails that wait in the queue are kept.
 - **One Machine only.** A second one would be a separate, empty Invoice Ninja.
 - **Never change `APP_KEY`, `MARIADB_PASSWORD` or `MARIADB_ROOT_PASSWORD`.** A new `APP_KEY` makes encrypted data unreadable. MariaDB reads its two on its first start only, so a new one locks Invoice Ninja out.
-- **Your clients see "Invoice Ninja"** on PDFs and in their portal. A yearly [white-label license](https://invoiceninja.github.io/en/self-host/self-host-white-labeling) from its makers removes it. Every other feature is included.
+- **Your clients see "Invoice Ninja"** on PDFs and in their portal. A yearly [white-label license](https://invoiceninja.github.io/docs/self-host/self-host-white-labeling) from its makers removes it.
+- **E-invoices over the Peppol network need that license too,** and a registration with the makers. Set `LICENSE_KEY = "<key>"` under `[env]` in `fly.toml` and run `fly deploy`. Downloading an e-invoice as a file needs no license. Every other feature is included.
 - **Documents from the template designer are slow with 2 GB.** Gotenberg makes the normal invoices, quotes and client statements. Custom templates, and reports saved as PDF, use a second Chrome inside the Invoice Ninja image. In the test they took about 50 seconds each, and one of three failed. With `memory = "4gb"` under `[[vm]]` in `fly.toml` and a `fly deploy`, only the first after a restart was slow, and the next ones took 2 seconds. The Machine then costs more.
-- Not tested: real mail, live payments, a recurring invoice or a reminder that comes due, e-invoicing, bank sync, the phone apps, a custom domain, and an upgrade.
+- Not tested: a public mail provider, live payments, a recurring invoice or a reminder that comes due, the Peppol network, bank sync, the phone apps, a custom domain, and an upgrade.
 
 ## Email
 
-Invoice Ninja uses port 587 with TLS. Set all five values at once, and the app restarts with them:
+Connect your mail server in the app, with no restart:
+
+1. Open **Settings > Email Settings** and set **Email Provider** to **SMTP**.
+2. Fill in **From Email**, **Host**, **Port**, **Encryption**, **Username** and **Password** from your mail provider.
+3. Choose **Send Test Email**. When it arrives, choose **Save**.
+
+Invoices, reminders and password resets then go through that server.
+
+**Or set it with a command,** for every company in this Invoice Ninja. It uses port 587 with TLS. Set all five values at once, and the app restarts with them:
 
 ```
 fly secrets set -a <app> MAIL_MAILER=smtp MAIL_HOST=<server> MAIL_USERNAME=<user> MAIL_PASSWORD=<password> MAIL_FROM_ADDRESS=<address>
@@ -81,9 +90,9 @@ Under **Settings > Online Payments**, add Stripe, PayPal or another provider wit
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 31 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 46 s |
 
-The admin signed in with a browser, and a stranger couldn't sign up. A client, an invoice with a logo, its PDF and an uploaded file survived a restart and a redeploy. The client's link opened the invoice without a sign-in. The worker made a report, and the scheduler ran its jobs. Forty invoice emails were asked for, Valkey was stopped hard and the Machine was restarted, and the log had each email once. Mail settings reached Invoice Ninja after `fly secrets set`. A database copy and a password reset worked with the commands above.
+The admin signed in with a browser, and a stranger couldn't sign up. A client, an invoice with a logo, its PDF and an uploaded file survived a restart and a redeploy. The client's link opened the invoice without a sign-in. The worker made a report, and the scheduler ran its jobs. Forty invoice emails were asked for, Valkey was stopped hard and the Machine was restarted, and the log had each email once. With a test mail server set under **Email Settings**, the test email, an invoice to a client and a password reset arrived. Mail settings also reached Invoice Ninja after `fly secrets set`. An e-invoice was downloaded as a file. A database copy and a password reset worked with the commands above.
 
 Load: five people who listed and created invoices and opened PDFs without a pause got no errors from the app. Half of the PDFs took 2.3 seconds or less, and 600 MB of memory stayed free. The client portal's own rate limit refused 5 of 35 page loads from one address.
 

@@ -36,7 +36,7 @@ copy = "${secrets.IN_PASSWORD}"
 
 [[steps]]
 title = "Sign in"
-text = "Add your company and a client, then make your first invoice."
+text = "Connect your mail server first. Until you do, invoices don't reach your clients, and no error shows."
 link = "${app.url}"
 link_text = "Open Invoice Ninja"
 

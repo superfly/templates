@@ -2,7 +2,7 @@ container = "nextcloud"
 swap_size_mb = 512
 kill_timeout = "30s"
 
-# In containers.json, image "." is the one from [build]. The cron container runs Nextcloud's background jobs.
+# In containers.json, image "." is the one from [build].
 machine_config = "containers.json"
 
 [build]

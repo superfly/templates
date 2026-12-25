@@ -30,7 +30,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 - **The first start takes about 5 minutes.** Twenty builds its database before it answers.
 - **No email yet.** Password resets and invitations by email need your SMTP server: set `EMAIL_DRIVER=SMTP`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `EMAIL_SMTP_HOST`, `EMAIL_SMTP_PORT`, `EMAIL_SMTP_USER` and `EMAIL_SMTP_PASSWORD`. Until then, invite people with the link in **Settings > Members**.
 - **Gmail, Outlook and calendar sync need your own OAuth app** at Google or Microsoft. Twenty's [setup guide](https://docs.twenty.com/developers/self-host/capabilities/setup) lists the settings.
-- **New secrets need two edits.** A container gets only the secrets that `containers.json` lists, so add the name there for `web` and `worker`, then deploy.
+- **New secrets need two edits.** A container gets only the secrets that its own list names. After a launch, the containers are in the `machine_config` line of the app's `fly.toml`: add the name to `web` and `worker` there, then deploy.
 - **Paid features are off.** SSO, custom roles with rules for each field and record, SCIM, audit logs and IP allowlists need a paid plan from Twenty.
 - **Few database connections.** The Developer plan has few to share, so `PG_POOL_MAX_CONNECTIONS` is 4 for each container. Raise it with a larger Postgres plan.
 - **Redis needs `?family=0`** at the end of `REDIS_URL`: its private address is IPv6 only. The template adds it.
@@ -38,7 +38,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it. Copy [`containers.json`](containers.json) into the same folder.
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it. The containers are in its `machine_config` line.
 - **Keep the encryption key.** `fly ssh console -a <app> --container web -C "printenv ENCRYPTION_KEY"` prints it. Without it, a restored backup loses its connected accounts. Never change it.
 - **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Twenty updates its own database when it starts, so read its [upgrade guide](https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide) first.

@@ -1,4 +1,4 @@
-Put your code on a Git server that no company can sell, close or change under you. Forgejo is a free, open source alternative to GitHub that you host yourself, developed by a community under the non-profit Codeberg. It has repositories, pull requests with code review, issues, project boards, a wiki, a package registry and built-in CI, in an interface that GitHub users know already. People pick it because all of it is free software, with no paid edition holding features back.
+Put your code on a Git server that no company can sell, close or change under you. [Forgejo](https://forgejo.org) is a free, open source alternative to GitHub that you host yourself, developed by a community under the non-profit Codeberg. It has repositories, pull requests with code review, issues, project boards, a wiki, a package registry and built-in CI, in an interface that GitHub users know already. People pick it because all of it is free software, with no paid edition holding features back.
 
 This template runs Forgejo on Fly.io with a disk for your repositories and an HTTPS address, ready for your first push a few minutes after you choose Deploy.
 

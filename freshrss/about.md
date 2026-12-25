@@ -53,7 +53,7 @@ Yes. It's open source under the AGPL-3.0 license, with no paid edition and no li
 
 ### How much does it cost to self-host an RSS reader?
 
-FreshRSS needs one very small Machine and a Volume. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} FreshRSS needs one very small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to FreshRSS?
 

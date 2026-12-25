@@ -56,7 +56,7 @@ Yes. It is open source under the AGPL-3.0, with no paid edition, no ads and no c
 
 ### How much does it cost to self-host SearXNG?
 
-The software costs nothing, so the cost is the server: here, one small Machine, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, one small Machine, billed by Fly.io. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to SearXNG?
 

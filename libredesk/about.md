@@ -53,7 +53,7 @@ Yes. It's open source under the AGPL-3.0 license, with every feature in the one 
 
 ### How much does it cost to self-host Libredesk?
 
-One small Machine and a database, plus a little for Redis and attachments as you use them. The price doesn't change when you add agents. This page shows the monthly cost before you deploy.
+{cost} The price covers one small Machine and a database. Redis and attachments add a little as you use them, and the price doesn't change when you add agents.
 
 ### What are the alternatives to Libredesk?
 

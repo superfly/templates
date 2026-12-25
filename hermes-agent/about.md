@@ -60,7 +60,7 @@ Yes. It is open source under the MIT license. The model isn't included: OpenRout
 
 ### How much does it cost to self-host Hermes Agent?
 
-The software costs nothing, so the cost is the server: here, one Machine that stays on and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. The model is a separate bill, and it depends on how much you ask and which model answers.
+{cost} The software costs nothing, so the cost is the server: here, one Machine that stays on and a Volume, billed by Fly.io. The model is a separate bill, and it depends on how much you ask and which model answers.
 
 ### What are the alternatives to Hermes Agent?
 

@@ -52,7 +52,7 @@ Yes. Kener is open source under the MIT license, with no paid edition, no subscr
 
 ### How much does it cost to self-host Kener?
 
-The software costs nothing, so the cost is the server, the disk and Redis, all billed by Fly.io. This page shows that monthly cost before you deploy. The template uses Upstash's fixed Redis plan, because Kener's queue sends Redis a steady stream of commands that would cost more on pay-as-you-go.
+{cost} The software costs nothing, so the cost is the server, the disk and Redis, all billed by Fly.io. The template uses Upstash's fixed Redis plan, because Kener's queue sends Redis a steady stream of commands that would cost more on pay-as-you-go.
 
 ### What are the alternatives to Kener?
 

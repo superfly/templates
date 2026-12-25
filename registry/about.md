@@ -57,7 +57,7 @@ Yes. The project is called Distribution, it belongs to the Cloud Native Computin
 
 ### How much does it cost to host a private Docker registry?
 
-The software costs nothing, so the cost is one small Machine, which stops when idle, and the Volume. This page shows the most it costs in a month at the starting size. More images need more storage, and data that leaves Fly.io is billed too.
+{cost} The software costs nothing, so the cost is one small Machine and the Volume at its starting size. More images need more storage.
 
 ### What are the alternatives to Docker Registry?
 

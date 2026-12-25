@@ -63,7 +63,7 @@ Yes. The open source edition, which this template runs, is free under the AGPL-3
 
 ### How much does it cost to self-host SFTPGo?
 
-The software costs nothing, so the cost is one small Machine, a Volume and the IPv4 address, however many users you add. This page shows that monthly cost before you deploy. Data that people download is billed too.
+{cost} The software costs nothing, so the cost is one small Machine, a Volume and the IPv4 address, however many users you add. Data that people download is billed too.
 
 ### What are the alternatives to SFTPGo?
 

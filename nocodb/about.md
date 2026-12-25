@@ -63,7 +63,7 @@ The Community Edition is free to host, with no charge per user, for your own bus
 
 ### How much does it cost to self-host NocoDB?
 
-The software costs nothing, so the cost is one Machine and a Volume, whatever the number of editors. This page shows that monthly cost before you deploy. A busy team may want more memory, which costs more.
+{cost} The software costs nothing, so the cost is one Machine and a Volume, whatever the number of editors. A busy team may want more memory, which costs more.
 
 ### What are the alternatives to NocoDB?
 

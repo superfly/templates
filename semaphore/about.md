@@ -57,7 +57,7 @@ Yes. The Community edition is open source under the MIT license, with no price p
 
 ### How much does it cost to self-host Semaphore UI?
 
-The software costs nothing, so the cost is one small Machine and a Volume. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Semaphore UI?
 

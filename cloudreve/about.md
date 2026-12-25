@@ -57,7 +57,7 @@ Most families and small teams don't. The free edition has uploads, sharing, prev
 
 ### How much does it cost to self-host Cloudreve?
 
-The software costs nothing, so the cost is one small Machine and a Volume the size of your files, whatever the number of accounts. This page shows that monthly cost before you deploy. Data that people download is billed too.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume the size of your files, whatever the number of accounts. Data that people download is billed too.
 
 ### What are the alternatives to Cloudreve?
 

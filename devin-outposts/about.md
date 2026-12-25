@@ -63,7 +63,7 @@ Outposts are part of Devin's Pro, Max and Teams plans, and the dispatcher in thi
 
 ### How much does it cost to self-host Devin's machines?
 
-The dispatcher has a small fixed cost, which this page shows. On top of that, each session's Sprite costs compute while Devin works and storage while it sleeps. Your Devin plan is billed by Cognition.
+{cost} The fixed part is the dispatcher. On top of that, each session's Sprite costs compute while Devin works and storage while it sleeps. Your Devin plan is billed by Cognition.
 
 ### What are the alternatives?
 

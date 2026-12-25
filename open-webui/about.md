@@ -60,7 +60,7 @@ Yes. There is no charge per user and no paid edition you need. Its license lets 
 
 ### How much does it cost to self-host Open WebUI?
 
-The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. The model usage is on your AI provider's bill, and for light use it is often less than a chat subscription. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and an Open WebUI just for you can fit in it when you choose the Sprite.
+{cost} The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. The model usage is on your AI provider's bill, and for light use it is often less than a chat subscription. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and an Open WebUI just for you can fit in it when you choose the Sprite.
 
 ### What are the alternatives to Open WebUI?
 

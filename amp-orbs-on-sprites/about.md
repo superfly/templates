@@ -63,7 +63,7 @@ The connecting service is open source under the MIT license, and Amp doesn't cha
 
 ### How much does it cost to self-host Amp Orbs?
 
-There is a fixed part, the small Machine that stays connected, and this page shows its monthly cost. The rest follows your use: Sprites cost compute while agents work and storage while they sleep.
+{cost} The fixed part is the small Machine that stays connected. The rest follows your use: Sprites cost compute while agents work and storage while they sleep.
 
 ### What do I need before I start?
 

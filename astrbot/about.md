@@ -53,7 +53,7 @@ Yes. AstrBot is open source under the AGPL-3.0 license, with no paid edition and
 
 ### How much does it cost to host AstrBot?
 
-The software costs nothing, so the cost is one small Machine and a Volume, plus what your model provider charges. This page shows the monthly cost on Fly.io before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume, plus what your model provider charges. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to AstrBot?
 

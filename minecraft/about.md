@@ -58,7 +58,7 @@ The server software is. Mojang's server is a free download, and the image is ope
 
 ### How much does it cost to self-host a Minecraft server?
 
-The software costs nothing, so the cost is the server: here, one Machine, a Volume and an IPv4 address, billed by Fly.io. This page shows that monthly cost before you deploy.
+{cost} The software costs nothing, so the cost is the server: here, one Machine, a Volume and an IPv4 address, billed by Fly.io.
 
 ### What are the alternatives to running my own server?
 

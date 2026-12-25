@@ -54,7 +54,7 @@ Yes. It is open source under the AGPL-3.0 license, and its makers say it always 
 
 ### How much does it cost to host SillyTavern?
 
-The app costs nothing, so the cost is one Machine, which stops when you don't play, and a small Volume. This page shows the most it costs in a month. The model is separate, and its price depends on the one you pick and how long your chats are. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a SillyTavern that runs a few hours a day can fit in it, because it stops when nobody uses it.
+{cost} The app costs nothing, so the cost is one Machine, which stops when you don't play, and a small Volume. The model is separate, and its price depends on the one you pick and how long your chats are. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a SillyTavern that runs a few hours a day can fit in it, because it stops when nobody uses it.
 
 ### What are the alternatives to SillyTavern?
 

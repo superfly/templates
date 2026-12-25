@@ -59,7 +59,7 @@ Yes. The open source edition is free under the Apache 2.0 license, for commercia
 
 ### How much does it cost to self-host LangBot?
 
-LangBot charges nothing for the open source edition, so the cost is one Machine and a Volume, plus your model provider's usage. This page shows the monthly cost on Fly.io before you deploy.
+{cost} LangBot charges nothing for the open source edition, so the cost is one Machine and a Volume, plus your model provider's usage.
 
 ### What are the alternatives to LangBot?
 

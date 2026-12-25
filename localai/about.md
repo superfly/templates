@@ -60,7 +60,7 @@ Yes. It is open source under the MIT license, with no paid edition and no charge
 
 ### How much does it cost to self-host LocalAI?
 
-The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. The Machine stops when nobody uses it, so a quiet month costs less than a busy one.
+{cost} The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. A quiet month costs less than a busy one.
 
 ### What are the alternatives to LocalAI?
 

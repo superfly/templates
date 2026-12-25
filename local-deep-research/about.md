@@ -57,7 +57,7 @@ Yes. It is open source under the MIT license, with no paid edition. The model pr
 
 ### How much does it cost to host Local Deep Research?
 
-The software costs nothing, so you pay for one Machine and a Volume, plus the model calls. This page shows the monthly cost on Fly.io before you deploy. A smaller model for everyday questions keeps the rest low.
+{cost} The software costs nothing, so you pay for one Machine and a Volume, plus the model calls. A smaller model for everyday questions keeps the rest low.
 
 ### What are the alternatives to Local Deep Research?
 

@@ -59,7 +59,7 @@ Yes. It is open source under the AGPL-3.0 license. You pay for the server, and f
 
 ### How much does it cost to self-host PDFMathTranslate?
 
-The software costs nothing, so the cost is the server: a Sprite, billed for the time it's awake. Asleep, it costs only its stored data. This page shows the cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between papers can fit in it.
+{cost} The software costs nothing, so the Sprite is the whole cost. Asleep, it costs only its stored data. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between papers can fit in it.
 
 ### What are the alternatives to PDFMathTranslate?
 

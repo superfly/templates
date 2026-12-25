@@ -55,7 +55,7 @@ Yes. Scriberr is open source under the MIT license, and the speech models it use
 
 ### How much does it cost to self-host Scriberr?
 
-The software costs nothing, so the cost is the server: a Sprite, billed for the time it's awake and the work it does. Asleep, it costs only its stored data, most of which is the speech models. This page shows the cost before you deploy.
+{cost} The software costs nothing, so the cost is the server: a Sprite, billed for the time it's awake and the work it does. Asleep, it costs only its stored data, most of which is the speech models.
 
 ### What are the alternatives to Scriberr?
 

@@ -63,7 +63,7 @@ Yes. It's open source under the AGPL-3.0 license, and a server of your own has n
 
 ### How much does it cost to self-host Vikunja?
 
-One very small Machine and a Volume, for one person or many. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one very small Machine and a Volume, for one person or many. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Vikunja?
 

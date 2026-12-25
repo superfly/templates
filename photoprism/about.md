@@ -61,7 +61,7 @@ PhotoPrism is made by a small independent team and paid for by its members. A me
 
 ### How much does it cost to self-host PhotoPrism?
 
-The cost is one Machine and a Volume the size of your photo collection, whatever the number of people who look at it. This page shows the monthly cost to start with before you deploy, and each added gigabyte costs a little more.
+{cost} The cost is one Machine and a Volume the size of your photo collection, whatever the number of people who look at it. That is for the starting Volume, and each added gigabyte costs a little more.
 
 ### What are the alternatives to PhotoPrism?
 

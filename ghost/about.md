@@ -64,7 +64,7 @@ Yes, when you host it yourself. It is open source under the MIT license, and it 
 
 ### How much does it cost to self-host Ghost?
 
-The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. A mail service for newsletters is extra, and its price depends on how many emails you send.
+{cost} The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. A mail service for newsletters is extra, and its price depends on how many emails you send.
 
 ### What are the alternatives to Ghost?
 

@@ -60,7 +60,7 @@ Yes. The gateway is open source under the MIT license, with no charge per reques
 
 ### How much does it cost to self-host LiteLLM?
 
-The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so light use costs less. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a LiteLLM that runs a few hours a day can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io for the time it runs. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a LiteLLM that runs a few hours a day can fit in it.
 
 ### What are the alternatives to LiteLLM?
 

@@ -5,7 +5,7 @@ This template runs Kavita on Fly.io with a disk for your files and an HTTPS addr
 ## What you can do with Kavita
 
 - **Read comics the way they were drawn.** Choose single pages, double pages or one long scroll for webtoons, and set the reading direction for each series.
-- **Read books in the browser.** Open EPUB and PDF files, change the font and the theme, and keep highlights and notes.
+- **Read books in the browser.** Open EPUB and PDF files on any screen. In an EPUB, change the font and the theme, and keep highlights and notes.
 - **Pick up where you stopped.** Start a volume on a tablet and finish it on your phone, at the same page.
 - **Read it in the app you like.** Kavita speaks OPDS, a standard that many reading apps know, and it can sync with a Kobo e-reader.
 - **Share with your family.** Give each person an account, choose the libraries they see, and set an age limit for the children.
@@ -15,7 +15,7 @@ This template runs Kavita on Fly.io with a disk for your files and an HTTPS addr
 
 ### Kavita vs Komga
 
-Komga is the closest relative: a free, open source media server for comics, manga, magazines and ebooks, with OPDS and Kobo sync. It has a clean, simple library and is quick to learn. Kavita puts more into the reading itself, with highlights and notes in books, custom fonts and themes, and home screen shelves made from your own filters. Pick Komga if you mostly read comics and like a plain library. Pick Kavita if comics and novels share the shelf.
+Komga is the closest relative: a free, open source media server for comics, manga, magazines and ebooks, with OPDS and Kobo sync. It has a clean, simple library and is quick to learn. Kavita puts more into the reading itself, with highlights and notes in books and home screen shelves made from your own filters. Pick Komga if you mostly read comics and like a plain library. Pick Kavita if comics and novels share the shelf.
 
 ### Kavita vs Calibre-Web
 
@@ -28,12 +28,6 @@ Kindle is a shop with very good e-readers, and the books you buy there stay in A
 ### Kavita vs Audiobookshelf
 
 Audiobookshelf, which has a Fly.io template too, is for listening. It plays audiobooks and podcasts and has apps for your phone. Kavita is for reading. Many people run both, one for the ears and one for the eyes.
-
-## Hosted Kavita or self-hosting
-
-PikaPods runs Kavita for you, installs the updates, and gives a part of the price to the project. Hosting it yourself gives you the disk, the backups and the choice of region, and the shelf can grow by the gigabyte.
-
-Kavita+ is something else. It is a paid add-on from Kavita's developer that fetches ratings, reviews and recommendations from the internet and works with a server that you host. Everything on this page works without it.
 
 ## Hosting Kavita on Fly.io
 
@@ -66,7 +60,7 @@ Yes. Kavita is open source under the GPL-3.0 license, with no limit on books or 
 
 ### How much does it cost to self-host Kavita?
 
-{cost} The software costs nothing, so the cost is one Machine and a Volume the size of your collection. Each page you read and each book you download leaves the server, and that data is billed too.
+{cost} The software costs nothing, so the cost is one Machine and a Volume the size of your collection.
 
 ### Which files can Kavita read?
 

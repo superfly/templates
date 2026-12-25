@@ -53,7 +53,7 @@ Self-hosting Ente normally means a Linux box, Docker Compose, a database, an S3 
 1. Sign up in the browser. The first account is the admin.
 2. Read the six-digit code in the app's log, and save your recovery key.
 3. Install Ente Photos on your phone, tap the first screen seven times, and paste your server's address.
-4. Give your account more than the first 10 GB, then turn on backup.
+4. Give your account more space with [Ente's command line tool](https://ente.com/help/cli/), then turn on backup. Each account starts small, so do it before the first big upload.
 
 The deploy notes below cover adding people, email, updates and backups.
 
@@ -65,7 +65,7 @@ Yes. The server and the apps are open source under the AGPL license, and there i
 
 ### How much does it cost to self-host Ente?
 
-{cost} The price covers the Machine and the database. The first 5 GB of photos are free, and after that you pay a few cents a month for each gigabyte you store. Ente itself charges nothing.
+{cost} The price covers the Machine and the database. Photos are extra: you pay Tigris prices for each gigabyte that you store, and the deploy notes show what a library costs. Ente itself charges nothing.
 
 ### Can the person who runs the server see my photos?
 
@@ -82,6 +82,10 @@ Yes. Export your library with Google Takeout and import it with Ente's desktop a
 ### Do the normal phone apps work with my own server?
 
 Yes. Ente Photos from the App Store, Google Play or F-Droid can use your server. Tap the first screen seven times to open the developer settings, and enter the address there.
+
+### What are the alternatives to Ente?
+
+Immich, if you want plain files on your own disk and a bigger server. PhotoPrism, for a large archive from cameras. Google Photos, for the best editing tools. iCloud Photos, if everyone has Apple devices. Ente's own service, for the same app with no server.
 
 ### Can I get my photos out again?
 

@@ -1,0 +1,35 @@
+container = "kimai"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/kimai/kimai2:2.77.0@sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849"
+
+[env]
+  MARIADB_DATABASE = "kimai"
+  MARIADB_USER = "kimai"
+  MARIADB_PASSWORD = "kimai"
+  MARIADB_USER_HOST = "127.0.0.1"
+
+[[mounts]]
+  source = "kimai_data"
+  destination = "/opt/kimai/var/data"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 8001
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/robots.txt"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "2m"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

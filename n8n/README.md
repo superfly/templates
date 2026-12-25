@@ -9,6 +9,7 @@
   - `runners`: n8n's task runner, where the code in Code nodes runs. It doesn't get the encryption key or the database password.
 - **One Managed Postgres cluster** on the Developer plan.
 - **Two generated secrets:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n, and `N8N_RUNNERS_AUTH_TOKEN`, which the runner uses to connect to n8n.
+- **One empty secret:** `N8N_SMTP_PASS`, for the password of your SMTP server.
 
 Destroying the app leaves the Postgres cluster, which keeps costing money until you destroy it too.
 
@@ -22,14 +23,23 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4 for Postgres. Outb
 2. Save a copy of the encryption key: `fly ssh console -a <app> -C "printenv N8N_ENCRYPTION_KEY"`
 3. Build a workflow. Its webhook URL already uses the app's address.
 
-## Add a secret
+## Set up email
 
-A container gets only the secrets it lists, so `fly secrets set` alone doesn't reach n8n. For an SMTP password, for example:
+With an SMTP server, n8n sends password resets and invites.
 
-1. Add `{ "env_var": "N8N_SMTP_PASS", "name": "N8N_SMTP_PASS" }` to the `secrets` of the `n8n` container in `containers.json`.
-2. Run `fly secrets set --stage N8N_SMTP_PASS=<password> -a <app>`, then `fly deploy`.
+1. Add your server's settings to `[env]` in `fly.toml`. If you launched from the dashboard, run `fly config save -a <app>` in an empty folder to get the file.
 
-If you launched from the dashboard, you have no `containers.json`. Run `fly config save -a <app>` in an empty folder, and add the secret to the JSON on the `machine_config` line of the `fly.toml` it writes.
+   ```toml
+   N8N_SMTP_HOST = "smtp.example.com"
+   N8N_SMTP_USER = "<user>"
+   N8N_SMTP_SENDER = "n8n <n8n@example.com>"
+   ```
+
+   n8n uses port 465 with SSL. For port 587, also add `N8N_SMTP_PORT = "587"` and `N8N_SMTP_SSL = "false"`.
+2. Set the password: `fly secrets set --stage N8N_SMTP_PASS=<password> -a <app>`
+3. Run `fly deploy`.
+
+**Any other secret needs one more edit.** A container gets only the secrets it lists, so also add the secret's name to the `secrets` of the `n8n` container, in `containers.json`, or on the `machine_config` line of `fly.toml` after a dashboard launch.
 
 ## Move an older install to the runner
 
@@ -54,7 +64,7 @@ An install whose `fly.toml` has no `machine_config` line runs Code nodes inside 
    ```
 
    Then replace the `image` line with the one in this folder's [`fly.toml`](fly.toml).
-5. Create the runner's token. Without it, the deploy fails and the old version keeps running: `fly secrets set --stage N8N_RUNNERS_AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`
+5. Create the runner's token: `fly secrets set --stage N8N_RUNNERS_AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`. If the app has no `N8N_SMTP_PASS`, create an empty one: `fly secrets set --stage N8N_SMTP_PASS= -a <app>`. Without both, the deploy fails and the old version keeps running.
 6. Run `fly deploy`.
 
 ## Known limits
@@ -68,7 +78,7 @@ An install whose `fly.toml` has no `machine_config` line runs Code nodes inside 
 - **Python Code nodes are slow on this size.** Each run takes about 10 times the CPU of a JavaScript one. For more than an occasional run, use a bigger CPU.
 - **Python Code nodes can't import modules,** not even `json`. The runner's image allows none.
 - **An upgrade changes the database.** Back up first: `fly mpg backup create <cluster id>`.
-- **No email.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password until you add n8n's SMTP settings. Set the SMTP password by the steps in [Add a secret](#add-a-secret).
+- **No email.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password until you [set up email](#set-up-email).
 - **Some requests are limited per visitor address,** such as 20 password resets in 5 minutes. `N8N_PROXY_HOPS = "2"` in `fly.toml` makes n8n count each visitor's own address.
 - Not tested: a custom domain.
 
@@ -101,5 +111,7 @@ JavaScript and Python Code nodes ran in the `runners` container. The owner accou
 On Dec 25, a new launch in `iad` was healthy in 2 min 23 s. A JavaScript Code node that kept the CPU busy for 6 seconds did its work in `runners`, not in `n8n`, and a Python one ran there too.
 
 On Dec 24, one address asked for password resets until it was refused. Another address was still answered, and a faked address header didn't get around the limit.
+
+On Dec 25, n8n signed in to a test mail server with the password from `fly secrets set`, and sent a password reset.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

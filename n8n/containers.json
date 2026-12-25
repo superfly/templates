@@ -6,7 +6,8 @@
       "secrets": [
         { "env_var": "N8N_ENCRYPTION_KEY", "name": "N8N_ENCRYPTION_KEY" },
         { "env_var": "DB_POSTGRESDB_PASSWORD", "name": "DB_POSTGRESDB_PASSWORD" },
-        { "env_var": "N8N_RUNNERS_AUTH_TOKEN", "name": "N8N_RUNNERS_AUTH_TOKEN" }
+        { "env_var": "N8N_RUNNERS_AUTH_TOKEN", "name": "N8N_RUNNERS_AUTH_TOKEN" },
+        { "env_var": "N8N_SMTP_PASS", "name": "N8N_SMTP_PASS" }
       ]
     },
     {

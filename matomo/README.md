@@ -76,7 +76,7 @@ The last page has two options that are on: visitor locations, and hiding the las
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 47 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 41 s |
 
 The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart and the two update commands. The dump and the settings file copied off, and the archive command ran.
 

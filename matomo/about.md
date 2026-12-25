@@ -5,7 +5,7 @@ This template runs your own Matomo on Fly.io with its database next to it. You o
 ## What you can do with Matomo
 
 - **See what brings people in.** Compare search, social posts, other sites and your own campaigns, and see which of them lead to a sale.
-- **Follow a single visit.** The visits log shows the pages, clicks and searches of one visitor in order. It explains a drop in sign-ups faster than a chart does.
+- **Follow a single visit.** The visits log shows the pages, clicks and searches of one visitor in order. It can explain a drop in sign-ups that a chart only shows.
 - **Set goals and track orders.** Count sign-ups and downloads, or connect a shop to see revenue for each channel.
 - **Manage tags without a developer.** Matomo has its own tag manager for the scripts you would otherwise add by hand.
 - **Watch many sites in one place.** Give each client or colleague access to their own sites only.
@@ -17,7 +17,7 @@ The choice is mostly between depth and simplicity, and who holds the data.
 
 ### Matomo vs Google Analytics
 
-Google Analytics is free, runs on Google's servers and works closely with Google Ads. Its reports take time to learn, and your visitors' data goes to Google. Matomo has the reports that people knew from the older Google Analytics, and it runs on a server you control. Pick Google Analytics if Google Ads is the center of your marketing. Pick Matomo if you want to own the data, or if your legal team asks where it is stored.
+Google Analytics is free, runs on Google's servers and works closely with Google Ads. Your visitors' data goes to Google. Matomo has the reports that people knew from the older Google Analytics, and it runs on a server you control. Pick Google Analytics if Google Ads is the center of your marketing. Pick Matomo if you want to own the data, or if your legal team asks where it is stored.
 
 ### Matomo vs Umami
 
@@ -43,7 +43,7 @@ Matomo needs PHP, a web server and a MySQL or MariaDB database. This template ru
 - **Choose where the data is.** Pick a region in Europe, North America or somewhere else when you deploy, and tell your legal team its name.
 - **Always there to count.** Your site can send a visit at any hour, so the app stays on.
 - **Your own address.** Use a name such as stats.example.com, and Fly.io takes care of the certificate.
-- **One price for all your sites.** Add another site or another colleague, and the bill stays the same.
+- **One price for all your sites.** Add another site or another colleague, and the server costs the same.
 
 ## After you deploy
 
@@ -77,7 +77,7 @@ Yes. Matomo lists plugins and guides for WordPress, Shopify and many other site 
 
 ### How much traffic can it handle?
 
-The size in this template fits small and medium sites. When reports get slow, make them on a schedule first, then give the server more memory. The deploy notes say how.
+The size in this template fits small and medium sites. When reports get slow, make them on a schedule, which the deploy notes explain. After that, a server with more memory is the next step.
 
 ### How do updates work?
 

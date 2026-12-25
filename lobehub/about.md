@@ -8,8 +8,8 @@ This template runs LobeHub on Fly.io with its own Postgres database, private sto
 - **Build an agent for each job.** Give one agent your house style and another your code review rules, each with its own model and instructions.
 - **Put agents in a group.** Let a researcher, a writer and a critic work on the same question, and read how they disagree.
 - **Ask your own files.** Upload manuals, contracts or notes to a knowledge base, and an agent finds the passages that answer you.
-- **Connect your tools.** Add MCP servers and connectors, so an agent can look something up or act on it.
-- **Start from somebody else's work.** Pick a ready-made agent from LobeHub's marketplace and adapt it.
+- **Connect your tools.** Add an MCP server by its address, so an agent can look something up or act on it.
+- **Start from somebody else's work.** Paste a GitHub link, and LobeHub finds the skills in it and adds the ones you pick.
 
 ## LobeHub compared with other tools
 

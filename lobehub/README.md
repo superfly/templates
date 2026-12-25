@@ -47,10 +47,12 @@ Keep the key private: anyone who has it can sign in as any user. A knowledge bas
 - **2 GB is the smallest size.** With 1 GB, three 2 MB documents added at once ended the server with `JavaScript heap out of memory`.
 - **Search matches whole words and parts of words,** with no stemming or typo help. LobeHub's better search needs an extension that Managed Postgres doesn't have, so the template sets `FTS_SEARCH_PROVIDER = "pg_like"`.
 - **Agent runs stop when you close the tab.** Runs that continue on the server need LobeHub's separate gateway service, and scheduled tasks need an Upstash QStash token in `QSTASH_TOKEN`. This template has neither.
+- **LobeHub's marketplace mostly doesn't load.** Its market service refuses self-hosted servers ([issue 20736](https://github.com/lobehub/lobehub/issues/20736)). The lists of agents and skills, the pages of MCP servers and the agents offered at the first sign-in fail to load: choose **Skip for now** there. Adding your own works: **Custom** for an MCP server, and **Import skill** for a skill from GitHub.
+- **Apps that need a sign-in, such as Atlassian and Basecamp, don't connect.** LobeHub needs Redis for them, and this template has none.
 - **No email.** Nobody can reset a forgotten password until you add the `SMTP_` settings.
 - **LobeHub is source-available, not open source.** Its license lets you run it, also for a business. To sell a changed version, you need a commercial license.
 - **One Machine only** in this template.
-- Not tested: a real AI provider, image generation, sign-in through other services, the desktop and phone apps, MCP connectors and a custom domain.
+- Not tested: a real AI provider, image generation, sign-in through other services, the desktop and phone apps, an MCP server that needs a sign-in, and a custom domain.
 
 ## Update and back up
 

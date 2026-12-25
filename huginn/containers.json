@@ -11,6 +11,9 @@
         { "env_var": "INVITATION_CODE", "name": "INVITATION_CODE" },
         { "env_var": "SEED_EMAIL", "name": "SEED_EMAIL" },
         { "env_var": "SEED_PASSWORD", "name": "SEED_PASSWORD" }
+      ],
+      "healthchecks": [
+        { "tcp": { "port": 3000 }, "interval": 5, "timeout": 5, "grace_period": 240, "failure_threshold": 12 }
       ]
     },
     {
@@ -22,6 +25,15 @@
         { "env_var": "APP_SECRET_TOKEN", "name": "APP_SECRET_TOKEN" },
         { "env_var": "DATABASE_PASSWORD", "name": "DATABASE_PASSWORD" }
       ]
+    },
+    {
+      "name": "nginx",
+      "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "restart": { "policy": "always" },
+      "files": [
+        { "guest_path": "/etc/nginx/conf.d/default.conf", "raw_value": "c2VydmVyIHsKICBsaXN0ZW4gODA4MDsKICBjbGllbnRfaGVhZGVyX3RpbWVvdXQgMTVzOwogIGNsaWVudF9ib2R5X3RpbWVvdXQgMzBzOwogIGNsaWVudF9tYXhfYm9keV9zaXplIDIwbTsKCiAgbG9jYXRpb24gLyB7CiAgICBwcm94eV9wYXNzIGh0dHA6Ly8xMjcuMC4wLjE6MzAwMDsKICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICBwcm94eV9yZXF1ZXN0X2J1ZmZlcmluZyBvbjsKICAgIHByb3h5X3JlYWRfdGltZW91dCAzMDBzOwogICAgcHJveHlfc2V0X2hlYWRlciBDb25uZWN0aW9uIGNsb3NlOwogICAgcHJveHlfc2V0X2hlYWRlciBIb3N0ICRob3N0OwogICAgcHJveHlfc2V0X2hlYWRlciBYLVJlYWwtSVAgJGh0dHBfZmx5X2NsaWVudF9pcDsKICAgIHByb3h5X3NldF9oZWFkZXIgWC1Gb3J3YXJkZWQtRm9yICRodHRwX2ZseV9jbGllbnRfaXA7CiAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLVByb3RvICRodHRwX3hfZm9yd2FyZGVkX3Byb3RvOwogIH0KfQo=" }
+      ],
+      "depends_on": [{ "name": "web", "condition": "healthy" }]
     }
   ]
 }

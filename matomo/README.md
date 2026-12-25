@@ -41,15 +41,10 @@ The last page has two options that are on: visitor locations, and hiding the las
 
 ## Update and back up
 
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Matomo updates itself in the browser.** It tells you when a new version is out, and the superuser installs it. Matomo lives on the volume, so a newer image doesn't change it.
 - **Back up first:** run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
-- **Update PHP, Apache or MariaDB** with `fly machine update`. `fly machine list -a <app>` shows the machine ID.
-
-  ```
-  fly machine update <machine id> -a <app> --container matomo --image docker.io/library/matomo:<version>-apache
-  fly machine update <machine id> -a <app> --container mariadb --image docker.io/library/mariadb:<version>
-  ```
-
+- **Update PHP, Apache or MariaDB:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, or for `mariadb` in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Then run `fly deploy`. A new tag with the old digest deploys the old version.
 - **Your own copy:** make a dump, then copy it off with the settings file. Visitors can't open the dump.
 
   ```
@@ -78,6 +73,6 @@ The last page has two options that are on: visitor locations, and hiding the las
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 41 s |
 
-The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart and the two update commands. The dump and the settings file copied off, and the archive command ran.
+The setup made the superuser and a website, and a second visit to the setup was refused. A page with the tracking code sent visits from a real browser, the Pages report showed them, and Matomo stored the visitor's own address. The visits survived a restart and an image update of each container. The dump and the settings file copied off, and the archive command ran.
 
 The logo is [`applogo_732.png`](https://github.com/matomo-org/matomo/blob/6.0.1/plugins/CoreHome/images/applogo_732.png) from Matomo's repo.

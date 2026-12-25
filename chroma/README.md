@@ -57,6 +57,7 @@ const client = new ChromaClient({ host: "<app>.internal", port: 8000 });
 - **The first search after a restart is slow for a large collection,** because Chroma loads its whole index then. With those 162,500 documents it took about a minute, and later searches took about 11 ms.
 - **A big import is slow on shared CPUs.** About 31,000 of those documents took nearly 5 minutes here. See [Update and back up](#update-and-back-up) for a faster way.
 - **One Machine only.** The data is on one volume, with no replica and no failover. A deploy or a restart stops the database for a few seconds.
+- **Chroma is joining Replit.** Its hosted service, Chroma Cloud, is closing, and the open source database continues under the Apache 2.0 license, as [Chroma's post of October 23, 2026](https://www.trychroma.com/blog/chroma-joins-replit) says.
 - **Some features don't run on a self-hosted server,** such as collection forking and the `search()` call for hybrid search. `query()` and `get()` with metadata filters, `$contains` and `$regex` work.
 - Not tested: data from Chroma 0.x, and OpenTelemetry traces.
 

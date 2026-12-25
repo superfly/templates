@@ -27,9 +27,9 @@ Pinecone is a hosted service: no server to look after, and a bill that follows h
 
 ## Chroma Cloud or self-hosting
 
-Chroma's company is joining Replit, and its hosted service, Chroma Cloud, is shutting down. The [published timeline](https://www.trychroma.com/cloud-wind-down) set December 22, 2026 as the last day to read data from it.
+Chroma is joining Replit and closing its hosted service, Chroma Cloud, while the open source database [continues under the Apache 2.0 license](https://www.trychroma.com/blog/chroma-joins-replit).
 
-The open source database goes on under the Apache 2.0 license, and Chroma says that Replit will keep contributing to it. That makes a server of your own the way to run Chroma now. Code written for the open source client needs only a new address. A few features belonged to the hosted service, such as copying a collection in one step and the newer hybrid search call, and the server you run doesn't have them.
+Code written for the open source client needs only the address of your own server. A few features belonged to the hosted service, such as copying a collection in one step and the newer hybrid search call, and the server you run doesn't have them.
 
 ## Hosting Chroma on Fly.io
 

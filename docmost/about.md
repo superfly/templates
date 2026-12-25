@@ -1,4 +1,4 @@
-Give your team one place to write things down, without a bill that grows with every person who reads it. Docmost is an open source wiki and documentation tool that you host yourself, and a popular alternative to Confluence and Notion for teams that want their knowledge on their own server. People edit the same page together, see each other's cursors, and draw diagrams right inside it. The community edition is free for as many people as you invite.
+Give your team one place to write things down, without a bill that grows with every person who reads it. [Docmost](https://docmost.com) is an open source wiki and documentation tool that you host yourself, and a popular alternative to Confluence and Notion for teams that want their knowledge on their own server. People edit the same page together, see each other's cursors, and draw diagrams right inside it. The community edition is free for as many people as you invite.
 
 This template runs Docmost on Fly.io with its own Postgres database, Redis, file storage and an HTTPS address, so your first page is a few minutes away.
 

@@ -1,0 +1,104 @@
+{
+  "containers": [
+    {
+      "name": "invoice-ninja",
+      "image": ".",
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "APP_KEY", "name": "APP_KEY" },
+        { "env_var": "DB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "UPDATE_SECRET", "name": "UPDATE_SECRET" },
+        { "env_var": "IN_USER_EMAIL", "name": "IN_USER_EMAIL" },
+        { "env_var": "IN_PASSWORD", "name": "IN_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
+      ],
+      "depends_on": [
+        { "name": "mariadb", "condition": "healthy" },
+        { "name": "valkey", "condition": "started" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["curl", "-fsS", "http://127.0.0.1:8000/health"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 300,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": ".",
+      "cmd": ["--tries=3"],
+      "env": { "LARAVEL_ROLE": "worker" },
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "APP_KEY", "name": "APP_KEY" },
+        { "env_var": "DB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
+      ],
+      "depends_on": [{ "name": "invoice-ninja", "condition": "healthy" }]
+    },
+    {
+      "name": "scheduler",
+      "image": ".",
+      "env": { "LARAVEL_ROLE": "scheduler" },
+      "restart": { "policy": "always" },
+      "secrets": [
+        { "env_var": "APP_KEY", "name": "APP_KEY" },
+        { "env_var": "DB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MAIL_MAILER", "name": "MAIL_MAILER" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
+      ],
+      "depends_on": [{ "name": "invoice-ninja", "condition": "healthy" }]
+    },
+    {
+      "name": "gotenberg",
+      "image": "docker.io/gotenberg/gotenberg:9.16.0-chromium@sha256:c514328e9be03c088236aca1c09827fe546306a9d8989db4c94411278ab887b5",
+      "env": {
+        "API_BIND_IP": "127.0.0.1",
+        "CHROMIUM_AUTO_START": "true",
+        "CHROMIUM_START_TIMEOUT": "2m",
+        "API_START_TIMEOUT": "2m"
+      }
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "files": [{ "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC9hcHAvc3RvcmFnZS9teXNxbGQuc29jawoKW21hcmlhZGJkXQpkYXRhZGlyID0gL2FwcC9zdG9yYWdlL215c3FsCnBpZC1maWxlID0gL2FwcC9zdG9yYWdlL215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg==" }],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MARIADB_PASSWORD", "name": "MARIADB_PASSWORD" },
+        { "env_var": "MARIADB_ROOT_PASSWORD", "name": "MARIADB_ROOT_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["healthcheck.sh", "--datadir=/app/storage/mysql", "--connect", "--innodb_initialized"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /app/storage --appendonly yes --appenddirname valkey --save \"\"" },
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
+    }
+  ]
+}

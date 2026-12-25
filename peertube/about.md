@@ -33,7 +33,7 @@ Owncast does one thing, a live stream with a chat, like your own Twitch channel.
 
 A video site needs more parts than a blog does: the app, a database, a job queue, a video converter and enough disk. This template connects them for you.
 
-PeerTube, its Postgres database and its queue run on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your videos, images, accounts and comments. The launch generates the admin password and the secret key, sets your app's address and closes sign-up. When you upload a video, PeerTube converts it in the background to a format that plays in any browser, and the page appears when it is ready.
+PeerTube, its Postgres database and its queue run on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your videos, images, accounts and comments. The launch generates the admin password and the secret key, sets your app's address and leaves sign-up closed. When you upload a video, PeerTube converts it in the background to a format that plays in any browser, and the page appears when it is ready.
 
 ## Why run PeerTube on Fly.io
 

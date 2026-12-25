@@ -61,7 +61,7 @@ The deploy notes below cover each step, backups, updates and your own domain.
 
 ### Is Mautic free?
 
-Yes. It is open source under the GPL, with every feature included and no paid edition. You pay for the server and for the service that delivers your email.
+Yes. It is open source under the GPL, with every feature included and no paid edition. You pay for the server and for the service that delivers your email. Mautic™ is a trademark of the Mautic project of the Open Source Collective.
 
 ### How much does it cost to self-host Mautic?
 

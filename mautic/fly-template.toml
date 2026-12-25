@@ -3,7 +3,7 @@ format = 1
 name = "Mautic"
 summary = "Email campaigns, forms, landing pages and lead scoring on your own server"
 category = "self-hosted"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://www.mautic.org"
 source = "https://github.com/mautic/mautic"
 

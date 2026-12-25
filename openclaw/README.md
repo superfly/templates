@@ -35,9 +35,18 @@ You need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 - **Chat apps that send webhooks don't work,** because they need a public address. Apps that OpenClaw connects out to, such as Telegram in its default mode, don't need one.
 - **2 GB is the size.** OpenClaw used about 1.2 GB with one browser open. At 1 GB it started, but had 25 MB free and froze for seconds at a time.
 - **Only `/data` is kept.** Programs that the agent installs elsewhere on the Machine are gone after a restart.
-- **To update,** change the image's version and digest in `fly.toml` and deploy. `openclaw update` doesn't work inside the image.
+- **No browser.** The image has no Chromium, so the agent can't click through websites.
 - **One Machine only.** The data is on one volume.
-- Not tested: a real answer from a model, a connected chat app, the agent's browser, and an upgrade. The tests used a placeholder key.
+- Not tested: a real answer from a model, a connected chat app, and an upgrade. The tests used a placeholder key.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. `openclaw update` doesn't work inside the image.
+- **Back up:** run `openclaw backup create --output /tmp/openclaw-backup.tar.gz --verify` in `fly ssh console`, then copy it off with `fly ssh sftp get /tmp/openclaw-backup.tar.gz --container openclaw`. The file holds your API keys and chats, so keep it private. A warning that the backup outcome couldn't be recorded is normal while OpenClaw runs. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Approve a person in a chat app:** someone new gets a code, and OpenClaw ignores their messages until you approve it. Run `openclaw pairing approve <channel> <code>` in `fly ssh console`. Everyone you approve can ask the agent to run commands, so let in only people you trust.
+- **Limit the cost:** set a spending limit with your AI provider, and use a cheaper model for everyday chat.
 
 ## Troubleshooting
 

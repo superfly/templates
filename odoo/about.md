@@ -94,7 +94,7 @@ Yes. Add the domain in the Fly.io dashboard, point your DNS to it, and the certi
 
 ## Deploy Odoo on Fly.io
 
-Click **Deploy on Fly.io**, pick a region and a name, copy the master password, and create your database. In a few minutes you can send your first quotation, with the rest of the business ready to follow it.
+Choose Deploy, pick a region and a name, copy the master password, and create your database. In a few minutes you can send your first quotation, with the rest of the business ready to follow it.
 
 ## Links
 

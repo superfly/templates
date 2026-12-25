@@ -52,7 +52,7 @@ This template runs Dolibarr on one VM that stays on, which Fly.io calls a Machin
 4. Add a customer and a product, and write your first quote.
 5. Add your team under Users & Groups, and give each person permissions.
 
-The deploy notes below cover updates, backups, stronger password storage, email and your own domain.
+The deploy notes below cover updates, backups, email and your own domain.
 
 ## Questions
 

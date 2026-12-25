@@ -7,6 +7,10 @@
         {
           "guest_path": "/etc/apache2/conf-enabled/fly.conf",
           "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLCBhbmQgRG9saWJhcnIgcmVhZHMgaXQgZmlyc3QuCkxvYWRNb2R1bGUgcmVtb3RlaXBfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfcmVtb3RlaXAuc28KUmVtb3RlSVBIZWFkZXIgRmx5LUNsaWVudC1JUApSZW1vdGVJUEludGVybmFsUHJveHkgMTcyLjE2LjAuMC8xMgpMb2FkTW9kdWxlIGhlYWRlcnNfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfaGVhZGVycy5zbwpSZXF1ZXN0SGVhZGVyIHVuc2V0IFgtRm9yd2FyZGVkLUZvcgpSZXF1ZXN0SGVhZGVyIHVuc2V0IENsaWVudC1JUApTZXRFbnZJZiBYLUZvcndhcmRlZC1Qcm90byAiXmh0dHBzJCIgSFRUUFM9b24KTWF4UmVxdWVzdFdvcmtlcnMgMjAK"
+        },
+        {
+          "guest_path": "/var/www/scripts/docker-init.d/password-hash.php",
+          "raw_value": "PD9waHAKcmVxdWlyZV9vbmNlICcvdmFyL3d3dy9odGRvY3MvbWFzdGVyLmluYy5waHAnOwpyZXF1aXJlX29uY2UgRE9MX0RPQ1VNRU5UX1JPT1QuJy9jb3JlL2xpYi9hZG1pbi5saWIucGhwJzsKcmVxdWlyZV9vbmNlIERPTF9ET0NVTUVOVF9ST09ULicvdXNlci9jbGFzcy91c2VyLmNsYXNzLnBocCc7CmRvbGliYXJyX3NldF9jb25zdCgkZGIsICdNQUlOX1NFQ1VSSVRZX0hBU0hfQUxHTycsICdwYXNzd29yZF9oYXNoJywgJ2NoYWluZScsIDAsICcnLCAwKTsKJGFkbWluID0gbmV3IFVzZXIoJGRiKTsKJGFkbWluLT5mZXRjaCgwLCBnZXRlbnYoJ0RPTElfQURNSU5fTE9HSU4nKSk7CiRyZXN1bHQgPSAkYWRtaW4tPnNldFBhc3N3b3JkKCRhZG1pbiwgZ2V0ZW52KCdET0xJX0FETUlOX1BBU1NXT1JEJykpOwplY2hvIGlzX2ludCgkcmVzdWx0KSAmJiAkcmVzdWx0IDwgMCA/ICdQYXNzd29yZCBoYXNoIG5vdCBjaGFuZ2VkOiAnLiRhZG1pbi0+ZXJyb3IuIlxuIiA6ICJQYXNzd29yZCBoYXNoIGNoYW5nZWRcbiI7Cg=="
         }
       ],
       "secrets": [

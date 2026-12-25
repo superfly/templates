@@ -7,9 +7,6 @@ logo = "logo.svg"
 website = "https://saleor.io"
 source = "https://github.com/saleor/saleor"
 
-postgres = "dev-256"
-redis = "fixed-250mb"
-
 [inputs.RSA_PRIVATE_KEY]
 label = "Signing key"
 type = "password"
@@ -26,9 +23,9 @@ help = "You sign in to the dashboard with it."
 [secrets]
 DJANGO_SUPERUSER_PASSWORD = "${random:24}"
 SECRET_KEY = "${random:50}"
-DATABASE_URL = "${postgres.url}"
-CACHE_URL = "${redis.url}"
-CELERY_BROKER_URL = "${redis.url}"
+DB_PASSWORD = "${random:32}"
+# The Postgres image sets PGDATA. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+PGDATA = "/app/media/postgres"
 EMAIL_URL = "dummy://"
 
 [env]
@@ -39,9 +36,9 @@ ALLOWED_HOSTS = "${app.host}"
 ALLOWED_CLIENT_HOSTS = "${app.host}"
 
 [[steps]]
-title = "Make your staff account"
-text = "Run this in a terminal. It needs flyctl on your computer, and uses the email address that you gave."
-copy = "fly ssh console -a ${app.name} --container api -C \"python /app/manage.py createsuperuser --noinput\""
+title = "Set up the shop"
+text = "Saleor gives errors until you run this in a terminal, with flyctl. In about 5 minutes it makes the tables and your staff account, then restarts."
+copy = "fly ssh console -a ${app.name} --container api -C \"sh -c 'python /app/manage.py migrate && python /app/manage.py createsuperuser --noinput'\" && fly apps restart ${app.name}"
 
 [[steps]]
 title = "Copy your password"

@@ -34,13 +34,15 @@ With your own copy there is no plan and no fee on your orders. You get the same 
 
 ## Hosting Saleor on Fly.io
 
-This template runs Saleor on one VM that stays on, which Fly.io calls a Machine. The API, the dashboard and the background worker run side by side. Managed Postgres holds your products, customers and orders, and Redis holds the queue of background jobs. Product images are on a disk, which Fly.io calls a Volume.
+This template runs Saleor on one VM that stays on, which Fly.io calls a Machine. The API, the dashboard and the background worker run side by side. Postgres holds your products, customers and orders, and Valkey, which works like Redis, holds the queue of background jobs. They run on the same Machine. The database and your product images are on a disk, which Fly.io calls a Volume.
 
 **One thing to do before you deploy: make a signing key.** Saleor signs every login with an RSA key that only you have. Run this in a terminal on macOS or Linux, and paste the one line that it prints into the form:
 
 ```
 echo $(openssl genrsa 2048 2>/dev/null)
 ```
+
+**And one thing to do right after: run the setup command.** Until you do, the shop answers with errors, because its database has no tables. The first step gives you the command, ready to copy.
 
 The dashboard and the API share one address with HTTPS. Your storefront can run anywhere, on Fly.io or not, and talk to that address.
 
@@ -49,11 +51,11 @@ The dashboard and the API share one address with HTTPS. Your storefront can run 
 - **Close to your shoppers.** Pick a region near your customers when you deploy, and the API answers from there.
 - **Always on.** Shoppers check out at any hour, and the worker sends webhooks and updates prices all the time.
 - **Your customers' data is yours.** It lives in your own database, encrypted at rest, and the passwords and keys are encrypted in a vault.
-- **Backups.** Managed Postgres makes them for you, and Fly.io takes a daily snapshot of the disk with your images.
+- **Backups.** Fly.io takes a snapshot of the disk each day, with your database and your images in it.
 
 ## After you deploy
 
-1. Make your staff account with the command from the first step, which needs [flyctl](https://docs.fly.io/flyctl/install) on your computer. Then sign in to the dashboard, and change your password.
+1. Run the command from the first step, which needs [flyctl](https://docs.fly.io/flyctl/install) on your computer. It builds the database and makes your staff account in a few minutes. Then sign in to the dashboard, and change your password.
 2. Create a channel with your currency and country, then add a warehouse and your first product.
 3. Point a storefront at your API address.
 4. Set up a payment app before you open the shop.
@@ -68,7 +70,7 @@ Yes. Saleor is open source under the BSD license, and you can use it for a comme
 
 ### How much does it cost to self-host Saleor?
 
-{cost} The price covers the server, the disk, the database and Redis.
+{cost} The price covers the server and the disk, and the database runs on them.
 
 ### Does Saleor include a storefront?
 

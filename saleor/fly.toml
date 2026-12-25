@@ -1,26 +1,25 @@
 container = "api"
+kill_timeout = "30s"
 machine_config = "containers.json"
 swap_size_mb = 1024
 
 [build]
   image = "ghcr.io/saleor/saleor:3.23.56@sha256:17896fcbc27764150c6a881a67ec9d657ac332a6d319a5f7e6a7924a5d0a5056"
 
-[deploy]
-  release_command = "python manage.py migrate"
-  release_command_timeout = "20m"
-
-  [deploy.release_command_vm]
-    size = "performance-1x"
-    memory = "2gb"
-
 [env]
   DEBUG = "False"
   SEND_USAGE_TELEMETRY = "False"
+  DATABASE_URL = "postgres://saleor@127.0.0.1:5432/saleor"
+  CACHE_URL = "redis://127.0.0.1:6379/0"
+  CELERY_BROKER_URL = "redis://127.0.0.1:6379/1"
 
 [[mounts]]
-  source = "saleor_media"
+  source = "saleor_data"
   destination = "/app/media"
   initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "50gb"
 
 [http_service]
   internal_port = 80

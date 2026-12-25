@@ -49,11 +49,11 @@ The template runs Superset's official image on one VM that stays on, which Fly.i
 
 ## After you deploy
 
-1. Run the command from the launch to make the admin account.
+1. Run the command from the launch to make the admin account. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Sign in and connect a database, with a database user that can only read.
 3. Pick a table as a dataset and make your first chart.
 4. Put it on a dashboard and add a filter.
-5. Add your team, with the Gamma role for people who only look.
+5. Add your team, with the Gamma role for people who only look, and a role of your own for the data they may see.
 
 The deploy notes below cover database drivers, updates, backups and settings.
 
@@ -77,7 +77,7 @@ Not to make a chart from a table or to use a dashboard. For joins and special qu
 
 ### Can I share a dashboard with someone who has no account?
 
-Not at the start: everyone signs in. You can give the Public role access to chosen datasets, and then anyone with the link sees those dashboards.
+Not at the start: everyone signs in. Two lines in the settings file change that, and then you choose which dashboards anyone with the link can open.
 
 ### Does Superset send reports by email?
 
@@ -85,7 +85,11 @@ It can, with a worker, Redis and a browser next to it. This template leaves them
 
 ### Is Superset hard to install?
 
-It has that name, because it needs a database, its first setup and the right driver before it starts. The launch does all of that. What's left is one command and a sign-in.
+It has that reputation, because it needs a database, its first setup and the right driver before it starts. The launch does all of that. What's left is one command and a sign-in.
+
+### What are the alternatives to Superset?
+
+Metabase, for people who don't write SQL. Tableau or Power BI, for analysts who want a desktop tool. Looker, for strict metrics in a large company. Preset, for Superset without a server.
 
 ## Deploy Apache Superset on Fly.io
 

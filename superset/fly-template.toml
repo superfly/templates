@@ -16,7 +16,7 @@ SUPERSET_ADMIN_PASSWORD = "${random:24}"
 
 [[steps]]
 title = "Create the admin account"
-text = "Run this once. It makes the user admin with the password from the next step."
+text = "Run this once, on a computer with flyctl. It makes the user admin with the password from the next step."
 copy = "fly ssh console -a ${app.name} -C 'sh -c \"superset fab create-admin --username admin --firstname Superset --lastname Admin --email admin@example.com --password $SUPERSET_ADMIN_PASSWORD\"'"
 
 [[steps]]

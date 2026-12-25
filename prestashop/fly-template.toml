@@ -35,6 +35,43 @@ options = [
 default = "us"
 help = "It sets the currency and the taxes. You can add others later."
 
+[inputs.PS_TIMEZONE]
+label = "Your store's time zone"
+type = "select"
+required = true
+options = [
+  { label = "Australia: Sydney, Melbourne, Hobart", value = "Australia/Sydney" },
+  { label = "Australia: Brisbane", value = "Australia/Brisbane" },
+  { label = "Australia: Adelaide", value = "Australia/Adelaide" },
+  { label = "Australia: Darwin", value = "Australia/Darwin" },
+  { label = "Australia: Perth", value = "Australia/Perth" },
+  { label = "Belgium", value = "Europe/Brussels" },
+  { label = "Canada: St. John's", value = "America/St_Johns" },
+  { label = "Canada: Halifax", value = "America/Halifax" },
+  { label = "Canada: Toronto, Montreal", value = "America/Toronto" },
+  { label = "Canada: Winnipeg", value = "America/Winnipeg" },
+  { label = "Canada: Regina", value = "America/Regina" },
+  { label = "Canada: Calgary, Edmonton", value = "America/Edmonton" },
+  { label = "Canada: Vancouver", value = "America/Vancouver" },
+  { label = "France", value = "Europe/Paris" },
+  { label = "Germany", value = "Europe/Berlin" },
+  { label = "Ireland", value = "Europe/Dublin" },
+  { label = "Italy", value = "Europe/Rome" },
+  { label = "Netherlands", value = "Europe/Amsterdam" },
+  { label = "Poland", value = "Europe/Warsaw" },
+  { label = "Portugal", value = "Europe/Lisbon" },
+  { label = "Spain", value = "Europe/Madrid" },
+  { label = "United Kingdom", value = "Europe/London" },
+  { label = "United States: Eastern", value = "America/New_York" },
+  { label = "United States: Central", value = "America/Chicago" },
+  { label = "United States: Mountain", value = "America/Denver" },
+  { label = "United States: Arizona", value = "America/Phoenix" },
+  { label = "United States: Pacific", value = "America/Los_Angeles" },
+  { label = "United States: Alaska", value = "America/Anchorage" },
+  { label = "United States: Hawaii", value = "Pacific/Honolulu" },
+]
+help = "Orders and sales reports use it."
+
 # The image sets its own value for most of these names, and only a secret replaces it in a container.
 [secrets]
 ADMIN_PASSWD = "${random:24}"
@@ -44,6 +81,7 @@ DB_USER = "prestashop"
 MARIADB_ROOT_PASSWORD = "${hex:24}"
 PS_DOMAIN = "${app.host}"
 PS_ENABLE_SSL = "1"
+PS_FOLDER_ADMIN = "admin${hex:8}"
 PS_INSTALL_AUTO = "1"
 
 [[steps]]
@@ -52,13 +90,13 @@ text = "PrestaShop made your account when it started. You sign in with your emai
 copy = "${secrets.ADMIN_PASSWD}"
 
 [[steps]]
-title = "Find your admin page"
-text = "PrestaShop gives its admin folder a random name. This command shows it, and it needs flyctl on your computer. The page is at your store's address, a slash and that name."
-copy = "fly ssh console -a ${app.name} --container prestashop -C 'find /var/www/html -maxdepth 1 -name admin[0-9]*'"
+title = "Open your admin page"
+text = "It is at ${app.url}/ followed by this name. Bookmark the page and don't publish it: the name is random, so strangers don't find it."
+copy = "${secrets.PS_FOLDER_ADMIN}"
 
 [[steps]]
 title = "Open your store"
-text = "It has sample products. Before you sell, set the time zone and a mail server in the admin. The README says where."
+text = "It has sample products. Before you sell, add a mail server and a way to pay in the admin. The README says where."
 link = "${app.url}"
 link_text = "Open the store"
 

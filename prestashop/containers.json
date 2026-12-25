@@ -3,10 +3,16 @@
     {
       "name": "prestashop",
       "image": ".",
+      "env": { "TMPDIR": "/var/tmp" },
       "files": [
         {
           "guest_path": "/etc/apache2/conf-enabled/fly.conf",
           "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLgpMb2FkTW9kdWxlIHJlbW90ZWlwX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX3JlbW90ZWlwLnNvClJlbW90ZUlQSGVhZGVyIEZseS1DbGllbnQtSVAKUmVtb3RlSVBJbnRlcm5hbFByb3h5IDE3Mi4xNi4wLjAvMTIKU2V0RW52SWYgWC1Gb3J3YXJkZWQtUHJvdG8gIl5odHRwcyQiIEhUVFBTPW9uCk1heFJlcXVlc3RXb3JrZXJzIDIwCg=="
+        },
+        {
+          "guest_path": "/tmp/pre-install-scripts/fly.sh",
+          "mode": 493,
+          "raw_value": "IyEvYmluL3NoCiMgVGhlIGltYWdlIHJ1bnMgdGhpcyBvbmNlLCBiZWZvcmUgaXQgaW5zdGFsbHMgdGhlIHN0b3JlLgpzZXQgLWUKY2QgL3Zhci93d3cvaHRtbAoKIyBUaGUgaW5zdGFsbGVyIHN0b3BzIGlmIHRoZSBhZG1pbiBmb2xkZXIgaGFzIGFueSBvdGhlciBuYW1lOiBodHRwczovL2dpdGh1Yi5jb20vUHJlc3RhU2hvcC9QcmVzdGFTaG9wL2lzc3Vlcy80MDM0OApzZWQgLWkgInN8J2FkbWluLWRldid8JyRQU19GT0xERVJfQURNSU4nfCIgc3JjL1ByZXN0YVNob3BCdW5kbGUvSW5zdGFsbC9JbnN0YWxsLnBocAoKIyBUaGUgaW1hZ2UgZ2l2ZXMgdGhlIGluc3RhbGxlciBubyB0aW1lIHpvbmUuCnNlZCAtaSAic3xFdXJvcGUvUGFyaXN8JFBTX1RJTUVaT05FfCIgaW5zdGFsbC9jbGFzc2VzL2RhdGFzLnBocAoKIyBUaGUgc2FtcGxlIGNhcnJpZXIgbGVhdmVzIG91dCB0aGUgem9uZXMgb2YgdGhlIFVuaXRlZCBLaW5nZG9tIGFuZCBBdXN0cmFsaWEsIHNvIHRoZWlyIGJ1eWVycyBjYW4ndCBmaW5pc2ggYW4gb3JkZXIuCnNlZCAtaSAtRSAnLyJNeV9jYXJyaWVyIi4qaWRfem9uZT0iRXVyb3BlIi97cDtzLyBpZD0iKFteIl0qKSIvIGlkPSJcMV91ayIvO3MvIkV1cm9wZSIvIkV1cm9wZV9vdXRfRV9VIi9wO3MvX3VrIi9fYXUiLztzLyJFdXJvcGVfb3V0X0VfVSIvIk9jZWFuaWEiL30nIFwKICBpbnN0YWxsL2ZpeHR1cmVzL2Zhc2hpb24vZGF0YS9jYXJyaWVyX3pvbmUueG1sIGluc3RhbGwvZml4dHVyZXMvZmFzaGlvbi9kYXRhL2RlbGl2ZXJ5LnhtbAo="
         }
       ],
       "secrets": [
@@ -43,8 +49,16 @@
           "name": "PS_ENABLE_SSL"
         },
         {
+          "env_var": "PS_FOLDER_ADMIN",
+          "name": "PS_FOLDER_ADMIN"
+        },
+        {
           "env_var": "PS_INSTALL_AUTO",
           "name": "PS_INSTALL_AUTO"
+        },
+        {
+          "env_var": "PS_TIMEZONE",
+          "name": "PS_TIMEZONE"
         }
       ],
       "depends_on": [

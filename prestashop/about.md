@@ -34,7 +34,7 @@ The self-hosted edition is the same open source software, with full access to th
 
 ## Hosting PrestaShop on Fly.io
 
-This template runs PrestaShop on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database, your product images, themes and modules. The database is MariaDB. It runs next to the store in the same Machine and doesn't listen on the network. The launch makes your admin account and its password, sets up HTTPS, and gives the admin page a secret name. You choose an email and the country you sell from, and PrestaShop loads that country's currency and taxes.
+This template runs PrestaShop on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database, your product images, themes and modules. The database is MariaDB. It runs next to the store in the same Machine and doesn't listen on the network. The launch makes your admin account and its password, sets up HTTPS, and gives the admin page a secret name. You choose an email, a time zone and the country you sell from, and PrestaShop loads that country's currency and taxes.
 
 ## Why run PrestaShop on Fly.io
 
@@ -46,8 +46,8 @@ This template runs PrestaShop on one VM that stays on, which Fly.io calls a Mach
 
 ## After you deploy
 
-1. Copy the admin password from the first step, and find your admin page with the command in the second one. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
-2. Set your time zone and add a mail server, so that buyers get their order emails.
+1. Copy the admin password and the name of your admin page from the launch, and sign in.
+2. Add a mail server, so that buyers get their order emails.
 3. Add a way to pay, such as PrestaShop Checkout or Stripe, and set what shipping costs.
 4. Delete the sample products, add your own and place a test order.
 
@@ -89,7 +89,7 @@ The data is on a Volume that is encrypted at rest, and the database accepts no c
 
 ## Deploy PrestaShop on Fly.io
 
-Choose Deploy, enter your email and pick your country. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and PrestaShop installs itself. Then add your first product.
+Choose Deploy, enter your email, and pick your country and time zone. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and PrestaShop installs itself. Then add your first product.
 
 ## Links
 

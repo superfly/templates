@@ -1,6 +1,6 @@
 # Jenkins
 
-[Jenkins](https://www.jenkins.io) is the open source automation server: it builds, tests and deploys your code with pipelines, and has more than 2,000 plugins. This template runs the official long-term support (LTS) image.
+[Jenkins®](https://www.jenkins.io) is the open source automation server: it builds, tests and deploys your code with pipelines, and has more than 2,000 plugins. This template runs the official long-term support (LTS) image.
 
 ## What it creates
 
@@ -88,4 +88,4 @@ Nobody can use the server before that without the setup password. After it, a vi
 
 The setup went as the steps say. A pipeline got code from GitHub, ran tests in parallel, and kept the test report and a file. Two Java builds with Maven ran at the same time. An agent on another computer connected through the web address, ran a build, and connected again by itself after a restart. Jobs, history and users survived a restart, a redeploy, an update from 2.568.3, and a move to a second server. A build that Prepare for Shutdown paused went on after a restart.
 
-The logo is [`jenkins.svg`](https://github.com/jenkins-infra/jenkins.io/blob/e4f564cb64f5b64dcd7cbaf101d013eee170670a/content/images/logos/jenkins/jenkins.svg) from the [Jenkins artwork](https://www.jenkins.io/artwork/), by the Jenkins project, under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license.
+The logo is [`jenkins.svg`](https://github.com/jenkins-infra/jenkins.io/blob/e4f564cb64f5b64dcd7cbaf101d013eee170670a/content/images/logos/jenkins/jenkins.svg) from the [Jenkins artwork](https://www.jenkins.io/artwork/), by the [Jenkins project](https://www.jenkins.io), under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license. Jenkins® is a registered trademark of LF Charities Inc.

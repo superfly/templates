@@ -1,4 +1,4 @@
-Every push builds, tests and ships your code, on a server that you control. [Jenkins](https://www.jenkins.io) is the open source automation server that teams have trusted with their releases for well over a decade. You describe the work in a `Jenkinsfile` next to your code, and Jenkins runs it on each commit, on a schedule, or when you press a button.
+Every push builds, tests and ships your code, on a server that you control. [Jenkins®](https://www.jenkins.io) is the open source automation server that teams have trusted with their releases for well over a decade. You describe the work in a `Jenkinsfile` next to your code, and Jenkins runs it on each commit, on a schedule, or when you press a button.
 
 This template puts Jenkins on Fly.io with a web address, HTTPS and a disk that keeps every job and build. You have your first pipeline running a few minutes after the deploy, with no server to prepare and no Java to install.
 
@@ -104,3 +104,5 @@ Choose Deploy, pick a region and a name, and wait for the address. Then read the
 - [Jenkins plugins](https://plugins.jenkins.io/)
 - [Build agents](https://www.jenkins.io/doc/book/managing/nodes/)
 - [Custom domains on Fly.io](https://fly.io/docs/networking/custom-domain/)
+
+Jenkins® is a registered trademark of LF Charities Inc. The logo is by the [Jenkins project](https://www.jenkins.io), under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license.

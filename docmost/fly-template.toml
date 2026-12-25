@@ -1,0 +1,37 @@
+format = 1
+
+name = "Docmost"
+summary = "An open source team wiki for shared docs, with live editing and diagrams"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://docmost.com"
+source = "https://github.com/docmost/docmost"
+
+postgres = "dev-256"
+redis = "fixed-250mb"
+storage = "tigris"
+
+[secrets]
+APP_SECRET = "${hex:32}"
+DATABASE_URL = "${postgres.url}"
+REDIS_URL = "${redis.url}"
+AWS_S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+APP_URL = "${app.url}"
+AWS_S3_ENDPOINT = "${storage.endpoint}"
+AWS_S3_REGION = "${storage.region}"
+AWS_S3_BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Create your workspace"
+text = "Do this now. The first visitor becomes the owner."
+link = "${app.url}"
+link_text = "Open Docmost"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Live editing and background jobs need Docmost to keep running."

@@ -131,7 +131,7 @@ To build and publish an image:
 sprite-images/build.sh open-webui 0.14.3 <org>
 ```
 
-You need to be signed in with `fly`, and have the AWS CLI, [uv](https://docs.astral.sh/uv) and a key for the `fly-template-images` bucket in `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. The command creates a Sprite, runs only the install, scans the image for secrets, uploads it, prints its SHA-256 and destroys the Sprite. It takes about 3 minutes. The key never goes to the Sprite, which gets a signed URL for that one upload.
+You need to be signed in with `fly`, and have [uv](https://docs.astral.sh/uv) and a key for the `fly-template-images` bucket in `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. The command creates a Sprite, runs only the install, scans the image for secrets, uploads it, prints its SHA-256 and destroys the Sprite. It takes about 3 minutes. The key never goes to the Sprite, which gets a signed URL for that one upload.
 
 - **Nothing from a first start goes in an image:** no database, key, password or setting. Every Sprite would get the same one.
 - **The user's data stays outside it,** in a normal folder. Use the app's own settings to move each folder it writes to.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s nullglob
 
 IMAGE_VERSION=0.14.3
 VERSION="${VERSION:-$IMAGE_VERSION}"
@@ -34,49 +35,55 @@ if [ "${1:-}" = install ]; then
 fi
 
 fetch_image() {
-  local url="$IMAGES/open-webui/$IMAGE_VERSION/x86_64/app.sqfs" size part i pids=()
-  size=$(curl -fsSI --connect-timeout 10 "$url" | awk 'tolower($1) == "content-length:" {print $2 + 0}') || return 1
+  local url="$IMAGES/open-webui/$IMAGE_VERSION/x86_64/app.sqfs" file="$NEW/app.sqfs.part" size part i
+  size=$(curl -fsSI --connect-timeout 10 --max-time 20 "$url" | awk 'tolower($1) == "content-length:" {print $2 + 0}') || return 1
   part=$((size / 8 + 1))
-  rm -f "$NEW/app.sqfs"
+  rm -f "$file"
   for i in 0 1 2 3 4 5 6 7; do
-    curl -fsS --connect-timeout 10 --speed-limit 100000 --speed-time 20 \
+    curl -fsS --connect-timeout 10 --speed-limit 500000 --speed-time 20 \
       -r "$((i * part))-$(((i + 1) * part - 1))" "$url" |
-      dd of="$NEW/app.sqfs" bs=1M iflag=fullblock oflag=seek_bytes seek="$((i * part))" conv=notrunc status=none &
-    pids+=($!)
+      dd of="$file" bs=1M iflag=fullblock oflag=seek_bytes seek="$((i * part))" conv=notrunc status=none &
   done
-  for i in "${pids[@]}"; do wait "$i" || return 1; done
-  echo "$IMAGE_SHA256  $NEW/app.sqfs" | sha256sum -c --status
+  wait
+  echo "$IMAGE_SHA256  $file" | sha256sum -c --status && mv "$file" "$NEW/app.sqfs"
 }
 
 use_image() {
   [ "$VERSION" = "$IMAGE_VERSION" ] || return 1
   if ! mountpoint -q "$APP"; then
-    fetch_image && mkdir -p "$APP" && sudo mount -o ro,nodev,nosuid "$NEW/app.sqfs" "$APP" || return 1
+    { [ -f "$NEW/app.sqfs" ] || fetch_image; } && mkdir -p "$APP" && sudo mount -o ro,nodev,nosuid "$NEW/app.sqfs" "$APP" || return 1
   fi
-  uv pip install --quiet --python "$APP/tools/open-webui/bin/python" --target "$NEW/packages" --no-deps \
-    --requirements "$APP/launch-packages.txt"
+  [ ! -d "$NEW/packages" ] || return 0
+  rm -rf "$NEW/packages.part"
+  uv pip install --quiet --python "$APP/tools/open-webui/bin/python" --target "$NEW/packages.part" --no-deps \
+    --requirements "$APP/launch-packages.txt" && mv "$NEW/packages.part" "$NEW/packages"
 }
 
 install_without_image() {
-  echo "The prebuilt image isn't available, so this installs Open WebUI. It takes up to a minute longer."
+  echo "The prebuilt image isn't available, so this installs Open WebUI. That takes longer."
   ! mountpoint -q "$APP" || sudo umount "$APP"
-  rm -rf "$NEW"
+  rm -rf "$NEW"/app.sqfs* "$NEW"/packages*
   install_app
 }
 
 stop() {
-  sprite-env services delete http >/dev/null 2>&1 || true
+  # The service manager starts the app again when it ends, so first move away what the service starts.
+  [ ! -L "$BUNDLE/current" ] || mv -T "$BUNDLE/current" "$BUNDLE/stopped"
+  rm -f "$HOME/.local/bin/open-webui"
+  pkill -f "bin/open-webui'? serve" || true
   for _ in $(seq 30); do
-    pgrep -f 'bin/open-webui serve' >/dev/null || return 0
+    pgrep -f "bin/open-webui'? serve" >/dev/null || break
     sleep 1
   done
-  pkill -KILL -f 'bin/open-webui serve' || true
+  pkill -KILL -f "bin/open-webui'? serve" || true
+  sprite-env services delete http >/dev/null 2>&1 || true
 }
 
 start() {
   ln -sfn "versions/$1" "$BUNDLE/current"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh'; set -a; . '$DATA/settings.env'; STATIC_DIR='$BUNDLE/static'; PYTHONPATH='$BUNDLE/current/packages'; exec '$BUNDLE/current/app/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
+  echo "Waiting for Open WebUI to start. This can take up to 5 minutes. Don't stop this command."
   for _ in $(seq 300); do
     sleep 1
     if curl -fs -o /dev/null "http://127.0.0.1:$PORT/ready"; then return; fi
@@ -88,27 +95,33 @@ launch() {
   start "$VERSION" && return
   [ -f "$NEW/app.sqfs" ] || return 1
   stop
-  install_without_image
-  start "$VERSION"
+  install_without_image && start "$VERSION"
+}
+
+restore_data() {
+  local file
+  for file in "$BUNDLE"/before/vector_db* "$BUNDLE"/before/webui.db-* "$BUNDLE/before/webui.db"; do
+    rm -rf "$DATA/${file##*/}"
+    mv "$file" "$DATA/"
+  done
 }
 
 update() {
-  local dir state
-  shopt -s nullglob
-  state=("$DATA"/webui.db* "$DATA"/vector_db*)
+  local dir
   rm -rf "$BUNDLE/before"
   mkdir "$BUNDLE/before"
-  if ! cp -a "${state[@]}" "$BUNDLE/before/"; then
+  if ! cp -a "$DATA"/webui.db* "$DATA"/vector_db* "$BUNDLE/before/"; then
     start "$old"
     return 1
   fi
   if ! start "$VERSION"; then
     stop
-    rm -rf "$DATA"/webui.db* "$DATA"/vector_db*
-    cp -a "$BUNDLE/before/." "$DATA/"
-    start "$old" && echo "$old runs again, with its data from before the update." >&2
+    rm -f "$DATA"/webui.db*
+    restore_data
+    start "$old" && echo "The version from before the update runs again, with its data." >&2
     return 1
   fi
+  rm -rf "$BUNDLE/before"
   for dir in "$BUNDLE"/versions/*; do
     [ "$dir" != "$NEW" ] && [ "$dir" != "$BUNDLE/versions/$old" ] || continue
     ! mountpoint -q "$dir/app" || sudo umount "$dir/app" || continue
@@ -116,7 +129,12 @@ update() {
   done
 }
 
-old=$(readlink "$BUNDLE/current" || true)
+if [ -L "$HOME/.local/bin/open-webui" ]; then
+  mkdir -p "$BUNDLE/versions/pypi/app/bin"
+  cp -P "$HOME/.local/bin/open-webui" "$BUNDLE/versions/pypi/app/bin/"
+  ln -sfn versions/pypi "$BUNDLE/current"
+fi
+old=$(readlink "$BUNDLE/current" || readlink "$BUNDLE/stopped" || true)
 old=${old#versions/}
 if [ -f "$DATA/settings.env" ] && [ "$old" != "$VERSION" ]; then
   sprite-env checkpoint create --comment "Before Open WebUI $VERSION" >/dev/null
@@ -148,6 +166,7 @@ if [ ! -f "$DATA/settings.env" ]; then
 fi
 
 stop
+[ -f "$DATA/webui.db" ] || [ ! -f "$BUNDLE/before/webui.db" ] || restore_data
 if [ -z "$old" ] || [ "$old" = "$VERSION" ]; then next=launch; else next=update; fi
 if ! "$next"; then
   echo "Open WebUI $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2

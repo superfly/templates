@@ -41,7 +41,7 @@ These three apps are Euro-Office editors that CryptPad doesn't ship in its image
 fly secrets set CPAD_INSTALL_OFFICE=yes -a <app>
 ```
 
-This accepts the editors' license. CryptPad then downloads about 1 GB at every start, so each deploy or restart takes the site away for 3 to 4 minutes. `fly secrets unset CPAD_INSTALL_OFFICE -a <app>` turns them off again.
+This accepts the license of the Euro-Office editors, the [AGPL-3.0 with added terms on notices and trademarks](https://github.com/Euro-Office/web-apps/blob/bb9c00005be95f9ecbd596936d2973cc2b7efc7d/LICENSE). CryptPad then downloads about 1 GB at every start, so each deploy or restart takes the site away for 3 to 4 minutes. `fly secrets unset CPAD_INSTALL_OFFICE -a <app>` turns them off again.
 
 ## Guests, terms and privacy
 

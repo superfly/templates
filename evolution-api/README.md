@@ -62,7 +62,7 @@ Create an instance of the type Baileys in the manager and open it. In WhatsApp o
 - **Integrations are off at first.** Turn one on in `[env]` in `fly.toml`, then deploy: `CHATWOOT_ENABLED`, `TYPEBOT_ENABLED`, `OPENAI_ENABLED`, `DIFY_ENABLED`, `FLOWISE_ENABLED` or `N8N_ENABLED`, each set to `"true"`.
 - **License:** Apache 2.0 with two conditions. Keep the logo and copyright in the manager, and tell the administrators of a product built on it that it uses Evolution API.
 - **Version 2.4 needs activation.** From that version, each install must be activated with the makers' license server before its API answers. This template stays on 2.3.
-- **Usage data goes to the makers.** Set `TELEMETRY_ENABLED = "false"` in `[env]` to stop it.
+- **No usage data goes to the makers.** Evolution API sends some by default, and the template turns that off with `TELEMETRY_ENABLED = "false"`.
 - **Not tested with a linked phone.** The volume and the database outlive a restart and a deploy, but nobody has checked that a linked number stays connected through one. Also not tested: real messages, a real Meta account, the integrations and a custom domain.
 
 ## Update and back up

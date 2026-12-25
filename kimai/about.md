@@ -33,7 +33,7 @@ solidtime is another open source time tracker that you can host yourself, newer 
 
 Kimai's makers run Kimai Cloud, with servers in Germany, updates and support included, and a price for each user. Its larger plan adds vacation and sick leave, overtime accounts, expenses and custom fields. See [Kimai Cloud's pricing](https://www.kimai.org/en/pricing).
 
-The self-hosted edition is the full open source app: time tracking, rates, budgets, invoices, reports, teams and the API, for any number of people. The extras from the larger cloud plan are plugins, and most of them are paid. This template doesn't keep plugins, so choose Kimai Cloud if you need them. Hosting Kimai yourself normally means a server, a MySQL or MariaDB database, HTTPS, secrets and backups. This template sets them up.
+The self-hosted edition is the full open source app: time tracking, rates, budgets, invoices, reports, teams and the API, for any number of people. The extras from the larger cloud plan are plugins, and most of them are paid. This template is for the app itself, and plugins don't stay after a restart. Hosting Kimai yourself normally means a server, a MySQL or MariaDB database, HTTPS, secrets and backups. This template sets them up.
 
 ## Hosting Kimai on Fly.io
 

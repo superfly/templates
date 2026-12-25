@@ -28,13 +28,12 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 
 - **Create the workspace right after the launch.** Until you do, anyone who finds the address can.
 - **The first start takes about 5 minutes.** Twenty builds its database before it answers.
-- **No email yet.** Password resets and invitations by email need your SMTP server: set `EMAIL_DRIVER=SMTP`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `EMAIL_SMTP_HOST`, `EMAIL_SMTP_PORT`, `EMAIL_SMTP_USER` and `EMAIL_SMTP_PASSWORD`. Until then, invite people with the link in **Settings > Members**.
-- **Gmail, Outlook and calendar sync need your own OAuth app** at Google or Microsoft. Twenty's [setup guide](https://docs.twenty.com/developers/self-host/capabilities/setup) lists the settings.
-- **New secrets need two edits.** A container gets only the secrets that its own list names. After a launch, the containers are in the `machine_config` line of the app's `fly.toml`: add the name to `web` and `worker` there, then deploy.
+- **No email yet.** Password resets and invitations by email need your SMTP server. In **Settings > Admin Panel > Config**, search for `EMAIL_` and fill in `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `EMAIL_SMTP_HOST`, `EMAIL_SMTP_PORT`, `EMAIL_SMTP_USER` and `EMAIL_SMTP_PASSWORD`, then set `EMAIL_DRIVER` to `SMTP`. It works within 15 seconds, with no deploy. Until then, invite people with the link in **Settings > Members**.
+- **Gmail, Outlook and calendar sync need your own OAuth app** at Google or Microsoft, and AI features need a provider's key. Both go on the same page. Twenty's [setup guide](https://docs.twenty.com/developers/self-host/capabilities/setup) lists the settings.
 - **Paid features are off.** SSO, custom roles with rules for each field and record, SCIM, audit logs and IP allowlists need a paid plan from Twenty.
 - **Few database connections.** The Developer plan has few to share, so `PG_POOL_MAX_CONNECTIONS` is 4 for each container. Raise it with a larger Postgres plan.
 - **Redis needs `?family=0`** at the end of `REDIS_URL`: its private address is IPv6 only. The template adds it.
-- Not tested: SMTP, email and calendar sync, AI features and a custom domain.
+- Not tested: a real mail provider, email and calendar sync, AI features and a custom domain.
 
 ## Update and back up
 
@@ -56,9 +55,10 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 25, 2026 | v0.5.41 | `iad` | 4 min 45 s |
 | Dec 25, 2026 | v0.5.41 | `iad` | 3 min 58 s |
 | Dec 24, 2026 | v0.5.41 | `iad` | 4 min 46 s |
 
-The first visitor made the workspace and its admin account. A new company and a picture uploaded to the profile, which is stored in Tigris, were still there after a restart.
+The first visitor made the workspace and its admin account. A new company and a picture uploaded to the profile, which is stored in Tigris, were still there after a restart. After the mail settings were filled in on the Config page, a password reset email reached a test mail server, with no deploy.
 
 The logo is [`packages/twenty-agent-skills/assets/twenty-logo.svg`](https://github.com/twentyhq/twenty/blob/b116290f5646cfee0f38f46d0655760982186440/packages/twenty-agent-skills/assets/twenty-logo.svg) from the Twenty repo.

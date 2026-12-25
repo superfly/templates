@@ -4,7 +4,7 @@ name = "Karakeep"
 summary = "Save links, notes and images, and keep a readable copy of each page"
 category = "self-hosted"
 logo = "logo.svg"
-website = "https://karakeep.app"
+website = "https://karakeep.com"
 source = "https://github.com/karakeep-app/karakeep"
 
 [secrets]

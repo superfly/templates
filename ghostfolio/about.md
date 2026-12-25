@@ -1,4 +1,4 @@
-See everything you own in one place, and know if it is really growing. [Ghostfolio](https://ghostfol.io) is an open source wealth tracker for stocks, ETFs, funds and crypto. Record what you bought at each broker and exchange, and it shows what the whole portfolio is worth today, how it has performed since you started, and where your money is concentrated.
+See everything you own in one place, and know if it is really growing. [Ghostfolio](https://ghostfol.io) is an open source portfolio tracker that you host yourself, for stocks, ETFs, funds and crypto. People pick it over services such as Sharesight because it has no limit on holdings. Record what you bought at each broker and exchange, and it shows what the whole portfolio is worth today, how it has performed since you started, and where your money is concentrated.
 
 This template runs Ghostfolio on Fly.io, always on, with its own database and an HTTPS address, so your portfolio is one tap away on your phone and nobody sells what is in it.
 

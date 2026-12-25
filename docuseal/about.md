@@ -67,7 +67,7 @@ DocuSign and Dropbox Sign, if you want a well-known hosted service. Documenso, i
 
 ### Are signatures from DocuSeal legally binding?
 
-Electronic signatures are accepted for most contracts in many countries, and DocuSeal records who signed, when and from where. Some documents, such as wills or property transfers, can have stricter rules. Ask a lawyer about anything important.
+Yes, for most everyday contracts in many countries. DocuSeal also records who signed, when and from where. Some documents, such as wills or property transfers, can have stricter rules. Ask a lawyer about anything important.
 
 ### Do signers need an account?
 

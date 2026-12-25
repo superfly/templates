@@ -31,17 +31,17 @@ Make has a rich visual canvas and a large catalog, and it bills credits for each
 
 Activepieces also sells a cloud service that is billed by credits, and it keeps the servers running for you. Your own server has no credits: a flow can run as often as the Machine can handle. The free edition includes the builder, the app connections, AI steps, tables and the MCP server.
 
-Some features for larger companies need a paid license on your own server too: single sign-on, SCIM, custom roles, audit logs, your own branding, Git sync between environments, and outside secret managers.
+Some features for larger companies need a paid license on your own server too: saved agents and the built-in chat, single sign-on, SCIM, custom roles, audit logs, your own branding, Git sync between environments, and outside secret managers.
 
 ## Hosting Activepieces on Fly.io
 
 This template runs Activepieces from its official Docker image on one VM that stays on, which Fly.io calls a Machine. The builder, the run queue and an embedded Postgres database share that Machine, and your flows, connections and past runs are stored on a volume that stays through restarts and updates. The launch generates the encryption key and the session key, and gives the app an HTTPS address. You choose a name and a region.
 
-This is the setup Activepieces offers for one person or a small team. If many people will build flows, or flows run all day, start on Managed Postgres and Redis instead. The deploy notes list the settings.
+This is the setup Activepieces offers for one person or a small team. Flows run one at a time at first, and one setting raises that. If many people will build flows, or flows run all day, start on Managed Postgres and Redis instead. The deploy notes list the settings.
 
 ## Why run Activepieces on Fly.io
 
-- **Schedules fire and webhooks land.** The Machine never goes to sleep, so the 6 a.m. flow runs at 6 a.m. and a payment webhook always finds someone home.
+- **Schedules fire and webhooks land.** The Machine never goes to sleep, so the 6 a.m. flow runs at 6 a.m. and a payment webhook finds someone home.
 - **No meter on your flows.** The price follows the size of the server, not the number of runs or steps.
 - **Your app logins are encrypted.** Activepieces encrypts each saved connection with your own key, the volume is encrypted at rest, and the key sits in Fly.io's encrypted vault.
 - **Daily snapshots.** Fly.io copies the volume every day, and you can take a snapshot yourself before an update.

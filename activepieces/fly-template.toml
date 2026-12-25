@@ -1,7 +1,7 @@
 format = 1
 
 name = "Activepieces"
-summary = "No-code workflow automation with AI agents, webhooks and an MCP server"
+summary = "No-code workflow automation with AI steps, webhooks and an MCP server"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://www.activepieces.com"

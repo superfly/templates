@@ -5,7 +5,13 @@ kill_timeout = "300s"
   image = "activepieces/activepieces:0.95.0@sha256:bd0e6e935689f8a644a912db9511c2d71b944d90a15e128b1eff7535eb1adf39"
 
 [env]
-  AP_FILE_STORAGE_LOCATION = "S3"
+  AP_DB_TYPE = "PGLITE"
+  AP_REDIS_TYPE = "MEMORY"
+
+[[mounts]]
+  source = "activepieces_data"
+  destination = "/root/.activepieces"
+  initial_size = "5gb"
 
 [http_service]
   internal_port = 80
@@ -21,5 +27,5 @@ kill_timeout = "300s"
     grace_period = "60s"
 
 [[vm]]
-  size = "shared-cpu-2x"
-  memory = "2gb"
+  size = "shared-cpu-4x"
+  memory = "4gb"

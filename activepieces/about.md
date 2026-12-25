@@ -1,6 +1,6 @@
 Hand the copying and pasting between your apps to a flow that never forgets a step. [Activepieces](https://www.activepieces.com) is an open source automation tool with a visual builder that people outside engineering can use: pick what starts the flow, add the steps, and publish. It connects to hundreds of apps, from Gmail, Slack and Google Sheets to Stripe and HubSpot, and it can hand a step to an AI model when a rule isn't enough. Many teams pick it as a self-hosted alternative to Zapier, because runs on your own server have no fee.
 
-This template hosts Activepieces on Fly.io the way its makers recommend for production, with Postgres, Redis and file storage already connected. You get an HTTPS address for the builder and for your webhooks, and the first account you create is the admin.
+This template hosts Activepieces on Fly.io as one server with its database and queue built in, so there is nothing else to set up or pay for. You get an HTTPS address for the builder and for your webhooks, and the first account you create is the admin.
 
 ## What you can do with Activepieces
 
@@ -35,15 +35,18 @@ Some features for larger companies need a paid license on your own server too: s
 
 ## Hosting Activepieces on Fly.io
 
-This template runs Activepieces from its official Docker image on one VM that stays on, which Fly.io calls a Machine. It creates a Managed Postgres database for flows and connections, an Upstash Redis database for the run queue and a Tigris bucket for run logs and files, and connects them over your organization's private network. The launch generates the encryption key and the session key, and gives the app an HTTPS address. You choose a name and a region.
+This template runs Activepieces from its official Docker image on one VM that stays on, which Fly.io calls a Machine. The builder, the run queue and an embedded Postgres database share that Machine, and your flows, connections and past runs are stored on a volume that stays through restarts and updates. The launch generates the encryption key and the session key, and gives the app an HTTPS address. You choose a name and a region.
+
+This is the setup Activepieces offers for one person or a small team. If many people will build flows, or flows run all day, start on Managed Postgres and Redis instead. The deploy notes list the settings.
 
 ## Why run Activepieces on Fly.io
 
 - **Schedules fire and webhooks land.** The Machine never goes to sleep, so the 6 a.m. flow runs at 6 a.m. and a payment webhook always finds someone home.
 - **No meter on your flows.** The price follows the size of the server, not the number of runs or steps.
-- **Your app logins are encrypted.** Activepieces encrypts each saved connection with your own key, Managed Postgres encrypts the database at rest and in transit, and the key sits in Fly.io's encrypted vault.
+- **Your app logins are encrypted.** Activepieces encrypts each saved connection with your own key, the volume is encrypted at rest, and the key sits in Fly.io's encrypted vault.
+- **Daily snapshots.** Fly.io copies the volume every day, and you can take a snapshot yourself before an update.
 - **Reach your private services.** Flows can call other apps in your Fly.io organization over the private network, such as an internal API that has no public address.
-- **Room to grow.** Give the Machine more memory and raise the number of runs at once when the queue gets long.
+- **Room to grow.** Give the Machine more CPU and memory, and raise the number of runs at once when the queue gets long.
 
 ## After you deploy
 
@@ -62,7 +65,7 @@ Yes. The core is open source under the MIT license, with no limit on flows or ru
 
 ### How much does it cost to self-host Activepieces?
 
-{cost} The price covers the app, the database and the queue. If your flows call an AI model or another paid service, that company bills you for it.
+{cost} The price covers the Machine, with the database and the queue on it, and the volume. If your flows call an AI model or another paid service, that company bills you for it.
 
 ### Is Activepieces a good alternative to Zapier?
 
@@ -71,6 +74,10 @@ Yes, if the apps you need are in its list, which has several hundred and keeps g
 ### Can Activepieces use OpenAI or Claude?
 
 Yes. Add your key from OpenAI, Anthropic or another provider, and use AI steps to write, sort or extract text. Agents can also choose which tools to use for a task.
+
+### Does Activepieces need Postgres and Redis?
+
+Not for a small setup. It has an embedded Postgres database and a queue in memory, and this template uses both. Its makers recommend a separate Postgres and Redis for a busy team, and there is no tool to move the embedded database there later, so choose before you build a lot.
 
 ### Can other people sign up on my server?
 
@@ -86,7 +93,7 @@ Zapier, if you need the largest choice of apps and nothing to host. Make, if you
 
 ## Deploy Activepieces on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the database, the queue, file storage and an HTTPS address. A few minutes later you can publish your first flow and give its webhook to another app.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, its volume and an HTTPS address. A few minutes later you can publish your first flow and give its webhook to another app.
 
 ## Links
 
@@ -95,4 +102,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the dat
 - [Activepieces docs](https://www.activepieces.com/docs)
 - [List of app connections](https://www.activepieces.com/pieces)
 - [Activepieces pricing and paid features](https://www.activepieces.com/pricing)
+- [Activepieces with separate Postgres and Redis](https://www.activepieces.com/docs/install/options/docker-compose)
 - [Managed Postgres on Fly.io](https://docs.fly.io/postgres)

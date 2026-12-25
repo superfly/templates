@@ -1,0 +1,45 @@
+container = "librechat"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# Its "files" entry is librechat.yaml in base64. It keeps uploads in the bucket, and adds OpenRouter.
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/librechat-ai/librechat:v0.8.9@sha256:4a3967a47031c1fdba8302a6a341be7671101e40b617f7934ba25aac69fcea2b"
+
+[env]
+  MONGO_URI = "mongodb://127.0.0.1:27017/LibreChat"
+  SEARCH = "true"
+  MEILI_HOST = "http://127.0.0.1:7700"
+  MEILI_DB_PATH = "/data/db/meili"
+  MEILI_ENV = "production"
+  MEILI_NO_ANALYTICS = "true"
+  ALLOW_REGISTRATION = "true"
+  # LibreChat turns scheduled chats off unless it has Redis or this promise of one process.
+  SCHEDULES_SINGLE_PROCESS = "true"
+  # LibreChat limits sign-ins by address. With 1, the default, it reads the proxy's.
+  TRUST_PROXY = "2"
+
+[[mounts]]
+  source = "librechat_data"
+  destination = "/data/db"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 3080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

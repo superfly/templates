@@ -1,0 +1,40 @@
+format = 1
+
+name = "Activepieces"
+summary = "No-code workflow automation with AI agents, webhooks and an MCP server"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.activepieces.com"
+source = "https://github.com/activepieces/activepieces"
+
+# Agents search their knowledge bases with pgvector, which Activepieces's own database user can't turn on.
+postgres = { plan = "dev-256", extensions = ["vector"] }
+redis = "fixed-250mb"
+storage = "tigris"
+
+[secrets]
+AP_ENCRYPTION_KEY = "${hex:16}"    # must be exactly 32 hex characters
+AP_JWT_SECRET = "${hex:32}"
+AP_POSTGRES_URL = "${postgres.url}"
+# Without "family=0", the app's Redis client looks up only IPv4 addresses. This Redis has an IPv6 one.
+AP_REDIS_URL = "${redis.url}?family=0"
+AP_S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+AP_S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+AP_FRONTEND_URL = "${app.url}"
+AP_S3_BUCKET = "${storage.bucket}"
+AP_S3_ENDPOINT = "${storage.endpoint}"
+AP_S3_REGION = "${storage.region}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the URL can."
+link = "${app.url}/sign-up"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Schedules and webhooks need Activepieces to keep running."

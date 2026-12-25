@@ -56,6 +56,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 25, 2026 | v0.5.41 | `iad` | 3 min 58 s |
 | Dec 24, 2026 | v0.5.41 | `iad` | 4 min 46 s |
 
 The first visitor made the workspace and its admin account. A new company and a picture uploaded to the profile, which is stored in Tigris, were still there after a restart.

@@ -37,15 +37,15 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 - **1 GB is the size.** With 10 readers at once, about 580 MB stayed free. A smaller size wasn't tried.
 - **A restart clears the queue and the cache.** Pages, accounts and files stay.
 - **One Machine only.** Uploaded files are on one volume.
-- Not tested: the desktop and phone apps, two people editing one page at once, imports, email, AI, a custom domain, and an upgrade.
+- Not tested: the desktop and phone apps, two people editing one page at once, imports, email, AI, a custom domain, and an upgrade of a server with pages.
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Back up both parts before an update.** For the pages, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. For the files, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The release command changes the database, and the old image doesn't change it back. Check that `scripts/self-host-predeploy.js` is still the command in AFFiNE's [Compose file](https://github.com/toeverything/AFFiNE/releases/latest/download/docker-compose.yml).
+- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
+- **Back up both parts before an update.** For the pages, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. For the files, run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update in three steps:** `fly machine update <machine id> -a <app> --container affine --image ghcr.io/toeverything/affine:<version>`, then `fly ssh console -a <app> --container affine -C "sh -c 'cd /app && node ./scripts/self-host-predeploy.js'"`, then `fly machine restart <machine id> -a <app>`. The second step changes the database, which `fly deploy` does by itself, and the old image doesn't change it back. Check that `scripts/self-host-predeploy.js` is still the command in AFFiNE's [Compose file](https://github.com/toeverything/AFFiNE/releases/latest/download/docker-compose.yml).
 - **Keep a copy of your own.** The Developer plan keeps its daily backup for 1 day, and volume snapshots last 5 days.
-- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `AFFINE_SERVER_EXTERNAL_URL` in `fly.toml` to the new address, and deploy.
+- **Your own domain:** run `fly certs add <domain> -a <app>`, point its DNS at the app, and run `fly machine update <machine id> -a <app> --env AFFINE_SERVER_EXTERNAL_URL=https://<domain>`.
 
 ## Troubleshooting
 
@@ -60,6 +60,6 @@ About $12.14 in Ashburn (`iad`): $7.39 for the Machine, $0.75 for the 5 GB volum
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.41 | `iad` | 2 min 5 s |
 
-The first visitor made the admin account, and a second try was refused. A page with an image, made in a browser, opened in a second, clean browser, also after a redeploy and a restart. A second account joined through an invite link, and a published page opened with no sign-in. Someone with no account couldn't sign up. The setup script ran with only Postgres. 10 readers at once on a page for 35 seconds gave no errors.
+The first visitor made the admin account, and a second try was refused. A page with an image, made in a browser, opened in a second, clean browser, also after a redeploy and a restart. A second account joined through an invite link, and a published page opened with no sign-in. Someone with no account couldn't sign up. The setup script ran with only Postgres. On a second app with no pages, the three update steps moved AFFiNE from 0.27.3 to 0.27.4. 10 readers at once on a page for 35 seconds gave no errors.
 
 The logo is [`icon_stable_512x512.png`](https://github.com/toeverything/AFFiNE/blob/b4c8548c09da21b2898443559a5b846f0ccf5dd8/packages/frontend/apps/electron/resources/icons/icon_stable_512x512.png) from the AFFiNE repo.

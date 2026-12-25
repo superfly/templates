@@ -1,0 +1,39 @@
+format = 1
+
+name = "Joplin Server"
+summary = "Private sync and note sharing for the Joplin note-taking apps"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://joplinapp.org"
+source = "https://github.com/laurent22/joplin"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+DEFAULT_ADMIN_PASSWORD = "${random:24}"
+POSTGRES_PASSWORD = "${postgres.password}"
+STORAGE_DRIVER = "Type=S3; Region=${storage.region}; Endpoint=${storage.endpoint}; AccessKeyId=${storage.access_key_id}; SecretAccessKeyId=${storage.secret_access_key}; Bucket=${storage.bucket}"
+
+[env]
+APP_BASE_URL = "${app.url}"
+POSTGRES_HOST = "${postgres.host}"
+POSTGRES_PORT = "${postgres.port}"
+POSTGRES_USER = "${postgres.user}"
+POSTGRES_DATABASE = "${postgres.database}"
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.DEFAULT_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "The email is admin@localhost."
+link = "${app.url}/login"
+link_text = "Open Joplin Server"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your devices can sync at any time, and shared notes stay online."

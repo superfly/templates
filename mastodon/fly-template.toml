@@ -37,6 +37,11 @@ text = "Use the email and the password that the command printed, then change the
 link = "${app.url}/auth/sign_in"
 link_text = "Sign in"
 
+[[steps]]
+title = "Add the notice that Mastodon asks for"
+text = "Do this if your address has the word mastodon in it. Paste this line in Extended description, under Administration > Server settings > About. Visitors see it on your About page."
+copy = "This server is not affiliated with or endorsed by Mastodon GmbH or Mastodon Inc."
+
 [targets]
 recommended = "machine"
 

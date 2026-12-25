@@ -35,6 +35,11 @@ About $28.14 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres, $10 fo
    It prints your password once.
 3. Sign in at `https://<app>.fly.dev/auth/sign_in`, then change the password under **Preferences > Account**.
 4. Under **Administration > Server settings**, add a name, a description and a contact. Sign-up is closed until you open it there under **Registrations**.
+5. If your address has the word "mastodon" in it, such as `my-mastodon.fly.dev`, paste this line under **Administration > Server settings > About**, in **Extended description**. Mastodon's [trademark policy](https://joinmastodon.org/trademark) asks for it, and visitors see it on your About page:
+
+   ```text
+   This server is not affiliated with or endorsed by Mastodon GmbH or Mastodon Inc.
+   ```
 
 ## Your own domain
 
@@ -44,7 +49,7 @@ Do this before you make the first account.
 2. After a dashboard launch, run `fly config save -a <app>` in an empty folder.
 3. In `fly.toml`, change `LOCAL_DOMAIN` under `[env]` to your domain, then run `fly deploy`.
 
-Mastodon then answers only at the new address. Leave the word "Mastodon" out of the domain: its [trademark policy](https://joinmastodon.org/trademark) doesn't allow it there. In a subdomain or an app name, it asks for a line in the footer that says the server isn't affiliated with Mastodon.
+Mastodon then answers only at the new address. Leave the word "Mastodon" out of the domain: its [trademark policy](https://joinmastodon.org/trademark) doesn't allow it there. In a subdomain, it asks for the line in step 5 above.
 
 ## Email
 

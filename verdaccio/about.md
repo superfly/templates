@@ -1,52 +1,87 @@
-Verdaccio is a private npm registry that you host yourself. You publish your team's packages to it with `npm publish`, and it fetches public packages from npmjs.com and keeps a copy of each one it downloads. It works with npm, pnpm, Yarn and Bun. It is open source under the MIT license.
+Share your team's npm packages without making them public and without a monthly price for each person. Verdaccio is a free, open source private npm registry that you host yourself. Your team publishes to it with plain `npm publish`, and everyone installs from it as usual. It also passes public packages through from npmjs.com and keeps a copy of each one, so installs still work when npm has a bad day. It works with npm, pnpm, Yarn and Bun.
+
+This template runs Verdaccio on Fly.io, closed to strangers, with a disk for your packages and an HTTPS address for laptops and CI.
 
 ## What you can do with Verdaccio
 
-- Share a UI kit, an API client or a config package inside your company only.
-- Install the public packages you already use when npmjs.com is down, from the cached copies.
-- Publish a patched version of a public package, and have your projects install yours.
-- Hide versions younger than a number of days you choose, in case a new release is malicious.
+- **Reuse code across projects.** Put your UI kit, API client or lint rules in a private package, and stop copying files between repositories.
+- **Keep building when npmjs.com is down.** Packages you installed before come from Verdaccio's copy.
+- **Fix a dependency today.** Publish a patched version under the same name, and your projects use it while you wait for the real fix.
+- **Slow down bad releases.** Hide versions that are only a few days old, so a hijacked package has time to be found before you install it.
+- **Rehearse a release.** Publish to your own registry first, install the result in a test project, then publish to the world.
+- **Speed up CI.** Point the build at one registry for both your private packages and the public ones.
+
+## Verdaccio compared with other tools
+
+### Verdaccio vs npm private packages
+
+npm's own paid plans let you publish private packages next to the public ones. There is nothing to run, access is per user and team, and you pay for each member. Verdaccio has no price per person and keeps the packages on your own server, one small enough to fit in Fly.io's Free plan. Pick npm if you want zero upkeep and have a small team. Pick Verdaccio if many people or build servers need access, or if you want the cached copies too.
+
+### Verdaccio vs GitHub Packages
+
+GitHub Packages hosts npm packages beside your code. Each person and each server needs a GitHub token to install, and the package name has to match the GitHub account. That is fine when the whole team is on GitHub. Verdaccio doesn't care where your code is, uses any package name, and acts as a cache for the public registry.
+
+### Verdaccio vs JFrog Artifactory and Sonatype Nexus
+
+Artifactory and Nexus store every kind of package: npm, Maven, Docker, Python and more, with roles and security scans. They are the standard in large companies and a lot of software for a small one. Verdaccio does npm only, in one light Node.js server. Pick Artifactory or Nexus for many languages. Pick Verdaccio for a JavaScript team.
+
+### Verdaccio vs the registry in Gitea
+
+Gitea and OneDev have npm registries too, next to your Git repositories. They don't cache public packages for you. Pick them if you host your Git server anyway. Fly.io has a template for each.
 
 ## Hosting Verdaccio on Fly.io
 
-Verdaccio is a Node.js app with no database. It reads one settings file, `config.yaml`, and keeps packages, accounts and the key that signs its tokens in a storage folder.
-
-This template runs Verdaccio on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the storage folder. Nobody can install or publish without signing in, and only one account can be made.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Create the account right away with `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the address can. Choose a long password, because Verdaccio accepts one of three characters.
-2. Send only your own packages to it with this line in a project's `.npmrc`: `@my-company:registry=https://<app>.fly.dev/`. To cache public packages too, use `registry=https://<app>.fly.dev/`. If they fill the Volume, run `fly volumes extend <volume id> -s <GB>`.
-3. Verdaccio's settings, `config.yaml`, are the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit them there and run `fly deploy`. For packages over 7 MB, add `max_body_size: 50mb`.
-4. Under `packages`, copy the `'@*/*'` rule above itself, name the copy `'@my-company/*'` and leave out its `proxy` line. Verdaccio then never looks on npmjs.com, where a stranger could publish the same names.
-5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. Fly.io snapshots the Volume every day and keeps each snapshot for 5 days. For a copy of your own, open the app so the Machine runs, then run `fly ssh sftp get -R /verdaccio/storage`.
+A registry has to be reachable from every laptop and every build server, and closed to everyone else. This template runs Verdaccio from its official image on one VM, which Fly.io calls a Machine, with a disk of its own, a Volume, for the packages, the cached copies and the accounts. The Machine stops when nobody uses it and starts again on the next install. Verdaccio's usual settings let anyone read packages and create an account. This template changes that. Installs need a sign-in, and after your account is made, sign-up is closed.
 
 ## Why run Verdaccio on Fly.io
 
-- **CI and laptops use the same address.** Its public address turns away anyone without an account.
-- **It costs only storage between installs.** The Machine stops, and the next `npm install` starts it.
-- **Your private code sits on an encrypted disk.** Packages, password hashes and the token key are on a Volume encrypted at rest.
+- **CI and laptops use one address.** There is no VPN to join, and strangers get nothing without an account.
+- **You pay for disk between installs.** The Machine stops when the builds are done, and the next `npm install` starts it.
+- **Quick installs with signed-in users.** The template sets up token sign-in, so Verdaccio doesn't check a password for each of a project's hundreds of packages.
+- **Your private code is on an encrypted disk.** Fly.io takes a snapshot of the Volume every day and keeps each one for 5 days.
+
+## After you deploy
+
+1. Create your account right away with `npm adduser` and your app's address. After the first one, sign-up is closed.
+2. Add one line to your project's `.npmrc`, so your company's scope comes from Verdaccio.
+3. Run `npm publish` in a package.
+4. Install it in another project.
+
+The deploy notes below cover teammates, protected package names, updates and backups.
 
 ## Questions
 
-### How do I add a teammate?
+### Is Verdaccio free?
 
-Set `max_users` in `config.yaml` to the number of people, run `fly deploy`, and have each one run `npm adduser`. Until they all have, a stranger can take a free place. Every account can publish and unpublish every package, unless you name users in the `packages` rules.
+Yes. It is open source under the MIT license, with no paid edition and no limit on packages or people. You pay Fly.io for the server and the disk.
 
-### How do I take someone's access away?
+### How much does it cost to host a private npm registry?
 
-Lower `max_users` and deploy, or a stranger can take the free place. Then open the app so the Machine runs, run `fly ssh console`, open `/verdaccio/storage/htpasswd` with `vi` and delete their line. Their token works for up to 90 days. To stop it now, replace `$authenticated` in the `packages` rules with the names you allow, and deploy.
+With Verdaccio the software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Why can't pnpm or Yarn find a version I just published?
+### What are the alternatives to Verdaccio?
 
-Both refuse versions published in the last day. Exempt your packages with `minimumReleaseAgeExclude` in pnpm or `npmPreapprovedPackages` in Yarn.
+npm's paid plans, for no upkeep. GitHub Packages, if your team is on GitHub. Artifactory or Nexus, if you store packages for many languages.
+
+### Do public packages still work?
+
+Yes. When Verdaccio doesn't have a package, it gets it from npmjs.com, gives it to you and keeps a copy. Your lockfiles and commands stay the same.
+
+### Does Verdaccio work with pnpm, Yarn and Bun?
+
+Yes. They all read the registry address from their settings, as npm does. pnpm and Yarn may refuse a version that you published in the last day, and one setting makes an exception for your own packages.
+
+### Who can publish packages?
+
+Only people with an account on your Verdaccio. You open sign-up for each teammate and close it again, and rules in the settings file can limit a package to certain names.
 
 ### Can I use my own domain?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then set `VERDACCIO_PUBLIC_URL` in `fly.toml` to the new address and deploy, or download links keep the old one.
+Yes. Run `fly certs add <domain>`, point its DNS at the app, and set Verdaccio's public address to the new one, so download links use it.
+
+## Deploy Verdaccio on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you create your account and run your first private `npm publish`.
 
 ## Links
 
@@ -54,3 +89,4 @@ Yes. Run `fly certs add <domain>` and point its DNS at the app. Then set `VERDAC
 - [Verdaccio source on GitHub](https://github.com/verdaccio/verdaccio)
 - [Verdaccio docs](https://verdaccio.org/docs/what-is-verdaccio)
 - [Package access rules](https://verdaccio.org/docs/packages)
+- [Fly.io's Free plan](https://docs.fly.io/about/free-plan)

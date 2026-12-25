@@ -32,6 +32,15 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 - **An upgrade changes the database.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: real mail, a custom domain, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Ghost changes its database when it starts.
+- **Update Ghost:** change the version and its `@sha256` digest on Ghost's `image` line, then run `fly deploy`. A new tag with the old digest deploys the old version. Move to the latest minor version before a new major one.
+- **Back up:** a full backup is the MySQL database plus the content folder. Ghost's own export leaves out comments, member activity and media. For a dump, run `fly ssh console --container mysql`, then `mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" ghost > /data/ghost.sql`, and copy it off with `fly ssh sftp get /data/ghost.sql`.
+- **Newsletters:** add your Mailgun domain and private API key under Settings > Membership > Newsletters. Ghost's other mail, such as sign-in links, goes through the SMTP settings in First sign-in. Without SMTP, no reader can join.
+- **The Network page doesn't work here,** because it needs the social web service. Turn it off under Settings > Growth > Network.
+
 ## Troubleshooting
 
 - **`Failed to send email` at the second sign-in.** Ghost wants to email a code and has no mail. Keep `security__staffDeviceVerification = "false"` until mail works.

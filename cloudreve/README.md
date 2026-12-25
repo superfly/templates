@@ -27,6 +27,19 @@ About $4.44 in Ashburn (`iad`): $3.69 for the Machine and $0.75 for the 5 GB vol
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: remote downloads (Aria2), WebDAV, email, Office previews, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** in `fly ssh console`, run `python3 -c "import sqlite3; sqlite3.connect('/cloudreve/data/cloudreve.db').backup(sqlite3.connect('/cloudreve/data/backup.db'))"` to copy the live database. Then run `fly ssh sftp get -R /cloudreve/data` on your computer for that copy, the settings and the files. To restore, use `backup.db` as `cloudreve.db`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Quotas and WebDAV:** new users get 1 GB and no WebDAV. Change both under **Groups**, in the User group. The admin group starts with 1 TB, whatever the size of the Volume. Each user then makes a WebDAV account, with its own password, under **Connect & Mount**.
+- **More room:** `fly volumes extend <volume id> -s <size in GB>`. A Volume can grow but not shrink.
+- **Older versions of files:** Cloudreve keeps up to 10 by default, and they count toward the quota.
+- **Office previews:** Word and Excel files open in Google's or Microsoft's online viewer, which fetches the file through a temporary link.
+- **A lost admin password:** another admin can set a new one under **Users**, so put a second account in the Admin group now. The reset email needs a mail server.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then make it the site URL under **Settings > Basic**, because share and download links use it.
+
 ## Troubleshooting
 
 - **Share links or WebDAV point at `localhost:5212`.** The site URL is still the default. Set it to `https://<app>.fly.dev` under **Dashboard**, **Settings**, **Basic**.

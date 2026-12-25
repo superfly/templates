@@ -10,7 +10,7 @@ The agent works in the folder the server starts in, and OpenCode has no setting 
 
 - **One Sprite** at the default size. `sprite/setup.sh` downloads v2.6.3 from the OpenCode releases and starts `opencode serve` as a service, in `/home/sprite/work`.
 
-It asks for the password (leave it empty to get a generated one) and an Anthropic API key. The key is optional at launch, but the agent needs a model provider's key to do anything.
+It asks for the password (leave it empty to get a generated one) and an Anthropic API key. The key is optional: without one, the agent uses OpenCode's free models.
 
 The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
@@ -31,6 +31,17 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The web page itself loads without the password.** It is the same app for everyone; every request for sessions, files and settings needs the password.
 - **The password and key are set on the first run only.** To change them, edit `~/.config/opencode-sprite/settings.env` in the Sprite and run the setup script again.
 - Not tested: a real answer from a model (the tests used a placeholder key), another provider's key, and an upgrade.
+
+## Update and back up
+
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version> bash setup.sh` in the Sprite. Your work and settings stay.
+- **Back up:** push your work to Git. Code is in `~/work`, and sessions and saved keys are in `~/.local/share/opencode`. Take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) before a big change: it saves the whole disk.
+- **Change the password or the launch key:** edit `~/.config/opencode-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
+- **Private code:** the makers of several free models may keep what you send and use it to improve them ([what each one does](https://opencode.ai/docs/zen)). Use your own provider's key for private work.
+- **Another provider:** connect it in the web app or with `/connect`. A saved account takes the place of the launch key for that provider.
+- **Ask before commands:** add `{ "action": "shell", "resource": "*", "effect": "ask" }` to the `permissions` list in `~/.config/opencode/opencode.json`. Settings for providers, MCP servers and agents go in the same file.
+- **Private repositories:** give the agent an access token or an SSH key, and ask it to clone into `~/work`.
+- **Keep the tab open while the agent works.** A running process doesn't keep a Sprite awake, only an open connection does.
 
 ## Troubleshooting
 

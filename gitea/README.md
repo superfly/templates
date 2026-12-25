@@ -28,6 +28,19 @@ About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 f
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Gitea.
 - Not tested: Gitea Actions runners, packages, email, an upgrade, and a custom domain.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read Gitea's changelog first.
+- **Back up:** open the app so the Machine runs, then run `su-exec git gitea dump --file /tmp/gitea.zip` in `fly ssh console` and copy it off with `fly ssh sftp get /tmp/gitea.zip`. Delete the old zip before the next dump. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Change a setting:** add `GITEA__section__KEY` settings to `[env]` in `fly.toml` and deploy, such as `GITEA__service__DISABLE_REGISTRATION = "true"` to close sign-up. To undo one, set it back to its old value: deleting the line doesn't.
+- **Two-factor sign-in:** turn it on under **Settings > Security**. After that, Git over HTTPS takes an access token from **Settings > Applications** in place of your password.
+- **Mirrors and schedules:** Gitea syncs pull mirrors only while it runs. To keep one in sync, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy.
+- **CI:** Gitea Actions is on, but its jobs run on a runner that you install and register yourself. It needs Docker only for jobs in containers.
+- **Git LFS:** set `GITEA__server__LFS_START_SERVER` to `"true"` and deploy.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `GITEA__server__ROOT_URL` in `fly.toml` to the new address and deploy. Gitea builds clone URLs from it.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

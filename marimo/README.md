@@ -23,8 +23,15 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle with 
 ## Known limits
 
 - **One password for everyone.** Anyone with it can run any code on the Sprite.
-- **To upgrade,** run the setup script again with `VERSION=<new version>`. It keeps the notebooks and the password.
 - Not tested: an upgrade, a Sprite that slept and woke, and installing a package from a notebook.
+
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the notebooks and the password. It makes marimo's Python environment again, so install the packages that you added again.
+- **Back up:** keep `~/notebooks` in a Git repository, or copy it to your computer with `fly sprites file pull -s <sprite> -r notebooks ./notebooks`.
+- **Change the password:** write the new one to `~/.config/marimo/password` on the Sprite, then run `sprite-env services restart http`.
+- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

@@ -28,6 +28,18 @@ PrivateBin has no accounts. Open `https://<app>.fly.dev`, write a paste, pick wh
 - **256 MB holds it.** Ten clients at once for 60 seconds made 1,373 requests with no errors, and 142 MB stayed free.
 - Not tested: an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the app so the Machine runs, then run `fly ssh sftp get -R /srv/data`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Change settings after a dashboard launch:** `conf.php` is the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit it there, or move its text into `conf.php` and replace `raw_value` with `local_path = 'conf.php'`. Then deploy.
+- **File uploads:** add `fileupload = true` under `[main]`. `sizelimit` there caps the encrypted paste and files: 10 MB by default, 15 MB at most.
+- **Only your network can create pastes:** add `creators = "<your IPv4 address>,<your IPv6 prefix>::/64"` under `[traffic]` and deploy. Others can still read a paste by its link, but not comment.
+- **Expired pastes:** nobody can open them. PrivateBin deletes one when someone opens its link, and up to 10 at a time as people create new ones. To delete all of them now, open the app, then run `fly ssh console -C "/srv/bin/administration --purge"`. A deleted paste can stay in a snapshot, encrypted, for up to 5 days.
+- **What the server sees:** each paste's size, format and expiry time. Its access log holds visitors' addresses and paste IDs.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

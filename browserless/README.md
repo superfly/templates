@@ -39,6 +39,15 @@ The [Browserless docs](https://docs.browserless.io) list the other routes, and `
 - **The license is SSPL.** Browserless asks for a [commercial license](https://www.browserless.io/contact) for closed-source commercial use.
 - Not tested: an upgrade, Puppeteer, and sessions longer than 60 seconds.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Nothing to back up.** Browserless keeps no data.
+- **Longer sessions:** a session longer than `TIMEOUT` is cut off, unless you add `&timeout=<milliseconds>` to the address. Close the browser when your script ends, so the next session can start.
+- **Keep it always on:** set `min_machines_running = 1` and `auto_stop_machines = "off"` in `fly.toml` and deploy, so the first request doesn't wait. The Machine is then billed all the time.
+- **Replace the token:** `fly secrets set TOKEN=<new> -a <app>`, then change it in the apps that call Browserless.
+
 ## Troubleshooting
 
 - **A request answers 401.** The token is missing or wrong. To read it: `fly ssh console -a <app> -C "printenv TOKEN"`, while the Machine runs.

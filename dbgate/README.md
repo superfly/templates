@@ -27,6 +27,17 @@ At most $3.84 in Ashburn (`iad`), always on: $3.69 for the Machine and $0.15 for
 - **The free edition.** Some features in DbGate's docs, such as several users with roles, are in the paid Premium edition.
 - Not tested: an upgrade, and a connection to Managed Postgres.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open DbGate so the Machine runs, then run `fly ssh sftp get -R /root/.dbgate`. The copy holds the key that opens your saved database passwords, so store it like a password. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **How passwords are kept:** DbGate encrypts each one with a key that sits in the same data folder, so anyone with a copy of the folder can read it. For a production database, choose **Don't save, ask for password**, and tick **Is read only** on connections you only look at.
+- **Stay signed in longer:** a sign-in lasts one day. `TOKEN_LIFETIME = "30d"` under `[env]` changes that. An idle stop, a restart or a deploy also signs you out. To prevent idle stops, set `auto_stop_machines` to `"off"` in `fly.toml` and deploy. The Machine is then billed all the time.
+- **Add a login:** set a secret named `LOGIN_PASSWORD_<name>`. Every login sees the same connections.
+- **Open a SQLite file:** with DbGate open, run `fly ssh sftp put <file> /root/.dbgate/<file>`, then add a SQLite connection with that path.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

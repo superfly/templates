@@ -36,6 +36,16 @@ To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -s
 - **API clients can't use the Sprite's URL.** It asks for a Fly.io sign-in in a browser, and a Fly.io token in the request got 401. Use `fly sprites proxy`.
 - Not tested: an upgrade to a later version.
 
+## Update and back up
+
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version> bash setup.sh` in the Sprite. Without `VERSION`, it installs the version in the script. The models stay.
+- **Change a setting:** Ollama reads its settings from environment variables. Put them in the line of `setup.sh` that creates the service, and run the script again.
+- **Longer context:** on a CPU, Ollama gives a model a context of 4k tokens. Set `num_ctx` in a request, or `OLLAMA_CONTEXT_LENGTH` for every request. A longer context uses more memory.
+- **More answers at once:** set `OLLAMA_NUM_PARALLEL`. Each extra answer uses more memory.
+- **Turn off cloud models:** models with `cloud` in the tag run on Ollama's servers. Set `disable_ollama_cloud` to `true` in `~/.ollama/server.json`.
+- **Models:** `ollama pull <model>` adds one, `ollama ls` lists them, `ollama rm <model>` deletes one, and `ollama run <model>` starts a chat.
+- **Back up:** everything Ollama keeps is under `~/.ollama`. Library models download again, and your own models build again from their Modelfiles, so keep those files. A [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) saves the whole disk.
+
 ## Troubleshooting
 
 - **`connection refused` on localhost.** The `fly sprites proxy` command isn't running.

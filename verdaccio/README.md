@@ -15,7 +15,7 @@ At most $4.14 in Ashburn (`iad`): $3.69 for the Machine if it never stops, and $
 
 ## First sign-in
 
-1. Create your account right after the deploy: `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the URL can make it. After the first account, Verdaccio refuses new ones.
+1. Create your account right after the deploy: `npm adduser --registry https://<app>.fly.dev`. Until you do, anyone who finds the URL can make it. After the first account, Verdaccio refuses new ones. Choose a long password: Verdaccio accepts one of three characters.
 2. Use the registry: `npm config set registry https://<app>.fly.dev`, or put `registry=https://<app>.fly.dev` in a project's `.npmrc`. Public packages still install: Verdaccio fetches them from npmjs.com.
 3. Publish with `npm publish`.
 
@@ -31,6 +31,19 @@ To add a teammate, raise `max_users` in `config.yaml`, run `fly deploy -a <app>`
 - **The volume fills with cached packages.** Extend it with `fly volumes extend <volume id> -s 10`.
 - **Sign-in limits are per visitor address:** 1,000 requests in 15 minutes. `trustProxy: 2` in `config.yaml` makes Verdaccio count each visitor's own address.
 - Not tested: an upgrade, unpublish, and scoped packages.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the app so the Machine runs, then run `fly ssh sftp get -R /verdaccio/storage` for the packages, the accounts and the token key. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Edit `config.yaml` after a dashboard launch:** it is the `raw_value` under `[[files]]` in the saved `fly.toml`. Change it there and run `fly deploy`. For packages over 7 MB, add `max_body_size: 50mb`.
+- **Use it for your own packages only:** put `@my-company:registry=https://<app>.fly.dev/` in a project's `.npmrc`.
+- **Protect your package names:** under `packages`, copy the `'@*/*'` rule above itself, name the copy `'@my-company/*'` and leave out its `proxy` line. Verdaccio then never looks on npmjs.com, where a stranger could publish the same names.
+- **Take someone's access away:** lower `max_users` and deploy, or a stranger can take the free place. Then open the app so the Machine runs, open `/verdaccio/storage/htpasswd` with `vi` in `fly ssh console` and delete their line. Their token works for up to 90 days. To stop it now, replace `$authenticated` in the `packages` rules with the names you allow, and deploy.
+- **pnpm or Yarn can't find a version you just published:** both refuse versions from the last day. Exempt your packages with `minimumReleaseAgeExclude` in pnpm or `npmPreapprovedPackages` in Yarn.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `VERDACCIO_PUBLIC_URL` in `fly.toml` to the new address and deploy, or download links keep the old one.
 
 ## Troubleshooting
 

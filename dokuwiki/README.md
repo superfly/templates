@@ -26,6 +26,18 @@ About $2.34 in Ashburn (`iad`) when it runs all the time: $2.19 for the Machine 
 - **No email.** Password resets need a mail server, through the [SMTP plugin](https://www.dokuwiki.org/plugin:smtp).
 - Not tested: an upgrade, plugins, and email.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the wiki, so the Machine runs. Run `tar czf /tmp/wiki.tgz -C / storage` in `fly ssh console`, then `fly ssh sftp get /tmp/wiki.tgz`.
+- **In the installer,** change the access policy before you press Save, because it runs only once. It starts as Open Wiki, where anyone on the internet can write. Public Wiki lets everyone read, and Closed Wiki needs an account. For a private wiki, also change the preselected Creative Commons license.
+- **Leave "Allow users to register themselves" off.** It emails the password, and no mail server is set up. Add people under Admin > User Manager.
+- **Turn on email:** install the SMTP plugin from the Extension Manager and enter your mail server in the Configuration Settings. Password resets and change notices need it.
+- **A lost admin password:** open the wiki, then make a second admin in `fly ssh console`: `su www-data -s /bin/sh -c "php /var/www/html/bin/plugin.php usermanager add rescue <email> Rescue admin,user <password>"`. Sign in as `rescue`, set a new password for the old admin in the User Manager, then delete `rescue`.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Change `baseurl` in the wiki's settings only if you filled it in.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

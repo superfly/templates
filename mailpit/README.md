@@ -29,6 +29,19 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 - **One Machine only.** The messages are in SQLite on one volume.
 - Not tested: sending from your other Fly.io apps over the private network (`<app>.internal`, port `1025`), the POP3 server, message relay, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Keep the messages:** run `fly ssh console -C "/mailpit dump --database /data/mailpit.db /tmp/mail"`, then `fly ssh sftp get -R /tmp/mail`. Each is an `.eml` file. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **See a sign-in again:** `fly ssh console -C "printenv MP_SMTP_AUTH"`, or the same with `MP_UI_AUTH`.
+- **How long messages stay:** set `MP_MAX_MESSAGES` under `[env]` in `fly.toml` to keep more than 500, or `MP_MAX_AGE` to delete by age, such as `7d`. Then deploy.
+- **More sign-ins:** put several `user:password` pairs in `MP_UI_AUTH`, with a space between them. They all open the same inbox.
+- **Pass messages on to a real mail server:** set the `MP_SMTP_RELAY_*` settings from [Mailpit's docs](https://mailpit.axllent.org/docs/configuration/smtp-relay/).
+- **Tests:** `/api/v1/message/latest` gives the newest message in full, and `/api/v1/search?query=to:<address>` finds one, with the inbox sign-in as basic auth.
+- **Django and Nodemailer:** use `use_ssl` in Django (`EMAIL_USE_SSL` before 6.1) and `secure: true` in Nodemailer.
+
 ## Troubleshooting
 
 - **The app has no address after the deploy.** A deploy with a TCP service doesn't add IP addresses by itself. Run `fly ips allocate-v4 --shared -a <app>` and `fly ips allocate-v6 -a <app>`. Both are free.

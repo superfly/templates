@@ -29,7 +29,7 @@ Your AI provider bills its own usage.
 
 1. Open the address from the launch.
 2. Sign in with the password from the launch. On a Machine, read it later with `fly ssh console -a <app> -C "printenv OPEN_NOTEBOOK_PASSWORD"`.
-3. Open **Models**, add your AI provider's API key, then pick the models.
+3. Open **Models**, add your AI provider's API key, then pick a language model and an embedding model.
 4. Create a notebook and add a source.
 
 ## Known limits
@@ -40,9 +40,24 @@ Your AI provider bills its own usage.
 - **A source that is being read when the Machine restarts stays on "Processing".** Delete it and add it again.
 - **One Machine only.** The database is on one volume.
 - **Never change `OPEN_NOTEBOOK_ENCRYPTION_KEY` or `SURREAL_PASSWORD`.** The saved API keys need the first, and SurrealDB reads the second on its first start only.
-- **To upgrade a Sprite,** run the setup script again with `VERSION=<new version>`. It checks out that release in place and keeps the data and settings.
-- **To upgrade a Machine,** first run `fly volumes snapshots create <volume id>`, and wait until `fly volumes snapshots list <volume id>` shows the snapshot. An older version may not read the upgraded data. Then change Open Notebook's version and digest in `fly.toml`, and run `fly deploy`.
 - Not tested: a real answer from a model, podcasts, an upgrade, moving data between a Sprite and a Machine, and adding sources on a Sprite.
+
+## Update and back up
+
+**On a Sprite**
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It checks out that release in place and keeps the data and settings.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r open-notebook/data ./data` and `fly sprites file pull -s <sprite> open-notebook/.env .`. The first holds the database and your files. The second holds `OPEN_NOTEBOOK_ENCRYPTION_KEY`: without it, the API keys that you saved can't be read.
+- **Change the password:** edit `OPEN_NOTEBOOK_PASSWORD` in `~/open-notebook/.env` on the Sprite, then run `sprite-env services restart api`.
+
+**On a Machine**
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list -a <app>` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows the snapshot. An older version may not read the updated data.
+- **Update:** change Open Notebook's version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** the volume's daily snapshots, kept 5 days, hold the database and your files. Keep a private copy of the encryption key too: `fly ssh console -a <app> -C "printenv OPEN_NOTEBOOK_ENCRYPTION_KEY"` shows it.
+- **Change the password:** run `fly secrets set OPEN_NOTEBOOK_PASSWORD=<new password> -a <app>`.
 
 ## Troubleshooting
 

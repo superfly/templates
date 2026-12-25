@@ -32,6 +32,16 @@ Anyone who can run `fly proxy` on your organization can use it.
 - **One small CPU.** Ten people at once used up its CPU share: jobs that take 1 second took 10 to 27 seconds and some timed out. For a group, use `size = "shared-cpu-2x"` in `fly.toml`.
 - Not tested: an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Nothing to back up.** The server keeps no files. Files you open stay in your browser until you delete them from the PDF Library, so clean up on a shared computer.
+- **Large files:** a big PDF can take many times its file size in memory, and the project's docs suggest 2 GB for this image. If big jobs fail, raise `memory` in `fly.toml` and deploy. Settings go under `[env]` in the same file.
+- **The API** needs no key on this image. With the tunnel open, run `curl -F fileInput=@big.pdf -F optimizeLevel=5 -o small.pdf http://localhost:8080/api/v1/misc/compress-pdf`. The full list is at `/swagger-ui/index.html`. Apps in the same organization call it at `http://<app>.internal:8080`.
+- **Conversions with gaps:** PDF to PDF/X is offered but fails, and Office files in Chinese, Japanese or Korean convert without the right fonts.
+- **What leaves the server:** your browser asks Stirling's update service for new versions, which gets the version you run. The Timestamp PDF tool sends a hash of the PDF to a timestamp service such as DigiCert.
+
 ## Troubleshooting
 
 - **`localhost:8080` doesn't answer.** Check that `fly proxy` still runs. After a deploy, wait a minute. If port 8080 is in use, run `fly proxy 18080:8080 -a <app>` and open `http://localhost:18080`.

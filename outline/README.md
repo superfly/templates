@@ -45,6 +45,18 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 - **Each address gets 1,000 requests a minute.** After that, Outline answers 429 until the minute ends.
 - Not tested: a real sign-in through a provider, email, and more than one user at a time.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. Outline changes its database when it starts.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Keep copies of your own:** on the plan this template starts with, Managed Postgres keeps its daily backup for one day. Export Markdown, HTML or JSON from Outline's settings.
+- **Save the secret key:** run `fly ssh console -C "printenv SECRET_KEY"`. It encrypts tokens and integration settings, not your documents.
+- **Limit who can join:** set Allowed domains or Require invites under Settings > Security before you add a sign-in provider. With GitLab.com, or a Google app that isn't limited to your organization, strangers can sign in. Google sign-in works with Google Workspace accounts only.
+- **Before you switch to your own domain,** set up a sign-in provider or email links. A passkey from the old address doesn't work on the new one.
+- **Notion import** needs a Notion app that you create and connect first.
+- **AI assistants** connect to the MCP server at `/mcp`. An admin can turn it off.
+
 ## Troubleshooting
 
 - **The app doesn't start after you add a provider, and `fly secrets set` waits for minutes.** A value is wrong, often `OIDC_ISSUER_URL`. The reason is in `fly logs -a <app>`.

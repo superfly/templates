@@ -1,57 +1,96 @@
-PrivateBin, a fork of ZeroBin, is a pastebin for text that the server can't read. Your browser encrypts each paste before it sends it, and the key is in the link you share, after the `#`. Developers and support teams use it to pass on logs, code and passwords that don't belong in a chat history. It is open source under the zlib license.
+Send a password, a log or a piece of code without leaving it in a chat history for years. PrivateBin is a self-hosted pastebin that can't read what you paste. The browser encrypts the text before it leaves your computer, and the key is only in the link. The paste can vanish after one read, after an hour or after a week. It is an open source alternative to Pastebin and One-Time Secret, on an address your team knows.
+
+This template runs PrivateBin on Fly.io with HTTPS and a small encrypted disk. It stops when nobody uses it, so it costs little to keep around.
 
 ## What you can do with PrivateBin
 
-- Send a password as a paste that is deleted after one read.
-- Share a log or a config file for 5 minutes, a week or a year, with source code highlighted.
-- Add a password to a paste, so the link alone doesn't open it.
-- Turn on a discussion under a paste, with encrypted comments.
+- **Hand over a password once.** The paste deletes itself after the first read, so an old message has nothing in it to steal.
+- **Share a log with support.** Paste it, choose a week, and send one link instead of a wall of text in the ticket.
+- **Show code that is easy to read.** Source code gets colors, and Markdown is shown as a page.
+- **Add a second lock.** Put a password on the paste, and tell it to the reader another way.
+- **Discuss it in place.** Turn on comments under a paste. They are encrypted too.
+- **Let anyone paste.** There are no accounts, so a customer or a contractor can send you something at once.
+
+## PrivateBin compared with other tools
+
+### PrivateBin vs Pastebin
+
+Pastebin is the well-known public site. Its public pastes can be found in search engines, and the company can read what you paste. That suits code samples you want the world to see. PrivateBin suits everything else, because the server only stores encrypted text. Pick Pastebin to publish. Pick PrivateBin to pass something on.
+
+### PrivateBin vs One-Time Secret
+
+One-Time Secret does one job, a link that works once, with a hosted service and an open source version. The server encrypts the secret for you. With PrivateBin the browser does it, and you can also share long logs, code and discussions for as long as you choose. It runs on a server small enough to fit in Fly.io's Free plan. Pick One-Time Secret for a simple hosted form. Pick PrivateBin if the server shouldn't see the text.
+
+### PrivateBin vs GitHub Gist
+
+A gist is made to last, with versions, comments and a place in your profile. Even a secret gist opens for anyone who has its link, and it stays until you delete it. Pick a gist for snippets that you want to keep. Pick PrivateBin for text that should disappear.
+
+### PrivateBin vs sending it in Slack
+
+A message with a password stays in the history, in search and in each person's notifications. A link that expires leaves nothing behind. For passwords that a team uses every day, a password manager such as Vaultwarden is the right place, and Fly.io has a template for it.
 
 ## Hosting PrivateBin on Fly.io
 
-PrivateBin is a PHP app behind nginx. It keeps each paste as an encrypted file in one data folder. The project says it has to run over HTTPS, or you would also have to trust your internet provider.
-
-This template runs PrivateBin on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the data folder. Its settings are in one file, `conf.php`. The template changes one: PrivateBin reads each visitor's address from Fly.io's proxy, so its limit of one new paste every 10 seconds counts for each address.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Write a paste, change the expiry if a week isn't right, and select Create. Copy the whole link: without the part after the `#`, nobody can read the paste.
-2. To change settings, edit `conf.php` and run `fly deploy`. In a saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into `conf.php` and replace `raw_value` with `local_path = 'conf.php'`.
-3. File uploads are off. Add `fileupload = true` under `[main]` to turn them on. `sizelimit` there caps the encrypted paste and files: 10 MB by default, 15 MB at most.
-4. To back up, open the app so the Machine runs, then run `fly ssh sftp get -R /srv/data`. Fly.io also snapshots the Volume every day and keeps each snapshot for 5 days.
-5. Before an update, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID) and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+PrivateBin is only safe over HTTPS, and only as honest as the person who runs it. That is why its makers suggest that you host your own. This template runs it from the official image on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the encrypted pastes. HTTPS works from the first minute. The template also passes on each visitor's real address, so the limit against floods of pastes counts per person.
 
 ## Why run PrivateBin on Fly.io
 
-- **HTTPS works from the first deploy.** PrivateBin isn't safe without it.
-- **You decide who serves the code.** Readers must trust whoever runs a PrivateBin server, and PrivateBin's FAQ recommends hosting your own.
-- **Pastes are encrypted twice on disk.** The browser encrypts the text, and the Volume is encrypted at rest.
+- **You decide who serves the page.** The encryption happens in code that the server sends, so it matters that the server is yours.
+- **Encrypted twice at rest.** The browser encrypts the text, and the Volume that holds it is encrypted as well.
+- **Pennies while it sleeps.** The Machine stops between pastes, and only a small disk is billed.
+- **An address people trust.** A link on your own domain looks less odd in an email than one to a public paste site.
+
+## After you deploy
+
+1. Open the app and paste some text.
+2. Choose when it expires, or tick the option to burn it after reading.
+3. Copy the whole link, with the part after the `#`. That part is the key.
+4. Open it in a private window to see what the reader sees.
+
+The deploy notes below cover settings, file uploads, updates and backups.
 
 ## Questions
 
-### What can the server see?
+### Is PrivateBin free?
 
-Not the text, the comments or the key. It sees each paste's size, format and expiry time, and its access log holds visitors' addresses and paste IDs. The project warns that a server admin, or someone who breaks in, could change the page so that it sends the key to them.
+Yes. It is free and open source under the zlib license, for companies too, with no paid edition. Fly.io bills for the server.
 
-### Who can read a paste?
+### How much does it cost to self-host PrivateBin?
 
-Anyone who has the whole link. If you set a password, they need that too, so send it another way.
+The software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+
+### What are the alternatives to PrivateBin?
+
+Pastebin or GitHub Gist, for text that you want to publish. One-Time Secret, for a hosted link that works once. A password manager, for logins that a team shares every day. PsiTransfer, for large files.
+
+### Can the server read my pastes?
+
+No. It gets encrypted text, and the key stays in the part of the link that browsers don't send. It does see when a paste was made, how large it is and when it expires.
+
+### Who can open a paste?
+
+Anyone with the full link, and the password if you set one. Treat the link like the secret itself, and use burn after reading for things that one person needs once.
 
 ### Can anyone create pastes on my server?
 
-Yes, anyone who has the URL, because PrivateBin has no accounts. To allow only your own network, add `creators = "<your IPv4 address>,<your IPv6 prefix>::/64"` under `[traffic]` in `conf.php` and deploy. Others can still read a paste by its link, but not comment.
+Yes, if they know the address, because there are no accounts. You can limit it to your own network with one setting, and others can still read the links you send them.
 
-### Are expired pastes deleted while the Machine is stopped?
+### Can I share files too?
 
-No, but nobody can open them. PrivateBin deletes an expired paste when someone opens its link, and up to 10 at a time as people create new ones. To delete all of them now, open the app, then run `fly ssh console -C "/srv/bin/administration --purge"`. A deleted paste can stay in a snapshot, encrypted, for up to 5 days.
+Yes, small ones, after you turn uploads on. They are encrypted in the browser like the text. For large files, use a file transfer app.
+
+### Can I use my own domain?
+
+Yes. Run `fly certs add <domain>` and point its DNS at the app. Links that you create after that carry your own name.
+
+## Deploy PrivateBin on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. A few minutes later you paste a secret, and send a link that forgets it.
 
 ## Links
 
 - [PrivateBin website](https://privatebin.info)
 - [PrivateBin source on GitHub](https://github.com/PrivateBin/PrivateBin)
-- [PrivateBin configuration](https://github.com/PrivateBin/PrivateBin/wiki/Configuration)
 - [PrivateBin FAQ](https://github.com/PrivateBin/PrivateBin/wiki/FAQ)
-- [Fly Volumes](https://docs.fly.io/volumes/overview)
-- [Copy files off a Machine](https://docs.fly.io/flyctl/cmd/fly_ssh_sftp_get)
+- [PrivateBin configuration](https://github.com/PrivateBin/PrivateBin/wiki/Configuration)
+- [Fly.io's Free plan](https://docs.fly.io/about/free-plan)

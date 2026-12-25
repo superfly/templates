@@ -27,6 +27,16 @@ At most $26.79 in Ashburn (`iad`), if the Machine runs all month. A stopped Mach
 - **No GPU.** OCR and the vision-language pipelines run on CPU and are slow on large scans.
 - Not tested: OCR of scanned pages, Office files, the async endpoints, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Nothing on the Machine needs a backup.
+- **Long documents:** post to `/v1/convert/file/async`, poll `/v1/status/poll/<task_id>` until it finishes, then fetch `/v1/result/<task_id>`. Keep polling: with no requests the Machine stops, and unfinished work and unfetched results are lost.
+- **Larger files:** raise `memory` under `[[vm]]`, and `DOCLING_SERVE_MAX_FILE_SIZE` and `DOCLING_SERVE_MAX_NUM_PAGES` under `[env]`, then run `fly deploy`.
+- **Close the way to your private network:** a key holder can make Docling Serve send callbacks and results to any address, private ones included. Set `DOCLING_SERVE_ENABLE_CALLBACKS = "false"` and `DOCLING_SERVE_ALLOWED_TARGET_TYPES = "inbody,zip"` under `[env]` and deploy.
+- **What the key protects:** every conversion. The web page, the API reference, the list of features and the metrics open without it. Everyone with the key can also clear all stored results, so keep it on your server.
+- **Not in this image:** picture descriptions, formula recognition, audio and the vision-language pipeline need other models, and requests for them fail. Chunking by token count downloads a small tokenizer from Hugging Face first.
+
 ## Troubleshooting
 
 - **401 on every request.** The `X-Api-Key` header is missing or wrong. In the web page, set the key again at the top.

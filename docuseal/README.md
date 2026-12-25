@@ -25,8 +25,19 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **512 MB is the smallest size.** It served 10 signed-in users at once for a minute with no errors and 190 MB free. At 256 MB the health check never passed.
 - **Some features are paid.** The free edition covers sending, signing and templates. SSO, bulk send and some branding need a DocuSeal Pro license.
 - **The DocuSeal name stays in the signing pages.** Its license (AGPL-3.0 with added terms) asks for it.
-- **An upgrade changes the database.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
 - Not tested: email, an upgrade, and a custom domain.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** run `ruby -rsqlite3 -e 'SQLite3::Database.new("/data/docuseal/db.sqlite3").execute(%q(VACUUM INTO "/tmp/docuseal.sqlite3"))'` in `fly ssh console`. Then run `fly ssh sftp get /tmp/docuseal.sqlite3` and `fly ssh sftp get -R /data/docuseal/attachments`. Delete the `/tmp` copy before you make the next one. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Keep the secret key:** save it with `fly ssh console -C "printenv SECRET_KEY_BASE"`, and never change it. With another key, DocuSeal can't read its saved settings, such as the mail password and the signing certificate.
+- **Add teammates:** open **Settings > Users**, and type a password for them if email is off. Each one is an admin, because other roles need DocuSeal Pro.
+- **Signing certificate:** DocuSeal makes its own at setup. It's self-signed, so PDF readers don't trust it by default. Upload yours under **Settings > E-Signature**, or get a trusted one with Pro.
+- **Assistants:** turn on the MCP server under **Settings > MCP**.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then set `APP_URL` in `fly.toml` to the new address and deploy, or signer links keep the old one.
 
 ## Troubleshooting
 

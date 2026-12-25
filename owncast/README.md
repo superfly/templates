@@ -24,6 +24,19 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 - **One Machine only.** Settings and chat are SQLite on one volume.
 - Not tested: an upgrade, and streams longer than 2 minutes.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. A deploy cuts off a live stream.
+- **Back up:** Owncast saves its database every hour while it runs. Copy the files off with `fly ssh sftp get -R /app/data/backup`. They leave out your logo, custom emoji and plugins. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Notifications** stay off until you set the Server URL under **Configuration > General**.
+- **The stream from OBS isn't encrypted.** RTMP sends the video and the stream key as plain text. Use this key nowhere else, and replace it if someone else could have it. The web pages use HTTPS.
+- **A large audience:** connect S3-compatible object storage under **Server Setup**, and viewers load the video from there. You can't add a second Machine to share the load.
+- **Chat with accounts only:** require authentication under **Configuration > Chat**.
+- **A lost admin password:** when you aren't live, run `cd /app && ./owncast -adminpassword '<new password>'` in `fly ssh console`. It saves the password, then stops with an "address already in use" error, as expected. Run `fly apps restart <app>` to make the new password work.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then change the Server URL under **Configuration > General**.
+
 ## Troubleshooting
 
 - **OBS can't connect.** Check that `fly ips list -a <app>` shows a dedicated `v4` address, and that the stream key is the new one. The log says `invalid streaming key` for a wrong key.

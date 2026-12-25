@@ -59,6 +59,14 @@ Run `fly logs -a my-app` with your app name. The dispatcher logs `serving outpos
 
 Keep exactly one Machine. A second would claim sessions under the same identity. The dispatcher serves up to 10 concurrent sessions by default and can delete inactive session Sprites after 24 hours. See the [configuration guide](https://docs.sprites.dev/integrations/devin-outposts#configuration) to change those defaults.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** pick a newer version from [the dispatcher's images](https://github.com/superfly/sprites-devin-outposts/pkgs/container/sprites-devin-outposts), change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy --ha=false`. Check `fly logs` for `serving outpost`.
+- **Nothing to back up.** The dispatcher has no volume. The work is on each session's Sprite, which is deleted when the session ends or stays unused for a day, so let Devin push it to Git.
+- **Change the settings:** set `MAX_CONCURRENT_SESSIONS`, `IDLE_SPRITE_TTL_HOURS` or `TEMPLATE_SETUP` as the [configuration guide](https://docs.sprites.dev/integrations/devin-outposts#configuration) shows, then deploy.
+- **Replace a token:** `fly secrets import -a <app>`, then type `SPRITE_TOKEN=<new>` or `DEVIN_OUTPOSTS_TOKEN=<new>` and press Ctrl-D.
+
 ## Troubleshooting
 
 If the dispatcher can't prepare `outpost-template`, check that the token belongs to a Sprites 2 organization and that its prefix includes the trailing hyphen in `outpost-`.

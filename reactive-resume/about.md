@@ -17,7 +17,7 @@ Most resume builders are hosted services with a subscription. These are the ones
 
 ### Reactive Resume vs Resume.io
 
-Resume.io leads you through each section with sample phrases, which helps if a blank page stops you. Its free plan limits which designs you can download, and the rest need a paid plan. Reactive Resume gives you every template and every file format, and it has less ready-made text. Pick Resume.io if you want phrases to start from. Pick Reactive Resume if you want to download the design you chose without a subscription.
+Resume.io leads you through each section with sample phrases, which helps if a blank page stops you. Its free plan lists plain text as the only download, and a PDF comes with a paid plan. Reactive Resume gives you every template and every file format, and it has less ready-made text. Pick Resume.io if you want phrases to start from. Pick Reactive Resume if you want to download the design you chose without a subscription.
 
 ### Reactive Resume vs Canva
 
@@ -85,7 +85,7 @@ Yes. The license allows it, each person gets a separate account, and sign-in can
 
 ### Can I use it on a phone?
 
-Yes, in the phone's browser. The editor changes its layout for a small screen, so you can fix a typo on the way to an interview.
+Yes, in the phone's browser, or in the iPhone and Android apps, which can sign in to your own server. You can fix a typo on the way to an interview.
 
 ## Deploy Reactive Resume on Fly.io
 

@@ -8,7 +8,7 @@ Paperclip's official image is too large for a Machine. The launch stops with "No
 
 ## What it creates
 
-- **One Sprite** at the default size, with Paperclip as a service and sign-in turned on. `sprite/setup.sh` downloads Paperclip already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Paperclip from npm, which takes longer. Fly.io makes the file from the official npm package, unchanged, except that the script gets the Claude and Cursor SDKs from npm and has Paperclip prepare its Copilot files at the launch. Paperclip's own team doesn't make it.
+- **One Sprite** at the default size, with Paperclip as a service and sign-in turned on. `sprite/setup.sh` downloads Paperclip already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Paperclip from npm, which takes longer. Fly.io makes the file from the official npm package, unchanged, except for five parts that the script adds at the launch: the Claude and Cursor SDKs, OpenCode and the image converter `heif2jpeg` from npm, and Paperclip's Copilot files. Paperclip's own team doesn't make it.
 - **Node.js 24 for Paperclip only,** in the same file. Your agents use the Node.js that comes with the Sprite.
 - **Paperclip's own Postgres,** on the Sprite's disk, with a backup every hour next to it. Paperclip can use an outside database through `DATABASE_URL`. The template keeps the built-in one, because the agents' files are on the same disk and one checkpoint saves both.
 
@@ -59,15 +59,15 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 29 s to 35 s (five runs) |
-| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 44 s to 80 s (five runs; the slowest had a slow disk) |
-| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 110 s and 119 s (two runs) |
-| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 5 min 16 s |
+| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 29 s to 34 s (four runs) |
+| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 37 s to 47 s (four runs) |
+| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 99 s to 127 s (five runs) |
+| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 152 s and 164 s (two runs) |
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
 With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI.
 
-An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update to a version that couldn't start went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
+An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update whose health check failed went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
 
 The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.

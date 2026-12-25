@@ -32,6 +32,7 @@ help = "Your email address, or several with commas. Nobody else can make an acco
 [inputs.JWKS_KEY]
 label = "Signing key"
 type = "password"
+max_bytes = 8192
 help = "Optional. Turns on knowledge bases and image generation. On LobeHub's page, find JWKS_KEY, choose Generate and paste the result."
 link = "https://lobehub.com/docs/self-hosting/environment-variables/auth"
 link_text = "Make a LobeHub signing key"
@@ -39,6 +40,7 @@ link_text = "Make a LobeHub signing key"
 [inputs.OPENAI_API_KEY]
 label = "OpenAI API key"
 type = "password"
+max_bytes = 1024
 help = "Optional. You can add this or another provider's key in LobeHub later."
 link = "https://platform.openai.com/api-keys"
 link_text = "Get an OpenAI key"

@@ -1,4 +1,4 @@
-Read everything you follow in one quiet list, and get to the end of it. [Miniflux](https://miniflux.app) is an open source RSS reader that you host yourself, a self-hosted alternative to Feedly and Inoreader for people who want less in the way. New posts from blogs, news sites, YouTube channels and podcasts arrive in plain text on a plain page, with the trackers taken out. People pick it because it's fast, because the keyboard does everything, and because there is no feed limit, no ads and no paid tier to nudge you toward.
+Read everything you follow in one quiet list, and get to the end of it. [Miniflux](https://miniflux.app) is an open source RSS reader that you host yourself, a self-hosted alternative to Feedly and Inoreader for people who want less in the way. New posts from blogs, news sites, YouTube channels and podcasts arrive on one clean page, with the tracking pixels taken out. People pick it because it's fast, because the keyboard does everything, and because there is no feed limit, no ads and no paid tier to nudge you toward.
 
 This template runs Miniflux on Fly.io with its own Postgres database and an HTTPS address, so you can sign in and add your first feed a few minutes from now.
 
@@ -27,7 +27,7 @@ FreshRSS is the other open source reader people weigh. It has themes, extensions
 
 ## Miniflux Hosting or self-hosting
 
-The developer of Miniflux runs a [hosted version](https://miniflux.app/hosting.html) with the same code, for a small yearly fee. If you want one account and nothing to run, take it: it costs less than a server, and it pays the person who writes the software.
+The developer of Miniflux runs a [hosted version](https://miniflux.app/hosting.html) with the same code, for a small yearly fee. It suits you if you want one account and nothing to run, and the fee supports the person who writes the software.
 
 Self-hosting is for when you want more than one reader's account. Your family or team can each have their own, with their own feeds. You decide how often feeds are checked and how long articles are kept, you can turn on sign-in through your own OpenID Connect provider, and the database is yours to query. Doing that by hand means a server, PostgreSQL, HTTPS and an admin account. This template sets up all of it.
 
@@ -49,7 +49,7 @@ The launch also makes your admin account with a generated password, and sets the
 1. Save the admin password that the launch shows you, and sign in as `admin`.
 2. Add a site you like. Paste its address, and Miniflux finds the feed.
 3. Coming from another reader? Import its OPML file and every feed arrives at once.
-4. Reading on your phone? Turn on Google Reader or Fever under Integrations, and enter those details in the app.
+4. Reading on your phone? Make an API key, or turn on Google Reader or Fever under Integrations, whichever your app asks for.
 
 The deploy notes below cover phone apps, new users, updates, backups and a lost password.
 
@@ -61,7 +61,7 @@ Yes. Miniflux is open source under the Apache 2.0 license, with every feature in
 
 ### How much does it cost to self-host Miniflux?
 
-{cost} That covers one very small Machine and a Managed Postgres database. Adding feeds or accounts for your family doesn't add a fee.
+{cost} The price covers one very small Machine and a Managed Postgres database. Adding feeds or accounts for your family doesn't add a fee.
 
 ### What are the alternatives to Miniflux?
 

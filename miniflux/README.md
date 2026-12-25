@@ -19,7 +19,7 @@ About $6.19 in Ashburn (`iad`): $2.19 for the Machine and $4 for Postgres. Outbo
 1. Save the password that the launch shows. You can read it again with `fly ssh console -a <app> -C "printenv ADMIN_PASSWORD"`.
 2. Open `https://<app>.fly.dev` and sign in as `admin`.
 3. Add a feed, or import an OPML file from your old reader, both on the **Feeds** page.
-4. For a phone app, turn on Fever or Google Reader under **Settings > Integrations**, and give it its own username and password.
+4. For a phone app, use whichever sign-in it asks for: an API key from **Settings > API Keys**, or Google Reader or Fever under **Settings > Integrations**, each with its own username and password.
 
 There is no sign-up page. The admin adds people under **Settings > Users**.
 

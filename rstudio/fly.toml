@@ -1,13 +1,27 @@
+kill_timeout = "45s"
+
 [build]
-  image = "docker.io/rocker/rstudio:4.6.2@sha256:23762dd13d008eaecb34c62bc3b16d00893b7594ae4714fcade82b4b4ebbadb6"
+  image = "docker.io/rocker/geospatial:4.6.2@sha256:ab90a092c2390d3e236ad323ca125564a122401c2bc7efcea0dfab096309646b"
 
 [env]
   R_LIBS = "/home/rstudio/R/library"
+  S6_KILL_FINISH_MAXTIME = "35000"
   USERID = "1001"
 
 [[files]]
   guest_path = "/etc/rstudio/rsession.conf"
-  local_path = "rsession.conf"
+  raw_value = """
+r-libs-user=/home/rstudio/R/library
+session-disconnected-timeout-minutes=1
+"""
+
+[[files]]
+  guest_path = "/etc/cont-finish.d/save-sessions"
+  raw_value = """
+#!/bin/sh
+/usr/lib/rstudio-server/bin/rstudio-server force-suspend-all
+while pgrep -x rsession >/dev/null; do sleep 1; done
+"""
 
 [[mounts]]
   source = "rstudio_home"

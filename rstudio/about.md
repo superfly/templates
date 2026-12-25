@@ -9,7 +9,7 @@ This template runs RStudio Server on Fly.io from the Rocker Project's image, the
 - **Keep heavy work off your laptop.** Load the big file on the server, and let the laptop's fan rest.
 - **Build a Shiny app.** Run it from the editor, try it in the next tab, and change it while it runs.
 - **Start somebody on R without the setup hour.** Deploy an RStudio for a new colleague or a student, send the link and the password, and they write their first line at once.
-- **Get packages fast.** CRAN packages arrive ready-built, so tidyverse installs in about a minute, with nothing to compile.
+- **Begin with the packages you know.** The tidyverse, `sf` for maps and the database packages are already there. Others arrive ready-built from CRAN, with nothing to compile.
 
 ## RStudio Server compared with other tools
 
@@ -37,11 +37,11 @@ RStudio runs whatever R code you give it, so a server on the internet needs a go
 
 It starts the Rocker image on a VM of its own, which Fly.io calls a Machine, and keeps your home folder on a disk of its own, a Volume. New packages go there too. With the plain image they disappear with the container, and people install them again and again.
 
-The Machine stops a few minutes after you close the tab. RStudio saves your session first, so your variables, loaded packages and open files are there when you come back.
+The Machine stops a few minutes after you close the tab. RStudio saves your session before each stop, so your variables, loaded packages and open files are there when you come back.
 
 ## Why run RStudio Server on Fly.io
 
-- **Pay for the hours you work.** A stopped Machine costs only its disk.
+- **Pay for the hours you work.** A stopped Machine costs only its storage.
 - **Your session waits for you.** Close the lid on Friday, open the page on Monday, sign in, and the data frame is back.
 - **More room when the data grows.** Raise the Machine's memory for a big join, then lower it again. Your files stay where they are.
 - **Close to you or to your data.** Pick the region at launch, and typing feels local.
@@ -51,10 +51,10 @@ The Machine stops a few minutes after you close the tab. RStudio saves your sess
 
 1. Save the password from this page. It opens a server that runs code, so keep it private.
 2. Open RStudio and sign in as `rstudio` with that password.
-3. In the console, type `install.packages("tidyverse")`.
+3. In the console, type `library(tidyverse)`. It is already installed.
 4. Choose File, New File, R Markdown, and press Knit. That's your first report.
 
-Keep the tab open during a long run, because the server stops when nobody is connected. The deploy notes below have the setting that keeps it on, and they cover larger images, updates, backups and limits.
+Keep the tab open during a long run, because the server stops when nobody is connected. The deploy notes below have the setting that keeps it on, and they cover PDF reports, updates, backups and limits.
 
 ## Questions
 
@@ -68,11 +68,11 @@ Yes. RStudio Server is open source under the AGPL license, and R itself is free 
 
 ### Will I lose my packages and data when the server stops?
 
-No. Files and installed packages live on the disk, and RStudio saves your variables a minute after you close the tab. For results that took hours, save a file as well.
+No. Files and installed packages live on the disk, and RStudio saves your variables before the server stops. For results that took hours, save a file as well.
 
 ### Can I install any R package?
 
-Nearly any. Most come ready-built from CRAN and just work. A few, such as `sf` for maps, need extra system libraries, and so do PDF reports. Rocker's larger images have those. You change one line and deploy again, and your files stay.
+Nearly any. Most come ready-built from CRAN and just work. The harder ones, such as `sf` for maps, `ragg` for graphics and `RPostgres` for databases, are already installed. PDF reports need one short command in the console, once.
 
 ### Can several people use one RStudio Server?
 

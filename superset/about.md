@@ -37,11 +37,11 @@ Self-hosting has no price per user, and your database passwords stay on your own
 
 ## Hosting Apache Superset on Fly.io
 
-The template runs Superset's official image on one VM that stays on, which Fly.io calls a Machine. The launch creates a database on Fly.io's Managed Postgres for accounts and dashboards, prepares it, and connects Superset to it over your private network. It generates the admin password and the key that encrypts your saved database passwords. One command, ready to copy, makes the admin account.
+The template runs Superset's official image on one VM that stays on, which Fly.io calls a Machine. The launch creates a database on Fly.io's Managed Postgres for accounts and dashboards, prepares it, and connects Superset to it over your private network. It makes your admin account with a generated password, and the key that encrypts your saved database passwords.
 
 ## Why run Apache Superset on Fly.io
 
-- **No open door.** There is no default password and no sign-up page, and no account exists until you make the first one.
+- **No open door.** There is no default password and no sign-up page. The only account at the start is yours, with a password made for you.
 - **Next to your data.** If your database is on Fly.io, Superset reaches it over the private network, and it never needs a public address.
 - **Dashboards that open at any hour.** The Machine stays on, so nobody waits for a server to wake up before the Monday meeting.
 - **Your work is in a managed database.** Dashboards and accounts are in Managed Postgres with a backup every day, so the Machine can be replaced.
@@ -49,8 +49,8 @@ The template runs Superset's official image on one VM that stays on, which Fly.i
 
 ## After you deploy
 
-1. Run the command from the launch to make the admin account. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
-2. Sign in and connect a database, with a database user that can only read.
+1. Save the admin password that the launch shows, and sign in as `admin`.
+2. Connect a database, with a database user that can only read.
 3. Pick a table as a dataset and make your first chart.
 4. Put it on a dashboard and add a filter.
 5. Add your team, with the Gamma role for people who only look, and a role of your own for the data they may see.
@@ -85,7 +85,7 @@ It can, with a worker, Redis and a browser next to it. This template leaves them
 
 ### Is Superset hard to install?
 
-It has that reputation, because it needs a database, its first setup and the right driver before it starts. The launch does all of that. What's left is one command and a sign-in.
+It has that reputation, because it needs a database, its first setup and the right driver before it starts. The launch does all of that. What's left is a sign-in.
 
 ### What are the alternatives to Superset?
 
@@ -93,7 +93,7 @@ Metabase, for people who don't write SQL. Tableau or Power BI, for analysts who 
 
 ## Deploy Apache Superset on Fly.io
 
-Choose Deploy, pick a name and a region close to your data, and Fly.io starts Superset with its database, its secrets and an HTTPS address. Run one command, sign in, and make the chart people keep asking you for.
+Choose Deploy, pick a name and a region close to your data, and Fly.io starts Superset with its database, its secrets and an HTTPS address. Sign in, and make the chart people keep asking you for.
 
 ## Links
 

@@ -17,16 +17,9 @@ About $11.39 in Ashburn (`iad`): $7.39 for the Machine and $4 for Postgres. Outb
 
 ## First sign-in
 
-1. Run the command that the launch prints. You need [flyctl](https://docs.fly.io/flyctl/install) on your computer. It makes the user `admin` with the generated password, and takes about 15 seconds:
-
-   ```
-   fly ssh console -a <app> -C 'sh -c "superset fab create-admin --username admin --firstname Superset --lastname Admin --email admin@example.com --password $SUPERSET_ADMIN_PASSWORD"'
-   ```
-
-   Until you run it, nobody can sign in. There is no default password and no sign-up page.
-2. Save the admin password. The launch shows it once. Later, `fly ssh console -a <app> -C "printenv SUPERSET_ADMIN_PASSWORD"` prints it.
-3. Open `https://<app>.fly.dev` and sign in as `admin`.
-4. Under **Settings**, **Database Connections**, connect the database you want to chart. Use a database user that can only read.
+1. Save the admin password. The launch shows it once. Later, `fly ssh console -a <app> -C "printenv SUPERSET_ADMIN_PASSWORD"` prints it.
+2. Open `https://<app>.fly.dev` and sign in as `admin`. The launch makes this account. There is no default password and no sign-up page.
+3. Under **Settings**, **Database Connections**, connect the database you want to chart. Use a database user that can only read.
 
 ## Known limits
 
@@ -43,7 +36,7 @@ About $11.39 in Ashburn (`iad`): $7.39 for the Machine and $4 for Postgres. Outb
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished. The Developer plan keeps its daily backup for 1 day, so keep a copy of your own too.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Keep the `-dev` at the end of the tag. The release command changes the database, and the old image doesn't change it back. Check that `superset db upgrade` and `superset init` are still the steps in Superset's [`docker-init.sh`](https://github.com/apache/superset/blob/master/docker/docker-init.sh).
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Keep the `-dev` at the end of the tag. The release command changes the database, and the old image doesn't change it back. Check that `superset db upgrade`, `superset fab create-admin` and `superset init` are still the steps in Superset's [`docker-init.sh`](https://github.com/apache/superset/blob/master/docker/docker-init.sh).
 - **Keep `SUPERSET_SECRET_KEY` with your backup:** `fly ssh console -a <app> -C "printenv SUPERSET_SECRET_KEY"`. With another key, Superset can't read the database passwords you saved.
 - **Change a setting:** edit `superset_config.py` and run `fly deploy`. After a dashboard launch, the file's text is the `raw_value` under `[[files]]` in the saved `fly.toml`.
 - **Forgotten admin password:** `fly ssh console -a <app> -C "superset fab reset-password --username admin --password <new password>"`.
@@ -58,7 +51,7 @@ About $11.39 in Ashburn (`iad`): $7.39 for the Machine and $4 for Postgres. Outb
 
 ## Troubleshooting
 
-- **`admin` can't sign in.** The account doesn't exist until you run the command in step 1. Running it twice does no harm.
+- **You deleted `admin`, and it is back.** Each deploy makes the account again when it's missing, with the password in `SUPERSET_ADMIN_PASSWORD`. To close it for good, open **Settings**, **List Users**, and make it inactive instead.
 - **"Could not load database driver".** The image has no driver for that database. See Known limits.
 - **The deploy stops at the release command.** The database change failed, and the old version keeps running. Read its lines with `fly logs -a <app>`.
 - **Someone can't see a dashboard.** Under **Settings**, **List Roles**, make a role of your own with access to its dataset, and give it to them next to Gamma. Don't change Admin, Alpha, Gamma or sql_lab: each deploy sets those back.
@@ -67,8 +60,8 @@ About $11.39 in Ashburn (`iad`): $7.39 for the Machine and $4 for Postgres. Outb
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 203 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 218 s |
 
-The printed command made the admin, who signed in through a browser. A Postgres database was connected, and a table made in the SQL editor became a dataset, a chart and a dashboard. All of it survived a redeploy and a restart. With no sign-in, every page and API address asked for one, except the health and version addresses. A stranger couldn't sign up. With the two lines for public dashboards, a visitor saw the chosen dashboard and not the other one, also after `superset init` ran again. 10 people at once for 30 seconds gave no errors, with about 420 MB free.
+The admin signed in through a browser with the generated password, and a password changed later still worked after a deploy. A Postgres database was connected, and a table made in the SQL editor became a dataset, a chart and a dashboard. All of it survived a redeploy and a restart. With no sign-in, every page and API address asked for one, except the health and version addresses. A stranger couldn't sign up. With the two lines for public dashboards, a visitor saw the chosen dashboard and not the other one, also after `superset init` ran again. 10 people at once for 30 seconds gave no errors, with about 420 MB free.
 
 The logo is [`docs/static/img/superset-logo-icon-only.png`](https://github.com/apache/superset/blob/c83fb2bb1dcfac41ac51bcebd82471f4a7180d18/docs/static/img/superset-logo-icon-only.png) from the Superset repo.

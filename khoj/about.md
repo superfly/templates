@@ -41,7 +41,7 @@ Your documents, chats and accounts go to Fly.io's hosted Postgres, called Manage
 
 ## After you deploy
 
-1. Save the admin password from the launch page, sign in to the admin panel, and add your API key and a model.
+1. Save the admin password from the launch page, sign in to the admin panel, and add your API key and a model. Then restart the app once.
 2. Open Khoj, enter your email, and get your sign-in link from the admin panel.
 3. Upload a few notes and ask something you know the answer to.
 4. Make an API key in Khoj's settings and connect Obsidian, so new notes arrive by themselves.

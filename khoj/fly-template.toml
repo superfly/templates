@@ -47,8 +47,13 @@ link = "${app.url}/server/admin/"
 link_text = "Open the admin panel"
 
 [[steps]]
+title = "Restart Khoj once"
+text = "Do this after you add the model, and wait about a minute. Khoj can't answer in the chat until it has started with a model."
+copy = "fly apps restart ${app.name}"
+
+[[steps]]
 title = "Ask for a sign-in code"
-text = "Choose Get started for free, then Continue with Email, and enter your email. Khoj doesn't send one: the next step shows your link."
+text = "Choose Launch App, then Continue with Email, and enter your email. Khoj doesn't send one: the next step shows your link."
 link = "${app.url}"
 link_text = "Open Khoj"
 

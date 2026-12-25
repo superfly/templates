@@ -25,12 +25,13 @@ Khoj has two sign-ins. The admin panel takes your email and the generated passwo
 2. Open `https://<app>.fly.dev/server/admin/` and sign in with your email and that password.
 3. Under **Ai model apis**, add a name and your API key.
 4. Under **Chat models**, add a model. **Name** is the provider's own name for it, **Model type** is the provider, and **Ai model api** is the key from step 3.
-5. Open `https://<app>.fly.dev`, choose **Get started for free**, then **Continue with Email**, and enter your email. Khoj says it sent a code, but no email goes out.
-6. Within 5 minutes, open **Users** in the admin panel, tick your user, choose **Get email login URL** and then **Run**. Paste the address it shows into your browser. The link works once.
+5. Run `fly apps restart <app>` once and wait about a minute. Khoj makes its chat agent when it starts, and only if it has a model. Without this restart, your first message disappears.
+6. Open `https://<app>.fly.dev`, choose **Launch App**, then **Continue with Email**, and enter your email. Khoj says it sent a code, but no email goes out.
+7. Within 5 minutes, open **Users** in the admin panel, tick your user, choose **Get email login URL** and then **Run**. Paste the address it shows into your browser. The link works once.
 
 Then upload a note in the chat and ask about it.
 
-**For another person,** let them do step 5 with their own email, then do step 6 for their user and send them the link.
+**For another person,** let them do step 6 with their own email, then do step 7 for their user and send them the link.
 
 **For the Obsidian, Emacs or desktop app,** make a key in Khoj under **Settings**, **API Keys**, and set the app's server address to `https://<app>.fly.dev`.
 
@@ -57,7 +58,8 @@ Then upload a note in the chat and ask about it.
 
 ## Troubleshooting
 
-- **The chat has no model to answer with.** Add one in the admin panel, steps 3 and 4 above.
+- **The chat has no model to answer with.** Add one in the admin panel, steps 3 to 5 above.
+- **A chat message disappears and no answer comes.** Khoj started without a model, so it has no agent yet. Do step 5 above.
 - **"No valid OTPs found for the selected users".** The code is older than 5 minutes or used. Enter your email on the sign-in page again.
 - **The logs say "Start Khoj with --anonymous-mode".** Khoj prints this when email and Google sign-in are off. Sign-in still works.
 - **The logs ask "Add OpenAI chat models? (y/n)".** Nothing waits for an answer. Add models in the admin panel.

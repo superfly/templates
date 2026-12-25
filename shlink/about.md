@@ -6,7 +6,7 @@ This template runs Shlink on Fly.io with a disk for your links, an HTTPS address
 
 - **Make links from any program.** One API call returns a short link, with the ending, tags, end date or visit limit you choose.
 - **Send each visitor to the right place.** Use one link for several phones or languages, and let Shlink pick the page.
-- **Measure a campaign.** Tag your links, then compare visits by date, browser, system and the site people came from.
+- **Measure a campaign.** Tag your links, make their QR codes in the web client, then compare visits by date, browser, system and the site people came from.
 - **Track a newsletter.** Shlink can serve a tracking image as well as links, so you can count opens.
 - **Bring your links with you.** Import them from Bitly, YOURLS, Kutt or a CSV file.
 - **Run several short domains.** One server can answer for all of them, each with its own links.
@@ -15,7 +15,7 @@ This template runs Shlink on Fly.io with a disk for your links, an HTTPS address
 
 ### Shlink vs Bitly
 
-Bitly is a polished service for marketing teams, with QR codes, landing pages and reports. Its free plan allows a handful of new links each month, and a domain of your own needs a paid plan. Shlink puts no limit on links or API calls, on a server small enough to fit in Fly.io's Free plan. Pick Bitly if your team wants reports with no server behind them. Pick Shlink if you want an API with no meter on it.
+Bitly is a polished service for marketing teams, with landing pages and reports. Its free plan allows a handful of new links each month, and a domain of your own needs a paid plan. Shlink puts no limit on links or API calls, on a server small enough to fit in Fly.io's Free plan. Pick Bitly if your team wants reports with no server behind them. Pick Shlink if you want an API with no meter on it.
 
 ### Shlink vs Kutt
 

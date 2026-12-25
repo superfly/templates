@@ -4,7 +4,7 @@ This template runs Kutt on Fly.io with a disk for your links and an HTTPS addres
 
 ## What you can do with Kutt
 
-- **Give a campaign a name people remember.** Choose the ending yourself, and say it out loud on a podcast or print it on a poster.
+- **Give a campaign a name people remember.** Choose the ending yourself, say it out loud on a podcast, or put its QR code on a poster.
 - **Change where a link goes.** Point a printed link at a new page later, without printing again.
 - **Protect or expire a link.** Put a password on a client's download, or let an offer end by itself.
 - **See what works.** Check visits by day, week, month or year, with browsers, countries and the sites people came from.
@@ -15,7 +15,7 @@ This template runs Kutt on Fly.io with a disk for your links and an HTTPS addres
 
 ### Kutt vs Bitly
 
-Bitly is the best-known link shortener, with QR codes, landing pages and reports for marketing teams. Its free plan allows a handful of new links each month and shows an ad page before some links open. A domain of your own needs a paid plan. Kutt has no monthly limit and no ads, on a server small enough to fit in Fly.io's Free plan. Pick Bitly for campaign reports across a large team. Pick Kutt if you want your own domain and as many links as you like.
+Bitly is the best-known link shortener, with landing pages and reports for marketing teams. Its free plan allows a handful of new links each month and shows an ad page before some links open. A domain of your own needs a paid plan. Kutt has no monthly limit and no ads, on a server small enough to fit in Fly.io's Free plan. Pick Bitly for campaign reports across a large team. Pick Kutt if you want your own domain and as many links as you like.
 
 ### Kutt vs Shlink
 

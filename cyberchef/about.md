@@ -59,6 +59,10 @@ Very little: one very small Machine that stops when nobody uses it, and no disk.
 
 dCode for ciphers and puzzles, and command-line tools for jobs you repeat. For JWTs alone, many people use jwt.io.
 
+### How do I decode Base64 in CyberChef?
+
+Paste the text into the input, and drag "From Base64" into the recipe. The answer appears as you type. If the result is still unreadable, add "Magic" to look for the next layer.
+
 ### Is CyberChef safe for confidential data?
 
 Your input and recipes are never sent to the CyberChef server. Three operations do contact other services from your browser: "DNS over HTTPS", "HTTP request" and "Show on map". Leave those out of a recipe with private data.

@@ -1,0 +1,26 @@
+format = 1
+
+name = "Wallabag"
+summary = "Save articles now and read them later, in a clean archive that stays yours"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://wallabag.org"
+source = "https://github.com/wallabag/wallabag"
+
+[env]
+SYMFONY__ENV__DOMAIN_NAME = "${app.url}"
+
+[secrets]
+SYMFONY__ENV__SECRET = "${random:32}"
+
+[[steps]]
+title = "Change the default password"
+text = "Do this now. Sign in as wallabag with the password wallabag, open Config, then the Password tab. Until you change it, anyone who opens the URL can sign in with it."
+link = "${app.url}/config"
+link_text = "Open Wallabag"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your phone and browser save to it at any time, at one public address."

@@ -89,7 +89,7 @@ Yes, with an OAuth app from GitHub, Google or Microsoft. All three are free to m
 
 ### Is it safe to put API keys in Hoppscotch?
 
-Traffic uses HTTPS, the database is private and encrypted at rest, and only signed-in people see shared workspaces. Mark tokens as secret in an environment, and Hoppscotch keeps their values in your browser only.
+Traffic uses HTTPS, and the database is private and encrypted at rest. With email sign-in on, anyone who has the address can make an account, but people see a shared workspace only after you invite them. Mark tokens as secret in an environment, and Hoppscotch keeps their values in your browser only.
 
 ## Deploy Hoppscotch on Fly.io
 

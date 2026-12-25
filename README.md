@@ -22,10 +22,10 @@ A Sprite-only template has no `fly.toml`.
 | [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 17, 2026 |
 | [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 17, 2026 |
 | [Umami](umami) | Web analytics without cookies | Machine | $7.69 | Dec 17, 2026 |
+| [Kan](kan) | Kanban boards for teams, like Trello | Machine | $10.70 | Dec 24, 2026 |
 | [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 17, 2026 |
 | [Chatwoot](chatwoot) | A support inbox with live chat, as a web and a worker Machine | Machine | $27.40 | Dec 24, 2026 |
 | [Libredesk](libredesk) | A small help desk for email and live chat | Machine | $6.19 plus Redis use | Dec 17, 2026 |
-| [Kan](kan) | Kanban boards for teams, like Trello | Machine | $10.70 | Dec 24, 2026 |
 | [pg_pinecone](pg-pinecone) | Postgres with Pinecone's vector search, reached through a tunnel | Machine | $4.14 | Dec 17, 2026 |
 | [Browserless](browserless) | Headless Chrome behind an API, for screenshots, PDFs and Playwright | Machine | at most $25.39 | Dec 24, 2026 |
 | [OpenClaw](openclaw) | A personal AI agent for your chat apps, with a private web page | Machine | $13.54 | Dec 24, 2026 |

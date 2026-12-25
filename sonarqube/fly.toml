@@ -1,0 +1,37 @@
+container = "sonarqube"
+kill_timeout = "60s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc"
+
+[env]
+  SONAR_PATH_DATA = "/opt/sonarqube/extensions/data"
+  SONAR_TELEMETRY_ENABLE = "false"
+
+[[mounts]]
+  source = "sonarqube_data"
+  destination = "/opt/sonarqube/extensions"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 70
+  auto_extend_size_increment = "3gb"
+  auto_extend_size_limit = "30gb"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/system/status"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "180s"
+
+[[vm]]
+  size = "shared-cpu-8x"
+  memory = "4gb"
+  kernel_args = ["sysctl.vm.max_map_count=524288"]

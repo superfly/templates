@@ -19,7 +19,7 @@ Pastebin is the well-known public site. Its public pastes can be found in search
 
 ### PrivateBin vs One-Time Secret
 
-One-Time Secret does one job, a link that works once, with a hosted service and an open source version. The server encrypts the secret for you. With PrivateBin the browser does it, and you can also share long logs, code and discussions for as long as you choose. Pick One-Time Secret for a simple hosted form. Pick PrivateBin if the server shouldn't see the text.
+One-Time Secret does one job, a link that works once, with a hosted service and an open source version. The server encrypts the secret for you. With PrivateBin the browser does it, and you can also share long logs, code and discussions for as long as you choose. It runs on a server small enough to fit in Fly.io's Free plan. Pick One-Time Secret for a simple hosted form. Pick PrivateBin if the server shouldn't see the text.
 
 ### PrivateBin vs GitHub Gist
 

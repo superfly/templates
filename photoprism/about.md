@@ -8,7 +8,7 @@ This template runs PhotoPrism on Fly.io, always on, with a sign-in, a disk for y
 - **Put a name to a face.** Name a person once, and PhotoPrism gathers the other photos of them.
 - **Travel back on a map.** Pictures with a location appear where you took them.
 - **Bring order to old folders.** Import years of camera cards, and they are sorted by date with duplicates left out.
-- **Leave Google Photos.** Unpack a Google Takeout export, and PhotoPrism reads its dates and album data.
+- **Leave Google Photos.** Unpack a Google Takeout export, and PhotoPrism reads the dates, places and captions.
 - **Share one album.** Send the grandparents a secret link that ends on a date you choose.
 
 ## PhotoPrism compared with other tools
@@ -19,7 +19,7 @@ Google Photos backs up your phone without a thought, and its search and editing 
 
 ### PhotoPrism vs Immich
 
-Immich is the other big self-hosted choice, and feels very close to Google Photos. It has its own phone apps with automatic backup. It is also made of several services, and its docs ask for at least 6 GB of memory. PhotoPrism has no backup app of its own and starts on a much smaller server. Pick Immich if phone backup is the main point. Pick PhotoPrism for a large archive from cameras, folders and old disks.
+Immich is the other big self-hosted choice, and feels very close to Google Photos. It has its own phone apps with automatic backup. It is also made of several services, and its docs ask for at least 6 GB of memory. PhotoPrism has no backup app of its own and starts on a much smaller server. Pick Immich if phone backup is the main point. Pick PhotoPrism for pictures from cameras, folders and old disks.
 
 ### PhotoPrism vs iCloud Photos
 
@@ -81,7 +81,7 @@ Yes. In the free edition a person is either an admin, who sees everything, or a 
 
 ### How many photos can it hold?
 
-As many as the disk can. For more than a few thousand, give the Machine more memory. For a huge archive, PhotoPrism's docs suggest a MariaDB database instead of the built-in one.
+As many as the disk can. PhotoPrism's docs call the built-in database enough for a few thousand files. For a larger library, give the Machine more memory and connect a MariaDB database, which the docs recommend.
 
 ## Deploy PhotoPrism on Fly.io
 

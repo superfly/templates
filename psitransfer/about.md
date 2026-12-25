@@ -15,7 +15,7 @@ This template runs PsiTransfer on Fly.io with a password on uploads, so only you
 
 ### PsiTransfer vs WeTransfer
 
-WeTransfer is simple, looks good and has servers built for huge crowds. The free version limits how much you can send, and the paid ones charge by the month for more size, longer links and your own branding. PsiTransfer has no transfer limits of its own. Your disk is the limit. Pick WeTransfer for a few files a year. Pick PsiTransfer when you send large files often, or when they shouldn't go through another company.
+WeTransfer is simple, looks good and has servers built for huge crowds. The free version limits how much you can send, and the paid ones charge by the month for more size, longer links and your own branding. PsiTransfer has no transfer limits of its own, and runs on a server small enough to fit in Fly.io's Free plan. Your disk is the limit. Pick WeTransfer for a few files a year. Pick PsiTransfer when you send large files often, or when they shouldn't go through another company.
 
 ### PsiTransfer vs Google Drive and Dropbox
 
@@ -38,7 +38,7 @@ An open upload page on the internet fills up with other people's files. This tem
 - **The link works while your laptop is shut.** A visit starts the Machine, and the download begins.
 - **Pay for transfers, not for a plan.** Between them, only the disk is billed.
 - **A bigger disk for a bigger job.** Make the Volume larger before a wedding shoot or a film project.
-- **Your name on the link.** Clients see your own domain, not somebody else's advertising.
+- **Your name on the link.** Add your own domain with `fly certs add`, and clients see it, not somebody else's advertising.
 
 ## After you deploy
 

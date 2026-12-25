@@ -1,0 +1,91 @@
+{
+  "containers": [
+    {
+      "name": "api",
+      "image": ".",
+      "secrets": [
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "RSA_PRIVATE_KEY",
+          "name": "RSA_PRIVATE_KEY"
+        },
+        {
+          "env_var": "DATABASE_URL",
+          "name": "DATABASE_URL"
+        },
+        {
+          "env_var": "CACHE_URL",
+          "name": "CACHE_URL"
+        },
+        {
+          "env_var": "CELERY_BROKER_URL",
+          "name": "CELERY_BROKER_URL"
+        },
+        {
+          "env_var": "EMAIL_URL",
+          "name": "EMAIL_URL"
+        },
+        {
+          "env_var": "DJANGO_SUPERUSER_EMAIL",
+          "name": "DJANGO_SUPERUSER_EMAIL"
+        },
+        {
+          "env_var": "DJANGO_SUPERUSER_PASSWORD",
+          "name": "DJANGO_SUPERUSER_PASSWORD"
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "ghcr.io/saleor/saleor:3.23.56@sha256:17896fcbc27764150c6a881a67ec9d657ac332a6d319a5f7e6a7924a5d0a5056",
+      "cmd": [
+        "celery",
+        "-A",
+        "saleor",
+        "--app=saleor.celeryconf:app",
+        "worker",
+        "--loglevel=info",
+        "-B"
+      ],
+      "secrets": [
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "RSA_PRIVATE_KEY",
+          "name": "RSA_PRIVATE_KEY"
+        },
+        {
+          "env_var": "DATABASE_URL",
+          "name": "DATABASE_URL"
+        },
+        {
+          "env_var": "CACHE_URL",
+          "name": "CACHE_URL"
+        },
+        {
+          "env_var": "CELERY_BROKER_URL",
+          "name": "CELERY_BROKER_URL"
+        },
+        {
+          "env_var": "EMAIL_URL",
+          "name": "EMAIL_URL"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "image": "ghcr.io/saleor/saleor-dashboard:3.23.47@sha256:19eb2f6bb231e5dea4c60efd6562a7c9bf53cfbfcf0b894ea0ee83e935624c74",
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "c2VydmVyIHsKICAgIGxpc3RlbiA4MDsKICAgIGNsaWVudF9tYXhfYm9keV9zaXplIDUwbTsKICAgIGFic29sdXRlX3JlZGlyZWN0IG9mZjsKICAgIGFkZF9oZWFkZXIgWC1Db250ZW50LVR5cGUtT3B0aW9ucyBub3NuaWZmOwogICAgYWRkX2hlYWRlciBSZWZlcnJlci1Qb2xpY3kgb3JpZ2luLXdoZW4tY3Jvc3Mtb3JpZ2luOwoKICAgIGxvY2F0aW9uID0gLyB7IHJldHVybiAzMDIgL2Rhc2hib2FyZC87IH0KICAgIGxvY2F0aW9uIC9kYXNoYm9hcmQvIHsKICAgICAgICBhbGlhcyAvYXBwL2Rhc2hib2FyZC87CiAgICAgICAgaW5kZXggaW5kZXguaHRtbDsKICAgICAgICB0cnlfZmlsZXMgJHVyaSAkdXJpLyAvZGFzaGJvYXJkL2luZGV4Lmh0bWw7CiAgICB9CiAgICBsb2NhdGlvbiA9IC9kYXNoYm9hcmQvaW5kZXguaHRtbCB7CiAgICAgICAgYWxpYXMgL2FwcC9kYXNoYm9hcmQvaW5kZXguaHRtbDsKICAgICAgICBhZGRfaGVhZGVyIENhY2hlLUNvbnRyb2wgbm8tY2FjaGU7CiAgICAgICAgYWRkX2hlYWRlciBYLUZyYW1lLU9wdGlvbnMgREVOWTsKICAgICAgICBhZGRfaGVhZGVyIFgtQ29udGVudC1UeXBlLU9wdGlvbnMgbm9zbmlmZjsKICAgIH0KICAgIGxvY2F0aW9uIC9tZWRpYS8gewogICAgICAgIGFsaWFzIC9hcHAvbWVkaWEvOwogICAgICAgIGFkZF9oZWFkZXIgQ29udGVudC1TZWN1cml0eS1Qb2xpY3kgImRlZmF1bHQtc3JjICdub25lJzsgc2FuZGJveCI7CiAgICAgICAgYWRkX2hlYWRlciBYLUNvbnRlbnQtVHlwZS1PcHRpb25zIG5vc25pZmY7CiAgICB9CiAgICBsb2NhdGlvbiAvbWVkaWEvcGF5bG9hZHMvIHsgcmV0dXJuIDQwNDsgfQogICAgbG9jYXRpb24gLyB7CiAgICAgICAgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjgwMDA7CiAgICAgICAgcHJveHlfaHR0cF92ZXJzaW9uIDEuMTsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIEhvc3QgJGh0dHBfaG9zdDsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkaHR0cF9mbHlfY2xpZW50X2lwOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgWC1Gb3J3YXJkZWQtUHJvdG8gJGh0dHBfeF9mb3J3YXJkZWRfcHJvdG87CiAgICAgICAgcHJveHlfcmVhZF90aW1lb3V0IDEyMHM7CiAgICB9Cn0K"
+        }
+      ]
+    }
+  ]
+}

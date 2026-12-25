@@ -20,6 +20,7 @@ A Sprite-only template has no `fly.toml`.
 | [Open WebUI](open-webui) | A chat site for any AI model | Machine (recommended) or Sprite | $6.85 | Dec 24, 2026 |
 | [n8n](n8n) | Workflow automation between apps, with a visual editor | Machine | $10.70 | Dec 17, 2026 |
 | [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 17, 2026 |
+| [Saleor](saleor) | An online store backend with a GraphQL API and a staff dashboard | Machine | $30.28 | Dec 25, 2026 |
 | [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 17, 2026 |
 | [Umami](umami) | Web analytics without cookies | Machine | $7.69 | Dec 17, 2026 |
 | [Outline](outline) | A team wiki with live editing | Machine | $17.69 | Dec 17, 2026 |

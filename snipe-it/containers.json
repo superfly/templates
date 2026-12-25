@@ -11,7 +11,8 @@
         { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
         { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
         { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
-        { "env_var": "MAIL_FROM_ADDR", "name": "MAIL_FROM_ADDR" }
+        { "env_var": "MAIL_FROM_ADDR", "name": "MAIL_FROM_ADDR" },
+        { "env_var": "MAIL_REPLYTO_ADDR", "name": "MAIL_FROM_ADDR" }
       ],
       "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
     },

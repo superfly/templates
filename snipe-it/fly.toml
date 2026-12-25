@@ -26,6 +26,7 @@ machine_config = "containers.json"
   MARIADB_USER = "snipeit"
   MAIL_PORT = "587"
   MAIL_FROM_NAME = "Snipe-IT"
+  MAIL_REPLYTO_NAME = "Snipe-IT"
 
 [[mounts]]
   source = "snipeit_data"

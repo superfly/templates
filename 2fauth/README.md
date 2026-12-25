@@ -56,4 +56,4 @@ The first account was the admin. An account and its code survived a restart and 
 
 On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
-The logo is [`public/logo.svg`](https://github.com/Bubka/2FAuth/blob/b3180c84bb33cd410b768021b7ebd5c994a457a7/public/logo.svg) from the 2FAuth repo, with its white fill made black, so it shows on a white page.
+The logo is [`docs/static/2fauth_favicon.svg`](https://github.com/Bubka/2FAuth-docs/blob/b2e9fa9c5b3381dc748cc20070e22bbfef4e1f9b/docs/static/2fauth_favicon.svg) from the 2FAuth docs repo.

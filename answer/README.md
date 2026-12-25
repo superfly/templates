@@ -48,4 +48,4 @@ About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 f
 
 The admin signed in with the launch password, and a wrong password was refused. A question posted by the admin stayed after a restart and a redeploy. A visitor with no account couldn't post, and a new sign-up couldn't post before verifying the email. At 512 MB, 10 visitors at once reading a question page for a minute got 1,344 pages with no errors, and 213 MB stayed free.
 
-The logo is the mark from [`docs/img/logo.svg`](https://github.com/apache/answer/blob/6744295fa888e0621fc9f9a8ace04f1a4daf8554/docs/img/logo.svg) in the Answer repo, cropped to a square.
+The logo is [`static/img/head-icon.png`](https://github.com/apache/answer-website/blob/d57e9771e425e59508e66257ce90a66829f14725/static/img/head-icon.png) from the Apache Answer website repo.

@@ -56,4 +56,4 @@ Until the admin exists, every management call needs the setup token. Calls to `/
 
 The setup token created the admin; a wrong token got 403, and the token stopped working after the admin existed. Calls to `/v1` with no key or a wrong key got 401. With a virtual key and a test provider key, Bifrost sent the request on to OpenAI, which refused the test key. The admin, provider and virtual key survived a restart and a redeploy. 26 requests a second for 60 seconds through the virtual key left 362 MB of 965 MB free.
 
-The logo is [`.github/assets/bifrost-logo.png`](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/.github/assets/bifrost-logo.png) from the Bifrost repo, scaled to 512 px.
+The logo is [`.github/assets/bifrost-logo.png`](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/.github/assets/bifrost-logo.png) from the Bifrost repo.

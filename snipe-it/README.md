@@ -45,7 +45,8 @@ Then open **Admin Settings > General Settings** and choose **Send Test**. For an
 ## Update and back up
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-- **Back up:** under **Admin Settings > Backups & Restore**, choose **Generate Backup**, then download the file. It holds the database, photos and files. Backups stay on the volume, so keep a copy elsewhere.
+- **Back up:** under **Admin Settings > Backups & Restore**, choose **Generate Backup**, then download the file. It holds the database, photos and files. Snipe-IT also makes one each week. Backups stay on the volume, so keep a copy elsewhere. Snipe-IT removes the oldest ones when all of them together pass 2 GB (`BACKUP_PURGE_OLDEST_AT_MEGS`).
+- **Restore:** on the same page, choose the orange button next to a backup. Snipe-IT saves a copy of the current data first, puts the backup in its place and signs everyone out. You can upload a backup of up to 100 MB there (`PHP_UPLOAD_LIMIT`).
 - **Keep a copy of `APP_KEY` with your backups.** Without it, a restored Snipe-IT can't read encrypted fields. `fly ssh console --container snipe-it -C "printenv APP_KEY"` shows it. Store it like a password.
 - **Snapshot before an update:** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Update Snipe-IT:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Snipe-IT changes its database when it starts.
@@ -63,7 +64,8 @@ Then open **Admin Settings > General Settings** and choose **Send Test**. For an
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 1 min 6 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 1 min 3 s |
 
-The setup made the admin and then closed. An asset with a photo, checked out to a person, survived a restart and a redeploy. The activity report showed the visitor's own address, 1,000 assets came in from a CSV file, the mail settings reached Snipe-IT after `fly secrets set`, and a backup copied off the volume. MariaDB refused connections without the password.
+The setup made the admin and then closed. An asset with a photo, checked out to a person, survived a restart and a redeploy. The activity report showed the visitor's own address, 1,000 assets came in from a CSV file, the mail settings reached Snipe-IT after `fly secrets set`, and a backup copied off the volume. MariaDB refused connections without the password. A restore in the browser brought back the data and a deleted picture, also from a 5 MB file that was downloaded and uploaded again. A 12-megapixel photo saved, and the cleanup removed only the oldest backup above 2 GB.
 
 The logo is [`snipe-logo-bug.png`](https://github.com/grokability/snipe-it/blob/8593df3a7e6955cac1b47fce1833e568c68d1113/public/img/snipe-logo-bug.png) from the Snipe-IT repo, on a square canvas and scaled up.

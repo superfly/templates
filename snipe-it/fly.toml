@@ -15,6 +15,8 @@ machine_config = "containers.json"
   APP_TRUSTED_HEADERS = "HEADER_X_FORWARDED_FOR,HEADER_X_FORWARDED_PROTO"
   SECURE_COOKIES = "true"
   LOG_CHANNEL = "stderr"
+  PHP_UPLOAD_LIMIT = "100"
+  BACKUP_PURGE_OLDEST_AT_MEGS = "2000"
   # Apache's own lock folder is under /run, which Fly.io empties for each container.
   APACHE_ENVVARS = "/etc/apache2/fly.envvars"
   DB_CONNECTION = "mariadb"

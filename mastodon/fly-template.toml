@@ -1,0 +1,45 @@
+format = 1
+
+name = "Mastodon"
+summary = "Your own social network server, connected to the whole fediverse"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://joinmastodon.org"
+source = "https://github.com/mastodon/mastodon"
+
+postgres = "dev-256"
+redis = "fixed-250mb"
+
+[secrets]
+SECRET_KEY_BASE = "${hex:64}"
+ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY = "${random:32}"
+ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY = "${random:32}"
+ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT = "${random:32}"
+DATABASE_URL = "${postgres.url}"
+REDIS_URL = "${redis.url}"
+VAPID_PRIVATE_KEY = "none"
+VAPID_PUBLIC_KEY = "none"
+SMTP_SERVER = "127.0.0.1"
+SMTP_LOGIN = "none"
+SMTP_PASSWORD = "none"
+SMTP_FROM_ADDRESS = "notifications@${app.host}"
+
+[env]
+LOCAL_DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Create your owner account"
+text = "Handles here end in ${app.host}, and that can't change later, so set up your own domain first if you want one. Then put your username and a real email address in this command and run it. It prints your password once."
+copy = 'fly ssh console -a ${app.name} --container web -C "tootctl accounts create yourname --email you@example.com --confirmed --approve --role Owner"'
+
+[[steps]]
+title = "Sign in"
+text = "Use the email and the password that the command printed, then change the password."
+link = "${app.url}/auth/sign_in"
+link_text = "Sign in"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Posts from other servers arrive all day, and a worker sends yours out."

@@ -1,0 +1,42 @@
+container = "web"
+kill_timeout = "40s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/mastodon/mastodon:v5.0.4@sha256:43636fa58e4a441c44ad99aa2366de73f970b01517c69f1a32f8664d9067b526"
+
+[deploy]
+  release_command = "bundle exec rails db:prepare"
+
+  [deploy.release_command_vm]
+    size = "shared-cpu-2x"
+    memory = "1gb"
+
+[env]
+  SMTP_PORT = "587"
+
+[[mounts]]
+  source = "mastodon_media"
+  destination = "/opt/mastodon/public/system"
+  initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

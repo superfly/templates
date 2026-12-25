@@ -7,16 +7,17 @@ logo = "logo.svg"
 website = "https://infisical.com"
 source = "https://github.com/Infisical/infisical"
 
-postgres = "dev-256"
-redis = "fixed-250mb"
-
 [secrets]
 ENCRYPTION_KEY = "${hex:16}"    # must be exactly 32 characters
 AUTH_SECRET = "${hex:32}"
 INSTANCE_SETUP_TOKEN = "${random:32}"    # 32 characters is the longest it accepts
-DB_CONNECTION_URI = "${postgres.url}"
-# Without "family=0", the app's Redis client looks up only IPv4 addresses. This Redis has an IPv6 one.
-REDIS_URL = "${redis.url}?family=0"
+DB_PASSWORD = "${random:32}"
+# The images set these three. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+PGDATA = "/data/postgres"
+# Your other apps reach this one over IPv6, and the image listens on IPv4 only.
+HOST = "::"
+# The same value as the image's, which loses the text after its second "=" in a container.
+NODE_OPTIONS = "--max-old-space-size=2048"
 
 [env]
 SITE_URL = "${app.url}"
@@ -35,7 +36,7 @@ link_text = "Create account"
 [[steps]]
 title = "Save the encryption key"
 text = "This command prints it. Keep it outside Infisical: without it, nobody can read your secrets, not even from a backup."
-copy = "fly ssh console -a ${app.name} -C \"printenv ENCRYPTION_KEY\""
+copy = "fly ssh console -a ${app.name} --container infisical -C \"printenv ENCRYPTION_KEY\""
 
 [targets]
 recommended = "machine"

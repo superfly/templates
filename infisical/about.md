@@ -1,6 +1,6 @@
 Take your API keys out of Slack messages, shared .env files and old CI settings, and keep them in one place. [Infisical](https://infisical.com) is an open source secrets manager, a self-hosted alternative to Doppler and HashiCorp Vault: people look up what they need in a dashboard, and your apps fetch their secrets when they start. When you rotate a key, you change it once. When someone leaves, you remove one account instead of wondering what they still have.
 
-Self-host Infisical on Fly.io and your secrets sit in a database you own, on an address you choose, with no fee for each person or server that uses them. This template sets up Infisical, Postgres, Redis and HTTPS, and it protects the first admin account with a setup token that only you can see.
+Self-host Infisical on Fly.io and your secrets sit in a database you own, on an address you choose, with no fee for each person or server that uses them. This template sets up Infisical, its database and HTTPS, and it protects the first admin account with a setup token that only you can see.
 
 ## What you can do with Infisical
 
@@ -35,15 +35,16 @@ Some features need a paid license on your own server too: secret rotation, dynam
 
 ## Hosting Infisical on Fly.io
 
-This template runs Infisical from its official Docker image on one VM that stays on, which Fly.io calls a Machine. It creates a Managed Postgres database for your encrypted secrets and an Upstash Redis database for background jobs, and connects both over your organization's private network. The launch generates the encryption key, the sign-in key and the setup token, and gives the app an HTTPS address. You choose a name and a region.
+This template runs Infisical from its official Docker image on one VM that stays on, which Fly.io calls a Machine. A Postgres database for your encrypted secrets and Valkey, an open source version of Redis, for background jobs run beside it on the same Machine, closed to everything outside it. Both keep their data on one disk of their own, a Volume. The launch generates the encryption key, the sign-in key, the database password and the setup token, and gives the app an HTTPS address. You choose a name and a region.
 
 ## Why run Infisical on Fly.io
 
-- **Your secrets are encrypted twice.** Infisical encrypts each value with a key that only your app holds, and Managed Postgres encrypts the whole database at rest and in transit. The key itself is kept in Fly.io's encrypted vault.
+- **Your secrets are encrypted twice.** Infisical encrypts each value with a key that only your app holds, and Fly.io encrypts the whole disk under the database. The key itself is kept in Fly.io's encrypted vault, apart from the data.
 - **Nobody can claim your server first.** A new Infisical install lets its first visitor become the admin. This template asks for a setup token that is shown only to you.
 - **It never goes to sleep.** The Machine stays on, so a deploy at 3 a.m. gets its secrets at once.
 - **A short, private path to your apps.** Pick the region where the rest of your stack runs, and apps in the same Fly.io organization can fetch secrets without crossing the internet.
-- **A daily backup is included.** Managed Postgres makes one every day, and you can make another before an update.
+- **A snapshot every day.** Fly.io copies the disk with your database each day and keeps the copies for a few days. You can make another before an update.
+- **One small bill.** The app, its database and its job queue share one Machine, so there is no second or third service to pay for.
 
 ## After you deploy
 
@@ -63,7 +64,7 @@ Yes. The core is open source under the MIT license, with no limit on people, pro
 
 ### How much does it cost to self-host Infisical?
 
-{cost} The price covers the server, the database and Redis, for as many people and apps as you connect.
+{cost} The price covers the Machine and the disk that holds the database, for as many people and apps as you connect.
 
 ### Is Infisical a good alternative to HashiCorp Vault?
 
@@ -91,7 +92,7 @@ Doppler, if you want a hosted service. AWS Secrets Manager, if everything you ru
 
 ## Deploy Infisical on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io creates the Machine, both databases, your keys and an HTTPS address. A few minutes later you can add your first secret and delete the .env file it came from.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, its database, your keys and an HTTPS address. A few minutes later you can add your first secret and delete the .env file it came from.
 
 ## Links
 
@@ -100,4 +101,4 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, both da
 - [Self-hosting docs](https://infisical.com/docs/self-hosting/overview)
 - [Infisical CLI docs](https://infisical.com/docs/cli/overview)
 - [Infisical pricing and paid features](https://infisical.com/pricing)
-- [Managed Postgres on Fly.io](https://docs.fly.io/postgres)
+- [Volumes on Fly.io](https://docs.fly.io/volumes/overview)

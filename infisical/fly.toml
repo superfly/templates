@@ -1,5 +1,25 @@
+container = "infisical"
+kill_timeout = "30s"
+machine_config = "containers.json"
+swap_size_mb = 512
+
 [build]
-  image = "infisical/infisical:v0.167.31@sha256:2cf70ad7b72d15074fac3ba3ca14a12d4b9ccacd7cc09d0287d2371e3b52bf6a"
+  image = "docker.io/infisical/infisical:v0.167.31@sha256:2cf70ad7b72d15074fac3ba3ca14a12d4b9ccacd7cc09d0287d2371e3b52bf6a"
+
+[env]
+  DB_HOST = "127.0.0.1"
+  DB_PORT = "5432"
+  DB_USER = "infisical"
+  DB_NAME = "infisical"
+  REDIS_URL = "redis://127.0.0.1:6379"
+
+[[mounts]]
+  source = "infisical_data"
+  destination = "/data"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "20gb"
 
 [http_service]
   internal_port = 8080
@@ -15,5 +35,5 @@
     grace_period = "60s"
 
 [[vm]]
-  size = "shared-cpu-2x"
+  size = "shared-cpu-4x"
   memory = "2gb"

@@ -1,0 +1,28 @@
+[build]
+  image = "evoapicloud/evolution-api:v2.3.8@sha256:b2712c06caf333c7a7ade3bbbdd25f70c32abb74537ec75f786c24c99675deb3"
+
+[env]
+  DATABASE_PROVIDER = "postgresql"
+  # The image turns Redis on by default. Without it, sessions stay in Postgres and the cache in memory.
+  CACHE_REDIS_ENABLED = "false"
+  CACHE_LOCAL_ENABLED = "true"
+  # The image's defaults are Portuguese and São Paulo time.
+  LANGUAGE = "en"
+  TZ = "UTC"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/manager/"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

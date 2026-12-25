@@ -41,6 +41,12 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 - **A new link is needed for each browser.** A browser that pairs with a used link sees "Orca refused this browser".
 - Not tested: a real agent session (the test signed in to no agent), the desktop app and Orca Mobile against this server, the browser panes under Xvfb, `arm64`, an upgrade, a launch from the Fly.io dashboard, and a browser that signs in to Fly.io on the private URL.
 
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your projects and paired browsers, but the server restarts, so a pairing link that you haven't used stops working.
+- **Back up:** push your branches to Git. Projects are in `~/work`, and Orca's own data is in `~/.orca-data`. To copy a folder to your computer, run `fly sprites file pull -s <sprite> -r work ./orca-work`.
+
 ## Troubleshooting
 
 - **"Orca refused this browser. Unauthorized."** The link was used, or Orca restarted after you made it. Make a new one. If you didn't open the link yourself, run `orca-ide pair devices` and revoke any device you don't know.

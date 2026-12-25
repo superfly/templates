@@ -9,7 +9,7 @@ This template gives you a NATS server on Fly.io with a strong password already m
 - **Run background jobs.** Put the work in a stream, start as many workers as you like, and each job goes to one of them. A job comes back if a worker dies before it is done.
 - **Push live updates.** Send positions, prices, scores or chat messages to every server that has a visitor connected.
 - **Keep small shared settings.** The key-value store holds flags and sessions, and tells your apps when a value changes.
-- **Collect readings from devices.** Sensors and gateways publish on subjects such as `plant.berlin.temperature`, and a listener picks one machine, one city or everything with a wildcard.
+- **Sort a flood of readings.** Your intake app on Fly.io takes them from the sensors and publishes each one on a subject such as `plant.berlin.temperature`. A listener then picks one machine, one city or everything with a wildcard.
 
 ## NATS compared with other tools
 
@@ -31,7 +31,7 @@ Calling a service by its URL is simple with two services. With ten, each one nee
 
 ## Hosted NATS or self-hosting
 
-[Synadia Cloud](https://www.synadia.com/cloud) is hosted NATS from the company founded by the creator of NATS. It runs in many regions, has nothing to update, and suits you if messages must keep flowing when a server goes down. Its plans set how many connections and how much data and storage you get.
+[Synadia Cloud](https://www.synadia.com/cloud) is hosted NATS from the company founded by the creator of NATS. It runs in many regions, has nothing to update, and suits you if messages must keep flowing when a server goes down. It has a free plan for trying it out, with a small number of connections, and paid plans for more.
 
 Self-hosting gives you a server of your own at one steady cost, with no limit on connections or subjects except the size of the server. The updates are yours to do. NATS is one of the easier servers to run, but out of the box it has no password, and storage is off. This template sets both.
 
@@ -44,10 +44,10 @@ Your apps on Fly.io reach NATS over a private network. The port isn't on the int
 ## Why run NATS on Fly.io
 
 - **Close to the apps that use it.** Put your services and NATS in one Fly.io organization, and a message crosses a private network with no open port and no certificate to arrange.
-- **Add workers when the work comes.** Start more worker Machines when a stream gets long, and stop them when it's empty. NATS shares the jobs among the ones that run.
+- **New copies join by themselves.** Start another worker Machine, and it gets its share of the jobs as soon as it connects. There is nothing to change in NATS.
 - **Stored messages survive a deploy.** Streams, settings and files live on the Volume. It is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
 - **Saved to disk each second.** NATS waits up to two minutes by default. This template makes it one second, so a crash costs you little.
-- **It grows with one line.** Give the Machine more memory and processors in `fly.toml` when your traffic does.
+- **A small server goes a long way.** Even a small Machine passes thousands of messages a second, so you pay for a bigger one only when your traffic asks for it.
 
 ## After you deploy
 
@@ -66,7 +66,7 @@ Yes. NATS is open source under the Apache 2.0 license, for commercial use too, w
 
 ### How much does it cost to self-host NATS?
 
-{cost} The software itself costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. A quiet day and a busy one cost the same. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software itself costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. Messages between your apps in the same region add nothing to the bill. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What is JetStream?
 
@@ -82,7 +82,7 @@ Go, Python, JavaScript and TypeScript, Java, C#, Rust, Ruby, Elixir and C have o
 
 ### Can browsers or apps outside Fly.io connect?
 
-This template keeps NATS private, so the usual way is through your own app: the browser talks to it, and it talks to NATS. For your own computer, use the tunnel.
+Not directly. This template keeps NATS private: only apps in your Fly.io organization reach it, over the private network. A browser, a sensor or a service elsewhere talks to an app of yours on Fly.io, and that app talks to NATS. For your own computer, use the tunnel.
 
 ### Is one NATS server enough?
 

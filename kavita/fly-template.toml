@@ -19,8 +19,8 @@ text = "Run this on your computer, with your own folder in place of ./library. I
 copy = "fly ssh sftp put -R ./library /kavita/config/library -a ${app.name}"
 
 [[steps]]
-title = "Add a library"
-text = "Choose a folder under /kavita/config/library, such as /kavita/config/library/Comics."
+title = "Add your libraries, one at a time"
+text = "Choose a folder such as /kavita/config/library/Comics, and wait for its books before you add the next."
 link = "${app.url}/settings#admin-libraries"
 link_text = "Open libraries"
 

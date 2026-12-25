@@ -89,7 +89,7 @@ Yes. You create an account for each person and choose which libraries they see. 
 
 ## Deploy Jellyfin on Fly.io
 
-Click **Deploy on Fly.io**, pick a region and a name, and finish the setup guide when the app is up. Your first film is one upload away.
+Choose Deploy, pick a region and a name, and finish the setup guide when the app is up. Your first film is one upload away.
 
 ## Links
 

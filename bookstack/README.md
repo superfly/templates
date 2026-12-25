@@ -7,6 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 512 MB and 512 MB of swap, always on.
 - **One volume:** 3 GB at `/config`, for the database, pictures, attachments and themes. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **Two generated secrets:** `APP_KEY`, which protects sessions and two-factor codes, and `DB_PASSWORD`. MariaDB listens only inside the Machine.
+- **Five mail settings,** also as secrets, with BookStack's default values until you connect a mail server.
 - **One setting that differs from BookStack's default:** `STORAGE_TYPE = "local_secure"`. A picture needs a sign-in, the same as the page it is on. By default, anyone with a picture's address can open it.
 - **One open port on the private network:** the image always starts memcached, a cache that BookStack doesn't use here. Other apps in your Fly.io organization can reach it on port 11211 without a password. It holds none of your data.
 
@@ -27,10 +28,20 @@ Registration is closed. Add people under **Settings > Users**, or open registrat
 - **Each deploy takes the wiki down for about 30 seconds,** because the database restarts with BookStack.
 - **One Machine only.** A second one would be a separate, empty wiki.
 - **Never change `DB_PASSWORD` or `APP_KEY`.** MariaDB reads the password on its first start only, so a new one locks BookStack out. A new key locks out everyone who uses two-factor codes.
-- **No email until you set it up.** Invites, password resets and page notifications need it.
+- **No email until you connect a mail server.** Invites, password resets and page notifications need it. See [Email](#email).
 - **Uploads can be up to 50 MB.** `FILE_UPLOAD_SIZE_LIMIT` in `[env]` raises that to at most 100, the web server's own limit.
 - **Drawings use diagrams.net.** The editor loads from that website, and the drawing is saved in your wiki.
-- Not tested: email, single sign-on, S3 storage, a custom domain, and a large wiki.
+- Not tested: port 587 with TLS, single sign-on, S3 storage, a custom domain, and a large wiki.
+
+## Email
+
+Set your mail server's values with one command, and the app restarts with them:
+
+```
+fly secrets set -a <app> MAIL_HOST=<server> MAIL_PORT=587 MAIL_USERNAME=<user> MAIL_PASSWORD=<password> MAIL_FROM=<address>
+```
+
+Then open **Settings > Maintenance** and choose **Send test email**. It goes to the address in your profile. Port 465 works too. [BookStack's email guide](https://www.bookstackapp.com/docs/admin/email-webhooks/) lists more settings.
 
 ## Update and back up
 
@@ -40,13 +51,12 @@ Registration is closed. Add people under **Settings > Users**, or open registrat
 - **Back up the database:** `fly ssh console -a <app> --container mariadb -C "sh -c 'mariadb-dump -u root bookstack > /config/backups/bookstack.sql'"`, then `fly ssh sftp get -R /config/backups -a <app>`.
 - **Back up the files:** `fly ssh sftp get -R /config/www -a <app>`. Keep a copy of the key too: `fly ssh console -a <app> -C "printenv APP_KEY"`.
 - **More room:** `fly volumes extend <volume id> -s <size in GB>`. A Volume can grow but not shrink.
-- **Email:** run `fly ssh console -a <app> --container bookstack`, then `nano /config/www/.env`, and fill in the lines that start with `MAIL_`. Then run `fly apps restart <app>`. [BookStack's email guide](https://www.bookstackapp.com/docs/admin/email-webhooks/) explains the values.
 - **Custom domain:** run `fly certs add <domain>` and point its DNS at the app. Set `APP_URL` in `fly.toml` to the new address, and run `fly deploy`. Then change the links in your pages: `fly ssh console -a <app> --container bookstack -C "php /app/www/artisan bookstack:update-url https://<app>.fly.dev https://<domain> --force"`.
 
 ## Troubleshooting
 
 - **Locked out.** Make a new admin: `fly ssh console -a <app> -C "php /app/www/artisan bookstack:create-admin --email=<email> --name=<name> --generate-password"`. It prints the password.
-- **A setting in `/config/www/.env` does nothing.** The settings in `fly.toml` win over that file.
+- **A setting in `/config/www/.env` does nothing.** The settings in `fly.toml` and the secrets win over that file.
 
 ## Last tested
 
@@ -54,6 +64,6 @@ Registration is closed. Add people under **Settings > Users**, or open registrat
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 47 s |
 
-The default login stopped working after the password and email change. A shelf, a book, a page with a picture, the search and a PDF of the book worked. A visitor who wasn't signed in got the sign-in page for all of them, the picture included. After 7 wrong passwords, the right one was refused for a while too, and the audit log had the visitor's own address. Everything stayed after a restart, which took 20 seconds, and a redeploy. All 414 requests from 10 clients in 20 seconds worked, with 227 MB available. An update from 26.09.3 took 29 seconds and kept the page and the picture.
+The default login stopped working after the password and email change. A shelf, a book, a page with a picture, the search and a PDF of the book worked. A visitor who wasn't signed in got the sign-in page for all of them, the picture included. After 7 wrong passwords, the right one was refused for a while too, and the audit log had the visitor's own address. Everything stayed after a restart, which took 20 seconds, and a redeploy. All 414 requests from 10 clients in 20 seconds worked, with 227 MB available. An update from 26.09.3 took 29 seconds and kept the page and the picture. After the one email command, a test mail and a password reset reached a mail server that asks for a password, on port 587 without TLS and on port 465 with it.
 
 The logo is [`public/icon.png`](https://github.com/BookStackApp/BookStack/blob/173fd868bc41f676d291984c444b8acca4537c36/public/icon.png) from the BookStack repo.

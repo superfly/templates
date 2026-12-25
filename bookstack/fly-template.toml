@@ -10,6 +10,12 @@ source = "https://codeberg.org/bookstack/bookstack"
 [secrets]
 APP_KEY = "${random:32}"
 DB_PASSWORD = "${hex:24}"
+# A container can't start without a secret that it lists.
+MAIL_HOST = "localhost"
+MAIL_PORT = "587"
+MAIL_USERNAME = "null"
+MAIL_PASSWORD = "null"
+MAIL_FROM = "bookstack@example.com"
 
 [env]
 APP_URL = "${app.url}"

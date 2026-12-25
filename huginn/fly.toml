@@ -10,7 +10,7 @@ machine_config = "containers.json"
   DATABASE_ADAPTER = "postgresql"
   DO_NOT_CREATE_DATABASE = "true"
   FORCE_SSL = "true"
-  # Zero means one web process. The default, two, needs about 200 MB more.
+  # Puma takes zero as one web process.
   WEB_CONCURRENCY = "0"
   TIMEZONE = "UTC"
 

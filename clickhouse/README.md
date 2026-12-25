@@ -9,7 +9,7 @@
 - **A database** named `app`, and a user `app` who can do everything, including adding users.
 - **One generated secret:** `CLICKHOUSE_PASSWORD`, for the user `app`.
 - **An HTTPS address** for the query page and the HTTP interface. The native port, 9000, is private: your other apps reach it over your organization's network, and you reach it through a tunnel.
-- **One settings file,** `clickhouse.xml`. It sets the memory limits for a small server, sends the log to `fly logs`, turns off the web terminal and four internal log tables, and keeps the other internal logs for 7 days.
+- **One settings file,** `clickhouse.xml`. It sets the memory limits for a small server, sends the log to `fly logs`, turns off the web terminal, the cluster port and four internal log tables, and keeps the other internal logs for 7 days.
 
 ## Monthly cost
 
@@ -17,7 +17,7 @@ About $14.89 in Ashburn (`iad`): $13.39 for the Machine and $1.50 for the volume
 
 ## First connection
 
-**In the browser,** open `https://<app>.fly.dev/play`. Choose the key at the top right, enter `app` and the password, and run a query. This makes a first table that deletes rows after 90 days:
+**In the browser,** open `https://<app>.fly.dev/play`. Enter `app` and the password at the top right, and run a query. After the first query, both fields are behind the key at the top right. This makes a first table that deletes rows after 90 days:
 
 ```sql
 CREATE TABLE app.events (ts DateTime, page String, ms UInt32)
@@ -49,12 +49,12 @@ GRANT SELECT ON app.* TO dashboard;
 
 ## Known limits
 
-- **One Machine only.** The data is on one volume, with no replica and no failover. A deploy or a restart stops the database for a few seconds.
+- **One Machine only.** The data is on one volume, with no replica and no failover. A deploy or a restart stops the database for up to about 40 seconds.
 - **2 GB is a small ClickHouse.** Its makers recommend 32 GB or more for production. With 20 million rows loaded, six very large queries, eight readers and three writers ran at once for 40 seconds. Most of the large queries stopped with `MEMORY_LIMIT_EXCEEDED`, a few small ones and inserts got the same error, and the server stayed up with 280 MB free. Every insert that ClickHouse accepted was there afterwards.
 - **Insert in batches,** not one row at a time. Each insert writes its own files, and ClickHouse merges them later.
 - **Anyone can open the query page,** `/ping` and `/replicas_status`. They show no data, and every query needs a user and a password. ClickHouse doesn't limit wrong passwords, so keep the generated one, and give your own users long ones.
 - **The user `app` comes from the secret,** so `ALTER USER app` is refused. To change the password, run `fly secrets set CLICKHOUSE_PASSWORD="<new>" -a <app>`. The database restarts, and the old password stops working.
-- **Everyone in your Fly.io organization can reach the private ports,** which are 8123 and 9000, plus 9004 and 9005 for MySQL and Postgres clients. The password protects them too.
+- **Everyone in your Fly.io organization can reach the private ports,** which are 8123 and 9000, plus 9004 and 9005 for MySQL and Postgres clients. The password protects them too. ClickHouse's port for other servers of a cluster, 9009, has no password, so it is turned off.
 - Not tested: replication, reading from S3 or Kafka, and the MySQL and Postgres ports.
 
 ## Update and back up
@@ -91,7 +91,7 @@ fly ssh console -C "clickhouse-client -q \"RESTORE DATABASE app FROM File('app.z
 - **`ACCESS_STORAGE_READONLY` when you change the user `app`.** Change the secret instead, as in Known limits.
 - **`UNKNOWN_TABLE` for a table you made.** The client started in another database. Add `--database app`, or write `app.events`.
 - **`Connection refused` on 127.0.0.1.** The `fly proxy` command isn't running.
-- **`Available memory at server startup is too low` in `system.warnings`.** ClickHouse says this on every server of this size.
+- **Four lines in `system.warnings`.** `Available memory at server startup is too low`, `Linux threads max count is too low`, `Maximum number of threads is lower than 30000` and `Delay accounting is not enabled` are normal on a Machine of this size.
 
 ## Last tested
 

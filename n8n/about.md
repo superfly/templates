@@ -75,15 +75,11 @@ Yes. Export your workflows from the n8n Cloud console, or one at a time from eac
 
 ### Is n8n hard to set up?
 
-Not with this template. Fly.io creates the Machine, the database, the secret and the HTTPS address, and you only create the owner account. Building workflows needs no code, and the Code node is there when you want it.
+Not with this template. Fly.io creates the Machine, the database, the secret and the HTTPS address, and you only create the owner account. Building workflows needs no code, and the Code node is there when you want it, for JavaScript or an occasional bit of Python.
 
 ### Does n8n work with AI models?
 
 Yes. Its AI Agent node works with models from OpenAI, Anthropic, Google and others, can call your APIs and other workflows as tools, and can wait for a person to approve a step.
-
-### Can the Code node run Python?
-
-Yes, for occasional runs. It uses much more CPU than JavaScript and can't import modules.
 
 ### Can I use my own domain?
 

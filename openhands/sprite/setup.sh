@@ -37,9 +37,10 @@ for _ in $(seq 300); do
   curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/automation/health" || continue
   if [ -n "$FIRST_RUN" ] && [ -n "${ANTHROPIC_API_KEY:-}" ]; then
     export ANTHROPIC_API_KEY MODEL
-    node -p 'JSON.stringify({ agent_settings_diff: { llm: { model: process.env.MODEL, api_key: process.env.ANTHROPIC_API_KEY } } })' |
-      curl -fsS -o /dev/null -X PATCH -H "X-Session-API-Key: $LOCAL_BACKEND_API_KEY" -H "Content-Type: application/json" \
-        --data @- "http://127.0.0.1:$PORT/api/settings"
+    PROFILE="http://127.0.0.1:$PORT/api/profiles/default"
+    node -p 'JSON.stringify({ llm: { model: process.env.MODEL, api_key: process.env.ANTHROPIC_API_KEY } })' |
+      curl -fsS -o /dev/null -X POST -H "X-Session-API-Key: $LOCAL_BACKEND_API_KEY" -H "Content-Type: application/json" --data @- "$PROFILE"
+    curl -fsS -o /dev/null -X POST -H "X-Session-API-Key: $LOCAL_BACKEND_API_KEY" "$PROFILE/activate"
   fi
   echo "OpenHands $VERSION is ready."
   exit 0

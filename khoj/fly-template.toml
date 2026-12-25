@@ -16,6 +16,30 @@ type = "email"
 required = true
 help = "In lowercase. You sign in to Khoj and its admin panel with it."
 
+[inputs.ANTHROPIC_API_KEY]
+label = "Anthropic API key"
+type = "password"
+max_bytes = 512
+link = "https://console.anthropic.com/settings/keys"
+link_text = "Get an Anthropic key"
+help = "Khoj needs a key from Anthropic, OpenAI or Google to answer. One is enough."
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+max_bytes = 512
+link = "https://platform.openai.com/api-keys"
+link_text = "Get an OpenAI key"
+help = "Optional, if you gave another key."
+
+[inputs.GEMINI_API_KEY]
+label = "Google Gemini API key"
+type = "password"
+max_bytes = 512
+link = "https://aistudio.google.com/apikey"
+link_text = "Get a Gemini key"
+help = "Optional, if you gave another key."
+
 [inputs.SERPER_DEV_API_KEY]
 label = "Serper API key"
 type = "password"
@@ -41,17 +65,6 @@ title = "Save your admin password"
 copy = "${secrets.KHOJ_ADMIN_PASSWORD}"
 
 [[steps]]
-title = "Add your AI model"
-text = "Sign in with your email and that password. Add your API key under Ai model apis, then add a model that uses it under Chat models."
-link = "${app.url}/server/admin/"
-link_text = "Open the admin panel"
-
-[[steps]]
-title = "Restart Khoj once"
-text = "Do this after you add the model, and wait about a minute. Khoj can't answer in the chat until it has started with a model."
-copy = "fly apps restart ${app.name}"
-
-[[steps]]
 title = "Ask for a sign-in code"
 text = "Choose Launch App, then Continue with Email, and enter your email. Khoj doesn't send one: the next step shows your link."
 link = "${app.url}"
@@ -59,7 +72,7 @@ link_text = "Open Khoj"
 
 [[steps]]
 title = "Open your sign-in link"
-text = "Within 5 minutes, tick your user, choose Get email login URL, then Run. Paste the address it shows into your browser."
+text = "Within 5 minutes, sign in with your email and the admin password. Tick your user, choose Get email login URL, then Run. Paste the address it shows into your browser."
 link = "${app.url}/server/admin/database/khojuser/"
 link_text = "Get the link"
 

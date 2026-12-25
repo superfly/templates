@@ -1,6 +1,6 @@
 Put your files on a server, open them in any browser, and send a link to the people who need one. [FileBrowser Quantum](https://filebrowserquantum.com) is a self-hosted web file manager. It shows your folders with thumbnails, finds a file while you type its name, and lets you upload, preview, edit and share from one page. It's a maintained fork of File Browser, which was archived in September 2026. People pick it because it does one job, files, and leaves out the calendar, the chat and the office suite.
 
-This template runs FileBrowser Quantum on Fly.io with an admin account made for you, an HTTPS address, and a disk for the files.
+This template runs FileBrowser Quantum on Fly.io with an admin account that's ready, an HTTPS address, and a disk for the files.
 
 ## What you can do with FileBrowser Quantum
 
@@ -9,7 +9,7 @@ This template runs FileBrowser Quantum on Fly.io with an admin account made for 
 - **Find it while you type.** Search covers every folder you may open, with filters for the type and the size.
 - **See before you download.** Photos, videos, album covers, PDFs, office files and 3D models all get thumbnails.
 - **Fix a file where it is.** Edit text, code and Markdown in the browser and save.
-- **Give each person their own corner.** Choose a folder for each account, and say who may view, download, change or delete.
+- **Give each person their own corner.** A new person gets a folder that only they and the admin can open. You can also share one folder, and say who may view, download, change or delete.
 - **Open it like a drive.** Connect a computer or a phone app over WebDAV, or sync with rclone.
 - **Clean up.** Built-in tools show the largest files and the duplicates.
 
@@ -35,7 +35,7 @@ File Browser is the original. It was archived in September 2026, so it gets no m
 
 This template runs FileBrowser Quantum from its official image on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for your files, the accounts and the thumbnails. The next visit starts it again. The app gets an HTTPS address, and you choose the region where the files are kept.
 
-The admin account exists before the first visitor arrives. Fly.io makes a long random password during the deploy and shows it to you, so there is no open setup page and no default password.
+The admin account exists before the first visitor arrives. FileBrowser Quantum makes a random password at its first start and writes it only in your app's log, and you choose your own when you sign in. So there is no open setup page and no default password.
 
 ## Why run FileBrowser Quantum on Fly.io
 
@@ -47,13 +47,13 @@ The admin account exists before the first visitor arrives. Fly.io makes a long r
 
 ## After you deploy
 
-1. Copy the admin password, open your files and sign in as `admin`.
+1. Read the first password in the app's log, sign in as `admin`, and choose your own.
 2. Drag in a folder and try the search.
 3. Turn on two-factor codes in your profile settings.
-4. Add the people you work with, and choose a folder for each one. Without a folder, a new person can open everything.
+4. Add the people you work with. Each one gets a folder of their own.
 5. Share something by link, with a password and an end date.
 
-To change the admin password later, change the app's secret. A password changed in the app goes back to the secret at the next start. The deploy notes below show the command, and they cover updates, backups and WebDAV.
+The deploy notes below have the command for the first password, and they cover updates, backups and WebDAV.
 
 ## Questions
 
@@ -91,7 +91,7 @@ Cloudreve for a cloud drive with members and quotas, SFTPGo for people who send 
 
 ## Deploy FileBrowser Quantum on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the password and the HTTPS address. In a minute or two you can drag in the first folder and send someone a link to it.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume and the HTTPS address. In a minute or two you can drag in the first folder and send someone a link to it.
 
 ## Links
 

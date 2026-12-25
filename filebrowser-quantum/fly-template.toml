@@ -8,16 +8,16 @@ website = "https://filebrowserquantum.com"
 source = "https://github.com/gtsteffaniak/filebrowser"
 
 [secrets]
-FILEBROWSER_ADMIN_PASSWORD = "${random:24}"
 FILEBROWSER_TOTP_SECRET = "${random:43}="
 
 [[steps]]
-title = "Save the admin password"
-copy = "${secrets.FILEBROWSER_ADMIN_PASSWORD}"
+title = "Read the first password"
+text = "Do this now: FileBrowser Quantum prints it once, at its first start, and fly logs soon stops showing it."
+copy = "fly logs -a ${app.name} --no-tail | grep 'initial admin password'"
 
 [[steps]]
 title = "Sign in as admin"
-text = "With the username admin and this password. Then drop in your first files."
+text = "Use this password. The page then asks you to choose your own. After that, drop in your first files."
 link = "${app.url}"
 link_text = "Open your files"
 

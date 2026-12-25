@@ -29,7 +29,7 @@ in_sprite -e VERSION="$version" -e OUT=/home/sprite/out -- sh -c "mkdir -p out &
 in_sprite --stdin -- bash build/scan.sh out/app.sqfs < "$allow"
 read -r sha _ < <(in_sprite -- sha256sum out/app.sqfs)
 
-aws configure export-credentials --format env-no-export | python3 "$here/presign.py" "$bucket" "$key" |
+uv run --quiet --no-project --with boto3 python "$here/presign.py" "$bucket" "$key" |
   in_sprite --stdin -- curl -fsS -K - -T out/app.sqfs
 sums=$(mktemp)
 echo "$sha  app.sqfs" > "$sums"

@@ -33,15 +33,16 @@ Owncast does one thing, a live stream with a chat, like your own Twitch channel.
 
 A video site needs more parts than a blog does: the app, a database, a job queue, a video converter and enough disk. This template connects them for you.
 
-PeerTube and its queue run on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your videos, images and settings. Accounts, channels and comments go to a Managed Postgres database. The launch generates the admin password and the secret key, sets your app's address and closes sign-up. When you upload a video, PeerTube converts it in the background to a format that plays in any browser, and the page appears when it is ready.
+PeerTube, its Postgres database and its queue run on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for your videos, images, accounts and comments. The launch generates the admin password and the secret key, sets your app's address and closes sign-up. When you upload a video, PeerTube converts it in the background to a format that plays in any browser, and the page appears when it is ready.
 
 ## Why run PeerTube on Fly.io
 
 - **The conversion queue survives a restart.** Jobs are saved on the disk, so a video that was half converted continues after an update.
 - **HTTPS from the first minute.** Other PeerTube sites and Mastodon need a valid certificate before they talk to yours. Your address has one at launch.
-- **Room for the next hundred videos.** One command makes the disk bigger when your library grows.
+- **Viewers help to carry the load.** When many people watch the same video, their browsers pass parts of it to each other. You can turn this off if viewers shouldn't see each other's addresses.
+- **Room for the next hundred videos.** The disk grows by itself as your library fills it.
 - **Near your viewers.** Video starts sooner from a server that is close. Pick a region near the people who watch.
-- **A database that is backed up for you.** Fly.io backs up the Postgres database each day and takes a snapshot of the disk with your videos.
+- **A daily snapshot of everything.** Fly.io copies the disk each day, with your videos and the database on it.
 
 ## After you deploy
 
@@ -60,7 +61,7 @@ Yes. PeerTube is open source under the AGPL license, with no paid edition and no
 
 ### How much does it cost to self-host PeerTube?
 
-{cost} That covers a server, a disk for your first videos and a small Managed Postgres database. Two things add to it: a bigger disk as your library grows, and your viewers, because each view sends the video out again.
+{cost} That covers a server and a disk for your first videos, with the database on it. Two things add to it: a bigger disk as your library grows, and your viewers, because a view sends the video out. When several people watch at the same time, their browsers share parts of it, so your server sends less.
 
 ### What are the alternatives to PeerTube?
 
@@ -88,7 +89,7 @@ PeerTube can do it, but this template leaves live video off. If live shows are y
 
 ## Deploy PeerTube on Fly.io
 
-Choose Deploy, type your email, and pick a region near your viewers. Fly.io creates the database, the disk and the Machine, and a few minutes later your video site is online. Save the admin password, sign in, and publish your first video.
+Choose Deploy, type your email, and pick a region near your viewers. Fly.io creates the disk and the Machine, starts the database, and a few minutes later your video site is online. Save the admin password, sign in, and publish your first video.
 
 ## Links
 

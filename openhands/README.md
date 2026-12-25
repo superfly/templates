@@ -58,4 +58,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 With no key or a wrong one, the API and the automations refused every request, and the live connection closed before it sent anything. The browser accepted the right password. Against a stand-in model server, the agent ran a command and wrote a file in `~/work`, with no Docker on the Sprite. The conversation, the file and the model key stayed after a restart and after a second run of the setup script. From outside, the Sprite's address asked for a Fly.io sign-in first.
 
+On Dec 25 the setup also ran on Sprites 2: healthy in 93 s, and the first sign-in worked in a browser.
+
 The logo is [`public/favicon.svg`](https://github.com/OpenHands/OpenHands/blob/1c8c6af540273c37ba3d576f98e2f6e8802b894c/public/favicon.svg) from the OpenHands repo.

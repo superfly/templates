@@ -31,6 +31,17 @@ Until the admin exists, every management call needs the setup token. Calls to `/
 - **512 MB is not enough.** At 512 MB the Machine ran out of memory on its second start.
 - Not tested: a real completion through a provider, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Save the encryption key:** with the app open, run `fly ssh console -C "printenv BIFROST_ENCRYPTION_KEY"`. Without it, a restored database can't read its provider keys.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Fly.io also takes a snapshot every day and keeps each one for 5 days. Going back to an old image doesn't undo database changes.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Prompts in the logs:** Bifrost keeps prompts and answers for a year. To change that, set Disable Content Logging or Log Retention Days under Observability > Logs Settings.
+- **The admin password:** use a long random one and save it. Bifrost doesn't limit guesses and has no reset link.
+- **Budgets:** requests that are already running still finish, so a key can go a little over. Calls to a model that Bifrost has no price for don't count, so set a rate limit too.
+- **A private model server:** turn on Allow Private Network for that provider, and Bifrost can reach another app of your organization over the private network.
+
 ## Troubleshooting
 
 - **"virtual key is required"** The client sent no key. Use a virtual key, not the provider's key.

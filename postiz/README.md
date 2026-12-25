@@ -9,7 +9,12 @@
 - **Three generated secrets:** `JWT_SECRET`, which signs sessions, `ENCRYPTION_KEY`, which encrypts the access tokens of your channels in the database, and a password for Postgres.
 - **27 empty secrets:** one for each key in the table below, and `OPENAI_API_KEY` and `RESEND_API_KEY`. A container can't start without a secret that it lists, so they exist from the start, and you fill in only those you need.
 
-Temporal, Postgres and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. Destroying the app also destroys the volume.
+Temporal, Postgres and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. Other apps in your organization can reach these ports on the private network:
+
+- **3000 and 4200:** Postiz's API and its site, which ask for a sign-in. The public address has both too.
+- **3002:** the worker that publishes. It only answers a health check, at `/health/status`.
+
+Destroying the app also destroys the volume.
 
 ## Monthly cost
 

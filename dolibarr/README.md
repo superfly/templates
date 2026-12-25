@@ -30,13 +30,15 @@ These modules are on: third parties, quotes, orders, invoices, products, service
 
 Dolibarr sends nothing until you add a mail server under **Setup**, **Emails**. Choose the SMTP method and enter your provider's details. Dolibarr sends as the person who is signed in, so add an email address to your own user first.
 
+A recurring invoice makes a draft each time, and nobody gets it. To send each one to the customer, open the invoice template and set **Status of automatically generated invoices** to **Validated (needs to be paid) and sending**. Dolibarr sends it from the default sender address under **Setup**, **Emails**, so set that too.
+
 ## Known limits
 
 - **Add-on modules aren't kept.** Dolibarr puts them in `/var/www/html/custom`, which isn't on the volume, so a restart removes them. The modules in Dolibarr itself aren't affected.
 - **Each restart or deploy takes the site down for about 20 to 30 seconds,** and everybody has to sign in again.
 - **Wrong passwords aren't limited.** Dolibarr waits a second after each one. You can add a captcha to the sign-in page under **Setup**, **Security**.
 - **One Machine only.** A second one would start with its own empty database.
-- Not tested: a real mail provider, online payments, the phone app, a custom domain and restoring a snapshot.
+- Not tested: a real mail provider, recurring invoices sent by email, online payments, the phone app, a custom domain and restoring a snapshot.
 
 ## Update and back up
 

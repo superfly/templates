@@ -58,7 +58,7 @@ copy = "${secrets.DOLI_ADMIN_PASSWORD}"
 
 [[steps]]
 title = "Sign in"
-text = "Use the user name you chose, or admin. Then open Setup, Company/Organization, and set your currency, address and logo. Dolibarr starts with euros."
+text = "Use the user name you chose, or admin. Then open Setup. Under Company/Organization, set your currency, address and logo, because Dolibarr starts with euros. Under Emails, add your mail server."
 link = "${app.url}"
 link_text = "Open Dolibarr"
 

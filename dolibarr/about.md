@@ -6,7 +6,7 @@ This template runs Dolibarr on Fly.io with its own database, an HTTPS address, s
 
 - **Go from quote to paid in one line.** Write a quote, mark it signed, and make the order and the invoice from it. Each step keeps the customer, the lines and the prices.
 - **Send invoices that look like yours.** Dolibarr makes a PDF with your logo, address and tax numbers. It shows who has paid, who is late and by how many days.
-- **Bill subscriptions by themselves.** Save an invoice as a template, choose how often it repeats, and the scheduled job makes the next one.
+- **Bill subscriptions by themselves.** Save an invoice as a template, choose how often it repeats, and let Dolibarr make the next one and email it to the customer.
 - **Know your customers.** Contacts, notes, meetings, quotes and unpaid invoices are on one page for each company, so anybody can answer the phone.
 - **Keep count of what you sell.** Turn on stock for warehouses, movements and low-stock warnings, or the point of sale for a shop counter.
 - **Give each person the right view.** Permissions go down to single actions, so sales can write quotes without seeing the bank accounts.
@@ -30,7 +30,7 @@ QuickBooks is accounting first. It connects to your bank, your accountant alread
 
 DoliCloud hosts Dolibarr for you on servers in Europe, with updates, a free trial and a price for each user. You can move from it to your own server later. See [DoliCloud](https://www.dolicloud.com).
 
-The software is the same when you host it yourself, with no paid edition and no locked modules. The marketplace, DoliStore, sells add-ons by other companies. This template doesn't keep add-ons after a restart, so choose DoliCloud if your work depends on one. Hosting Dolibarr yourself normally means a web server, PHP, a database, HTTPS, scheduled jobs and backups. This template sets them up.
+The software is the same when you host it yourself, with no paid edition and no locked modules. The marketplace, DoliStore, sells add-ons by other companies. This template is for the modules that ship with Dolibarr, and add-ons don't stay after a restart. Hosting Dolibarr yourself normally means a web server, PHP, a database, HTTPS, scheduled jobs and backups. This template sets them up.
 
 ## Hosting Dolibarr on Fly.io
 
@@ -90,7 +90,7 @@ Your data is on a Volume that is encrypted at rest, and the database accepts no 
 
 ## Deploy Dolibarr on Fly.io
 
-Choose Deploy, enter your company's name and country, and pick a region. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and shows your admin password. Sign in, add your logo and send your first quote.
+Choose Deploy, enter your company's name and country, and pick a region. Fly.io creates the Machine, the database, the Volume and the HTTPS address, and shows your admin password. Sign in, add your logo and your mail server, and send your first quote.
 
 ## Links
 

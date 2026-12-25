@@ -70,6 +70,10 @@ The software costs nothing, so the cost is the server: here, one Sprite, billed 
 
 LM Studio and Jan, for a desktop app. LocalAI and llama.cpp, for a server you run yourself, and both have a Fly.io template. vLLM, for heavy traffic on graphics cards. OpenRouter, if you want open models without running any.
 
+### Which models can I run with Ollama?
+
+Small open models do best here: Google's Gemma, Alibaba's Qwen, Meta's Llama and the small versions of DeepSeek. One command downloads each one, and a model must fit in the Sprite's memory.
+
 ### Can Ollama run without a GPU?
 
 Yes. Here it runs on the CPU, which suits small models such as Gemma's smaller sizes. Larger models work as long as they fit in memory, but they answer more slowly.
@@ -84,7 +88,7 @@ Yes, for models that run on your server: the prompts and answers stay there. Mod
 
 ### Can I use Ollama from a website or a phone app?
 
-Not with this template directly, because the address is private on purpose. It is made for one developer and the tools on that developer's computer. For an API that a website can call with a key, use the LocalAI or llama.cpp template.
+Not with this template directly, because the address is private on purpose. It is made for one developer and the tools on that developer's computer. For an API that your website's server can call with a key, use the LocalAI or llama.cpp template.
 
 ## Deploy Ollama on Fly.io
 

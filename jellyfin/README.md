@@ -26,12 +26,19 @@ About $8.89 in Ashburn (`iad`): $7.39 for the Machine and $1.50 for the 10 GB vo
 
 ## Known limits
 
-- **No upload in the browser.** Files come in with `fly ssh sftp`.
+- **No upload in the browser.** Files come in with `fly ssh sftp` or a download inside the Machine.
+- **An upload from far away is slow.** From California to Virginia it ran at less than 1 MB a second, so a 4 GB film takes hours. If the file has a download link, the Machine can get it by itself, and 59 MB took 3 seconds:
+
+  ```
+  fly ssh console -a <app> -C "curl -fL --create-dirs -o '/config/media/Movies/Film Name (2024)/Film Name (2024).mp4' '<link>'"
+  ```
+
 - **Media must be under `/config`.** That is the volume. Anything elsewhere is lost on the next deploy.
 - **File names matter.** Give each film a folder such as `Movies/Film Name (2024)`, and each series one such as `Shows/Series Name/Season 01`. See the guides for [films](https://jellyfin.org/docs/general/server/media/movies) and [series](https://jellyfin.org/docs/general/server/media/shows).
 - **Jellyfin sees every visitor as local,** because all of them arrive through Fly.io's proxy. Its limits for remote visitors, such as the internet streaming bitrate, don't apply. To use them, set **Known proxies** under **Dashboard > Networking** to `172.16.0.0/12` and restart the app.
 - **A restart takes about 20 seconds,** and up to a minute right after a long conversion.
 - **One Machine only.** The database is SQLite on one volume.
+- **UDP port 7359** is open inside the Machine. Jellyfin's apps use it to find a server on a home network. It isn't public, so type the app's address in each app.
 - Not tested: the phone and TV apps, live TV, plugins, a very large library, and a custom domain.
 
 ## Update and back up

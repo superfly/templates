@@ -38,6 +38,14 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 - **No GPU.** Models over a few billion parameters are slow on CPU.
 - Not tested: Qwen3.5 0.8B, image input, and an upgrade on a Machine.
 
+## Update and back up
+
+- **After a dashboard launch of a Machine,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update a Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The model stays on the volume.
+- **Update a Sprite:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<build> bash setup.sh`, with a build such as `b13368`. Without `VERSION`, it installs the build in the script. It keeps the model and the API key.
+- **Back up:** nothing to copy but the API key. The model downloads again from Hugging Face, and the chat page keeps its chats in your browser.
+- **Change the model or the API key:** on a Machine, run `fly secrets set LLAMA_ARG_HF_REPO=<repo>:<quant> -a <app>`, or set `LLAMA_API_KEY` the same way. On a Sprite, edit `~/llama-data/settings.env`, then run `sprite-env services restart http`.
+
 ## Troubleshooting
 
 - **401 on every request.** The API key is missing or wrong. Send it as `Authorization: Bearer <key>`.

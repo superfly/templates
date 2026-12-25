@@ -27,6 +27,11 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The apps you build run in your browser,** not on the Sprite.
 - Not tested: a real answer from a model, a browser other than Chrome, and an upgrade.
 
+## Update and back up
+
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the address.
+- **Back up:** chats, projects and API keys are in your browser, not on the Sprite. Download a project as a ZIP or push it to Git. If you clear the browser's data, they are gone.
+
 ## Troubleshooting
 
 - **"Blocked request. This host is not allowed."** The Sprite's address changed. Run the setup script again with the new `PUBLIC_URL`.

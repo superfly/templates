@@ -257,6 +257,8 @@ Which target fits:
 
 The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
 
+If the install is slow, the script can start the app from a prebuilt image and install it only when the image can't be used. See [An image for a Sprite](CONTRIBUTING.md#an-image-for-a-sprite).
+
 ## Steps
 
 Steps tell the user what to do when the launch ends: create the admin, save a password, open the app. The deployment's page shows them in order, numbered when there are two or more. Hermes Agent's:

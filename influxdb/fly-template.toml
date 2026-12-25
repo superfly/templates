@@ -1,0 +1,29 @@
+format = 1
+
+name = "InfluxDB"
+summary = "A time-series database for metrics, sensors and events, with SQL"
+category = "data"
+logo = "logo.png"
+website = "https://www.influxdata.com"
+source = "https://github.com/influxdata/influxdb"
+
+[[steps]]
+title = "Create the admin token"
+text = "Run this first, and save the token it prints. InfluxDB shows it once."
+copy = "fly ssh console -a ${app.name} -C \"influxdb3 create token --admin\""
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Send the token as a Bearer token. The address works only inside your organization."
+copy = "http://${app.name}.internal:8181"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running, and use http://127.0.0.1:8181 with the influxdb3 CLI, Telegraf or curl."
+copy = "fly proxy 8181 -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on to take in data, with its files on one volume."

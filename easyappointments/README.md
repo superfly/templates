@@ -32,19 +32,19 @@ Easy!Appointments emails the customer and the provider about each booking, with 
 fly secrets set -a <app> MAIL_SMTP_HOST=<server> MAIL_SMTP_USER=<username> MAIL_SMTP_PASS=<password>
 ```
 
-- The emails come from the company email you gave at the setup. Your mail provider must let you send from it.
-- The connection uses port 587 with TLS. For another port, set `MAIL_SMTP_PORT` as a secret and add it to the first container's `secrets` in `containers.json`.
+- The emails come from the company email you gave at the setup. For another sender, add `MAIL_FROM_ADDRESS=<address>` to the command. Your mail provider must let you send from the address.
+- The connection uses port 587 with TLS. If your provider gives you port 465, add `MAIL_SMTP_PORT=465 MAIL_SMTP_CRYPTO=ssl` to the command.
 - The password can't contain a single quote (`'`).
 
 ## Known limits
 
-- **Without a mail server, no email goes out,** not even a password reset. Bookings still work.
+- **Without a mail server, no email goes out,** not even a password reset. Bookings still work, but the page tells the visitor that an email was sent, and that isn't true.
 - **Each deploy or restart takes the page down for about 45 seconds,** because the database restarts too. It also signs everyone out.
 - **One Machine only.** A second one would start with its own empty database.
 - **Google Calendar needs your own Google credentials.** Follow the project's [guide](https://github.com/alextselegidis/easyappointments/blob/main/docs/google-calendar-sync.md) and use `https://<app>.fly.dev/index.php/google/oauth_callback` as the redirect address. Bookings go out to the connected calendar when they change. Nothing pulls changes in on a schedule: start a sync from the **Calendar** page.
 - **No reminders, texts or payments.** The project offers those as [paid work](https://easyappointments.org/premium).
 - **Never change `MYSQL_PASSWORD`.** MySQL reads it on its first start only, so a new one locks the app out.
-- Not tested: a real mail server, Google Calendar and CalDAV sync, a custom domain, and an upgrade.
+- Not tested: a real mail account, Google Calendar and CalDAV sync, and a custom domain.
 
 ## Update and back up
 
@@ -55,7 +55,13 @@ fly secrets set -a <app> MAIL_SMTP_HOST=<server> MAIL_SMTP_USER=<username> MAIL_
   fly ssh console --container mysql -C "sh -c 'mysqldump -u root -p\$MYSQL_ROOT_PASSWORD --single-transaction easyappointments'" > easyappointments.sql
   ```
 
-- **Update Easy!Appointments:** back up first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Then update the database: `fly ssh console --container easyappointments -C "php /var/www/html/index.php console migrate"`.
+- **Update Easy!Appointments:** back up first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`. A new tag with the old digest deploys the old version. Then run this in the same folder. It deploys, then updates the database:
+
+  ```
+  fly deploy && fly ssh console --container easyappointments -C "php /var/www/html/index.php console migrate"
+  ```
+
+  When a new version changes the database, the site and its booking page show an error until the command finishes.
 - **Update MySQL:** change its `image` line in `containers.json`, and stay on version 8.4. After a dashboard launch, the containers are in the `machine_config` line of `fly.toml`.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app, then run `fly secrets set BASE_URL=https://<domain>`.
 
@@ -72,6 +78,6 @@ fly secrets set -a <app> MAIL_SMTP_HOST=<server> MAIL_SMTP_USER=<username> MAIL_
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 55 s |
 
-The setup made the admin account and then closed: a second visitor got the booking page. A wrong password was refused, and the admin pages sent a visitor to the sign-in page. A visitor booked a time, and it showed in the admin's calendar, also after a restart and after a redeploy. After 100 requests, more were refused, also with a faked address.
+The setup made the admin account and then closed: a second visitor got the booking page. A wrong password was refused, and the admin pages sent a visitor to the sign-in page. A visitor booked a time, and it showed in the admin's calendar, also after a restart and after a redeploy. After 100 requests, more were refused, also with a faked address. With port 465 set as in [Email](#email), the app reached a public mail server, which refused the made-up password. The update command took version 1.5.2 to 1.6.1 in 54 seconds and kept the accounts.
 
 The logo is a frame of the project's own [WordPress plugin icon](https://ps.w.org/easyappointments/assets/icon-256x256.gif), saved as a PNG.

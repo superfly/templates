@@ -12,8 +12,11 @@
         { "env_var": "MAIL_PROTOCOL", "name": "MAIL_PROTOCOL" },
         { "env_var": "MAIL_SMTP_AUTH", "name": "MAIL_SMTP_AUTH" },
         { "env_var": "MAIL_SMTP_HOST", "name": "MAIL_SMTP_HOST" },
+        { "env_var": "MAIL_SMTP_PORT", "name": "MAIL_SMTP_PORT" },
+        { "env_var": "MAIL_SMTP_CRYPTO", "name": "MAIL_SMTP_CRYPTO" },
         { "env_var": "MAIL_SMTP_USER", "name": "MAIL_SMTP_USER" },
-        { "env_var": "MAIL_SMTP_PASS", "name": "MAIL_SMTP_PASS" }
+        { "env_var": "MAIL_SMTP_PASS", "name": "MAIL_SMTP_PASS" },
+        { "env_var": "MAIL_FROM_ADDRESS", "name": "MAIL_FROM_ADDRESS" }
       ],
       "depends_on": [{ "name": "mysql", "condition": "healthy" }]
     },

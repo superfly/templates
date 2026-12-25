@@ -10,7 +10,7 @@
 - **One Tigris bucket** for attachments, images and avatars.
 - **Two generated secrets:** `SECRET_KEY`, which signs sessions and encrypts the settings you save in the admin area, and `LIVE_SERVER_SECRET_KEY`, which live editing uses.
 
-RabbitMQ and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. RabbitMQ gets the same generated password as the Postgres user.
+RabbitMQ and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. Other apps in your Fly.io organization can reach Plane's site on port 80, its public boards on 3002 and its live editing server on 3005. The API's own port, 3004, listens on IPv4 only, and the private network is IPv6. RabbitMQ gets the same generated password as the Postgres user.
 
 Destroying the app leaves the Postgres cluster and the bucket, which keep costing money until you destroy them too.
 
@@ -40,7 +40,7 @@ Plane opens a new database connection for each request and each background job. 
 - **The Community edition has no importers** for Jira, Linear and others, and no GitHub or Slack sync, time tracking, dashboards or single sign-on through SAML. Those are in Plane's cloud and in its Commercial edition, which is a different image.
 - **New secrets need two edits.** A container gets only the secrets that its own list names. After a launch, the containers are in the `machine_config` line of the app's `fly.toml`: add the name to `plane` there, then deploy.
 - **Plane sends anonymous usage numbers to its makers** unless you clear the box on the first form. You can turn it off later under **General** in `/god-mode/`.
-- Not tested: mail, sign-in with Google, GitHub, GitLab or Gitea, AI features and a custom domain.
+- Not tested: an upgrade, mail, sign-in with Google, GitHub, GitLab or Gitea, AI features and a custom domain.
 
 ## Update and back up
 

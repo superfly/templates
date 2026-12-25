@@ -1,0 +1,33 @@
+format = 1
+
+name = "Unleash"
+summary = "Open source feature flags with gradual rollouts, and SDKs for most languages"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.getunleash.io"
+source = "https://github.com/Unleash/unleash"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+UNLEASH_DEFAULT_ADMIN_PASSWORD = "${random:24}"
+
+[env]
+UNLEASH_URL = "${app.url}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.UNLEASH_DEFAULT_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Type admin in the Email field, with the password you saved. Then create your first flag."
+link = "${app.url}"
+link_text = "Open Unleash"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps ask Unleash for their flags all day, so it needs to keep running."

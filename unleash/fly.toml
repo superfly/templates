@@ -1,0 +1,22 @@
+[build]
+  image = "docker.io/unleashorg/unleash-server:8.4.0@sha256:f618b247ef7d85ba7fc3ea93ae0dd34ef44bf6cb574c7e3e7e58c6c975781b5e"
+
+[env]
+  UNLEASH_DEFAULT_ADMIN_USERNAME = "admin"
+
+[http_service]
+  internal_port = 4242
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

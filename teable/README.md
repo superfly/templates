@@ -33,7 +33,7 @@ The image holds the complete product and runs free without a license key, with n
 - **No email** until the admin adds a mail server under System Admin > Instance settings > Email.
 - **Teable sends usage reports to its makers.** Set `TELEMETRY_REPORT_DISABLED = "true"` in `[env]` to stop them.
 - **One Machine only,** because attachments are on its volume.
-- Not tested: email, imports, a license key, and a custom domain.
+- Not tested: email, imports, the phone apps, a license key, and a custom domain.
 
 ## Update and back up
 

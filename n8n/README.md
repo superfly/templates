@@ -98,6 +98,8 @@ An install whose `fly.toml` has no `machine_config` line runs Code nodes inside 
 
 JavaScript and Python Code nodes ran in the `runners` container. The owner account, the workflows and a saved credential survived a restart, a redeploy and the move from the older setup. 10 callers at once on a JavaScript webhook for 45 seconds gave no errors, with about 200 MB free.
 
+On Dec 25, a new launch in `iad` was healthy in 2 min 23 s. A JavaScript Code node that kept the CPU busy for 6 seconds did its work in `runners`, not in `n8n`, and a Python one ran there too.
+
 On Dec 24, one address asked for password resets until it was refused. Another address was still answered, and a faked address header didn't get around the limit.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

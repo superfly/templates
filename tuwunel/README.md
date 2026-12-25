@@ -31,6 +31,18 @@ About $4.44 in Ashburn (`iad`): $3.69 for the Machine and $0.75 for the volume. 
 - **Voice and video calls** need a separate LiveKit server. Not set up here.
 - Not tested: an upgrade, and 256 MB.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** the image has no shell, so volume snapshots are the backup. Fly.io takes one every day and keeps it for 5 days. `fly volumes update <volume id> --snapshot-retention 60` keeps new ones for 60. After you restore one, send `!admin users clear-one-time-keys` in the admin room, or some messages may not decrypt.
+- **Your own domain, before anyone signs up:** accounts don't move. Run `fly certs add <domain>` and point its DNS at the app. In `fly.toml`, set `TUWUNEL_SERVER_NAME` to the domain, `TUWUNEL_WELL_KNOWN__CLIENT` to `https://<domain>`, `TUWUNEL_WELL_KNOWN__SERVER` to `<domain>:443` and `TUWUNEL_DATABASE_PATH` to `/var/lib/tuwunel/chat`, then deploy. Without the new folder, Tuwunel won't start.
+- **Invite with a token that works once:** send `!admin token issue --once` in the admin room. The launch token has no limit. Element's phone app can sign in, but not sign up, so each person signs up on a computer.
+- **Free some space:** `!admin media delete-range 30d --older-than` deletes files from other servers older than 30 days.
+- **Close the server to other servers:** set `TUWUNEL_FEDERATION__ENABLE = "false"` in `fly.toml` and deploy, ideally from the start. The project advises against turning federation off later.
+- **Forgotten password:** in the admin room, send `!admin users reset-password <name>`. For your own, add `TUWUNEL_ADMIN__EXECUTE = '["users reset-password <name> <new password>"]'` under `[env]` in `fly.toml`, deploy, sign in, then remove the line and deploy again. Tuwunel logs that password, so change it in Element.
+
 ## Troubleshooting
 
 - **Sign-up says "Invalid registration token".** Use the token that the launch showed. It is the secret `TUWUNEL_REGISTRATION__TOKEN`.

@@ -66,8 +66,8 @@ The AI provider bills its own usage.
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
 | Machine | Dec 24, 2026 | v0.5.38 | `iad` | 1 min 57 s |
-| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 34 s to 39 s (five runs) |
-| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 38 s to 58 s, and 95 s on a slow disk (five runs) |
+| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 34 s to 39 s (six runs) |
+| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 38 s to 58 s, and 95 s on a slow disk (six runs) |
 | Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 72 s to 80 s (three runs) |
 | Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 111 s to 114 s (three runs) |
 | Machine | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 49 s |

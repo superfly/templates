@@ -84,9 +84,10 @@ start() {
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh'; set -a; . '$DATA/settings.env'; STATIC_DIR='$BUNDLE/static'; PYTHONPATH='$BUNDLE/current/packages'; exec '$BUNDLE/current/app/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
   echo "Waiting for Open WebUI to start. This can take up to 5 minutes. Don't stop this command."
-  for _ in $(seq 300); do
+  local end=$((SECONDS + 300))
+  while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -o /dev/null "http://127.0.0.1:$PORT/ready"; then return; fi
+    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/ready"; then return; fi
   done
   return 1
 }

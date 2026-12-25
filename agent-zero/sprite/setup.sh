@@ -3,6 +3,7 @@ set -euo pipefail
 
 VERSION="${VERSION:-v2.16}"
 IMAGE_VERSION=v2.16
+IMAGE_COMMIT=2b0b3a416d80638379dc575798a4174ab4d3e1d9
 IMAGE_SHA256=6289d380204a2375a4904665df670ec17ac331059bcaefd9811ab7422f3133aa
 IMAGES=https://fly-template-images.t3.tigrisfiles.io/images
 SEARXNG=b5bb27f231e5f24b3985cd7cbd3f371486c21a11
@@ -15,10 +16,11 @@ APP="/opt/agent-zero/$VERSION"
 
 install_app() {
   export UV_NO_CACHE=1 UV_PYTHON_INSTALL_DIR="$APP/python" UV_MANAGED_PYTHON=1
-  local a0="$APP/a0" python="$APP/venv-a0/bin/python" released
+  local a0="$APP/a0" python="$APP/venv-a0/bin/python" ref=$VERSION released
+  [ "$VERSION" != "$IMAGE_VERSION" ] || ref=$IMAGE_COMMIT
   mkdir -p "$APP"
-  git clone --quiet https://github.com/agent0ai/agent-zero "$a0"
-  git -C "$a0" checkout --quiet -B main "$VERSION"
+  git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 clone --quiet https://github.com/agent0ai/agent-zero "$a0"
+  git -C "$a0" checkout --quiet -B main "$ref"
   released=$(git -C "$a0" log -1 --format=%cI)
 
   uv venv --quiet --seed --python 3.12 "$APP/venv-a0"
@@ -38,16 +40,6 @@ install_app() {
 
   cp -r "$a0/docker/run/fs" "$APP/fs"
   chmod +x "$APP"/fs/exe/*.sh
-  cat > "$APP/fs/exe/run_ui.sh" <<'EOS'
-#!/bin/bash
-# self_update_manager.py installs LibreOffice with apt before it starts the UI. The UI installs it too, in the background.
-if command -v xpra >/dev/null; then exec /exe/run_A0.sh; fi
-. /ins/setup_venv.sh
-cd /a0
-python prepare.py --dockerized=true
-exec python run_ui.py --dockerized=true --port=80 --host=0.0.0.0
-EOS
-  chmod +x "$APP/fs/exe/run_ui.sh"
   mkdir "$APP/venv-a0/etc"
   sed -e '/^\[program:run_sshd\]/,/^$/d' -e '/^\[program:run_cron\]/,/^$/d' \
     -e 's/^user=searxng/user=nobody/' -e 's/run_A0\.sh/run_ui.sh/' \
@@ -56,7 +48,7 @@ EOS
 
 install_searxng() {
   mkdir -p "$APP/searxng/searxng-src"
-  curl -fsSL "https://github.com/searxng/searxng/archive/$SEARXNG.tar.gz" |
+  curl -fsSL --connect-timeout 10 --speed-limit 1000 --speed-time 20 "https://github.com/searxng/searxng/archive/$SEARXNG.tar.gz" |
     tar -xz --strip-components 1 -C "$APP/searxng/searxng-src"
 }
 
@@ -74,7 +66,7 @@ as_root() {
   local step=$1
   shift
   sudo env "PATH=$PATH" "$@" bash -euo pipefail -c \
-    "$(declare -p VERSION APP SEARXNG; declare -f install_app install_searxng install_launch_parts); $step"
+    "$(declare -p VERSION IMAGE_VERSION IMAGE_COMMIT APP SEARXNG; declare -f install_app install_searxng install_launch_parts); $step"
 }
 
 fetch_image() {
@@ -121,7 +113,6 @@ stop() {
   # The service manager starts the app again when it ends, so first remove what start.sh needs.
   rm -f "$BUNDLE/current"
   sudo pkill -TERM -f '^bash [^ ]*[.]bundle/start.sh v' || true
-  if command -v dockerd >/dev/null; then sudo docker rm --force agent-zero >/dev/null 2>&1 || true; fi
   for _ in $(seq 20); do
     pgrep -f '[.]bundle/start.sh' >/dev/null || break
     sleep 1
@@ -134,7 +125,7 @@ remove() {
   sudo rm -rf "$BUNDLE/versions/$1" "/opt/agent-zero/$1" "/var/lib/docker/agent-zero/$1"
 }
 
-old=$(cat "$BUNDLE/version" 2>/dev/null || true)
+old=$(cat "$BUNDLE/version" 2>/dev/null || cat "$BUNDLE/current" 2>/dev/null || true)
 if [ -f "$SETTINGS" ] && [ "$old" != "$VERSION" ]; then
   sprite-env checkpoints create --comment "Before Agent Zero $VERSION" >/dev/null
 fi
@@ -193,6 +184,7 @@ place "$app/venv" /opt/venv
 place "$app/searxng" /usr/local/searxng
 place "$app/fs/etc/searxng" /etc/searxng
 place "$app/fs/exe" /exe
+place "$bundle/run_ui.sh" /exe/run_ui.sh
 place "$app/fs/ins" /ins
 place "$app/fs/per/root/.bashrc" /root/.bashrc
 place "$app/fs/per/root/.profile" /root/.profile
@@ -225,10 +217,20 @@ ulimit -n "$(ulimit -Hn)"
 exec env -i "${settings[@]}" "PATH=$app/venv-a0/bin:$PATH" HOME=/root LANG=C.UTF-8 TZ=UTC \
   HF_HOME="$app/huggingface" UV_LINK_MODE=copy "$@"
 EOS
+cat > "$BUNDLE/run_ui.sh" <<'EOS'
+#!/bin/bash
+# self_update_manager.py installs LibreOffice with apt before it starts the UI. The UI installs it too, in the background.
+if command -v xpra >/dev/null && [ -z "$(dpkg --audit)" ]; then exec /exe/run_A0.sh; fi
+. /ins/setup_venv.sh
+cd /a0
+python prepare.py --dockerized=true
+exec python run_ui.py --dockerized=true --port=80 --host=0.0.0.0
+EOS
+chmod +x "$BUNDLE/run_ui.sh"
 
 launch() {
   start "$VERSION" && return
-  [ -z "$old" ] && [ -f "$NEW/app.sqfs" ] || return 1
+  [ ! -e "$BUNDLE/version" ] && [ -f "$NEW/app.sqfs" ] || return 1
   stop
   install_without_image && start "$VERSION"
 }

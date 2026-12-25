@@ -6,10 +6,10 @@ This template runs Jellyfin on Fly.io, always on, with a disk for your media and
 
 - **Build your own streaming service.** Films, series, music and home videos sit in one place, with artwork that Jellyfin finds for you.
 - **Stop on the TV, go on with the phone.** Your place in a film follows you to every device.
-- **Watch away from home at no extra charge.** Jellyfin has no paid tier, so remote streaming, phone apps and user accounts are all included.
+- **Watch away from home without a pass.** Jellyfin has no paid tier, so remote streaming, phone apps and user accounts are all included.
 - **Give everyone their own account.** Each person has their own history and favorites, and children see only what you allow.
 - **Watch together from two cities.** SyncPlay keeps the same film in step for the whole group.
-- **Use the screen you have.** There are apps for Android, iPhone, Android TV, Fire TV, Roku and Kodi, and a player in the browser.
+- **Use the screen you have.** There are apps for Android, iPhone, Apple TV, Android TV, Fire TV, Roku and Kodi, and a player in the browser.
 
 ## Jellyfin compared with other tools
 
@@ -61,11 +61,11 @@ Yes, all of it. Jellyfin is open source under the GPL-2.0 license and made by vo
 
 ### How much does it cost to self-host Jellyfin?
 
-{cost} The price covers one small Machine that stays on and a disk for a starter collection. A bigger disk is the main thing that adds to it. Each film that you stream counts as outbound data, so a busy household pays a little more.
+{cost} The price covers one small Machine that stays on and a disk for a starter collection. A bigger disk is the main thing that adds to it. It suits a shelf of favorites better than an archive of many terabytes. Each film that you stream counts as outbound data, so the more your household watches, the more that part adds.
 
 ### Is Jellyfin a good Plex alternative?
 
-For your own files, yes. You get the library, the accounts, the apps and remote streaming without a pass or an account with a company. You give up some polish, and the free channels and rentals that Plex adds.
+For your own files, yes. You get the library, the accounts, the apps and remote streaming without a pass or an account with a company. You give up some polish, and the free channels and rentals that Plex adds. Your media folders move over as they are.
 
 ### What are the alternatives to Jellyfin?
 
@@ -77,7 +77,7 @@ It can, and it suits a short clip or a change of sound format better than a whol
 
 ### Which devices work with Jellyfin?
 
-Any modern browser, and phones and tablets with Android or iOS. For the TV there are apps for Android TV, Fire TV, Roku and others. Jellyfin's site has [the full list](https://jellyfin.org/downloads/clients).
+Any modern browser, and phones and tablets with Android or iOS. For the TV there are apps for Apple TV, Android TV, Fire TV, Roku and others. Jellyfin's site has [the full list](https://jellyfin.org/downloads/clients).
 
 ### How do I add films to Jellyfin?
 

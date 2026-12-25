@@ -32,7 +32,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 - **Gmail, Outlook and calendar sync need your own OAuth app** at Google or Microsoft. Twenty's [setup guide](https://docs.twenty.com/developers/self-host/capabilities/setup) lists the settings.
 - **New secrets need two edits.** A container gets only the secrets that `containers.json` lists, so add the name there for `web` and `worker`, then deploy.
 - **Paid features are off.** SSO, custom roles with rules for each field and record, SCIM, audit logs and IP allowlists need a paid plan from Twenty.
-- **Few database connections.** The Developer plan allows 20, so `PG_POOL_MAX_CONNECTIONS` is 4 for each container. Raise it with a larger Postgres plan.
+- **Few database connections.** The Developer plan has few to share, so `PG_POOL_MAX_CONNECTIONS` is 4 for each container. Raise it with a larger Postgres plan.
 - **Redis needs `?family=0`** at the end of `REDIS_URL`: its private address is IPv6 only. The template adds it.
 - Not tested: SMTP, email and calendar sync, AI features and a custom domain.
 
@@ -47,7 +47,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 ## Troubleshooting
 
 - **The app is slow to answer after a launch.** The first start builds the database. `fly logs -a <app>` shows its progress.
-- **Workflows or imports don't move.** Look at the `worker` container: `fly logs -a <app>` marks its lines.
+- **Workflows or imports don't move.** The `worker` container runs them, and it starts only when `web` is healthy. `fly logs -a <app>` shows both.
 - **`ENOTFOUND` in the logs.** `REDIS_URL` lost its `?family=0`. Set it again with that ending.
 - **The Machine runs out of memory.** Run `fly scale memory 4096 -a <app>`.
 
@@ -57,6 +57,6 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.41 | `iad` | 4 min 46 s |
 
-The first visitor made the workspace and its admin account. A picture uploaded to the profile was stored in Tigris and shown again.
+The first visitor made the workspace and its admin account. A new company and a picture uploaded to the profile, which is stored in Tigris, were still there after a restart.
 
 The logo is [`packages/twenty-agent-skills/assets/twenty-logo.svg`](https://github.com/twentyhq/twenty/blob/b116290f5646cfee0f38f46d0655760982186440/packages/twenty-agent-skills/assets/twenty-logo.svg) from the Twenty repo.

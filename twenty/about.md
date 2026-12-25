@@ -1,12 +1,12 @@
-Know every customer, follow every deal and stop paying more each time someone joins the team. Twenty is an open source CRM with the parts a growing company needs: contacts, companies, a sales pipeline, notes, tasks, email and reports. It feels closer to a modern spreadsheet than to the CRMs that need a consultant. You add your own fields and objects in the settings, so it fits a law firm, a wholesaler or a startup without custom code.
+Know every customer, follow every deal and stop paying more each time someone joins the team. [Twenty](https://twenty.com) is an open source CRM with the parts a growing company needs: contacts, companies, a sales pipeline, notes, tasks, email and reports. It works more like a modern spreadsheet than like the CRMs that need a consultant. You add your own fields and objects in the settings, so it fits a law firm, a wholesaler or a startup without custom code.
 
 Host Twenty on Fly.io and your customer list lives in a database you own. This template sets up the app, its background worker, Postgres, Redis, file storage and HTTPS, so you start with a workspace and not with a server.
 
 ## What you can do with Twenty
 
 - **Run your sales pipeline.** Drag deals across a board from first call to signed, and see what each stage is worth before Monday's meeting.
-- **Shape the CRM to your business.** Add a "Property" object with an address, a price and an owner if you sell houses, or "Shipments" if you move freight.
-- **Let the routine steps run themselves.** Build a workflow that makes a follow-up task when a deal sits still for two weeks, or that posts a won deal to your team's chat.
+- **Add your own kinds of records.** Create a "Property" object with an address, a price and an owner if you sell houses, or "Shipments" if you move freight.
+- **Automate the follow-up.** Build a workflow that makes a follow-up task when a deal sits still for two weeks, or that posts a won deal to your team's chat.
 - **See the whole conversation.** Connect Gmail or Outlook, and each contact shows its emails and meetings beside the notes.
 - **Ask in plain words.** Bring a key from OpenAI or Anthropic, and Twenty's AI chat finds, sums up and updates records for you.
 - **Build on it.** Every object you make gets its own REST and GraphQL API, and webhooks tell your product when a record changes.
@@ -29,7 +29,7 @@ Attio looks and works a lot like Twenty: flexible objects, clean tables, and rec
 
 ### Twenty vs EspoCRM
 
-EspoCRM is a self-hosted CRM with a long record, and it is light enough for a very small server. Its interface and its way of customizing are older. Pick EspoCRM for a small, settled setup. Pick Twenty for boards, workflows, AI features and an API that your developers will like.
+EspoCRM is a self-hosted CRM with a long record, and it is light enough for a very small server. Its interface and its way of customizing are older. Pick EspoCRM for a small, settled setup. Pick Twenty for boards, workflows, AI features and an API that covers your own objects.
 
 ## Twenty Cloud or self-hosting
 
@@ -44,7 +44,7 @@ This template runs Twenty from its official Docker image on one VM that stays on
 - **Add the whole company.** You pay for the server and its databases, so the tenth or fiftieth colleague adds nothing to a license bill.
 - **Workflows run at night too.** The worker is always on beside the app, so email sync and scheduled steps don't wait for someone to open a tab.
 - **Your customer data is encrypted.** Managed Postgres encrypts records at rest and in transit and makes a daily backup, and Fly.io keeps your encryption key in an encrypted vault.
-- **Files don't fill a disk.** Contracts and photos go to Tigris storage, which grows with you.
+- **No disk to fill up.** Contracts and photos go to Tigris storage, which has no fixed size.
 - **Close to your team.** Pick a region near the people who live in the CRM all day.
 
 ## After you deploy

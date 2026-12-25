@@ -14,7 +14,6 @@ machine_config = "containers.json"
   STORAGE_TYPE = "S_3"
   # Twenty refuses Tigris's own region name, "auto". Tigris accepts this one.
   STORAGE_S3_REGION = "us-east-1"
-  # The Developer plan allows 20 Postgres connections, and two containers share them.
   PG_POOL_MAX_CONNECTIONS = "4"
 
 [http_service]

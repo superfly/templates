@@ -62,7 +62,7 @@ The deploy notes below cover Jenkins, GitHub Actions, plugins, updates and backu
 
 ### Is SonarQube free?
 
-SonarQube Community Build is free and open source under the LGPL license, also for commercial code. The language analyzers inside it are free to use too, under Sonar's own source-available license. Branch and pull request scans need a paid edition.
+SonarQube Community Build is free and open source under the LGPL license, also for commercial code. The language analyzers inside it are free to use too, under Sonar's own source-available license. Branch and pull request scans need a paid edition. SonarQube™ is a registered trademark of SonarSource SA. This template is not a Sonar™ product.
 
 ### How much does it cost to self-host SonarQube?
 

@@ -95,4 +95,4 @@ stage('Quality gate') {
 
 The setup went as the steps say. Three scans of a project with 75,000 lines at the same time, with a script that opened pages as eight people, finished with no error, and each report took less than a minute. A Jenkins pipeline scanned a project and waited for the quality gate, and a gate that failed stopped the build. Projects, issues, tokens and the quality gates survived a restart and a redeploy. An update from 26.11 through `/setup` kept the results and a plugin from the Marketplace.
 
-The logo is [`sonarqube server.svg`](https://github.com/SonarSource/sonarlint-vscode/blob/cd451a8e45c4b53294faec52eea3e378bad54d20/images/sonarqube%20server.svg) from the repository of SonarQube for VS Code. SonarQube is a trademark of SonarSource.
+The logo is the Sonar mark from [Sonar's logo page](https://www.sonarsource.com/logos-and-usage/), unchanged. SonarQube™ is a registered trademark of SonarSource SA. This template is not a Sonar™ product.

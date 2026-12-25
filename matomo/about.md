@@ -47,7 +47,7 @@ Matomo needs PHP, a web server and a MySQL or MariaDB database. This template ru
 
 ## After you deploy
 
-1. Open the address and finish the setup right away, before you share it.
+1. Open the address and finish the setup right away, before you share it. Press **Continue to Matomo** on the last page to close it.
 2. Copy the tracking code into your site, or use the plugin for WordPress.
 3. Visit your site once and find yourself in the visits log.
 

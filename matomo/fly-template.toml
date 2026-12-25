@@ -13,13 +13,13 @@ MARIADB_ROOT_PASSWORD = "${hex:24}"
 
 [[steps]]
 title = "Set up Matomo now"
-text = "Do this before you share the address. Until you do, anyone who opens it can make the superuser. Keep the database values that the setup shows."
+text = "Do this before you share the address. Until you do, anyone who opens it can make the superuser. Keep the database values that the setup shows. The setup closes when you press Continue to Matomo on its last page."
 link = "${app.url}"
 link_text = "Start the setup"
 
 [[steps]]
 title = "Add the tracking code to your site"
-text = "The setup shows it on its last pages. Paste it into every page, just before the closing head tag."
+text = "The setup shows it on the page before the last. Paste it into every page, just before the closing head tag."
 
 [targets]
 recommended = "machine"

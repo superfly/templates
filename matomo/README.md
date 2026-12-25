@@ -20,6 +20,7 @@ About $7.45 in Ashburn (`iad`): $6.70 for the Machine and $0.75 for the volume. 
 2. Choose **Next** through the first pages. On **Database Setup**, keep the values that are there. Matomo fills them in from the app's settings.
 3. Make the superuser with a login, a password and an email address. Then enter your website's name, address and time zone.
 4. Copy the tracking code into every page of your site, just before `</head>`. For WordPress and other site builders, use a [Matomo integration](https://matomo.org/integrate/) instead.
+5. Choose **Next**, then press **Continue to Matomo** on the last page. Until you do, the setup stays open: anyone who opens the address can delete the tables, and Matomo counts no visits.
 
 The last page has two options that are on: visitor locations, and hiding the last part of each visitor's IP address. Keep the second one on unless you know that you need full addresses.
 

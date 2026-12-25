@@ -1,7 +1,7 @@
 format = 1
 
 name = "Minecraft server"
-summary = "Your own Minecraft Java world, open only to the players you add"
+summary = "Your own Java Edition world, open only to the players you add"
 category = "self-hosted"
 logo = "logo.svg"
 website = "https://docker-minecraft-server.readthedocs.io"

@@ -27,6 +27,14 @@ About $2.19 in Ashburn (`iad`) when it runs all the time, for the Machine. It co
 - **The image's last release is from July 2025.** The repo has had commits since.
 - Not tested: a real chat (the test used a placeholder key, which OpenAI refused, as expected), other providers, and sync.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Nothing to back up on the server.** Chats are in each person's browser. Export them in NextChat's settings, or set up sync there with a WebDAV server or Upstash.
+- **Change the access code:** `fly secrets set CODE=<new> -a <app>`. The old code stops working after the restart.
+- **Other providers and models:** set `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` or `DEEPSEEK_API_KEY` with `fly secrets set`. Choose the models people see with `CUSTOM_MODELS` and `DEFAULT_MODEL` under `[env]` in `fly.toml`, then run `fly deploy`.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

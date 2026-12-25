@@ -23,11 +23,11 @@ About $7.84 in Ashburn (`iad`): $7.39 for the Machine and $0.45 for the volume. 
 
 ## Add other people
 
-Sign-up is off. To let people join, set `ALLOW_REGISTRATION = "True"` in `fly.toml` and run `fly deploy`. Set it back when everybody has an account. Each person sees only their own training.
+Sign-up is off. To let people join, set `ALLOW_REGISTRATION = "True"` in `fly.toml` and run `fly deploy`. Set it back when everybody has an account. People don't see each other's training, but the `admin` account can open everybody's routines, weights, meal plans and session notes, as a trainer in a gym would. Tell people that before they join.
 
 ## Foods and exercise pictures
 
-wger starts with 872 exercises, but with no foods and no exercise pictures. You need the foods only for meal plans. This loads about 177,000 of them from wger.de in about 6 minutes:
+wger starts with 872 exercises, but with no foods and no exercise pictures. The commands below need [flyctl](https://docs.fly.io/flyctl/install) on your computer. You need the foods only for meal plans. This loads about 177,000 of them from wger.de in about 6 minutes:
 
 ```
 fly scale vm performance-1x --vm-memory 4096 -a <app>
@@ -103,7 +103,7 @@ fly deploy
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 2 min 14 s |
 
-The admin signed in with the first password and changed it, and the first one stopped working. A routine, a body weight, a meal plan and a photo were saved, and were still there after a restart and a new deploy. Sign-up was off. With sign-up on, a second person couldn't see the admin's routine, weight, meals or photos. After ten wrong passwords, wger refused the right one too, also when each try came with a different faked address. All the foods and exercise pictures loaded with the commands above, and food searches took about half a second. A test mailbox got the password reset and the address confirmation. An update from wger 2.6.0 kept the data and the photo. Both backup commands worked. 10 people at once searched foods and opened pages for 30 seconds, with half of the answers in 0.26 seconds or less.
+The admin signed in with the first password and changed it, and the first one stopped working. A routine, a body weight, a meal plan and a photo were saved, and were still there after a restart and a new deploy. Sign-up was off. With sign-up on, a second person couldn't see the admin's routine, weight, meals or photos. The admin could open a member's routine, weight, meal plan and session note, and another member couldn't. After ten wrong passwords, wger refused the right one too, also when each try came with a different faked address. All the foods and exercise pictures loaded with the commands above, and food searches took about half a second. A test mailbox got the password reset and the address confirmation. An update from wger 2.6.0 kept the data and the photo. Both backup commands worked. 10 people at once searched foods and opened pages for 30 seconds, with half of the answers in 0.26 seconds or less.
 
 wger allows 120 food searches a minute for each person.
 

@@ -40,7 +40,7 @@ This template runs wger on one VM that stays on, which Fly.io calls a Machine, w
 
 - **It opens when you do.** The Machine stays on, so the log is there between two sets and not after a loading screen.
 - **It runs close to your gym.** Pick the region where you train, and pages open fast on phone data.
-- **One price for the household.** One Machine serves you, your partner and your training group, each with a private log.
+- **One price for the household.** One Machine serves you, your partner and your training group, each with their own log.
 - **Password guessing gets stopped.** wger locks a visitor out for half an hour after ten wrong tries, and the template makes sure that it counts the visitor's real address.
 - **Your streak has a daily copy.** Fly.io takes a snapshot of the Volume each day and keeps it for five days.
 
@@ -49,7 +49,7 @@ This template runs wger on one VM that stays on, which Fly.io calls a Machine, w
 1. Follow the first step, sign in as `admin`, and change the password at once.
 2. Set your units, time zone and email in your preferences.
 3. Build a routine, or start with one day and add the rest later.
-4. If you plan meals, load the foods with the commands in the deploy notes. It takes about six minutes.
+4. Load the exercise pictures, and the foods if you plan meals. The deploy notes have the commands, which need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 
 The deploy notes below cover updates, backups, exercise pictures, adding people, email and your own domain.
 
@@ -65,7 +65,7 @@ Yes. wger is open source under the AGPL license, with every feature included. Fl
 
 ### What are the alternatives to wger?
 
-Hevy and Strong, if you want a phone app for lifting. MyFitnessPal, if you mostly count calories. If you want a private log for food and recipes only, look at Mealie, and Fly.io has a template for it.
+Hevy and Strong, if you want a phone app for lifting. MyFitnessPal, if you mostly count calories. If you want recipes and a meal calendar more than a training log, look at Mealie, and Fly.io has a template for it.
 
 ### Can I use wger on my phone?
 
@@ -73,7 +73,7 @@ Yes, in the browser. The pages fit a small screen, and you can add wger to your 
 
 ### Can my family or training group use it?
 
-Yes. Sign-up is off at the start, so strangers can't join. Turn it on for a day, let your people make their accounts, and turn it off again. Each person sees only their own log.
+Yes. Sign-up is off at the start, so strangers can't join. Turn it on for a day, let your people make their accounts, and turn it off again. People don't see each other's logs. Only the admin account can open them, as a trainer in a gym would.
 
 ### Does wger have a food database?
 
@@ -81,7 +81,7 @@ Yes, as a separate step, because it is large. One job loads about 177,000 foods 
 
 ### Is my data safe?
 
-Your data is on a Volume that is encrypted at rest, and the database accepts no connection from outside the Machine. Snapshots go back five days, so download a copy now and then. The deploy notes have the commands.
+Your data is on a Volume that is encrypted at rest, and the database accepts no connection from outside the Machine. Photos have long, random links that open without a sign-in, so share such a link with care. Snapshots go back five days, so download a copy now and then. The deploy notes have the commands.
 
 ## Deploy wger on Fly.io
 

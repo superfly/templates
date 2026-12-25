@@ -1,4 +1,4 @@
-Send your newsletter to everyone who signed up, and stop paying more each time the list grows. Listmonk is a free, open source newsletter and mailing list manager that you host yourself, and a self-hosted alternative to Mailchimp. It keeps your subscribers in your own database, sends campaigns through the email provider you choose, and shows who opened and clicked. People pick it because it is quick to learn, runs on a small server, and never charges by the contact.
+Send your newsletter to everyone who signed up, and stop paying more each time the list grows. [Listmonk](https://listmonk.app) is a free, open source newsletter and mailing list manager that you host yourself, and a self-hosted alternative to Mailchimp. It keeps your subscribers in your own database, sends campaigns through the email provider you choose, and shows who opened and clicked. People pick it because it is quick to learn, runs on a small server, and never charges by the contact.
 
 This template sets up Listmonk on Fly.io with a managed database, an HTTPS address and a generated admin password. Connect your email provider, send yourself a test, and write the first issue.
 

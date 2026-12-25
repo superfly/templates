@@ -15,7 +15,7 @@ This template gives you Planka on Fly.io with its database, its file storage and
 
 ### Planka vs Trello
 
-Trello is the board everyone knows, with good phone apps, hundreds of add-ons called Power-Ups, and automation built in. Its free plan has a limit on boards and on people in a workspace, and past that you pay for each person. Planka gives you the same lists and cards with no such limits, but no add-on store and no phone app for boards. Pick Trello if your team lives on its phones or depends on Power-Ups. Pick Planka if you work at a desk and don't want the bill to grow with every hire.
+Trello is the board everyone knows, with good phone apps, hundreds of add-ons called Power-Ups, and automation built in. Its free plan has a limit on boards and on people in a workspace, and past that you pay for each person. Planka gives you the same lists and cards with no such limits, but no add-on store, and the free edition is made for a larger screen. Pick Trello if your team lives on its phones or depends on Power-Ups. Pick Planka if you work at a desk and don't want the bill to grow with every hire.
 
 ### Planka vs Kanboard
 
@@ -62,11 +62,11 @@ The Community edition is free to host for personal use and inside your own organ
 
 ### How much does it cost to self-host Planka?
 
-{cost} That pays for one small Machine and a Managed Postgres database, whatever the size of your team. Files in the bucket cost nothing until you store more than Tigris's free allowance.
+{cost} The price covers one small Machine and a Managed Postgres database, whatever the size of your team. Files in the bucket cost nothing until you store more than Tigris's free allowance.
 
 ### What are the alternatives to Planka?
 
-Trello, if you want a hosted service with phone apps. Kanboard, for a lighter board with work in progress limits. Vikunja, for to-do lists with a board view. Wekan is another open source board you can host yourself.
+Trello, if you want a hosted service with phone apps. Kanboard, for a lighter board with work in progress limits. Vikunja, for to-do lists with a board view. Wekan is an open source board you can host yourself.
 
 ### Can I import my Trello boards into Planka?
 

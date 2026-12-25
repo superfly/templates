@@ -20,7 +20,7 @@ About $13.45 in Ashburn (`iad`): $12.70 for the Machine and $0.75 for the volume
 
 Do this right after the deploy. Until you finish, anyone who opens the site can sign in with the default login, which the sign-in page shows.
 
-1. Open the app and sign in as `admin@windmill.dev` with the password `changeme`.
+1. Open the app in a private window and sign in as `admin@windmill.dev` with the password `changeme`. After the last page of the setup, Windmill puts your new password in the page's address, and a normal window keeps that in its history. If you used one, delete that entry.
 2. Choose **Quick setup** and go through its pages. You can leave the first three as they are.
 3. On the last page, **Root login & Resource Types**, enter your own email and password and choose **Set account & finish**. That deletes the default login. **Skip setup** leaves it active.
 4. Sign in with your account and create a workspace.
@@ -58,6 +58,7 @@ Nobody can sign up. Add people under Instance settings > Users, then add them to
 - **A job fails with `not installed on this worker`.** Its language isn't in this image: see Known limits.
 - **You lost the superadmin password.** Another superadmin can set a new one under Instance settings > Users, so add a second superadmin early.
 - **The first run in a language takes some seconds longer.** Windmill downloads what the script needs. It does so again after each restart or deploy.
+- **`DATABASE_URL may be a potentially sensitive environment variable` at each deploy** is normal. The address in it has no password: that is in the `POSTGRES_PASSWORD` secret.
 - **`relation "_sqlx_migrations" does not exist` in the first log** is normal: Windmill looks for its tables before it creates them.
 
 ## Last tested

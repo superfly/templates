@@ -17,7 +17,7 @@ APP_FULL_BASE_URL = "${app.url}"
 
 [[steps]]
 title = "Create your admin account"
-text = "Put your email and your name in this command and run it. It prints a link."
+text = "Put your email and your name in this command and run it. It needs flyctl on your computer, and prints a link."
 copy = 'fly ssh console -a ${app.name} --container passbolt -C "/usr/share/php/passbolt/bin/cake passbolt register_user -r admin -u you@example.com -f First -l Last"'
 
 [[steps]]

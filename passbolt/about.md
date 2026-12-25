@@ -52,7 +52,7 @@ Passbolt needs PHP, a web server, a MariaDB or MySQL database, and a key pair fo
 
 ## After you deploy
 
-1. Create your admin account with the command that the deploy shows, and open the link it prints.
+1. Create your admin account with the command that the deploy shows, and open the link it prints. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Add the browser extension, choose a passphrase and keep the recovery kit in a safe place.
 3. Connect your mail server, so that Passbolt can send invitations.
 4. Add your team, make a group and share the first login.

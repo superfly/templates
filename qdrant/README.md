@@ -62,6 +62,6 @@ client = QdrantClient(url="https://<app>.fly.dev", port=443, api_key="<key>")
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 22 s |
 
-A request with no key and one with a wrong key got 401. A collection, its points and a snapshot survived a restart and a redeploy, and a search with a filter returned the right point. Another app reached ports 6333 and 6334 on the private network.
+A request with no key and one with a wrong key got 401. A collection, its points and a snapshot survived a restart and a redeploy, and a search with a filter returned the right point. Another app reached ports 6333 and 6334 on the private network. With the read-only key, searches worked, and every attempt to add, delete or create something got 403.
 
 The logo is [`logomark.svg`](https://github.com/qdrant/landing_page/blob/cd3242392c6fb8ed73100a8de5a47a4eb56c7345/qdrant-landing/themes/qdrant-2024/static/img/brand-resources-logos/logomark.svg) from Qdrant's website repo.

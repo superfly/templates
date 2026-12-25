@@ -13,7 +13,12 @@
         { "env_var": "INSTANCE_SETUP_TOKEN", "name": "INSTANCE_SETUP_TOKEN" },
         { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
         { "env_var": "NODE_OPTIONS", "name": "NODE_OPTIONS" },
-        { "env_var": "HOST", "name": "HOST" }
+        { "env_var": "HOST", "name": "HOST" },
+        { "env_var": "SMTP_HOST", "name": "SMTP_HOST" },
+        { "env_var": "SMTP_PORT", "name": "SMTP_PORT" },
+        { "env_var": "SMTP_USERNAME", "name": "SMTP_USERNAME" },
+        { "env_var": "SMTP_PASSWORD", "name": "SMTP_PASSWORD" },
+        { "env_var": "SMTP_FROM_ADDRESS", "name": "SMTP_FROM_ADDRESS" }
       ]
     },
     {

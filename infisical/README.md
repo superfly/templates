@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-4x` with 2 GB and 512 MB of swap, always on, with three containers: `infisical` (the app), `postgres` (your encrypted secrets, people and projects) and `valkey` (background jobs, rate limits and the cache). Postgres and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them. Infisical also answers on port 8080 on your organization's private network, where it asks for a sign-in too.
 - **One volume:** 3 GB at `/data`, for the database (`postgres` in it) and the job queue (`valkey`). It grows by 1 GB each time it is 80% full, up to 20 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Four generated secrets:** `ENCRYPTION_KEY`, `AUTH_SECRET`, `INSTANCE_SETUP_TOKEN` and `DB_PASSWORD`. Three more secrets, `PGDATA`, `HOST` and `NODE_OPTIONS`, hold plain settings. They replace values that the images set, which `[env]` can't do on a Machine with containers.
+- **Four generated secrets:** `ENCRYPTION_KEY`, `AUTH_SECRET`, `INSTANCE_SETUP_TOKEN` and `DB_PASSWORD`. Three more secrets, `PGDATA`, `HOST` and `NODE_OPTIONS`, hold plain settings. They replace values that the images set, which `[env]` can't do on a Machine with containers. The five `SMTP_*` secrets wait for your mail server. See [Email](#email).
 
 Destroying the app deletes the volume, with all your secrets.
 
@@ -25,20 +25,11 @@ Then create a project, add a secret, and read it with the [Infisical CLI](https:
 
 ## Email
 
-1. After a dashboard launch, run `fly config save -a <app>` in an empty folder first.
-2. Add these lines under `[env]` in `fly.toml`, with your mail server's values:
+Invites and password resets need a mail server. This command connects yours and restarts the app:
 
-   ```toml
-   SMTP_HOST = "smtp.example.com"
-   SMTP_PORT = "587"
-   SMTP_USERNAME = "<user name>"
-   SMTP_FROM_ADDRESS = "infisical@example.com"
-   SMTP_FROM_NAME = "Infisical"
-   ```
-
-3. Run `fly secrets set SMTP_PASSWORD=<password> --stage -a <app>`.
-4. Add `{ "env_var": "SMTP_PASSWORD", "name": "SMTP_PASSWORD" }` to the `secrets` of the `infisical` container in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. A container gets only the secrets in its list.
-5. Run `fly deploy`.
+```sh
+fly secrets set -a <app> SMTP_HOST=smtp.example.com SMTP_PORT=587 SMTP_USERNAME=<user name> SMTP_PASSWORD=<password> SMTP_FROM_ADDRESS=infisical@example.com
+```
 
 ## Known limits
 
@@ -48,7 +39,7 @@ Then create a project, add a secret, and read it with the [Infisical CLI](https:
 - **One Machine.** Your apps can't fetch secrets while it restarts, which takes about 30 seconds, or a little longer after an update.
 - **The size fits a team, not a big company.** 10 people who opened pages with no pause for 30 seconds, twice in a row, got no errors, 95% of the answers within a second, and about 350 MB of memory stayed free. With two CPUs, requests timed out when the test was repeated. Infisical's docs suggest more memory and CPU for a busy production server.
 - **1 GB of memory is too small.** The app didn't start with it.
-- Not tested: invites, sending email, secret syncs, a paid license and a custom domain.
+- Not tested: invites, secret syncs, a paid license and a custom domain.
 
 ## Update and back up
 
@@ -84,6 +75,6 @@ Then create a project, add a secret, and read it with the [Infisical CLI](https:
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 94 s |
 
-A wrong setup token was refused, and the right one made the Super Admin. 60 secrets read back the same after a restart, and 5 after an update from v0.167.23, each time with an empty cache. A copy of the database was restored on the same app and on a second one with the old key. 500 waiting jobs were all still there after a restart, and after Valkey was killed.
+A wrong setup token was refused, and the right one made the Super Admin. 60 secrets read back the same after a restart, and 5 after an update from v0.167.23, each time with an empty cache. A copy of the database was restored on the same app and on a second one with the old key. 500 waiting jobs were all still there after a restart, and after Valkey was killed. With the command under Email, a password reset reached a test mail server.
 
 The logo is the mark from [`img/logoname-black.svg`](https://github.com/Infisical/infisical/blob/96a07f87989270b49cf6f56adf98546e6200253e/img/logoname-black.svg) in the Infisical repo.

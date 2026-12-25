@@ -15,7 +15,7 @@ This template gives you an OpenSearch server and OpenSearch Dashboards, its web 
 
 ### OpenSearch vs Elasticsearch
 
-They share their first ten years. OpenSearch started from Elasticsearch 7.10, and the basic requests still look the same. Since then each has gone its own way, so a client library for a new Elasticsearch version may refuse to talk to OpenSearch. OpenSearch is Apache 2.0 throughout, and user roles, alerts and single sign-on come free with it. Elasticsearch has a choice of licenses and keeps some features for paying customers, with a polished set of products around it. Pick OpenSearch if you want every feature without a subscription.
+They share their first ten years. OpenSearch started from Elasticsearch 7.10, and the basic requests still look the same. Since then each has gone its own way, so a client library for a new Elasticsearch version may refuse to talk to OpenSearch. OpenSearch is Apache 2.0 throughout, and user roles, alerts and single sign-on come free with it. Elasticsearch has a choice of licenses and keeps some features for paying customers, with a polished set of products around it. Pick Elasticsearch if a tool that you use asks for a new version of it, or if you want Elastic's support and products around it. Pick OpenSearch if you want every feature without a subscription.
 
 ### OpenSearch vs Algolia
 
@@ -66,7 +66,7 @@ Yes. OpenSearch and Dashboards are open source under the Apache 2.0 license, als
 
 ### How much does it cost to self-host OpenSearch?
 
-{cost} The price covers the Machine and the Volume, and there is no charge for each search, document or user. Outbound traffic is extra.
+{cost} The price covers the Machine and the Volume, and there is no charge for each search, document or user.
 
 ### Can I use OpenSearch in place of Elasticsearch?
 
@@ -82,7 +82,7 @@ It likes memory. This template is a good size for a few million documents or a s
 
 ### What are the alternatives to OpenSearch?
 
-Elasticsearch, Meilisearch, Typesense and Algolia for search. For logs, look at Grafana Loki or OpenObserve. Fly.io has a template for OpenObserve too.
+Elasticsearch, for Elastic's own products and support. Meilisearch or Typesense, for a search box and nothing else. Algolia, for hosted search with no server. For logs, Grafana Loki or OpenObserve. Fly.io has a template for OpenObserve too.
 
 ## Deploy OpenSearch on Fly.io
 

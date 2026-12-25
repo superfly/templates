@@ -28,6 +28,15 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **Large files fill the volume.** Uploaded images, audio and video go on the 1 GB volume. Extend it with `fly volumes extend`, or connect cloud storage in the project's settings.
 - Not tested: an upgrade, cloud storage, and machine learning backends.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** copy `/label-studio/data` off with `fly ssh sftp get -R /label-studio/data` when nobody is using the app. It holds the database, the uploaded files and the exports. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **A full volume:** `fly volumes extend <volume id> --size <GB>`. For large sets of images, audio or video, connect cloud storage in the project's settings instead.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, then set `LABEL_STUDIO_HOST` and `CSRF_TRUSTED_ORIGINS` in `fly.toml` to the new address and deploy.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

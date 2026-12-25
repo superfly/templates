@@ -1,60 +1,100 @@
-New API is a self-hosted gateway for AI models, built on the One API project. You add your provider accounts once, and people and apps call them through one address with keys that New API issues. Teams use it to share OpenAI, Anthropic, Google or DeepSeek accounts, with a quota for each person and a log of who used what.
+Give your whole team access to AI models, and decide how much each person can use. New API is a free, open source gateway that puts OpenAI, Anthropic, Google, DeepSeek and other providers behind one address, with accounts, quotas and a usage log for each user. It is a self-hosted alternative to OpenRouter, and a more complete successor to the well-known One API project it grew from. People pick it because one person can add the provider keys once, and everybody else gets a key of their own.
+
+This template gives you New API with HTTPS, a database that needs no setup, and a console where you do everything by clicking.
 
 ## What you can do with New API
 
-- Call one model in the OpenAI, Anthropic or Google Gemini request format, whichever your app uses.
-- Give each API key a quota, an expiry date and a list of models it may use.
-- Put several provider accounts behind one model name, with priorities and weights.
-- See the model, tokens and cost of each call in the usage logs.
+- **Give out keys without giving away yours.** Each person makes API keys that draw on a quota you set.
+- **Use one model in any format.** An app written for OpenAI, one for Anthropic and one for Gemini can all call the same gateway.
+- **Have a backup ready.** Put two providers behind one model name, and choose which one goes first.
+- **See who used what.** The log shows the model, tokens and cost of each call.
+- **End access on a date.** Give a contractor or a class a key that expires, for only the models they need.
+- **Split the cost fairly.** Set a price for each model, and see what each person or project really uses.
+
+## New API compared with other tools
+
+### New API vs One API
+
+One API is the project that made this kind of gateway popular, but its code hasn't changed for more than a year. New API builds on it, with a new console, more providers and more request formats, and it is updated often. Pick One API if you run it already and it does what you need. Pick New API for a new setup.
+
+### New API vs OpenRouter
+
+OpenRouter is a hosted service: you buy credits, pay a fee on them, and call hundreds of models. New API uses your own provider accounts, and you're the one who gives out credit. Pick OpenRouter if you only need model access for yourself. Pick New API if you want to manage access for other people.
+
+### New API vs LiteLLM
+
+LiteLLM, which has a Fly.io template too, is a developer's gateway with a settings file and a very long list of providers. New API is a console with users, quotas and prices, and it keeps them in a built-in database. Pick LiteLLM if one app needs many providers. Pick New API if many people need one gateway.
+
+### New API vs Bifrost
+
+Bifrost, which has a Fly.io template too, gives keys and budgets to the apps of one team. New API adds accounts that people sign in to, with a balance for each. Pick Bifrost for software you build. Pick New API for a group of users, such as a class, a club or a company.
 
 ## Hosting New API on Fly.io
 
-New API is one Go server with a web console. It keeps users, provider keys, quotas and logs in a database: SQLite by default, or MySQL or PostgreSQL. A session secret signs people's sign-ins, and changing it signs everybody out.
+The usual way to run New API is a server with Docker, a database, a web server for HTTPS and a secret that keeps people signed in. This template takes care of those. New API runs on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for users, keys, quotas and logs. The database is SQLite, a single file on that disk, so there is no second server to run.
 
-This template runs New API on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the SQLite database and log files. The launch creates the session secret. The version it runs is a release candidate.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Open the app and finish the setup wizard right away. Until you do, anyone who opens the address can become the administrator. Save the password: a reset needs email, which isn't set up. Choose Personal use if you don't plan to charge people.
-2. Close sign-up: under System Settings > Authentication > Basic Authentication, turn off Registration Enabled and save.
-3. Add `SESSION_COOKIE_SECURE = "true"` and `SESSION_COOKIE_TRUSTED_URL = "https://<app>.fly.dev"` to `[env]` in `fly.toml`, then run `fly deploy`. New API's docs ask for both on a public address.
-4. Under Channels, create a channel with your provider's key and models, and test it.
-5. Under API Keys, create a key. Clients use it with the base URL `https://<app>.fly.dev/v1`.
-6. Before an update, read the release notes, run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
+There is nothing to fill in at launch. You open the address and a short setup page asks for your administrator's name and password.
 
 ## Why run New API on Fly.io
 
-- **Provider keys sit on an encrypted disk.** New API saves them in its database as plain text, and the Volume under it is encrypted at rest. Guard any copy you download.
-- **Quotas and logs outlast an update.** They stay on the Volume, and Fly.io keeps each daily snapshot of it for 5 days.
+- **Always ready.** The Machine stays on, so the first call of the day is as quick as the last.
+- **One small server for the whole group.** New API is light, and the people who use it only need the address and a key.
+- **HTTPS without a proxy to set up.** Every app on Fly.io gets a secure address at once.
+- **Your provider keys on an encrypted disk.** The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day.
+- **Your own domain.** Use an address such as `ai.example.com`, with the certificate handled for you.
+
+## After you deploy
+
+1. Open the app at once and create the administrator, before somebody else does.
+2. Turn off sign-up in the system settings, unless you want strangers to register.
+3. Add a channel with your provider's key, choose its models and test it.
+4. Create an API key, and use your address with `/v1` as the base URL in your app.
+
+The deploy notes below cover updates, backups, quotas, security settings and your own domain.
 
 ## Questions
 
-### Who can spend money through my New API gateway?
+### Is New API free?
 
-Anyone who holds an API key it issued, up to that key's quota and the quota of the account that owns it. New accounts start with no quota, so a stranger who signs up can't make paid calls until you grant some.
+Yes. It is open source under the AGPL 3.0 license, with no charge per user or per call. Your model providers bill the usage, and Fly.io bills the server.
 
-### Why does New API say my quota is insufficient?
+### How much does it cost to self-host New API?
 
-The account ran out, even if the key is set to Unlimited Quota. Each call also draws on the key owner's account, the administrator's included. Add more under Users, with Edit and then Adjust Quota.
+The software costs nothing, so the cost is the server: here, one small Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
-### Why does sign-in fail with a 429 error?
+### What are the alternatives to New API?
 
-New API allows 20 sign-ins and page loads in 20 minutes from each address. Wait, or run `fly apps restart <app>`, which clears the count.
+One API, the project it is built on. LiteLLM and Bifrost, for developers and teams, and both have a Fly.io template. OpenRouter, if you want a hosted service and no users to manage.
+
+### Which AI providers work with New API?
+
+OpenAI, Anthropic, Google Gemini, DeepSeek, Azure, AWS and many more, plus any service with an OpenAI-style API. You add each one as a channel, with its own key and list of models.
+
+### Can I use New API with ChatGPT-style apps?
+
+Yes. Any app that lets you set an OpenAI address and key can use it. Open WebUI and NextChat are common partners, and both have a Fly.io template.
+
+### Can strangers use my New API server?
+
+Not if you do the first two steps: create the administrator at once, then turn off sign-up. Even with sign-up on, a new account starts with no quota, so it can't spend your money until you give it some.
+
+### Can I move from One API to New API?
+
+Yes, by starting fresh: add your channels again, create the users, and point your apps at the new address. Most apps only need the new address and a new key. Keep One API running until the last app has moved.
 
 ### Can I use my own domain with New API?
 
-Yes. Run `fly certs add <domain>` and point its DNS at the app. Then change Server Address under System Settings > Site & Branding, which password-reset links and sign-in providers use, and put the new address in `SESSION_COOKIE_TRUSTED_URL`.
+Yes. Run `fly certs add <domain>` and point the domain at the app. The deploy notes list the two settings to change afterwards.
 
-### Is New API free?
+## Deploy New API on Fly.io
 
-Yes, under the AGPL 3.0 license. Your model providers bill the usage, and Fly.io bills the Machine and Volume.
+Choose Deploy and pick a region. There are no fields to fill in. Open the address as soon as it's ready, create the administrator, and add your first provider.
 
 ## Links
 
 - [New API website](https://www.newapi.ai)
-- [New API source on GitHub](https://github.com/QuantumNous/new-api)
 - [New API docs](https://docs.newapi.ai/en/docs)
-- [Environment variables](https://docs.newapi.ai/en/docs/installation/config-maintenance/environment-variables)
 - [Common questions](https://docs.newapi.ai/en/docs/support/faq)
+- [New API source on GitHub](https://github.com/QuantumNous/new-api)
+- [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain)
+- [Volumes on Fly.io](https://docs.fly.io/volumes/overview)

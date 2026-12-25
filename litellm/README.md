@@ -47,6 +47,17 @@ Clients then ask for `anthropic/<model>`. The [LiteLLM docs](https://docs.litell
 - **The code is MIT,** except the `enterprise/` folder, whose features need a paid LiteLLM license. This template uses none of them.
 - Not tested: a real answer from a model (the test used placeholder keys, which the providers refused, as expected), and streaming.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. There is no data to back up: keep `fly.toml` and your keys.
+- **Change `config.yaml` after a dashboard launch:** in the saved `fly.toml`, the file is the `raw_value` under `[[files]]`. Edit it there, or move its text into a `config.yaml` file and replace `raw_value` with `local_path = 'config.yaml'`. Then run `fly deploy`.
+- **Set a spending limit at your provider.** Without a database, LiteLLM ignores `max_budget` and keeps serving requests past it.
+- **What the master key opens:** LiteLLM's `/openai/` paths pass any call to OpenAI with your key, a file delete included. Give the master key only to people you trust.
+- **Hide the API reference:** anyone can read it at the app's address, though calls need the key. Set `NO_DOCS = "True"` and `NO_OPENAPI = "True"` under `[env]` and deploy.
+- **A key for each person:** this needs a Postgres database, such as Fly.io's Managed Postgres. Set `DATABASE_URL` and a random `LITELLM_SALT_KEY` as secrets, and LiteLLM has virtual keys with budgets and an admin UI at `/ui`. To add models there, set `STORE_MODEL_IN_DB = "True"` under `[env]`. Never change the salt key after that.
+- **No wait on the first request:** set `min_machines_running = 1` and `auto_stop_machines = "off"` in `fly.toml` and deploy. The Machine then runs all month.
+
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |

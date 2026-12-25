@@ -25,7 +25,20 @@ About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 f
 - **512 MB is the smallest size.** At 256 MB the first start took more than 4 minutes and never finished installing.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate site.
 - **The launch values are used once.** Answer reads the emails and the password only at the first start. Change them later in the site, not in the Fly.io secrets.
+- **SQLite, not MySQL.** Answer's docs suggest SQLite for trying it out and MySQL for actual use, and it can't move a site from one to the other. For a large site, decide early.
 - Not tested: email, plugins, an upgrade, and a custom domain.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** open the site to start the Machine, then run `sqlite3 /data/answer.db ".backup /data/backup.db"` in `fly ssh console`. Copy it off with `fly ssh sftp get /data/backup.db`, and the uploads with `fly ssh sftp get -R /data/uploads`. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Lost admin password:** open the site to start the Machine, then run `answer passwd -e <admin email>` in `fly ssh console`. Type a new password, then `y`.
+- **Time zone:** it starts as Shanghai. Change it under **Admin > Appearance > Interface**.
+- **Private site:** turn on **Login required** under **Admin > Advanced > Security**, and turn off **Allow new registrations** under **Admin > Advanced > Login**.
+- **Sign-in with your own OAuth2 provider:** set up the plugin under **Admin > Plugins**. Anyone with an account at that provider can then join, even with sign-up closed, unless you fill in **Allowed email domains** under **Admin > Advanced > Login**.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then change **Site URL** under **Admin > Advanced > General**, or links in emails keep the old address.
 
 ## Last tested
 

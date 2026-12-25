@@ -6,7 +6,7 @@ PORT=8080
 DATA="$HOME/notebooks"
 TOKEN_FILE="$HOME/.config/marimo/password"
 
-uv tool install --quiet --force --python 3.13 "marimo==$VERSION"
+uv tool install --quiet --force --python 3.13 "marimo==$VERSION" --with pip
 
 if [ ! -f "$TOKEN_FILE" ]; then
   : "${MARIMO_PASSWORD:?Pass MARIMO_PASSWORD, the password for the notebooks}"

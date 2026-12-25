@@ -41,6 +41,17 @@ The AI provider bills its own usage.
 - **A script that signs in must not look like a browser.** Open WebUI gives a browser cookies in place of a token, and refuses a sign-in that sends `Sec-Fetch` headers with no matching `Origin`, as `fetch` in Node.js does. `curl` gets a token.
 - Not tested: a real answer from a model. The tests used a placeholder key.
 
+## Update and back up
+
+- **After you launch a Machine from the dashboard,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. An update can change the database, and an older version can't read it afterwards.
+- **Update the Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up:** a full backup is the data folder on the volume plus `WEBUI_SECRET_KEY`. The provider's API key is in the database as plain text, so keep copies private. Fly.io also takes a snapshot every day and keeps each one for 5 days.
+- **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Set `CORS_ALLOW_ORIGIN` in `fly.toml` to the new address and deploy, then change the WebUI URL in the admin settings.
+- **Another provider:** under Connections in the admin settings, add `https://api.anthropic.com/v1` for Anthropic, or any OpenAI-style URL. For Ollama, turn on Ollama there first, then add its URL.
+- **Faster document uploads:** under Settings > Documents, set the embedding engine to OpenAI, then reindex your knowledge. The default one runs on the Machine's CPU.
+- **A lost admin password:** the launch password does nothing after the first start. [Open WebUI's sign-in guide](https://docs.openwebui.com/troubleshooting/sign-in) shows how to write a new one to the database.
+
 ## Troubleshooting
 
 - **The deploy is green, but the admin can't sign in.** The app refused the email or the password on its first start. Destroy the app and deploy again at once, because anyone can sign up as the admin.

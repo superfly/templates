@@ -1,6 +1,9 @@
 [build]
   image = "ghcr.io/presenton/presenton:v0.9.13-beta@sha256:7fefb638968244362db97a894799546e98f291032ca1beeed7f5a8cfaf344873"
 
+[env]
+  DISABLE_ANONYMOUS_TRACKING = "true"
+
 [[mounts]]
   source = "presenton_data"
   destination = "/app_data"

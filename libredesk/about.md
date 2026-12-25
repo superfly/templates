@@ -1,53 +1,83 @@
-Libredesk is a help desk for teams that answer customers by email, live chat and Meta's WhatsApp. It has a shared inbox, a public help center and reports, all in one small program. It is open source under the AGPL-3.0 license, with no paid tier.
+Run your whole support desk from one light, free app. Libredesk is an open source help desk that brings customer email, live chat and Meta's WhatsApp into one shared inbox. It's a self-hosted alternative to Zendesk, Help Scout and Intercom, with no paid edition: SLAs, automation, single sign-on, reports and the AI assistant are all in the free version. Add as many agents as you like, and the price stays the same.
+
+This template runs Libredesk on Fly.io with its database, Redis and file storage already connected. A few minutes after you choose Deploy, you sign in and connect your first mailbox.
 
 ## What you can do with Libredesk
 
-- Answer email and website chat in one inbox, sorted by team, tag and status.
-- Publish a help center that customers can search, in more than one language.
-- Set response targets, get a warning before one is missed, and collect customer ratings.
-- Tag, assign and route conversations with rules, and send saved replies.
-- Draft replies with AI, or let an assistant answer chats from your help articles, once you add a key from a provider such as OpenAI or Anthropic. The AI is in beta.
+- **Share one inbox.** Email, website chat and WhatsApp land in one list, sorted by team, tag and status, so two people don't answer the same customer.
+- **Let customers help themselves.** Publish a help center that people can search, in more than one language.
+- **Keep your promises.** Set response targets, and get a warning before one is missed.
+- **Skip the repeated steps.** Rules tag, assign and route conversations, and a macro sends a saved reply and closes the ticket in one step.
+- **Draft with AI.** Add a key from a provider such as OpenAI or Anthropic, and it drafts replies, sums up long threads or answers chats from your help articles.
+- **See what customers think.** Send a rating request after each conversation, and follow response times by agent.
+
+## Libredesk compared with other tools
+
+### Libredesk vs Zendesk
+
+Zendesk is a large hosted platform with phone support, a customer portal, an app marketplace and consultants who set it up for you. It's priced per agent, and the useful features climb with the plan. Libredesk has the parts that a small team opens every day, all in one free version. Pick Zendesk if you run a big support operation or need a phone line in it. Pick Libredesk if you want a clean help desk without counting agents.
+
+### Libredesk vs Help Scout
+
+Help Scout is loved for its simple shared inbox, and it has a free plan for a small team that helps a small number of customers each month. After that it's a price per user. Libredesk works in a similar way, with conversations that read like email, and has no cap on users or customers. Pick Help Scout if you want a polished hosted service. Pick Libredesk if you want the same calm inbox on your own server.
+
+### Libredesk vs Chatwoot
+
+Chatwoot is the better-known open source choice, with more channels, mobile apps and a big community. It runs as two processes, and it keeps some features, such as SLAs and single sign-on, for a paid license. Libredesk is one small program with everything included. Pick Chatwoot if you need Telegram, SMS or Instagram. Pick Libredesk for email, chat and WhatsApp on a smaller server. Fly.io has a template for both.
 
 ## Hosting Libredesk on Fly.io
 
-Libredesk is one Go program that needs PostgreSQL, Redis and storage for attachments. The same process checks your mailboxes, tracks response targets and assigns conversations, so all of that stops when it stops.
-
-This template runs Libredesk on one VM that stays on, which Fly.io calls a Machine, with no disk of its own. The launch creates a Managed Postgres database, a Redis database from Upstash and a private Tigris bucket for attachments. Each deploy updates the database before the new version starts.
-
-## After you deploy
-
-If you launched from the dashboard, run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
-
-1. Sign in with the email `System` and the password from the launch. To see it again, run `fly ssh console -C "printenv LIBREDESK_SYSTEM_USER_PASSWORD"`.
-2. Under Admin > General, set Root URL to your app's address, the timezone, which starts as Asia/Kolkata, and the business hours. Until then, links in emails, the help center and the chat script point to `localhost`, and response targets don't work.
-3. Add a mailbox or a live chat under Admin > Inboxes. Libredesk checks a mailbox every 5 minutes unless you change it, and Gmail works with an app password.
-4. Invitations and password resets use their own mail server, under Admin > Notifications > Email. Save it, then run `fly apps restart <app>`. With no mail server, add the agent, then edit them and use Set password.
-5. Before an update, run `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID) and wait until `fly mpg backup list <cluster id>` shows it finished. Then change the version and its `@sha256` digest on the `image` line in `fly.toml`, and run `fly deploy`.
-6. On the plan the template starts with, Managed Postgres keeps its daily backup for one day, so keep your own copy: run `fly mpg proxy <cluster id>`, then `pg_dump` on your computer. Attachments stay in Tigris. Save the encryption key too, with `fly ssh console -C "printenv LIBREDESK_APP__ENCRYPTION_KEY"`. With another key, Libredesk can't read its saved mailbox passwords.
+Libredesk is one Go program that needs PostgreSQL, Redis and storage for attachments. This template sets up all of it. It runs Libredesk on one small VM that stays on, which Fly.io calls a Machine. The deploy creates a Managed Postgres database, a Redis database from Upstash and a private bucket from Tigris for attachments, and connects them. It also makes your first admin password, so the desk is closed to strangers from the start.
 
 ## Why run Libredesk on Fly.io
 
-- **Mail doesn't wait for a visitor.** The Machine stays on, so Libredesk checks mailboxes with no page open.
-- **Nothing on the Machine to lose.** Conversations live in Managed Postgres, encrypted at rest, and attachments in Tigris.
-- **WhatsApp can reach it.** Meta delivers messages to a public HTTPS address, and the app has one from the first deploy.
+- **All the parts in one deploy.** Nothing to install, and no connection strings to copy between services.
+- **Mail doesn't wait for someone to open the page.** The Machine stays on, so Libredesk checks your mailboxes and watches response targets day and night.
+- **Nothing on the server to lose.** Conversations are in Managed Postgres, encrypted at rest, and attachments are in Tigris.
+- **Ready for WhatsApp and chat.** Meta and your website's visitors both need a public HTTPS address, and the app has one from the first deploy.
+
+## After you deploy
+
+1. Sign in with the email `System` and the password that the deploy shows.
+2. Go to Admin > General. Set Root URL to your app's address, then your timezone and business hours. Links in emails and the chat widget use that address.
+3. Connect a mailbox or a live chat under Admin > Inboxes. Gmail works with an app password.
+4. Add your agents, and send a test email to your support address.
+
+The deploy notes below cover the mail server for invitations, updates, backups and a lost password.
 
 ## Questions
 
-### Can customers sign in to see their tickets?
+### Is Libredesk free?
 
-No. Libredesk has no customer portal: customers get answers by email, chat or WhatsApp. Anyone can read a published help center article without signing in.
+Yes. It's open source under the AGPL-3.0 license, with every feature in the one free version and no limit on agents.
 
-### Who can sign in as an agent?
+### How much does it cost to self-host Libredesk?
 
-Only people whose account an admin made. Sign-in with Google, Microsoft or another OpenID Connect provider doesn't create accounts: it matches the email address to an agent you already added.
+One small Machine and a database, plus a little for Redis and attachments as you use them. The price doesn't change when you add agents. This page shows the monthly cost before you deploy.
 
-### How do I reset a lost System password?
+### What are the alternatives to Libredesk?
 
-Open `fly ssh console`, run `cd /libredesk && ./libredesk --set-system-user-password`, and type a new one.
+Zendesk, Help Scout and Intercom, if you want a hosted service. Chatwoot, if you want an open source tool with more channels.
+
+### Do my customers need an account?
+
+No. They write by email, chat or WhatsApp and get their answers in the same place. Anyone can read a help center article that you publish.
+
+### Does the AI assistant cost extra?
+
+Libredesk doesn't charge for it. You connect your own key, and pay the AI provider for what you use. It's still in beta, and you can leave it off.
+
+### Can agents sign in with Google or Microsoft?
+
+Yes, or with another OpenID Connect provider. An admin adds each agent first, so a stranger with a Google account can't get in.
 
 ### Can I use my own domain?
 
 Yes. Run `fly certs add <domain>`, point its DNS at the app, and change Root URL under Admin > General. Then paste the live chat script into your website again, because it holds the address.
+
+## Deploy Libredesk on Fly.io
+
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the database, Redis, the storage and the HTTPS address. A few minutes later you connect your support address and answer the first customer.
 
 ## Links
 

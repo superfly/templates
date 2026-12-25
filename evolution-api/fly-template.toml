@@ -23,7 +23,7 @@ copy = "${secrets.AUTHENTICATION_API_KEY}"
 
 [[steps]]
 title = "Connect your WhatsApp number"
-text = "Sign in with the API key, create an instance and scan its QR code with your phone."
+text = "Sign in with the API key and create an instance: Cloud API for a business number, Baileys (a QR code) for a spare one."
 link = "${app.url}/manager"
 link_text = "Open the manager"
 

@@ -2,7 +2,10 @@
 
 [Evolution API](https://github.com/evolution-foundation/evolution-api) puts an HTTP API in front of WhatsApp: your code sends messages with a request and gets the replies on a webhook. This template runs the official image, `v2.3.8`.
 
-**Read this first.** Evolution API connects as a linked device, the way WhatsApp Web does. It isn't Meta's official Cloud API. WhatsApp's terms forbid bulk and automated messaging, and WhatsApp can ban a number for it. Use a number you can afford to lose, message people who expect it, and don't send bulk messages.
+There are two ways to connect a number:
+
+- **Meta's official WhatsApp Cloud API,** for a business number. You bring a Meta business account and an access token, and Meta bills you for messages.
+- **WhatsApp Web, with a QR code,** for a spare number. It isn't an official API. WhatsApp's terms forbid bulk and automated messaging this way, and WhatsApp can ban the number. Message only people who expect it.
 
 ## What it creates
 
@@ -21,7 +24,7 @@ About $10.85 in Ashburn (`iad`): $6.70 for the Machine, $0.15 for the volume and
 
 1. Save the API key: `fly ssh console -a <app> -C "printenv AUTHENTICATION_API_KEY"`
 2. Open `https://<app>.fly.dev/manager`, enter `https://<app>.fly.dev` as the server URL and paste the key.
-3. Create an instance, open it and scan its QR code: in WhatsApp on your phone, **Settings > Linked devices > Link a device**.
+3. Connect a number in one of the two ways below.
 4. Send a message:
 
    ```sh
@@ -30,9 +33,29 @@ About $10.85 in Ashburn (`iad`): $6.70 for the Machine, $0.15 for the volume and
      -d '{"number": "15551234567", "text": "Hello from my API"}'
    ```
 
+### A business number, with the Cloud API
+
+1. In [Meta's developer dashboard](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started), create an app with WhatsApp. Note the phone number ID and the WhatsApp Business Account ID, and make a permanent access token.
+2. Choose your own verify token for the webhook: `fly secrets set WA_BUSINESS_TOKEN_WEBHOOK=<a long random text> -a <app>`. Until you do, it is `evolution`.
+3. Create the instance in the manager, as a WhatsApp Cloud API one, or with a request. `number` is the phone number ID, not the phone number:
+
+   ```sh
+   curl https://<app>.fly.dev/instance/create \
+     -H "apikey: <key>" -H "Content-Type: application/json" \
+     -d '{"instanceName": "shop", "integration": "WHATSAPP-BUSINESS", "number": "<phone number ID>", "businessId": "<business account ID>", "token": "<access token>"}'
+   ```
+
+4. In Meta's dashboard, set the webhook to `https://<app>.fly.dev/webhook/meta` with your verify token, and subscribe to `messages`.
+
+### A spare number, with a QR code
+
+Create an instance of the type Baileys in the manager and open it. In WhatsApp on your phone, choose **Settings > Linked devices > Link a device** and scan the code.
+
 ## Known limits
 
-- **Your number is at risk.** See the note at the top. Evolution API can also send through Meta's official Cloud API, with a token from your own Meta app.
+- **A number linked by QR code can be banned.** See the top of this page. Meta's Cloud API has its own [messaging rules](https://business.whatsapp.com/policy).
+- **Groups need a QR code number.** Evolution API doesn't offer them through the Cloud API.
+- **Webhooks from Meta aren't checked for a signature** by Evolution API. Anyone who knows your phone number ID could post a false incoming message to `/webhook/meta`.
 - **One Machine only.** The session keys are on one volume, and each WhatsApp session can be open in one place.
 - **No Redis.** The template turns it off, so session keys are files on the volume and the cache is in memory.
 - **Media isn't kept.** Without an S3 bucket (`S3_ENABLED` and the other `S3_*` settings), a file sent to you must be fetched from WhatsApp while WhatsApp still has it.
@@ -40,7 +63,7 @@ About $10.85 in Ashburn (`iad`): $6.70 for the Machine, $0.15 for the volume and
 - **License:** Apache 2.0 with two conditions. Keep the logo and copyright in the manager, and tell the administrators of a product built on it that it uses Evolution API.
 - **Version 2.4 needs activation.** From that version, each install must be activated with the makers' license server before its API answers. This template stays on 2.3.
 - **Usage data goes to the makers.** Set `TELEMETRY_ENABLED = "false"` in `[env]` to stop it.
-- **Not tested with a linked phone.** The volume and the database outlive a restart and a deploy, but nobody has checked that a linked number stays connected through one. Also not tested: real messages, the Cloud API, the integrations and a custom domain.
+- **Not tested with a linked phone.** The volume and the database outlive a restart and a deploy, but nobody has checked that a linked number stays connected through one. Also not tested: real messages, a real Meta account, the integrations and a custom domain.
 
 ## Update and back up
 
@@ -62,8 +85,8 @@ About $10.85 in Ashburn (`iad`): $6.70 for the Machine, $0.15 for the volume and
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.41 | `iad` | 1 min 58 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 58 s |
 
-The manager opened with the generated key, and requests without the key were refused. A new instance got its QR code from WhatsApp. The instance, its webhook and a file written to the volume were still there after a restart and a redeploy. No phone scanned the code, so no message was sent.
+The manager opened with the generated key, and requests without the key were refused. A QR code instance got its code from WhatsApp. A Cloud API instance was made, its webhook answered Meta's check, and a message with a false token reached Meta and was refused. The QR code instance, its webhook and a file written to the volume were still there after a restart and a redeploy. No phone scanned the code, and no real Meta account was used, so no message was delivered.
 
 The logo is [`public/images/evolution-logo.png`](https://github.com/evolution-foundation/evolution-api/blob/182c255ae351ff31043d7d6b872799b809338c42/public/images/evolution-logo.png) from the Evolution API repo.

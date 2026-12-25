@@ -220,7 +220,7 @@ EOS
 cat > "$BUNDLE/run_ui.sh" <<'EOS'
 #!/bin/bash
 # self_update_manager.py installs LibreOffice with apt before it starts the UI. The UI installs it too, in the background.
-if command -v xpra >/dev/null && [ -z "$(dpkg --audit)" ]; then exec /exe/run_A0.sh; fi
+if [ "$(dpkg-query -W -f '${db:Status-Status}' libreoffice-gtk3 2>/dev/null)" = installed ]; then exec /exe/run_A0.sh; fi
 . /ins/setup_venv.sh
 cd /a0
 python prepare.py --dockerized=true

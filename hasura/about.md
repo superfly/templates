@@ -73,7 +73,7 @@ Yes. Add it in the console under Data with its connection address, and choose th
 
 ### Is Hasura v2 still maintained?
 
-Yes. Hasura publishes fixes and security updates for version 2 many times a year, and its support policy promises new long-term releases for it.
+Yes. Hasura publishes fixes and security updates for version 2 many times a year, the free edition included. The [release list](https://github.com/hasura/graphql-engine/releases) shows the latest one.
 
 ### How do I sign users in?
 
@@ -86,6 +86,10 @@ Yes, and with anything else that can send a web request. Use a GraphQL client su
 ### Can I write my own business logic?
 
 Yes. Write it in any language as a small web service, and add it to the same API as an Action. For work after a change, use an event trigger.
+
+### What are the alternatives to Hasura?
+
+Supabase, if you want sign-in and file storage from the same place. PostGraphile, for rules and logic in SQL. Apollo Server, if most of your API is custom code. Directus, if people will type the content.
 
 ## Deploy Hasura on Fly.io
 

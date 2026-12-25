@@ -23,11 +23,11 @@ Arize Phoenix covers much of the same ground in one small container with one dat
 
 ### Langfuse vs Helicone
 
-Helicone works as a proxy. You send model calls through it, and it logs them with very little code. In 2026 Mintlify bought it, and Helicone is now in maintenance mode with security updates and bug fixes. Langfuse records from inside your app, so it also sees the steps between model calls. Pick Helicone if you already use it and logging calls is enough. Pick Langfuse for a new project, or for agents with many steps.
+Helicone works as a proxy. You send model calls through it, and it logs them with very little code. Langfuse records from inside your app, so it also sees the steps between model calls. Pick Helicone if you already use it and logging calls is enough. Pick Langfuse for a new project, or for agents with many steps.
 
 ## Langfuse Cloud or self-hosting
 
-Langfuse Cloud is the hosted version from the team that makes Langfuse. It has a free plan to try it, and the paid plans add more usage, longer access to your data and support. Nobody has to look after a server. See the [Langfuse pricing page](https://langfuse.com/pricing).
+Langfuse Cloud is the hosted version from the team that makes Langfuse, which is now part of ClickHouse. It has a free plan to try it, and the paid plans add more usage, longer access to your data and support. Nobody has to look after a server. See the [Langfuse pricing page](https://langfuse.com/pricing).
 
 The version you host has the same core: tracing, prompts, evaluations, datasets and dashboards, with no limit on users or usage. You decide how long to keep traces, and prompts that hold customer data stay in your own account. Some company features need a paid license, such as project-level roles, audit logs and automatic data retention. Pick Cloud to start in a minute with nothing to run. Pick self-hosting to keep your data close and stop counting units.
 

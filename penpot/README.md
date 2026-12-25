@@ -57,7 +57,13 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
   PENPOT_SMTP_DEFAULT_FROM = "<address>"
   ```
 
-- **Sign-in with Google, GitHub, GitLab or your own provider:** the configuration page has the flags and values. Set the values under `[env]` in `fly.toml`, as for email. People in your Fly.io organization can read a value set this way.
+- **Sign-in with Google, GitHub, GitLab or your own provider:** in the provider's settings, give `https://<app>.fly.dev/api/auth/oidc/callback` as the callback address. Then set the client secret and the flags. For Google:
+
+  ```
+  fly secrets set --stage PENPOT_GOOGLE_CLIENT_SECRET=<secret> PENPOT_FLAGS='enable-login-with-google disable-registration disable-email-verification disable-smtp disable-admin-console enable-prepl-server' -a <app>
+  ```
+
+  Add `PENPOT_GOOGLE_CLIENT_ID = "<id>"` under `[env]` in `fly.toml`, and run `fly deploy`. For the others, put `GITHUB`, `GITLAB` or `OIDC` in place of `GOOGLE`, and the same name in the flag. The configuration page has the other values that GitLab and your own provider need.
 - **Webhooks and API tokens:** add `enable-webhooks` and `enable-access-tokens` to `PENPOT_FLAGS`.
 - **No welcome questions:** add `disable-onboarding` to `PENPOT_FLAGS`.
 
@@ -94,6 +100,6 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 85 s |
 
-A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. An image update of each container worked, and a new setting reached all of them. The file and the image survived a restart and a redeploy.
+A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. With a test client ID and secret, the Google button opened Google's sign-in. An image update of each container worked, and a new setting reached all of them. The file and the image survived a restart and a redeploy.
 
 The logo is [`favicon.svg`](https://github.com/penpot/penpot/blob/2.20.0/frontend/resources/images/favicon.svg) from Penpot's repo, on a white square.

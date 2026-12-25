@@ -13,6 +13,10 @@
         { "env_var": "PENPOT_SECRET_KEY", "name": "PENPOT_SECRET_KEY" },
         { "env_var": "PENPOT_DATABASE_PASSWORD", "name": "PENPOT_DATABASE_PASSWORD" },
         { "env_var": "PENPOT_SMTP_PASSWORD", "name": "PENPOT_SMTP_PASSWORD" },
+        { "env_var": "PENPOT_GOOGLE_CLIENT_SECRET", "name": "PENPOT_GOOGLE_CLIENT_SECRET" },
+        { "env_var": "PENPOT_GITHUB_CLIENT_SECRET", "name": "PENPOT_GITHUB_CLIENT_SECRET" },
+        { "env_var": "PENPOT_GITLAB_CLIENT_SECRET", "name": "PENPOT_GITLAB_CLIENT_SECRET" },
+        { "env_var": "PENPOT_OIDC_CLIENT_SECRET", "name": "PENPOT_OIDC_CLIENT_SECRET" },
         { "env_var": "AWS_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
         { "env_var": "AWS_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" }
       ]

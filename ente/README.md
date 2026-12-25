@@ -52,7 +52,7 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Tigri
 - **The apps need port 8080.** A network that lets only normal web traffic through, as in some offices, blocks it.
 - **Keep `ENTE_S3_USE_PATH_STYLE_URLS`.** Without it, the bucket refuses uploads from a browser.
 - **One copy of each photo,** in your bucket. Ente's own service [keeps copies in more than one cloud](https://ente.com/reliability/). See the backups below.
-- Not tested: the phone apps, Ente Auth, a mail service that needs a password, a custom domain, and a library of many thousands of photos.
+- Not tested: the phone apps, signing in with a passkey, Ente Auth, a mail service that needs a password, a custom domain, and a library of many thousands of photos.
 
 ## Update and back up
 
@@ -76,6 +76,6 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Tigri
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 16 s |
 
-Photos went in from the browser and from Ente's desktop app for Mac, and came out of an export byte for byte the same, also after an update from the November images. Two people backed up 75 photos each at the same time in 25 seconds, and other requests kept working. A shared album, a link for people without an account, a passkey, the TV page and a sign-up code by email worked.
+Photos went in from the browser and from Ente's desktop app for Mac, and came out of an export byte for byte the same, also after an update from the November images. Two people backed up 75 photos each at the same time in 25 seconds, and other requests kept working. A shared album, a link for people without an account, saving a passkey, the TV page and a sign-up code by email worked.
 
 The logo is [`desktop/build/icon.png`](https://github.com/ente/ente/blob/2796c2d31610a9d1bb43a9b1207a10f62275363c/desktop/build/icon.png) from the Ente repo.

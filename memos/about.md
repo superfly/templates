@@ -39,7 +39,7 @@ Memos runs on one VM that stays on, which Fly.io calls a Machine, with a disk of
 
 - **Ready when the idea is.** The Machine doesn't sleep, so the page opens at once.
 - **Tiny app, tiny server.** Memos runs well on the smallest Machine that Fly.io has.
-- **Your journal isn't on somebody's ad network.** The notes are on an encrypted disk that belongs to your app.
+- **Your journal stays yours.** The notes are on an encrypted disk that belongs to your app.
 - **Public notes stay up.** A link that you send today still opens next year.
 - **Close to you.** Pick a region nearby, and saving a note feels instant.
 

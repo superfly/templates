@@ -72,7 +72,7 @@ Substack, beehiiv and Medium, for hosted publishing. WordPress, for a website of
 
 ### Can I move from Substack to Ghost?
 
-Yes. Ghost has a guide and tools for moving posts and subscribers from Substack, and for WordPress, Medium and others. You keep your Stripe account, so paying readers can come with you.
+Yes. Ghost has a guide and tools for moving posts and subscribers from Substack, and for WordPress, Medium and others. You keep your Stripe account, so paying readers can come with you. Substack goes on taking its tenth from those existing subscriptions until its fee is removed, and [Ghost's guide](https://docs.ghost.org/migration/substack) says who can help with that.
 
 ### Can Ghost send newsletters when I host it myself?
 

@@ -6,7 +6,7 @@ This template gives you a Trilium server with HTTPS that your browser, your phon
 
 - **Build your own encyclopedia.** Put a recipe under Cooking and under Birthday parties without making a copy.
 - **Write more than text.** Add code, spreadsheets, diagrams, drawings and mind maps to the same tree.
-- **Work offline, sync later.** Use the desktop app on a train, and let it catch up with your server at home.
+- **Work offline, sync later.** Use the desktop or Android app on a train, and let it catch up with your server at home.
 - **Save the web.** Clip an article from Chrome or Firefox straight into your notes.
 - **Lock what is private.** Encrypt single notes with your password, such as medical papers or a diary.
 - **Publish a branch.** Share part of your tree as read-only web pages, with no extra tool.
@@ -64,7 +64,7 @@ The software costs nothing, so the cost is the server: here, one small Machine a
 
 ### What are the alternatives to Trilium Notes?
 
-Obsidian, Joplin and Evernote, for notes with phone apps. Notion, for teams. SiYuan and Memos, for other note apps in the browser, and both have a Fly.io template.
+Obsidian, Joplin and Evernote, for notes with apps on every phone. Notion, for teams. SiYuan and Memos, for other note apps in the browser, and both have a Fly.io template.
 
 ### Is this the original Trilium or TriliumNext?
 
@@ -76,7 +76,7 @@ Yes. Trilium imports from Evernote, OneNote, Notion, Obsidian, Google Keep and M
 
 ### Can I use Trilium on my phone?
 
-Yes. Open your server in the phone's browser and add it to the home screen. It has a layout for small screens, and it needs a connection.
+Yes. Android has an official app that keeps a full copy of your notes, works offline and syncs with your server. On an iPhone, open your server in the browser and add it to the home screen. It has a layout for small screens.
 
 ### Can several people use one Trilium?
 

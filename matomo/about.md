@@ -39,7 +39,7 @@ Matomo needs PHP, a web server and a MySQL or MariaDB database. This template ru
 
 ## Why run Matomo on Fly.io
 
-- **Your visitors' data stays with you.** It lives in your own database on an encrypted disk, and the passwords are encrypted in a vault.
+- **Your visitors' data stays with you.** It lives in your own database on an encrypted disk, and only Matomo can reach that database.
 - **Choose where the data is.** Pick a region in Europe, North America or somewhere else when you deploy, and tell your legal team its name.
 - **Always there to count.** Your site can send a visit at any hour, so the app stays on.
 - **Your own address.** Use a name such as stats.example.com, and Fly.io takes care of the certificate.
@@ -59,7 +59,7 @@ The deploy notes below cover email, reports on a schedule, updates and backups.
 
 The version you host yourself is free and open source under the GPL. You pay for the server. Some extra features, such as heatmaps and A/B tests, are paid plugins from Matomo's makers.
 
-### How much does it cost to host Matomo?
+### How much does it cost to self-host Matomo?
 
 {cost} The price covers every site you track on that server.
 
@@ -77,11 +77,15 @@ Yes. Matomo lists plugins and guides for WordPress, Shopify and many other site 
 
 ### How much traffic can it handle?
 
-The size in this template fits small and medium sites. When reports get slow, make them on a schedule, which the deploy notes explain. After that, a server with more memory is the next step.
+The size in this template fits a small site. When reports get slow, make them on a schedule, which the deploy notes explain. For a busier site, give the Machine more memory: Matomo's [sizing guide](https://matomo.org/faq/on-premise/matomo-requirements/) says how much.
 
 ### How do updates work?
 
 Matomo tells you in the browser when a new version is out, and you install it there with one click. Take a snapshot of the disk before you do.
+
+### What are the alternatives to Matomo?
+
+Google Analytics, if Google Ads is the center of your marketing. Umami or Plausible, for a few clear numbers on one page. Matomo Cloud, for the same reports with no server to look after.
 
 ## Deploy Matomo on Fly.io
 

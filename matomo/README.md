@@ -34,7 +34,7 @@ The last page has two options that are on: visitor locations, and hiding the las
 - **Matomo makes a report when you open it.** That is its default, and it needs no scheduled job. When reports get slow, usually past a few hundred visits a day, make them on a schedule. See the next section.
 - **Each deploy or update stops Matomo for about 15 seconds.** Visits in that time aren't counted.
 - **One Machine only.** A second one would be a separate, empty Matomo.
-- **1 GB fits small and medium sites.** Ten callers that sent visits without a pause got about 24 a second with no errors, and left about 270 MB free.
+- **1 GB fits a small site.** Matomo's [sizing guide](https://matomo.org/faq/on-premise/matomo-requirements/) starts at 2 GB. Ten callers that sent visits without a pause got about 24 a second with no errors, and left about 270 MB free.
 - **Ad blockers stop Matomo's script** for some visitors, as they do for other analytics.
 - **Never change `MARIADB_PASSWORD` or `MARIADB_ROOT_PASSWORD`.** MariaDB reads them on its first start only, so a new one locks Matomo out.
 - Not tested: real mail, paid plugins, the Google Analytics import, and an upgrade.

@@ -17,7 +17,7 @@ A Sprite-only template has no `fly.toml`.
 | [Uptime Kuma](uptime-kuma) | Watches websites and services, and alerts when one goes down | Machine | $3.84 | Dec 17, 2026 |
 | [Kener](kener) | A status page with its own uptime checks and incidents | Machine | $13.84 | Dec 24, 2026 |
 | [Hermes Agent](hermes-agent) | An AI agent with memory that answers in chat apps, with a private dashboard | Machine | $13.54 | Dec 24, 2026 |
-| [Open WebUI](open-webui) | A chat site for any AI model | Machine (recommended) or Sprite | $6.85 | Dec 24, 2026 |
+| [Open WebUI](open-webui) | A chat site for any AI model | Machine (recommended) or Sprite | $6.85 | Dec 25, 2026 |
 | [n8n](n8n) | Workflow automation between apps, with a visual editor | Machine | $10.70 | Dec 17, 2026 |
 | [Ghost](ghost) | Blogs and newsletters, with its own MySQL | Machine | $4.14 | Dec 17, 2026 |
 | [Metabase](metabase) | Questions and dashboards on your own data | Machine | $17.39 | Dec 17, 2026 |

@@ -12,7 +12,7 @@ It asks for nothing at launch. There is no setup page: the settings come from `[
 
 ## Monthly cost
 
-About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. Each GB that the volume grows adds $0.15. A stopped Machine costs only the volume.
+About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. Each GB that the volume grows adds $0.15. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.18 a month together with a 1 GB volume ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 

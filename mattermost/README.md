@@ -27,7 +27,7 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Tigri
 - **No notifications on a locked phone** until you turn on a push service in **System Console > Environment > Push Notification Server**. Mattermost's free one is a test service with no guarantee.
 - **No calls or playbooks.** The image tries to install both at each start. Calls needs an open UDP port and Playbooks needs a paid license, so `MM_PLUGINSETTINGS_AUTOMATICPREPACKAGEDPLUGINS` is off. You can still add other plugins in **System Console > Plugins**.
 - **Postgres connections.** The Developer plan allows 20, and Mattermost's default is 100. `fly.toml` sets 15.
-- **The Developer plan suits a small team.** After several minutes of nonstop calls in a test, its small shared CPU was worn out and messages timed out until it had rested. For a busy team, [move to a larger Postgres plan](https://docs.fly.io/postgres/developer-plan).
+- **The Developer plan suits a small team.** After several minutes of nonstop calls in a test, its small shared CPU was worn out and messages timed out until it had rested. For a busy team, move the database to a larger plan. Open the cluster under **Managed Postgres** in the Fly.io dashboard and change its plan to Basic or higher. The app keeps the same database address. [The Developer plan's docs](https://docs.fly.io/postgres/developer-plan#upgrade-to-a-larger-plan) have the details, and a Free plan organization has to upgrade its own plan first.
 - **Values in `fly.toml` win.** The System Console can't change a setting that `fly.toml` or a secret sets.
 - **One Machine only.** Running more than one needs a paid license.
 - Not tested: a custom domain, email, push notifications and the Slack import.

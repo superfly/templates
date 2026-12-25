@@ -67,7 +67,7 @@ More than 80, in groups: crypto, converters, web, images and videos, development
 
 ### Can I put a password on it?
 
-IT-Tools has no sign-in. Anyone with the address can open the tools, but nobody can see what you type into them, because nothing is stored. Most teams simply share the address.
+IT-Tools has no sign-in. Anyone with the address can open the tools, but nobody can see what you type into them, because nothing is stored.
 
 ### What are the alternatives to IT-Tools?
 

@@ -29,7 +29,7 @@ draw.io has no accounts. Open `https://<app>.fly.dev`, choose where to save, and
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. There is nothing on the server to back up.
 - **This is draw.io's test version.** The makers offer this image for evaluating draw.io, and sell a version for production use.
 - **When you save,** choose Device or Download to get a file. The Browser choice keeps the diagram in that browser only, and clearing its data deletes it.
-- **Cloud drives:** register an app with Google Drive, OneDrive or GitHub, and store the keys it gives you with `fly secrets set <NAME>=<value> -a <app>`, under the `DRAWIO_*` names on the [Docker image's page](https://github.com/jgraph/docker-drawio).
+- **Cloud drives:** register an app with Google Drive, OneDrive or GitHub, and store the keys it gives you with `fly secrets set <NAME>=<value> -a <app>`, under the `DRAWIO_*` names on the [Docker image's page](https://github.com/jgraph/docker-drawio). Dropbox and GitLab aren't choices when you save.
 - **PDF export opens the print dialog,** because the image has no export server. PNG and SVG exports save a file.
 - **A link from File > Export as > URL has the diagram inside it.** Anyone who gets the link can read it.
 - **Fonts:** some load from Google, which gets the font's name and not the diagram.

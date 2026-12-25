@@ -19,7 +19,7 @@ Lucidchart is a hosted service with live editing, comments, data links and a smo
 
 ### draw.io vs Visio
 
-Microsoft Visio is the long-time standard in large companies and belongs to the Microsoft 365 family. draw.io runs in any browser, on a Mac or Linux too, and can open Visio files. Pick Visio if your company requires it. Pick draw.io if you need diagrams, and not another license.
+Microsoft Visio is the long-time standard in large companies and belongs to the Microsoft 365 family. draw.io runs in any browser, on a Mac or Linux too, and can open Visio files. Pick Visio if your company requires it. Pick draw.io if you want to open a page and draw, on any computer.
 
 ### draw.io vs Excalidraw
 
@@ -68,7 +68,7 @@ Lucidchart and Visio, for paid tools with support. Excalidraw, for hand-drawn sk
 
 ### Is draw.io the same as diagrams.net?
 
-Yes. It is one program with two names, made by the same company. Files from one open in the other, whichever address you use.
+Yes. It is one program with two names, from the same makers. Files from one open in the other, whichever address you use.
 
 ### Where are my draw.io diagrams saved?
 

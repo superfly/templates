@@ -27,8 +27,15 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 - **The first setup takes about 15 minutes.** It installs the server, the collector and the web page with their packages, and builds the web page.
 - **One password for everyone.** This is AnythingLLM's single-user mode. For accounts for several people, turn on multi-user mode in **Settings** > **Security**.
-- **To upgrade,** run the setup script again with `VERSION=<new version>`. It checks out that release in place and keeps the settings and data.
 - Not tested: a real answer from a model, document embedding on a Sprite, agents, multi-user mode and an upgrade. The test used a placeholder key.
+
+## Update and back up
+
+- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the documents, chats and settings, and builds the app again, so it takes a while.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r anything-llm/server/storage ./storage` and `fly sprites file pull -s <sprite> anything-llm/server/.env .`. The first holds the documents and the database. The second holds the keys that read the saved data, so keep it private.
+- **Change the password:** edit `AUTH_TOKEN` in `~/anything-llm/server/.env` on the Sprite, then run `sprite-env services restart http`.
+- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

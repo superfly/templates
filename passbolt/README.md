@@ -78,7 +78,7 @@ An invitation that waits in the queue goes out after you save the email settings
   ```
 
 - **Every page asks for the browser extension.** Add it, then reload the page.
-- **Passbolt can't find its key after a change to `containers.json`.** The `passbolt` container must keep `"user": "33:0"`. The image needs that group to read its settings.
+- **Passbolt can't find its key after a change to `containers.json`.** The `passbolt` container must keep `"user": "33:0"`. Group 0 owns the volume, and Passbolt needs it to open its keys.
 
 ## Last tested
 

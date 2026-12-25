@@ -33,7 +33,7 @@ changedetection.io does one job: it tells you when a web page changes, and it is
 
 ## Hosting Huginn on Fly.io
 
-The template runs Huginn from its official image on one VM that stays on, which Fly.io calls a Machine. Two containers share it: one serves the website, and the other runs your agents. You pay for one server, and if either part stops, it starts again by itself in seconds. A restart or an update takes the website away for 30 to 50 seconds, and your agents carry on after it. Your agents and everything they collect go to a Postgres database on Fly.io's Managed Postgres, which the launch creates and connects over your private network. The admin account is made for you with a generated password. The launch also replaces Huginn's public default invitation code with a secret one, so strangers can't sign up.
+The template runs Huginn from its official image on one VM that stays on, which Fly.io calls a Machine. Two containers share it: one serves the website, and the other runs your agents. You pay for one server, and if either part stops, it starts again by itself in seconds. An update takes the website away for less than a minute, and your agents carry on after it. Your agents and everything they collect go to a Postgres database on Fly.io's Managed Postgres, which the launch creates and connects over your private network. The admin account is made for you with a generated password. The launch also replaces Huginn's public default invitation code with a secret one, so strangers can't sign up.
 
 ## Why run Huginn on Fly.io
 

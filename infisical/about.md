@@ -1,4 +1,4 @@
-Take your API keys out of Slack messages, shared .env files and old CI settings, and keep them in one place. Infisical is an open source secrets manager: people look up what they need in a dashboard, and your apps fetch their secrets when they start. When you rotate a key, you change it once. When someone leaves, you remove one account instead of wondering what they still have.
+Take your API keys out of Slack messages, shared .env files and old CI settings, and keep them in one place. [Infisical](https://infisical.com) is an open source secrets manager: people look up what they need in a dashboard, and your apps fetch their secrets when they start. When you rotate a key, you change it once. When someone leaves, you remove one account instead of wondering what they still have.
 
 Self-host Infisical on Fly.io and your secrets sit in a database you own, on an address you choose, with no fee for each person or server that uses them. This template sets up Infisical, Postgres, Redis and HTTPS, and it protects the first admin account with a setup token that only you can see.
 

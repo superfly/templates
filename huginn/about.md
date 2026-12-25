@@ -33,7 +33,7 @@ changedetection.io does one job: it tells you when a web page changes, and it is
 
 ## Hosting Huginn on Fly.io
 
-The template runs Huginn from its official image on one VM that stays on, which Fly.io calls a Machine. The website and the worker that runs the agents share it, so there is no second server to keep alive. Your agents and everything they collect go to a Postgres database on Fly.io's Managed Postgres, which the launch creates and connects over your private network. The admin account is made for you with a generated password. The launch also replaces Huginn's public default invitation code with a secret one, so strangers can't sign up.
+The template runs Huginn from its official image on one VM that stays on, which Fly.io calls a Machine. Two containers share it: one serves the website, and the other runs your agents. You pay for one server, and if either part stops, it starts again by itself in seconds. A restart or an update takes the website away for 30 to 50 seconds, and your agents carry on after it. Your agents and everything they collect go to a Postgres database on Fly.io's Managed Postgres, which the launch creates and connects over your private network. The admin account is made for you with a generated password. The launch also replaces Huginn's public default invitation code with a secret one, so strangers can't sign up.
 
 ## Why run Huginn on Fly.io
 
@@ -60,7 +60,7 @@ Yes. Huginn is open source under the MIT license, and there is no paid edition. 
 
 ### How much does it cost to self-host Huginn?
 
-{cost} That is the server and its Postgres database. An agent that runs every minute costs the same as one that runs once a day, because nothing is billed for each task.
+{cost} That is one server for the website and the agents, and the Postgres database. An agent that runs every minute costs the same as one that runs once a day, because nothing is billed for each task.
 
 ### What are the best open source alternatives to Zapier?
 

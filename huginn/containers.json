@@ -1,0 +1,26 @@
+{
+  "containers": [
+    {
+      "name": "web",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "secrets": [
+        { "env_var": "APP_SECRET_TOKEN", "name": "APP_SECRET_TOKEN" },
+        { "env_var": "DATABASE_PASSWORD", "name": "DATABASE_PASSWORD" },
+        { "env_var": "INVITATION_CODE", "name": "INVITATION_CODE" },
+        { "env_var": "SEED_EMAIL", "name": "SEED_EMAIL" },
+        { "env_var": "SEED_PASSWORD", "name": "SEED_PASSWORD" }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "env": { "WORKER_CMD": "bin/threaded.rb" },
+      "secrets": [
+        { "env_var": "APP_SECRET_TOKEN", "name": "APP_SECRET_TOKEN" },
+        { "env_var": "DATABASE_PASSWORD", "name": "DATABASE_PASSWORD" }
+      ]
+    }
+  ]
+}

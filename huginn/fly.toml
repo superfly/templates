@@ -1,12 +1,16 @@
+# In containers.json, image "." is the one from [build].
+container = "web"
+machine_config = "containers.json"
+
 [build]
-  image = "ghcr.io/huginn/huginn:v2026.12.25.2@sha256:5eb7b66e11aa8a69cac4e48cfd07a91dab50635cf77579daa4fe6069ec1beac6"
+  image = "ghcr.io/huginn/huginn-single-process:v2026.12.25.2@sha256:02a4b2d766a1c6d0ce7f5afe75b6a3bea4f33431a5501671e0c87654fffece6e"
 
 [env]
   SEED_USERNAME = "admin"
   DATABASE_ADAPTER = "postgresql"
   DO_NOT_CREATE_DATABASE = "true"
   FORCE_SSL = "true"
-  # Zero means one web process. The default, two, left 67 MB free of 1 GB.
+  # Zero means one web process. The default, two, needs about 200 MB more.
   WEB_CONCURRENCY = "0"
   TIMEZONE = "UTC"
 

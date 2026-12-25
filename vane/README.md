@@ -44,8 +44,12 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 25, 2026 | `fly launch --template`, development build | 5 min 26 s |
+| Sprite (Sprites 1) | Dec 25, 2026 | `fly launch --template`, development build | 14 min 6 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 12 min 11 s, most of it the build |
 
-SearXNG returned results in the Sprite, Chromium opened a page, and Vane answered on its own address. A provider added in Vane stayed after a second run of the setup script, which took 24 s.
+On Dec 25, Vane's page opened at the Sprite's private address, SearXNG returned results, and a second run of the setup script kept the build, on both.
+
+On Dec 18, SearXNG returned results in the Sprite, Chromium opened a page, and Vane answered on its own address. A provider added in Vane stayed after a second run of the setup script, which took 24 s.
 
 The logo is [`public/icon.png`](https://github.com/ItzCrazyKns/Vane/blob/9e8d883768c43520464345fefe58654f5cee451b/public/icon.png) from the Vane repo.

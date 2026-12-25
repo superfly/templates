@@ -9,7 +9,7 @@ source = "https://github.com/jenkinsci/jenkins"
 
 [[steps]]
 title = "Get the setup password"
-text = "Finish the setup now, right after the deploy. This command prints the password that the setup page asks for."
+text = "Finish the setup now, right after the deploy. This command prints the password that the setup page asks for. It needs flyctl on your computer."
 copy = 'fly ssh console -a ${app.name} -C "cat /var/jenkins_home/secrets/initialAdminPassword"'
 
 [[steps]]

@@ -43,7 +43,7 @@ Two builds run at the same time on the server itself, which suits shell scripts,
 
 ## Why run Jenkins on Fly.io
 
-- **Webhooks always get an answer.** The server doesn't go to sleep, so a push at midnight starts a build at midnight.
+- **No sleep between builds.** The server stays on, so a push at midnight starts a build at midnight.
 - **Closed from the first minute.** Jenkins asks for a password that only you can read, before anybody can set it up.
 - **A fixed price.** Run ten builds a day or five hundred. The server costs the same.
 - **More power when you need it.** Change one line to give your builds more memory.
@@ -51,7 +51,7 @@ Two builds run at the same time on the server itself, which suits shell scripts,
 
 ## After you deploy
 
-1. Run the command that prints the setup password, and finish the setup right away.
+1. Run the command that prints the setup password. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer. Then finish the setup right away.
 2. Choose the suggested plugins, and make your admin account.
 3. Make a new item, choose Multibranch Pipeline, and point it at your repository.
 4. Add a `Jenkinsfile` to the repository, and push.
@@ -82,7 +82,7 @@ Yes. Everything is in one folder, the Jenkins home. Copy it to the new server, a
 
 ### How much memory does Jenkins need?
 
-The template starts with 2 GB, which is good for a small team and two builds at a time. For more builds at once, add memory or an agent.
+The Machine in this template is good for a small team and two builds at a time. For more builds at once, add memory or an agent.
 
 ### Is Jenkins still worth it?
 

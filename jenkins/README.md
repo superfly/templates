@@ -17,7 +17,7 @@ About $14.14 in Ashburn (`iad`): $13.39 for the Machine and $0.75 for the volume
 
 Do this right after the deploy.
 
-1. Get the setup password:
+1. Get the setup password. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer:
 
    ```sh
    fly ssh console -a <app> -C "cat /var/jenkins_home/secrets/initialAdminPassword"

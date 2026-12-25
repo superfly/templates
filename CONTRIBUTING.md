@@ -122,7 +122,7 @@ The files that build an image are in `sprite-images/`, not in the template's fol
 | File | What it does |
 |---|---|
 | `<id>.sh` | Runs on a new Sprite with the version in `VERSION`, and writes the image to `$OUT/app.sqfs`. The template's `sprite/` folder is beside it. |
-| `<id>.licenses.toml` | The license, or a link to its text, for each package that doesn't include its own. |
+| `<id>.licenses.toml`, or `<id>.licenses.json` for an npm app | The license, or a link to its text, for each package that doesn't include its own. |
 | `<id>.allow` | Files that look like they hold a secret but are public, such as an example key in a package. |
 
 To build and publish an image:
@@ -135,7 +135,7 @@ You need to be signed in with `fly`, and have the AWS CLI, Python 3 and a key fo
 
 - **Nothing from a first start goes in an image:** no database, key, password or setting. Every Sprite would get the same one.
 - **The user's data stays outside it,** in a normal folder. Use the app's own settings to move each folder it writes to.
-- **Read the license of everything in it.** An image gives out copies. The build stops at a license that `notices.py` doesn't know. Leave out what Fly.io may not give out, and have `setup.sh` install it at the launch, as Open WebUI's does with `av`.
+- **Read the license of everything in it.** An image gives out copies. The build stops at a license that `notices.py`, or `notices.mjs` for an npm app, doesn't know. Leave out what Fly.io may not give out, and have `setup.sh` install it at the launch, as Open WebUI's does with `av` and Paperclip's with the Claude SDK.
 - **A published image never changes.** To build one again, give it a new version, such as `0.14.3-2`.
 
 Then put the version and the SHA-256 in `setup.sh`, and test the launch on Sprites 1 and on Sprites 2: once with the image, and once with a wrong SHA-256, so the install runs too. Test an update from the version before it as well.

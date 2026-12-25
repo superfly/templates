@@ -35,7 +35,7 @@ Temporal is a system for developers who write long-running processes in code, wi
 
 n8n Cloud is n8n's own hosted version. n8n runs the servers, and its plans are priced by executions a month, where one run of a workflow is one execution. It's the quickest way to try n8n.
 
-Self-hosting makes sense when volume grows. The free Community edition has no limit on executions, and queue mode with workers is part of it. A few things for larger companies need a paid license on your own server too: SSO, shared projects, more than one main process, and the page that shows your workers in the editor. See n8n's [pricing page](https://n8n.io/pricing/) for the plans.
+Self-hosting makes sense when volume grows. The free Community edition has no limit on executions, and queue mode with workers is part of it. A few things for larger companies need a paid license on your own server too: SSO, sharing workflows and projects between people, more than one main process, and the page that shows your workers in the editor. See n8n's [pricing page](https://n8n.io/pricing/) for the plans.
 
 ## Hosting n8n with workers on Fly.io
 
@@ -46,7 +46,7 @@ The launch generates one encryption key and gives it to both processes, so the w
 ## Why run n8n with workers on Fly.io
 
 - **Four parts, one launch.** Queue mode normally means a main process, a worker, Redis and Postgres to connect by hand. Here they're connected when the app starts.
-- **Webhooks always get an answer.** The Machine stays on behind an HTTPS address, so nothing has to wake up first.
+- **No cold start for a webhook.** The Machine stays on behind an HTTPS address, so nothing has to wake up first.
 - **Grow one step at a time.** All containers share the one Machine. Give it more CPU and memory, or let the worker take more jobs at once. When you outgrow it, move the queue to an app of its own and run workers on more Machines.
 - **A database with backups.** Managed Postgres keeps your workflows and run history off the Machine, encrypted and backed up every day.
 - **Close to your other apps.** Workflows can call private services in your Fly.io organization with no public address.

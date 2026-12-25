@@ -12,6 +12,7 @@ redis = "fixed-250mb"
 
 [secrets]
 SECRET_KEY = "${random:48}"
+SANDBOX_JWT_SECRET = "${random:48}"
 # Teable stops at start when the URL has no port, so the URL is built from its parts.
 PRISMA_DATABASE_URL = "postgresql://${postgres.user}:${postgres.password}@${postgres.host}:${postgres.port}/${postgres.database}"
 BACKEND_CACHE_REDIS_URI = "${redis.url}"

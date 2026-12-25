@@ -8,7 +8,7 @@
 - **One volume:** 1 GB at `/app/.assets`, for attachments.
 - **One Managed Postgres cluster** on the Developer plan, for your tables and accounts.
 - **One Upstash Redis database** on the Fixed 250MB plan, with eviction off. It carries the cache, the job queues and live updates.
-- **One generated secret:** `SECRET_KEY`, which signs sessions and encrypts saved credentials.
+- **Two generated secrets:** `SECRET_KEY` signs sessions and encrypts saved credentials. `SANDBOX_JWT_SECRET` signs the tokens for Teable's script sandbox. Without it, Teable uses a publicly known default.
 
 Destroying the app leaves Postgres and Redis, which keep costing money until you destroy them too.
 
@@ -23,11 +23,13 @@ About $27.54 in Ashburn (`iad`): $13.39 for the Machine, $0.15 for the volume, $
 
 ## What the free edition leaves out
 
-The image holds the complete product and runs free without a license key, with no limit on rows, attachments or record history. These need a paid license: automations, the authority matrix (permissions for each table, field and record), user groups, row coloring, button fields, single sign-on and audit logs. AI chat, AI fields and the App Builder also need Teable's larger deployment, which this template doesn't create. [Teable's pricing page](https://teable.ai/pricing) has the list.
+The image holds the complete product and runs free without a license key, with no limit on rows, attachments or record history. These need a paid license: automations, the authority matrix (permissions for each table, field and record), user groups, row coloring, button fields, single sign-on, audit logs, and the Users and Spaces pages in System Admin. AI chat, AI fields and the App Builder also need Teable's larger deployment, which this template doesn't create. [Teable's pricing page](https://teable.ai/pricing) has the list.
 
 ## Known limits
 
 - **2 GB is the size for a small team.** About 670 MB stays free. Teable's docs ask for 4 GB for a server that also runs Postgres and Redis, up to 50 users. For more people, raise `memory` in `fly.toml`.
+- **A restart takes Teable offline for 1 to 3.5 minutes.** It is longest right after another restart, while the shared CPU has no burst left.
+- **Ports 3002 and 7070 are for Teable itself:** the web pages and the script sandbox. They listen on IPv4 only, so neither the internet nor your private network reaches them.
 - **Postgres holds up to 5 GB** and 20 connections on the Developer plan.
 - **Never change `SECRET_KEY`.** Teable encrypts saved credentials with it.
 - **No email** until the admin adds a mail server under System Admin > Instance settings > Email.

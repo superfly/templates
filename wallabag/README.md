@@ -67,7 +67,7 @@ Then open **Internal Settings** in the account menu, set **Enable authentication
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 40 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 40 s |
 
 The default login worked once, the password change stopped it, and a wrong password was refused. A stranger was sent to the sign-in page. Articles from five sites came in with their text. A Pocket export file came in with its tags. A client of the phone apps' API saved articles, and a call without a token was refused. The articles, the password and a site login survived a restart and a redeploy. The `migrate` and password commands above ran. Ten people loading the list for 30 seconds had no errors, with about 80 MB free.
 

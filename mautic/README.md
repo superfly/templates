@@ -70,6 +70,7 @@ A segment email goes to the people who are in the segment at its start time. So 
   The settings and uploads are files, so copy them too: `fly ssh sftp get --container mautic /var/www/html/config/local.php` and `fly ssh sftp get --container mautic -R /var/www/html/config/media`. `local.php` holds passwords and the key that Mautic encrypts with, so keep it safe.
 - **Restore the database:** `fly ssh console --container mariadb -C "sh -c 'mariadb -u root -p\$MARIADB_ROOT_PASSWORD mautic'" < mautic.sql`.
 - **Update Mautic:** back up first. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, and on the two Mautic `image` lines in `containers.json`. All three must match. Then run `fly deploy`. A new tag with the old digest deploys the old version. Mautic updates its database when it starts.
+- **Compare the worker's settings on each update.** The template replaces the image's `/etc/supervisor/conf.d/supervisord.conf` with its own copy. Read the new image's file with `docker run --rm --entrypoint cat <image> /etc/supervisor/conf.d/supervisord.conf`, and copy over anything new.
 - **Update MariaDB:** change its `image` line in `containers.json`, and stay on version 11.8. After a dashboard launch, the containers are in the `machine_config` line of `fly.toml`.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then change **Site URL** under **Configuration**, **System Settings**, because links in your emails use it.
 

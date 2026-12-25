@@ -1,0 +1,29 @@
+format = 1
+
+name = "KitchenOwl"
+summary = "Shared shopping lists, recipes, meal plans and expenses for a household"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://kitchenowl.org"
+source = "https://github.com/TomBursch/kitchenowl"
+
+[secrets]
+JWT_SECRET_KEY = "${random:48}"
+
+[[steps]]
+title = "Create your account now"
+text = "The first person to open this page becomes the admin."
+link = "${app.url}"
+link_text = "Open KitchenOwl"
+
+[[steps]]
+title = "Get the phone app"
+text = "Install KitchenOwl from your app store, and type this address as the server."
+link = "https://kitchenowl.org"
+link_text = "Find the apps"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The shopping list syncs between phones at any hour."

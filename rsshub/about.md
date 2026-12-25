@@ -31,7 +31,7 @@ RSSHub is one Node.js server with no accounts and no database. When your reader 
 ## Why run RSSHub on Fly.io
 
 - **Your reader can check at any hour.** The Machine stays on, and hosted readers such as Feedly or Inoreader can reach its public HTTPS address.
-- **It's yours alone.** Nobody else's traffic gets your server blocked or slows it down.
+- **It's yours alone.** Every feed needs your key, so strangers can't use your server or slow your feeds down.
 - **Your keys are kept safe.** Tokens and cookies for the sites that need them go in Fly.io's encrypted secrets vault, not in a file.
 - **Nothing to back up.** There's no data on the server. Save your access key and your settings, and you can make it again in minutes.
 
@@ -64,7 +64,7 @@ Yes. RSSHub makes feeds, and a reader shows them. FreshRSS is a good match, and 
 
 ### Can I follow X, Instagram or YouTube?
 
-There are routes for all three. Several need a key or a cookie from an account of yours, and RSSHub's docs say which. Social networks change often, so those routes break more than the others.
+There are routes for all three. Several need a key or a cookie from an account of yours, and RSSHub's docs say which. Social networks change often, so those routes break more than the others. Instagram and X can also restrict an account that a program reads with, so don't use one that you can't lose.
 
 ### Why does a route return an error?
 

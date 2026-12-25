@@ -27,7 +27,7 @@ linkding is a fast, plain list of links with tags and search. It needs very litt
 
 ## Karakeep Cloud or self-hosting
 
-Karakeep Cloud is run by the people who make Karakeep. It includes search and AI tags with no setup. It has a small free plan to try and a paid plan for bigger collections, and Karakeep's [pricing page](https://karakeep.app/pricing) lists both.
+Karakeep Cloud is run by the people who make Karakeep. It includes search and AI tags with no setup. It has a small free plan to try and a paid plan for bigger collections, and Karakeep's [pricing page](https://karakeep.com/pricing/) lists both.
 
 Self-hosting has no limit on bookmarks, and your reading history stays with you. This template starts with the parts that most people need first: saving, reading, lists, notes, highlights and copies of pages. Search and AI tags are left out to keep the server small. You can add AI tags with your own OpenAI key. If search across thousands of pages is what you're after, begin with Karakeep Cloud.
 
@@ -91,7 +91,7 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine with bot
 
 ## Links
 
-- [Karakeep website](https://karakeep.app)
+- [Karakeep website](https://karakeep.com)
 - [Karakeep source on GitHub](https://github.com/karakeep-app/karakeep)
 - [Karakeep docs](https://docs.karakeep.com)
 - [Reset a lost password](https://docs.karakeep.com/administration/FAQ)

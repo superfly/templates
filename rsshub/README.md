@@ -37,6 +37,7 @@ RSSHub has no accounts.
 - **Share one feed:** never share an address with `key=` in it, because the key opens every route. Replace `key=<key>` with `code=<code>`, the MD5 of the path plus the key: `printf '%s' '/hackernews/best<key>' | md5sum` (`md5 -q` on a Mac). It opens that path only.
 - **Add options to a feed's address,** joined with `&`: `filter_title=AI` keeps matching items, `limit=10` cuts the list, and `format=json` returns JSON.
 - **Hide the route list:** the home page is open to anyone and lists the kinds of routes you use, without account names or your key. Set `DEBUG_INFO = "false"` under `[env]` in `fly.toml` and run `fly deploy`.
+- **Cookies from Instagram or X:** both forbid scraping and can restrict the account that the cookie belongs to. Don't use an account that you can't lose.
 - **Sites that refuse servers:** RSSHub can send requests through a proxy that you set in `PROXY_URI`.
 - **Routes that need a browser:** change the tag and digest to a `chromium-bundled-<date>` image, and raise `memory` under `[[vm]]` in `fly.toml`.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. RSSHub needs no change.

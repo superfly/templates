@@ -8,7 +8,7 @@
 - **One volume:** 10 GB at `/var/lib/postgresql`, for the photos (`immich` in it) and the database. It grows by 10 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One generated secret:** `DB_PASSWORD`, for the database.
 
-Valkey and the machine-learning service listen only inside the Machine. Other apps in your organization can reach the database over the private network, and it refuses them without the password.
+Valkey and the machine-learning service listen only inside the Machine. Other apps in your organization can reach the database over the private network, and it refuses them without the password. Immich's background worker also opens one port there, with a new random number at each start. It answers 404 to every request, and Immich has no setting that closes only this port.
 
 Destroying the app deletes the volume, with all photos.
 

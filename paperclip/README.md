@@ -33,7 +33,6 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **Keep the tab open while agents work.** A running process doesn't keep a Sprite awake, only an open connection does. Schedules and routines don't fire while it sleeps. To let a long run finish after you leave, hold the Sprite awake for up to an hour first. In the Sprite, run `sprite-env curl -X PUT /v1/tasks/agent -d '{"expire":"1h"}'`, or `sprite-env keep-awake --for 1h` if it runs on Sprites 2.
 - **Agents run commands on the Sprite.** Anyone who can assign them work can do the same, and spend your API keys.
-- **A Claude agent on the default model fails its first run.** Paperclip 2026.1221.0 brings Claude Code 2.1.257, and Claude Opus 5.5 needs 2.1.280 or newer. To fix it, open the agent, choose **Harness / Runtime**, set **Execution engine** to **Claude CLI** and save. The agent then runs the newer Claude Code that is already on the Sprite.
 - **The keys are set on the first run only.** To change them, edit `~/.config/paperclip-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
 - **A restart takes 20 to 35 seconds,** also after the Sprite sleeps for a long time.
 - **Usage reports are on.** Paperclip sends anonymous usage data to its makers. To stop it, add the line `PAPERCLIP_TELEMETRY_DISABLED=1` to the same file and restart the service.
@@ -54,7 +53,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **"Claim this instance" doesn't show.** Someone has claimed it. Ask them for an invite.
 - **An agent stops at once.** Its key or sign-in is missing. The run's log in Paperclip names what it needs.
-- **The launch says that the prebuilt image isn't available.** The script installs Paperclip in its place. Wait for the line "Paperclip 2026.1221.0 is ready."
+- **The launch says that the prebuilt image isn't available.** The script installs Paperclip in its place. Wait for the line "Paperclip 2026.1221.0-2 is ready."
 - **The page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
 
 ## Last tested
@@ -67,6 +66,8 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 | Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 5 min 16 s |
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
+
+With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI.
 
 An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update to a version that couldn't start went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
 

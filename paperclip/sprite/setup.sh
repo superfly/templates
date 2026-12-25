@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE_VERSION=2026.1221.0
+IMAGE_VERSION=2026.1221.0-2
 VERSION="${VERSION:-$IMAGE_VERSION}"
-IMAGE_SHA256=da0142fab50e063d9995a9643ec334c8adc8310161334fd8d6283942eda67363
+IMAGE_SHA256=77675067a3ea50b5a9806fdbf74ce9fae86a8dd341144d7f36bedc9d2168a3aa
 IMAGES=https://fly-template-images.t3.tigrisfiles.io/images
 PORT=3100
 DATA="$HOME/.paperclip"
@@ -15,8 +15,20 @@ RUNNING='bin/paperclipai onboard|@embedded-postgres/.*/bin/postgres'
 
 install_app() {
   rm -rf "$APP" "$APP.new"
-  npm install --global --prefix "$APP.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
-    --allow-scripts=@embedded-postgres/linux-x64,@paperclipai/server,opencode-ai "paperclipai@${VERSION%-*}" &&
+  mkdir -p "$APP.new"
+  # npm ignores Paperclip's own overrides, and then its agents are too old for their default models: https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/package.json#L131
+  cat > "$APP.new/package.json" <<'JSON'
+{
+  "private": true,
+  "allowScripts": { "@embedded-postgres/linux-x64": true, "@paperclipai/server": true, "opencode-ai": true },
+  "overrides": {
+    "@agentclientprotocol/claude-agent-acp@0.73.0": { "@anthropic-ai/claude-agent-sdk": "0.3.328" },
+    "@agentclientprotocol/codex-acp@1.6.2": { "@openai/codex": "0.177.4" }
+  }
+}
+JSON
+  npm install --prefix "$APP.new" --legacy-peer-deps --no-fund --no-audit --loglevel=error \
+    "paperclipai@${VERSION%-*}" &&
     mv "$APP.new" "$APP"
 }
 
@@ -67,7 +79,7 @@ use_image() {
   fetch_packages @cursor/ || return 1
   {
     fetch_packages @anthropic-ai/ & sdks=$!
-    "$APP/node/bin/node" "$APP/lib/node_modules/paperclipai/node_modules/@paperclipai/server/scripts/install-copilot-assets.mjs" >/dev/null &&
+    "$APP/node/bin/node" "$APP/node_modules/@paperclipai/server/scripts/install-copilot-assets.mjs" >/dev/null &&
       wait "$sdks" && touch "$NEW/packages/ready"
   } &
   packages=$!
@@ -92,7 +104,7 @@ stop() {
 }
 
 start() {
-  local run="'$BUNDLE/current/app/bin/paperclipai'"
+  local run="'$BUNDLE/current/app/node_modules/.bin/paperclipai'"
   [ ! -f "$BUNDLE/versions/$1/app.sqfs" ] || run="'$BUNDLE/current/app/node/bin/node' $run"
   ln -sfn "versions/$1" "$BUNDLE/current"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
@@ -151,7 +163,7 @@ while read -r dir _; do
 done < app/launch-packages.txt
 SH
 packages=
-if [ -f "$NEW/app.sqfs" ] || [ ! -x "$APP/bin/paperclipai" ]; then
+if [ -f "$NEW/app.sqfs" ] || [ ! -x "$APP/node_modules/.bin/paperclipai" ]; then
   use_image || install_without_image
 fi
 

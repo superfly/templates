@@ -6,6 +6,7 @@ swap_size_mb = 512
 [deploy]
   # Superset can't start without these two commands. They are from its docker-init.sh.
   release_command = "sh -c 'superset db upgrade && superset init'"
+  release_command_timeout = "10m"
 
   [deploy.release_command_vm]
     size = "shared-cpu-2x"

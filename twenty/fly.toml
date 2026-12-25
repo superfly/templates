@@ -8,7 +8,6 @@ machine_config = "containers.json"
   image = "twentycrm/twenty:v2.75.0@sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
 
 [deploy]
-  # The first start builds the database before Twenty answers.
   wait_timeout = "10m"
 
 [env]

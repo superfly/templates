@@ -51,7 +51,7 @@ Registration is closed. Add people under **Settings > Users**, or open registrat
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.38 | `iad` | 49 s |
+| Dec 25, 2026 | v0.5.42 | `iad` | 47 s |
 
 The default login stopped working after the password and email change. A shelf, a book, a page with a picture, the search and a PDF of the book worked. A visitor who wasn't signed in got the sign-in page for all of them, the picture included. After 7 wrong passwords, the right one was refused for a while too, and the audit log had the visitor's own address. Everything stayed after a restart, which took 20 seconds, and a redeploy. All 414 requests from 10 clients in 20 seconds worked, with 227 MB available. An update from 26.09.3 took 29 seconds and kept the page and the picture.
 

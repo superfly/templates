@@ -3,12 +3,17 @@
 
 [env]
   DATABASE_PROVIDER = "postgresql"
-  # The image turns Redis on by default. Without it, sessions stay in Postgres and the cache in memory.
+  # The image turns Redis on by default. Without it, each session's keys are files in /evolution/instances.
   CACHE_REDIS_ENABLED = "false"
   CACHE_LOCAL_ENABLED = "true"
   # The image's defaults are Portuguese and São Paulo time.
   LANGUAGE = "en"
   TZ = "UTC"
+
+[[mounts]]
+  source = "evolution_instances"
+  destination = "/evolution/instances"
+  initial_size = "1gb"
 
 [http_service]
   internal_port = 8080

@@ -22,7 +22,7 @@ help = "For your account, which you make with one command after the launch."
 
 [[steps]]
 title = "Create your account from your terminal"
-text = "Sign-up is closed, so accounts are made with this command. Your password comes after -p: save it."
+text = "Sign-up is closed, so accounts are made with this command. Save the password after -p. It needs at least 8 characters."
 copy = "fly machine exec '/app/vikunja/vikunja user create -u admin -e ${inputs.FIRST_EMAIL} -p ${secrets.FIRST_PASSWORD}' -a ${app.name}"
 
 [[steps]]

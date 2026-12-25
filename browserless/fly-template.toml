@@ -17,7 +17,7 @@ copy = "${secrets.TOKEN}"
 
 [[steps]]
 title = "Take your first screenshot"
-text = "Your token is already in it. The first request after a start takes about 30 seconds."
+text = "The first request after a start takes about 30 seconds."
 copy = "curl -X POST '${app.url}/screenshot?token=${secrets.TOKEN}' -H 'Content-Type: application/json' -d '{\"url\":\"https://example.com\"}' -o page.png"
 
 [targets]

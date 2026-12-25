@@ -49,7 +49,7 @@ This template sets up all three. It runs on a Linux VM of its own that sleeps wh
 3. Ask something you'd normally type into a search box, and open a source or two to see how it did.
 4. Bookmark the page, or set it as your browser's start page.
 
-The first setup builds Vane from source, which takes about 12 minutes. The deploy notes below cover updates, backups and sharing with your team.
+The first setup builds Vane from source, which takes 5 to 15 minutes. The deploy notes below cover updates, backups and sharing with your team.
 
 ## Questions
 

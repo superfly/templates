@@ -9,6 +9,12 @@
 - **Two generated secrets:** `DATA_ENCRYPTION_KEY`, which encrypts the sign-in settings in the database, and `WEBAPP_SERVER_SIGNING_SECRET`, which signs what the desktop app downloads.
 - **An HTTPS address:** the app is at `/`, the admin dashboard at `/admin` and the API at `/backend`.
 
+Other apps in your organization can reach these ports on the private network:
+
+- **80:** Hoppscotch itself.
+- **8080:** its API. The public address has it too, at `/backend`.
+- **3200:** the download server for the desktop app. The public address has it too, at `/desktop-app-server`.
+
 ## Monthly cost
 
 About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4.00 for Postgres. Outbound data is extra, and so is an email service.

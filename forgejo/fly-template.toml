@@ -15,7 +15,8 @@ FORGEJO__server__ROOT_URL = "${app.url}/"
 FORGEJO__server__DOMAIN = "${app.host}"
 
 [[steps]]
-title = "Create your admin account now: the first account becomes the admin"
+title = "Create your admin account"
+text = "Do this now. The first account becomes the admin."
 link = "${app.url}/user/sign_up"
 link_text = "Create the admin account"
 

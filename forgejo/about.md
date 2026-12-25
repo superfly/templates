@@ -7,7 +7,7 @@ This template runs Forgejo on Fly.io with a disk for your repositories and an HT
 - **Keep private work private.** Create as many private repositories as you like, for clients, side projects or a whole organization, with no price per person.
 - **Review changes before they land.** Protect the main branch, ask for approvals, and discuss a pull request line by line.
 - **Leave GitHub without leaving your history.** The importer brings a repository with its issues, pull requests, wiki, labels and releases.
-- **Hold a mirror for the bad day.** Copy a GitHub repository into Forgejo, or push from Forgejo to GitHub, so one locked account doesn't stop your work.
+- **Hold a mirror for the bad day.** Copy a GitHub repository into Forgejo, or push from Forgejo to GitHub, so one locked account doesn't stop your work. To keep a GitHub copy in sync by itself, keep the Machine on. The deploy notes show the setting.
 - **Publish packages beside the code.** One registry holds container images and npm, PyPI, Maven, Cargo and other packages.
 - **Run tests on every push.** Forgejo Actions uses workflow files that look like GitHub's, on a runner you add.
 
@@ -33,7 +33,7 @@ A server of your own is for the rest: client code, company projects and anything
 
 ## Hosting Forgejo on Fly.io
 
-This template runs Forgejo from its official image on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the repositories, the database and the settings. The next page view or `git pull` starts it again. The version is Forgejo's long-term support release, which gets security fixes for more than a year. The launch sets the app's HTTPS address as the clone address and generates the key that encrypts saved secrets, so there is no setup page to fill in.
+This template runs Forgejo from its official image on one VM that stops when nobody uses it, which Fly.io calls a Machine, with a disk of its own, a Volume, for the repositories, the database and the settings. The next page view or `git pull` starts it again. The version is Forgejo's long-term support release, which gets security fixes for longer than the regular releases. The launch sets the app's HTTPS address as the clone address and generates the key that encrypts saved secrets, so there is no setup page to fill in.
 
 ## Why run Forgejo on Fly.io
 

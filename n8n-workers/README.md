@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-2x` with 2 GB, always on, with three containers. `n8n` has the editor, webhooks and schedules. `worker` runs the workflows, up to 10 at a time. `valkey`, a free Redis-compatible store, holds the queue.
 - **One 1 GB volume** for Valkey. It writes each job there within a second, so waiting jobs are kept through a restart or a crash.
 - **One Managed Postgres cluster** on the Developer plan. Workflows, credentials, run history and files from workflows go there.
-- **One generated secret:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n. Both n8n containers use it.
+- **One generated secret:** `N8N_ENCRYPTION_KEY`, which encrypts the credentials you save in n8n. Both n8n containers use it. Six more secrets, `N8N_SMTP_*`, wait for your mail server.
 
 Valkey listens on `127.0.0.1` only, so nothing outside the Machine can reach it.
 
@@ -23,6 +23,16 @@ About $17.54 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres and $0.
 2. Save a copy of the encryption key: `fly ssh console -a <app> -C "printenv N8N_ENCRYPTION_KEY"`
 3. Build a workflow and publish it. Its webhook URL already uses the app's address, and the worker runs it.
 
+## Email
+
+Invites and password resets need a mail server. This command connects yours and restarts the app:
+
+```sh
+fly secrets set -a <app> N8N_SMTP_HOST=smtp.example.com N8N_SMTP_USER=<user name> N8N_SMTP_PASS=<password> N8N_SMTP_SENDER=n8n@example.com
+```
+
+It uses port 465. For port 587, add `N8N_SMTP_PORT=587 N8N_SMTP_SSL=false`.
+
 ## Known limits
 
 - **Never change `N8N_ENCRYPTION_KEY`.** n8n can't read its saved credentials without it.
@@ -32,7 +42,7 @@ About $17.54 in Ashburn (`iad`): $13.39 for the Machine, $4 for Postgres and $0.
 - **Postgres can fill up.** The Developer plan holds up to 5 GB, and files from workflows count. A full disk takes the database down.
 - **Community nodes are installed again after each deploy,** because a deploy resets the Machine's own disk. n8n does it by itself.
 - **Code nodes run JavaScript only.** Python needs a separate runner.
-- **No email.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password until you add n8n's SMTP settings.
+- **No email until you connect a mail server.** n8n gives you invite links to send yourself, and nobody can reset a forgotten password. See [Email](#email).
 - Not tested: workers on other Machines and a custom domain.
 
 ## Run more at once
@@ -65,6 +75,6 @@ The containers are in `containers.json` here. After a launch, they are in the `m
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 2 min 39 s |
 
-The first visitor made the owner account, and a second owner sign-up was refused. A webhook workflow with a Code node ran on the worker and saved a file. 10 callers sent 200 webhooks with no errors, and most got their answer within half a second. With 300 slow jobs sent, Valkey was stopped hard and the Machine was restarted, and no job was lost. With a second worker container and `--concurrency=20`, all 25 ran at the same time.
+The first visitor made the owner account, and a second owner sign-up was refused. A webhook workflow with a Code node ran on the worker and saved a file. 10 callers sent 200 webhooks with no errors, and most got their answer within half a second. With 300 slow jobs sent, Valkey was stopped hard and the Machine was restarted, and no job was lost. With a second worker container and `--concurrency=20`, all 25 ran at the same time. With the command under Email, a password reset and an invite reached a test mail server on port 465.
 
 The logo is [`favicon.svg`](https://github.com/n8n-io/n8n/blob/ce207cc39159a1cc78720759dd7f7f4807ba9a1c/packages/%40n8n/backend-docs-site/public/favicon.svg) from the n8n repo.

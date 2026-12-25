@@ -42,9 +42,9 @@ The template installs Paperclip, starts it with sign-in turned on, and hands it 
 ## After you deploy
 
 1. Open Paperclip, create your account and claim the instance. The first person to claim it is the admin.
-2. Create a company and give it a goal.
-3. Hire your first agent. Choose Claude Code or Codex, and set its budget.
-4. Write a task, assign it, and keep the tab open while it runs. The Sprite sleeps after you leave, and that interrupts the run.
+2. Name your organization and your first agent.
+3. Connect a model: sign in with a Claude or ChatGPT subscription, or paste an API key. Paperclip needs one of them to finish its setup.
+4. Set the agent's budget, give it a task, and keep the tab open while it runs. The Sprite sleeps after you leave, and that interrupts the run.
 
 The deploy notes below cover teammates, model keys, updates and backups.
 
@@ -52,7 +52,7 @@ The deploy notes below cover teammates, model keys, updates and backups.
 
 ### Is Paperclip free?
 
-Yes. Paperclip is open source under the MIT license, and you don't need a Paperclip account to run it. You pay Fly.io for the hours your Sprite is awake, and your model provider for what the agents use.
+Yes. Paperclip is open source under the MIT license, and you don't need a Paperclip account to run it. You do need one model key or subscription, such as Claude or ChatGPT. You pay Fly.io for the hours your Sprite is awake, and your model provider for what the agents use.
 
 ### How much does it cost to self-host Paperclip?
 
@@ -80,7 +80,7 @@ Treat them like a new hire with a laptop. Here that laptop is a separate VM with
 
 ## Deploy Paperclip on Fly.io
 
-Choose Deploy, pick a name, and add a model key if you have one. Fly.io sets up the computer, the agents and a private address. Then claim your instance, write down a goal and hire your first agent.
+Choose Deploy and pick a name. Have a model key or a Claude or ChatGPT subscription ready, because Paperclip's setup asks for one. Fly.io sets up the computer, the agents and a private address. Then claim your instance, connect your model and give your first agent a task.
 
 ## Links
 

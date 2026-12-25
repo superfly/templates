@@ -11,7 +11,7 @@ Paperclip's official image is too large for a Machine. The launch stops with "No
 - **One Sprite** at the default size. `sprite/setup.sh` installs Paperclip from npm and starts it as a service, with sign-in turned on.
 - **Paperclip's own Postgres,** on the Sprite's disk, with a backup every hour next to it. Paperclip can use an outside database through `DATABASE_URL`. The template keeps the built-in one, because the agents' files are on the same disk and one checkpoint saves both.
 
-It asks for an Anthropic and an OpenAI API key. Both are optional, and you can add keys later in Paperclip.
+**Paperclip needs one model key or subscription.** Its setup stops at **Connect a model** until you sign in with a subscription, such as Claude or ChatGPT, or paste an API key. The launch also asks for an Anthropic and an OpenAI key, for your agents. You can leave those empty, because the setup asks again either way.
 
 The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
 
@@ -24,7 +24,9 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 1. Open the app's URL, and sign in to Fly.io if the browser asks.
 2. Create an account in Paperclip with your email address and a password. Nothing is sent to the address.
 3. Choose **Claim this instance**. The first person to do this is the admin, so do it right after the deploy.
-4. Create a company, hire an agent and give it a task.
+4. Name your organization and your first agent.
+5. At **Connect a model**, choose Claude or OpenAI and sign in with your subscription, or choose **Use API key instead** and paste a key. The window has no way to skip this step, and **Next** stays grey without one of them.
+6. Choose **Get started** and tell the agent what to do first.
 
 ## Known limits
 
@@ -33,7 +35,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The keys are set on the first run only.** To change them, edit `~/.config/paperclip-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
 - **A restart takes about 25 seconds,** and up to about a minute soon after the launch.
 - **Usage reports are on.** Paperclip sends anonymous usage data to its makers. To stop it, add the line `PAPERCLIP_TELEMETRY_DISABLED=1` to the same file and restart the service.
-- Not tested: a real answer from a model (the tests used a placeholder key), an upgrade, and the two Sprites 2 commands on this page.
+- Not tested: the end of **Connect a model** and a real answer from a model (the tests had no real key), an upgrade, and the two Sprites 2 commands on this page.
 
 ## Update and back up
 
@@ -42,7 +44,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
 - **Close sign-up:** when everyone has an account, add the line `PAPERCLIP_AUTH_DISABLE_SIGN_UP=true` to `settings.env` and restart the service.
-- **Use a Claude or ChatGPT subscription:** run `claude` or `codex` in `fly sprites console -s <name>` and sign in there.
+- **Use a Claude or ChatGPT subscription:** sign in at **Connect a model** in the first setup, or in the **Connect** step when you add an agent.
 
 ## Troubleshooting
 

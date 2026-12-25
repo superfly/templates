@@ -13,7 +13,7 @@ type = "password"
 max_bytes = 512
 link = "https://console.anthropic.com/settings/keys"
 link_text = "Get a key"
-help = "Optional. For agents that run Claude Code. You can add it later in Paperclip."
+help = "For agents that run Claude Code. Paperclip needs one model key or subscription, and its setup asks for it again."
 
 [inputs.OPENAI_API_KEY]
 label = "OpenAI API key"
@@ -21,7 +21,7 @@ type = "password"
 max_bytes = 512
 link = "https://platform.openai.com/api-keys"
 link_text = "Get a key"
-help = "Optional. For agents that run Codex. You can add it later in Paperclip."
+help = "For agents that run Codex. Paperclip needs one model key or subscription, and its setup asks for it again."
 
 [[steps]]
 title = "Create your account and claim the instance"

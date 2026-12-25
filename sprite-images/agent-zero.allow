@@ -1,0 +1,5 @@
+./venv-a0/lib/python3.12/site-packages/boto3/examples/cloudfront.rst
+./venv-a0/lib/python3.12/site-packages/botocore/data/iam/2010-05-08/examples-1.json
+./venv-a0/lib/python3.12/site-packages/botocore/data/sts/2011-06-15/examples-1.json
+./venv-a0/lib/python3.12/site-packages/litellm/policy_templates_backup.json
+./venv-a0/lib/python3.12/site-packages/transformers/testing_utils.py

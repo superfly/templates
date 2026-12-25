@@ -23,6 +23,7 @@ About $11.84 in Ashburn (`iad`): $7.39 for the Machine, $0.45 for the volume and
 2. Put your own email in your profile. The first one is a placeholder.
 3. Under **Admin > Settings > Users**, choose who can register. At first, anyone can. **Registration Type** can also ask for an invitation or close registration.
 4. Under **Admin > Settings > Email**, turn on **SMTP Transport** and enter your provider's server, username and password.
+5. A new forum's dashboard shows a red **Restart required**. Choose **Restart** at the bottom left once, when you finish the settings. The notice goes away, and the forum is back after a few seconds.
 
 ## Known limits
 

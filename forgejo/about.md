@@ -39,7 +39,7 @@ This template runs Forgejo from its official image on one VM that stops when nob
 
 - **A quiet Git server costs almost nothing.** Most repositories sleep at night and on weekends. The Machine stops, and you pay for the disk until the next `git` command wakes it.
 - **Clone addresses work the first time.** Forgejo knows its public address from the start, so the link you copy is the link that works.
-- **Your code is on an encrypted disk.** The Volume is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
+- **Your code is on an encrypted disk that grows with it.** The Volume gets bigger by itself when it fills up, is encrypted at rest, and Fly.io takes a snapshot of it every day and keeps each one for 5 days.
 - **You choose the country.** Pick the region where your code should live, which helps when a client or a law asks where it is.
 - **New accounts wait for you.** Strangers can ask for an account, and nothing happens until you approve it.
 

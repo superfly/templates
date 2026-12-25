@@ -11,6 +11,9 @@
   source = "forgejo_data"
   destination = "/data"
   initial_size = "1gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "50gb"
 
 [http_service]
   internal_port = 3000

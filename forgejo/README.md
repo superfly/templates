@@ -5,14 +5,14 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-1x` with 512 MB. It stops when nobody uses it and starts again on the next visit or `git` command.
-- **One volume:** 1 GB at `/data`, for the repositories, the SQLite database and the settings.
+- **One volume:** 1 GB at `/data`, for the repositories, the SQLite database and the settings. It grows by itself, 1 GB at a time, up to 50 GB. To allow more, raise `auto_extend_size_limit` in `fly.toml` and deploy.
 - **One generated secret:** `FORGEJO__security__SECRET_KEY`, which encrypts saved secrets such as two-factor keys. Keep it: a new one makes them unreadable.
 
 It asks for nothing at launch. There is no setup page: the settings come from `[env]` in `fly.toml`. Destroying the app destroys its volume and the repositories too.
 
 ## Monthly cost
 
-About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. A stopped Machine costs only the volume.
+About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. Each GB that the volume grows adds $0.15. A stopped Machine costs only the volume.
 
 ## First sign-in
 
@@ -46,6 +46,6 @@ About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 f
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 37 s |
 
-The first account became the admin, and a second sign-up couldn't sign in. A private repository pushed over HTTPS stayed after a restart and a redeploy, cloned back, and gave a 404 to a visitor who wasn't signed in. With 10 signed-in visitors at once on the repository page for 30 seconds, every page loaded and 254 MB stayed free. An upgrade from version 14 kept its data in Docker, not on Fly.io.
+The first account became the admin, and a second sign-up couldn't sign in. A private repository pushed over HTTPS stayed after a restart and a redeploy, cloned back, and gave a 404 to a visitor who wasn't signed in. With 10 signed-in visitors at once on the repository page for 30 seconds, every page loaded and 254 MB stayed free. A volume that was 82% full grew from 1 GB to 2 GB by itself, with no restart. An upgrade from version 14 kept its data in Docker, not on Fly.io.
 
 The logo is [`assets/logo.svg`](https://codeberg.org/forgejo/forgejo/src/commit/b5b76c9dfc0191799b67c72a7f35b950d74ebbdd/assets/logo.svg) from the Forgejo repo.

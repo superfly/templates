@@ -6,7 +6,7 @@ This template gives you LibreChat with its database, search and file storage alr
 
 - **Change models mid-chat.** Draft a contract with OpenAI's GPT, then ask Anthropic's Claude to find the holes in it, in the same conversation.
 - **Give a team one place to ask.** Ten people share one API key and pay for tokens, where a subscription would charge for ten seats.
-- **Build an agent for a job.** Write its instructions, give it tools, and share it with the people who need it: one that answers from your price list, or one that turns meeting notes into tickets.
+- **Build an agent for a job.** Write its instructions, give it tools, and share it with the people who need it: one that writes replies in your company's tone, or one that turns meeting notes into tickets.
 - **Connect your tools with MCP.** Let a model look up a customer or open an issue through any MCP server you add.
 - **Find that answer from March.** Search every conversation you've had, whichever model wrote it.
 - **Try an idea twice.** Fork a conversation at any message, take it somewhere else, and keep the original.
@@ -19,7 +19,7 @@ ChatGPT is ready the moment you sign up and gets OpenAI's newest features first.
 
 ### LibreChat vs Open WebUI
 
-Open WebUI is the other big self-hosted chat. It grew up around Ollama and models on your own hardware, and it searches your documents out of the box. Its license asks larger installs to keep the Open WebUI name and logo. LibreChat has the MIT license with no such rule, and puts more weight on agents and on switching between hosted models. Pick Open WebUI if you chat with documents every day or run your own models. Pick LibreChat for agents, many providers and a license without conditions. Fly.io has a template for each.
+Open WebUI is the other big self-hosted chat. It grew up around Ollama and models on your own hardware, and it searches your documents out of the box. This template leaves out LibreChat's own document search, which needs two more services. Its license asks larger installs to keep the Open WebUI name and logo. LibreChat has the MIT license with no such rule, and puts more weight on agents and on switching between hosted models. Pick Open WebUI if you chat with documents every day or run your own models. Pick LibreChat for agents, many providers and a license without conditions. Fly.io has a template for each.
 
 ### LibreChat vs TypingMind
 
@@ -59,7 +59,7 @@ Yes. It is open source under the MIT license, with no paid edition and no charge
 
 ### How much does it cost to self-host LibreChat?
 
-{cost} The software costs nothing, so the cost is the server: here, one Machine and a Volume that hold LibreChat, its database and its search. Model usage is on your AI provider's bill, and for light use it is often less than a chat subscription. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, one Machine and a Volume that hold LibreChat, its database and its search, plus a Tigris bucket for uploads. Model usage is on your AI provider's bill, and for light use it is often less than a chat subscription.
 
 ### What are the alternatives to LibreChat?
 

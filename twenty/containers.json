@@ -13,7 +13,7 @@
       ],
       "healthchecks": [
         {
-          "exec": { "command": ["curl", "-fsS", "http://127.0.0.1:3000/healthz"] },
+          "exec": { "command": ["curl", "-fsS", "http://127.0.0.1:3000/client-config"] },
           "interval": 5,
           "timeout": 5,
           "grace_period": 600,

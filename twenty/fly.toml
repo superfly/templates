@@ -15,6 +15,8 @@ machine_config = "containers.json"
   # Twenty refuses Tigris's own region name, "auto". Tigris accepts this one.
   STORAGE_S3_REGION = "us-east-1"
   PG_POOL_MAX_CONNECTIONS = "4"
+  # In milliseconds. Twenty never resumes a first setup that passes its default of 10 seconds.
+  PG_DATABASE_PRIMARY_TIMEOUT_MS = "60000"
 
 [http_service]
   internal_port = 3000
@@ -24,7 +26,8 @@ machine_config = "containers.json"
   min_machines_running = 1
 
   [[http_service.checks]]
-    path = "/healthz"
+    # /healthz answers 200 even when the database setup failed. This page needs the database.
+    path = "/client-config"
     interval = "15s"
     timeout = "5s"
     grace_period = "60s"

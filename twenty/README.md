@@ -46,6 +46,7 @@ Twenty opens on a workspace with example companies and people. Delete them, or i
 
 ## Troubleshooting
 
+- **The deploy ends unhealthy, or the page says "Unable to load Twenty".** The first database setup didn't finish, and Twenty doesn't resume it. `fly logs -a <app>` shows the step that failed. On a new app with no data, destroy the app and its Postgres cluster, Redis and bucket, then launch again.
 - **The app is slow to answer after a launch.** The first start builds the database. `fly logs -a <app>` shows its progress.
 - **Workflows or imports don't move.** The `worker` container runs them, and it starts only when `web` is healthy. `fly logs -a <app>` shows both.
 - **`ENOTFOUND` in the logs.** `REDIS_URL` lost its `?family=0`. Set it again with that ending.

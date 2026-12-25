@@ -30,7 +30,7 @@ About $14.14 in Ashburn (`iad`), plus Redis use: $13.39 for the Machine and $0.7
 - **No shared scanner folder.** The folder that Paperless-ngx watches is `/data/consume` on the Machine. A scanner can send documents by email or through the API.
 - **AI suggestions and document chat are off.** They need a model provider, and they send your documents' text to it. Turn them on with the `PAPERLESS_AI_*` settings in the app's docs.
 - **A changed secret doesn't change the password.** `PAPERLESS_ADMIN_PASSWORD` only sets the first one. Change it in the app, under **My Profile**.
-- **One Machine only.** The documents and the database are on one volume.
+- **One Machine only.** The documents and the database are on one volume. A restart takes 1 to 3 minutes. It is slowest right after a lot of OCR or an export, when the shared CPU has no burst left.
 - Not tested: mail import, other OCR languages, a custom domain, and an upgrade.
 
 ## Update and back up
@@ -44,6 +44,7 @@ About $14.14 in Ashburn (`iad`), plus Redis use: $13.39 for the Machine and $0.7
 
 ## Troubleshooting
 
+- **`No sanity check tasks found` on the status page** is normal on a new app. It goes away when the first weekly check has run. To check your files sooner, run `fly ssh console -a <app> -C "document_sanity_checker"`. It prints the result, and the mark stays until the weekly check.
 - **`s6-overlay-suexec: fatal: can only run as pid 1` in the logs.** The image isn't running as a container. Keep `machine_config` in `fly.toml`.
 - **"Bad Request (400)" on your own domain.** `PAPERLESS_URL` still holds the old address.
 - **A document has no text, or wrong letters.** The scan is in a language that OCR isn't set to. Set `PAPERLESS_OCR_LANGUAGE`, as above, then reprocess the document from its **Actions** menu.

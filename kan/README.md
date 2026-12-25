@@ -8,7 +8,7 @@
 - **A Managed Postgres cluster** on the Developer plan, for boards, cards and accounts. It has a backup each day, kept for 1 day.
 - **A private Tigris bucket,** for attached files and profile pictures. Kan gives each viewer a link that expires.
 - **One generated secret:** `BETTER_AUTH_SECRET`, which protects sign-ins and stored tokens. Changing it signs everyone out.
-- **An HTTPS address** for the app and the API.
+- **An HTTPS address** for the app and the API. Other apps in your Fly.io organization can also reach the API on port 4000, over the private network. Your data needs a sign-in there too.
 
 ## Monthly cost
 
@@ -18,7 +18,7 @@ About $10.70 in Ashburn (`iad`): $6.70 for the Machine and $4.00 for Postgres. T
 
 1. Open `https://<app>.fly.dev/signup` and create your account with an email address and a password. No email is sent.
 2. Name your workspace. You are its admin.
-3. Open **Members**, choose **Invite**, then **Create invite link**, and send the link to your team. A member sees only the boards they are added to: open a board's options and choose **Manage members**.
+3. Open **Members**, choose **Invite**, then **Create invite link**, and send the link to your team. A member sees only the boards they are added to: open a board's options, choose **Board members**, then **Add member**.
 4. **Close sign-up when everyone is in:** `fly secrets set NEXT_PUBLIC_DISABLE_SIGN_UP=true -a <app>`. Until then, anyone with the address can make an account and a workspace of their own. They can't see your boards.
 
 To add someone later, open sign-up again with `fly secrets unset NEXT_PUBLIC_DISABLE_SIGN_UP -a <app>`. While it is closed, an invite link works only for people who have an account. To keep it open for your company only, set `BETTER_AUTH_ALLOWED_DOMAINS=example.com` instead.

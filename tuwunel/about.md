@@ -18,7 +18,7 @@ Synapse is the best-known Matrix server. New Matrix features arrive there first,
 
 ### Tuwunel vs Discord
 
-Discord is easy to join and has excellent voice channels. One company runs it, holds your messages and makes the rules. With Tuwunel, you choose who joins, how long things are kept and which app people use. Pick Discord for gaming with voice. Pick Tuwunel for a group that wants private text chat and its own rules.
+Discord is easy to join and has excellent voice channels. One company runs it, holds your messages and makes the rules. With Tuwunel, you choose who joins, which app people use, and whether your server talks to others. Pick Discord for gaming with voice. Pick Tuwunel for a group that wants private text chat and its own rules.
 
 ### Tuwunel vs Slack
 

@@ -1,4 +1,4 @@
-Stop answering the same question twice. Apache Answer is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow's private Q&A for teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
+Stop answering the same question twice. Apache Answer is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow for Teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
 
 This template runs Apache Answer on Fly.io with a disk for its data and an HTTPS address. You type your email and a password when you deploy, and the site is ready to use.
 
@@ -15,7 +15,7 @@ This template runs Apache Answer on Fly.io with a disk for its data and an HTTPS
 
 ### Apache Answer vs Stack Overflow for Teams
 
-Stack Overflow's private product, now called Stack Internal, is a hosted service with integrations for Slack and Microsoft Teams, and support for large companies. Its free plan is for a handful of people, and bigger teams talk to sales. Apache Answer gives you the same way of working, with questions, votes, accepted answers and reputation, on a server small enough to fit in Fly.io's Free plan. Pick Stack Internal for a large company that wants a vendor and ready-made integrations. Pick Apache Answer to add everyone you like at no cost per person.
+Stack Overflow's private product, now called Stack Internal, is a hosted service with integrations for Slack and Microsoft Teams, and support for large companies. Its free plan stops at three people, and bigger teams talk to sales. Apache Answer gives you the same way of working, with questions, votes, accepted answers and reputation, on a server small enough to fit in Fly.io's Free plan. Pick Stack Internal for a large company that wants a vendor and ready-made integrations. Pick Apache Answer to add everyone you like at no cost per person.
 
 ### Apache Answer vs Discourse
 

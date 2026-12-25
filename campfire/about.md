@@ -27,7 +27,7 @@ Mattermost is another self-hosted chat, closer to Slack, with threads, channels,
 
 ## Hosting Campfire on Fly.io
 
-Campfire comes as one container that holds the web app, its background jobs and a small Redis. Messages live in a SQLite database and uploads in a folder. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for both. It also gives Campfire each visitor's real address, so a ban or a sign-in limit stops one person and not the whole team.
+Campfire comes as one container that holds the web app, its background jobs and a small Redis. Messages live in a SQLite database and uploads in a folder. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for both. It also gives Campfire each visitor's real address, so a ban or a sign-in limit applies to one network and not to every visitor.
 
 ## Why run Campfire on Fly.io
 

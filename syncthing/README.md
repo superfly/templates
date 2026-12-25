@@ -31,6 +31,18 @@ About $4.94 in Ashburn (`iad`): $2.19 for the Machine, $0.75 for the volume and 
 - **One Machine only.**
 - Not tested: more than a few hundred MB, file versioning, and an upgrade.
 
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. A new version can change the database, and the old image doesn't change it back.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
+- **Back up the server's identity and settings:** `fly ssh sftp get -R /var/syncthing/config`. Keep that copy private: anyone who has it can pose as your server. Fly.io's daily snapshots, kept 5 days, are a second copy.
+- **Set a user and a password** under **Actions > Settings > GUI**. A password alone leaves the page open. Until you set both, anyone in your Fly.io organization who can run `fly proxy` can open the page, and so can the organization's other apps.
+- **Accept folders on the Volume:** use a path such as `~/Photos` on the server.
+- **Keep old files:** edit the folder on the server and pick a type under **File Versioning**. It is off by default.
+- **A copy the server can't read:** when you first share the folder, set an encryption password for the server on the **Sharing** tab on your own computer. The server still sees file sizes, the folder's label and when files change.
+- **Two devices change the same file:** Syncthing keeps both. The older one gets `sync-conflict` in its name.
+
 ## Troubleshooting
 
 - **The device stays "Disconnected".** Check that the address on your computer is `tcp://<app>.fly.dev:22000`, and that `fly ips list -a <app>` shows a dedicated v4 address and no shared one.

@@ -60,7 +60,7 @@ Yes. The software is open source under the AGPL license, with no charge for a ch
 
 ### How much does it cost to self-host LibreTranslate?
 
-The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so light use costs less.
+The software costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so light use costs less. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a LibreTranslate that runs a few hours a day can fit in it.
 
 ### What are the alternatives to LibreTranslate?
 

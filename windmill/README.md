@@ -8,7 +8,7 @@ The image is Windmill's Community Edition. It is free to run as it is, for yours
 
 - **One Machine:** `shared-cpu-1x` with 2 GB and 1 GB of swap, always on.
 - **One volume:** 5 GB at `/var/lib/postgresql`, for the Postgres database. It holds your scripts, flows, apps, secrets and run history. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **One generated secret:** `POSTGRES_PASSWORD`. Postgres listens only inside the Machine and asks for this password. Scripts can't read it.
+- **One generated secret:** `POSTGRES_PASSWORD`. Postgres asks for it on every connection, also from inside the Machine. Other apps in your Fly.io organization can reach the database over the private network, but only with this password, and the internet can't reach it at all. Scripts can't read the password.
 
 Destroying the app also destroys the volume.
 
@@ -64,8 +64,8 @@ Nobody can sign up. Add people under Instance settings > Users, then add them to
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 18 s |
+| Dec 25, 2026 | v0.5.41 | `iad` | 1 min 33 s |
 
-After the setup, the default login was refused. Scripts in Python, TypeScript, Go, Bash and PowerShell, a Postgres query, a two-step flow, a schedule and a webhook all ran. A script that looked for the database password didn't find it. The workspace, a secret and the schedule survived a restart, 60 webhook runs with 10 at once had no failures, and a dump was copied off the volume.
+After the setup, the default login was refused. Scripts in Python, TypeScript, Go, Bash and PowerShell, a Postgres query, a two-step flow, a schedule and a webhook all ran. A script that looked for the database password didn't find it. Without the password, Postgres refused connections from inside the Machine and from another app in the organization. The workspace, a secret and the schedule survived a restart, 60 webhook runs with 10 at once had no failures, and a dump was copied off the volume.
 
 The logo is [`logo.svg`](https://github.com/windmill-labs/windmill/blob/ddbdc1e40b64b316e41446f53401c942374f8688/frontend/static/logo.svg) from the Windmill repo.

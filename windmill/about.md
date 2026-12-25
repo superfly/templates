@@ -92,7 +92,7 @@ Yes. Run `fly certs add <domain>`, point its DNS at the app, and change the base
 
 ### Is my data safe?
 
-Your scripts, results and secrets are in a database that only this app can reach, on a Volume encrypted at rest. Fly.io takes a snapshot of it every day and keeps each one for five days. Keep a copy of your own as well: the deploy notes have the commands.
+Your scripts, results and secrets are in a database that is off the public internet and asks for a password, on a Volume encrypted at rest. Fly.io takes a snapshot of it every day and keeps each one for five days. Keep a copy of your own as well: the deploy notes have the commands.
 
 ## Deploy Windmill on Fly.io
 

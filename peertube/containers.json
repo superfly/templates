@@ -9,7 +9,12 @@
         { "env_var": "PEERTUBE_SECRET", "name": "PEERTUBE_SECRET" },
         { "env_var": "PEERTUBE_ADMIN_EMAIL", "name": "PEERTUBE_ADMIN_EMAIL" },
         { "env_var": "PT_INITIAL_ROOT_PASSWORD", "name": "PT_INITIAL_ROOT_PASSWORD" },
+        { "env_var": "PEERTUBE_SMTP_HOSTNAME", "name": "PEERTUBE_SMTP_HOSTNAME" },
+        { "env_var": "PEERTUBE_SMTP_PORT", "name": "PEERTUBE_SMTP_PORT" },
+        { "env_var": "PEERTUBE_SMTP_TLS", "name": "PEERTUBE_SMTP_TLS" },
+        { "env_var": "PEERTUBE_SMTP_USERNAME", "name": "PEERTUBE_SMTP_USERNAME" },
         { "env_var": "PEERTUBE_SMTP_PASSWORD", "name": "PEERTUBE_SMTP_PASSWORD" },
+        { "env_var": "PEERTUBE_SMTP_FROM", "name": "PEERTUBE_SMTP_FROM" },
         { "env_var": "PEERTUBE_DB_PASSWORD", "name": "POSTGRES_PASSWORD" }
       ],
       "depends_on": [

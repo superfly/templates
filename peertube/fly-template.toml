@@ -14,7 +14,12 @@ POSTGRES_PASSWORD = "${random:32}"
 PGDATA = "/data/postgres"
 PEERTUBE_LOCAL_CONFIG = "/data"
 NODE_CONFIG_DIR = "/app/config:/app/support/docker/production/config:/data"
-PEERTUBE_SMTP_PASSWORD = "none"
+PEERTUBE_SMTP_HOSTNAME = ""
+PEERTUBE_SMTP_PORT = "465"
+PEERTUBE_SMTP_TLS = "true"
+PEERTUBE_SMTP_USERNAME = ""
+PEERTUBE_SMTP_PASSWORD = ""
+PEERTUBE_SMTP_FROM = ""
 
 [env]
 PEERTUBE_WEBSERVER_HOSTNAME = "${app.host}"

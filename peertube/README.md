@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-8x` with 2 GB, always on. It runs three containers: PeerTube, Postgres for users, channels, comments and video details, and Valkey for the queue.
 - **One volume:** 10 GB at `/data`, for the videos, images, settings, database and queue. It grows by 10 GB each time it is 80% full, up to 100 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Generated secrets:** the admin's password, the database password, and `PEERTUBE_SECRET`, which signs and encrypts what PeerTube keeps private.
+- **Generated secrets:** the admin's password, the database password, and `PEERTUBE_SECRET`, which signs and encrypts what PeerTube keeps private. Six more secrets, `PEERTUBE_SMTP_*`, wait for your mail server.
 
 It asks for your email. Nobody else can sign up until you open sign-up in **Administration**, then **Settings**, then **General**. Valkey listens on `127.0.0.1` only. Other apps in your organization can reach Postgres over the private network, and it refuses them without the password.
 
@@ -22,6 +22,16 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 4. Before the first video, decide on the address. See "Your own domain" below.
 5. Choose **Publish** and upload a video.
 
+## Email
+
+Password resets, notifications and the contact form need a mail server. This command connects yours and restarts the site:
+
+```sh
+fly secrets set -a <app> PEERTUBE_SMTP_HOSTNAME=smtp.example.com PEERTUBE_SMTP_USERNAME=<user name> PEERTUBE_SMTP_PASSWORD=<password> PEERTUBE_SMTP_FROM=videos@example.com
+```
+
+It uses port 465. For port 587, add `PEERTUBE_SMTP_PORT=587 PEERTUBE_SMTP_TLS=false`.
+
 ## Known limits
 
 - **Long videos take time to convert.** A 10-second clip was ready 24 s after the upload. A 15-minute film was ready after 23 minutes in one test and 33 in another. The CPU sets the speed: shared CPUs run at full speed for a short time and then slow down.
@@ -29,11 +39,11 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 - **Choose the domain first.** Other sites remember your videos by their address. A change later breaks those links.
 - **Videos are on the volume.** It grows by itself up to 100 GB. For more, raise `auto_extend_size_limit` in `fly.toml` and deploy. PeerTube can use a bucket too, but the bucket must be public, so the template doesn't set one up.
 - **Only the original size at first.** To make smaller sizes for slow connections, turn them on in **Administration**, then **Settings**, then **VOD**. Each size takes more time and space.
-- **No email until you add a mail server.** Set `PEERTUBE_SMTP_HOSTNAME`, `PEERTUBE_SMTP_PORT`, `PEERTUBE_SMTP_USERNAME` and `PEERTUBE_SMTP_FROM` in `[env]`, run `fly secrets set --stage PEERTUBE_SMTP_PASSWORD=<password>`, and deploy. Password resets need it.
+- **No email until you connect a mail server.** Until then, a forgotten password needs the command under [Troubleshooting](#troubleshooting). See [Email](#email).
 - **No live video.** A stream comes in on TCP port 1935, and the template doesn't open it, so `PEERTUBE_LIVE_ENABLED = "false"` in `fly.toml` keeps live video off, also when the first questions say yes. To use it, remove that line, add a public service for the port, and give the app a dedicated IPv4 or an IPv6 address.
 - **Import from YouTube and other sites is off** until you turn it on, in the first questions or in **Administration**.
 - **One Machine only.** The videos and the database are on one volume.
-- Not tested: following other sites, sending email, live video, plugins and the phone app.
+- Not tested: following other sites, live video, plugins and the phone app.
 
 ## Update and back up
 
@@ -78,6 +88,6 @@ About $19.05 in Ashburn (`iad`): $17.55 for the Machine and $1.50 for the volume
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.41 | `iad` | 53 s |
 
-Tested: sign-in, a wrong password, sign-up closed at first and opened in the settings, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, live video staying off with each of the three site types, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, and copying files off.
+Tested: sign-in, a wrong password, sign-up closed at first and opened in the settings, uploads of 30 MB and 310 MB, conversion, playback with no sign-in, a private video, a restart during a conversion, videos and settings after a new deploy, live video staying off with each of the three site types, the password and domain commands, 25 people who browse, search, watch and comment for a minute, a database dump and its restore, copying files off, and email to a test mail server: a password reset on ports 465 and 587, and a contact form message on 465.
 
 The logo is [`client/src/assets/images/logo.svg`](https://github.com/Chocobozzz/PeerTube/blob/7ecdc00c0f952fc834c0f772abbc77c78d629d58/client/src/assets/images/logo.svg) from the PeerTube repo, at v9.0.1.

@@ -63,7 +63,7 @@ The version in this template is. Its tools are open source under the MIT license
 
 ### How much does it cost to self-host Stirling PDF?
 
-The software in this template costs nothing, so the cost is one Machine, whatever the number of people or files. This page shows that monthly cost before you deploy.
+{cost} The software in this template costs nothing, so the cost is one Machine, whatever the number of people or files.
 
 ### What are the alternatives to Stirling PDF?
 

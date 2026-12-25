@@ -59,7 +59,7 @@ Yes. The self-hosted version is open source under the AGPL-3.0 license, with an 
 
 ### How much does it cost to self-host DocuSeal?
 
-One small Machine and a Volume, however many documents you send. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one small Machine and a Volume, however many documents you send. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to DocuSeal?
 

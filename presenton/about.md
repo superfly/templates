@@ -59,7 +59,7 @@ The open source edition is free under the Apache 2.0 license, for commercial use
 
 ### How much does it cost to self-host Presenton?
 
-The software costs nothing, so the cost is one Machine, which stops when idle, a small Volume, and your AI usage. This page shows the most the server costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Presenton that runs a few hours a week can fit in it, because it stops when nobody uses it.
+{cost} The software costs nothing, so the cost is one Machine a small Volume, and your AI usage. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Presenton that runs a few hours a week can fit in it, because it stops when nobody uses it.
 
 ### What are the alternatives to Presenton?
 

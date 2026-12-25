@@ -56,7 +56,7 @@ Yes. It's open source under the MIT license, with no paid edition. Two things co
 
 ### How much does it cost to run OpenClaw?
 
-The server is one Machine that stays on, and a Volume. This page shows that monthly cost before you deploy. The model is a separate bill, and it depends on how much you ask and which model answers. Set a spending limit with your AI provider on the first day, and use a cheaper model for everyday chat.
+{cost} The server is one Machine that stays on, and a Volume. The model is a separate bill, and it depends on how much you ask and which model answers. Set a spending limit with your AI provider on the first day, and use a cheaper model for everyday chat.
 
 ### Is OpenClaw safe to run?
 

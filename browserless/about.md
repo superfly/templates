@@ -59,7 +59,7 @@ You can host it free of charge for open source projects under its SSPL license. 
 
 ### How much does it cost to self-host Browserless?
 
-The cost is one Machine with plenty of memory, for the time it runs. This page shows the most it costs in a month if it never stops, and a few jobs a day cost a small part of that.
+{cost} The cost is one Machine with plenty of memory, billed for the time it runs, so a few jobs a day cost a small part of a full month.
 
 ### What are the alternatives to Browserless?
 

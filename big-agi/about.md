@@ -59,7 +59,7 @@ Yes. The open source edition is free under the MIT license, and Big-AGI adds no 
 
 ### How much does it cost to self-host Big-AGI?
 
-The software costs nothing, so the cost is one small Machine and your API usage. This page shows the monthly cost on Fly.io before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine and your API usage. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Big-AGI?
 

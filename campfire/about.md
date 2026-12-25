@@ -53,7 +53,7 @@ Yes. 37signals once sold it, and it's now open source under the MIT license, wit
 
 ### How much does it cost to self-host Campfire?
 
-One small Machine and a Volume, however many people chat. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one small Machine and a Volume, however many people chat. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Campfire?
 

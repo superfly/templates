@@ -58,7 +58,7 @@ Yes. GoatCounter is open source under a slightly modified EUPL 1.2 license, with
 
 ### How much does it cost to self-host GoatCounter?
 
-The software costs nothing, so the cost is the server: here, the smallest Machine and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, the smallest Machine and a Volume, billed by Fly.io. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to GoatCounter?
 

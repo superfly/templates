@@ -60,7 +60,7 @@ The community edition is, under the MIT license, with unlimited agents. A paid l
 
 ### How much does it cost to self-host Chatwoot?
 
-You pay for two Machines, the database and Redis, plus attachments if you store many. It's the same for two agents or twenty. This page shows the monthly cost before you deploy.
+{cost} You pay for two Machines, the database and Redis, plus attachments if you store many. It's the same for two agents or twenty.
 
 ### What are the alternatives to Chatwoot?
 

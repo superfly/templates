@@ -53,7 +53,7 @@ Yes. It's open source under the MIT license, with no paid edition and no limit o
 
 ### How much does it cost to self-host linkding?
 
-One small Machine that stops when you're not using it, and a Volume. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to linkding?
 

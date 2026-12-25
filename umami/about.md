@@ -58,7 +58,7 @@ Yes. Umami is open source under the MIT license, with no paid edition to self-ho
 
 ### How much does it cost to self-host Umami?
 
-The software costs nothing, so the cost is the server and the database: here, one small Machine and a Managed Postgres database, billed by Fly.io. This page shows that monthly cost before you deploy. A busy site moves to a larger database plan.
+{cost} The software costs nothing, so the cost is the server and the database: here, one small Machine and a Managed Postgres database, billed by Fly.io. A busy site moves to a larger database plan.
 
 ### What are the alternatives to Umami?
 

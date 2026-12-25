@@ -57,7 +57,7 @@ Yes. It is free and open source under the MPL-2.0 license, with no paid plan and
 
 ### How much does it cost to self-host Syncthing?
 
-The software costs nothing, so the cost is one small Machine, a Volume the size of your folders and the IPv4 address. This page shows that monthly cost before you deploy. Data that your devices download from the server is billed too.
+{cost} The software costs nothing, so the cost is one small Machine, a Volume the size of your folders and the IPv4 address. Data that your devices download from the server is billed too.
 
 ### What are the alternatives to Syncthing?
 

@@ -54,7 +54,7 @@ Yes. It's open source under the LGPL, with no ads and no paid edition. On Fly.io
 
 ### How much does it cost to host a speed test?
 
-One very small Machine that stops between tests, plus outbound data, which grows with each test. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one very small Machine. Outbound data grows with each test. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to LibreSpeed?
 

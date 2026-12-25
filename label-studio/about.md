@@ -59,7 +59,7 @@ Yes. The Community edition is open source under the Apache 2.0 license, for comm
 
 ### How much does it cost to self-host Label Studio?
 
-The software costs nothing, so the cost is one small Machine and a Volume. This page shows that monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Label Studio?
 

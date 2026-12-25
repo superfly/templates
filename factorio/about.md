@@ -50,7 +50,7 @@ The server software is. Wube gives away the server program, and the image is ope
 
 ### How much does it cost to self-host a Factorio server?
 
-The software costs nothing, so the cost is the server: here, one Machine, a Volume and an IPv4 address, billed by Fly.io. This page shows that monthly cost before you deploy, and it stays the same whether two people play or ten.
+{cost} The software costs nothing, so the cost is the server: here, one Machine, a Volume and an IPv4 address, billed by Fly.io. It stays the same whether two people play or ten.
 
 ### What are the alternatives to a dedicated Factorio server?
 

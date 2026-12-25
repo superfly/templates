@@ -62,7 +62,7 @@ Yes. It is free and open source under the GPL-3.0 license, with no paid plan and
 
 ### How much does it cost to self-host PairDrop?
 
-The software costs nothing, so the cost is one small Machine, and only while somebody has PairDrop open. This page shows the most it costs in a month before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine, and only while somebody has PairDrop open. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to PairDrop?
 

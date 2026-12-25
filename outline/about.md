@@ -64,7 +64,7 @@ The Community Edition is free to host for your own team, with no charge per pers
 
 ### How much does it cost to self-host Outline?
 
-The software costs nothing, so the cost is the servers: here, one small Machine, a Managed Postgres database and a Redis database, billed by Fly.io. This page shows that monthly cost before you deploy. It stays the same when your team grows, which is where it beats a price per person.
+{cost} The software costs nothing, so the cost is the servers: here, one small Machine, a Managed Postgres database and a Redis database, billed by Fly.io. It stays the same when your team grows, which is where it beats a price per person.
 
 ### What are the alternatives to Outline?
 

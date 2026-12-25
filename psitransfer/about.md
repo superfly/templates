@@ -57,7 +57,7 @@ Yes. It is free and open source under a BSD license, with no paid version. Fly.i
 
 ### How much does it cost to self-host PsiTransfer?
 
-The software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy, without the downloads. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to PsiTransfer?
 

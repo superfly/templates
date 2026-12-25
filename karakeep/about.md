@@ -59,7 +59,7 @@ Yes. The self-hosted version is open source under the AGPL-3.0 license, with no 
 
 ### How much does it cost to self-host Karakeep?
 
-One Machine with room for a browser, which stays on, and a Volume. It costs more than a plain bookmark list, because it does more. This page shows the monthly cost before you deploy.
+{cost} The price covers one Machine with room for a browser, and a Volume. It costs more than a plain bookmark list, because it does more.
 
 ### What are the alternatives to Karakeep?
 

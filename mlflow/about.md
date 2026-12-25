@@ -59,7 +59,7 @@ Yes. MLflow is open source under the Apache 2.0 license, for commercial use too,
 
 ### How much does it cost to self-host MLflow?
 
-The software costs nothing, so the cost is one Machine and a Volume, whatever the size of your team. This page shows that monthly cost before you deploy. Large model files need a larger Volume.
+{cost} The software costs nothing, so the cost is one Machine and a Volume, whatever the size of your team. Large model files need a larger Volume.
 
 ### What are the alternatives to MLflow?
 

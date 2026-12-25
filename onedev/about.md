@@ -57,7 +57,7 @@ Yes. The Community Edition is open source under the MIT license, for companies t
 
 ### How much does it cost to self-host OneDev?
 
-The software costs nothing, so the cost is one Machine, which stops when idle, and a Volume. This page shows the most it costs in a month before you deploy. A team that works office hours pays for a part of that.
+{cost} The software costs nothing, so the cost is one Machine and a Volume. A team that works office hours pays for a part of that.
 
 ### What are the alternatives to OneDev?
 

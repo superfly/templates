@@ -53,7 +53,7 @@ Yes. It's open source under the AGPL-3.0 license, with every widget included. On
 
 ### How much does it cost to self-host Glance?
 
-Very little: one very small Machine that stops when nobody looks at it, and no disk. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one very small Machine, with no disk. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Glance?
 

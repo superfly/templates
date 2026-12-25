@@ -57,7 +57,7 @@ Yes. It is open source under the MIT license. Its makers, Coder, also have a sep
 
 ### How much does it cost to self-host code-server?
 
-The software costs nothing, so the cost is the server, billed by Fly.io for the time it runs. This page shows the cost of each choice before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server, billed by Fly.io for the time it runs. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to code-server?
 

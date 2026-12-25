@@ -64,7 +64,7 @@ Yes. Docling and Docling Serve are open source under the MIT license, with no ch
 
 ### How much does it cost to self-host Docling Serve?
 
-The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io. This page shows that monthly cost before you deploy, for a Machine that never stops. This one stops when nobody uses it, so a few hours of work a week cost far less. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and that much can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, one Machine, billed by Fly.io for the time it runs. A few hours of work a week cost far less than a full month. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and that much can fit in it.
 
 ### What are the alternatives to Docling Serve?
 

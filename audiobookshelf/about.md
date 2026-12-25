@@ -57,7 +57,7 @@ Yes. The server and its apps are free and open source under the GPL-3.0 license,
 
 ### How much does it cost to self-host Audiobookshelf?
 
-The software costs nothing, so the cost is one small Machine and a Volume the size of your library. This page shows that monthly cost before you deploy. Each time you stream or download a book, the data that leaves the server is billed too.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume the size of your library. Each time you stream or download a book, the data that leaves the server is billed too.
 
 ### What are the alternatives to Audiobookshelf?
 

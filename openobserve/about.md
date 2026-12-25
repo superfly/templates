@@ -58,7 +58,7 @@ Yes. The open source edition, which this template runs, is free under the AGPL. 
 
 ### How much does it cost to self-host OpenObserve?
 
-The software costs nothing, so the cost is the server: here, one Machine with 1 GB of memory and a Volume, billed by Fly.io. This page shows that monthly cost before you deploy. The disk grows with your data, so set how long each stream keeps it.
+{cost} The software costs nothing, so the cost is the server: here, one Machine with 1 GB of memory and a Volume, billed by Fly.io. The disk grows with your data, so set how long each stream keeps it.
 
 ### What are the alternatives to OpenObserve?
 

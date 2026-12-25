@@ -57,7 +57,7 @@ Yes. JupyterLab is open source under the BSD license, and it's developed by the 
 
 ### How much does it cost to self-host JupyterLab?
 
-The software costs nothing, so the cost is the server, billed by Fly.io for the time it runs. This page shows the cost of each choice before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server, billed by Fly.io for the time it runs. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to JupyterLab?
 

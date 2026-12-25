@@ -59,7 +59,7 @@ Yes, to host yourself, with all features and no license key. The source is on Gi
 
 ### How much does it cost to self-host Arize Phoenix?
 
-The software costs nothing, so the cost is one Machine and a Volume, however many people sign in. This page shows that monthly cost before you deploy. If you evaluate with an LLM as the judge, its provider bills for those calls.
+{cost} The software costs nothing, so the cost is one Machine and a Volume, however many people sign in. If you evaluate with an LLM as the judge, its provider bills for those calls.
 
 ### What are the alternatives to Arize Phoenix?
 

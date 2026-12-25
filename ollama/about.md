@@ -64,7 +64,7 @@ Yes. It is open source under the MIT license, and the models you run yourself ha
 
 ### How much does it cost to self-host Ollama?
 
-The software costs nothing, so the cost is the server: here, one Sprite, billed by Fly.io for the time it is awake and the data it keeps. This page shows the cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is the server: here, one Sprite, billed by Fly.io for the time it is awake and the data it keeps. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to Ollama?
 

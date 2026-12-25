@@ -57,7 +57,7 @@ Yes. It is free and open source under the GPL-3.0 license, with no paid tier. So
 
 ### How much does it cost to self-host Navidrome?
 
-The software costs nothing, so the cost is one small Machine, which stops when idle, and a Volume the size of your collection. This page shows the most the server costs in a month before you deploy. Streamed data is billed as it leaves.
+{cost} The software costs nothing, so the cost is one small Machine and a Volume the size of your collection. Each song that you stream counts as outbound data, so heavy listening costs a little more.
 
 ### What are the alternatives to Navidrome?
 

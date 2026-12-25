@@ -63,7 +63,7 @@ The self-hosted Community edition is free under n8n's Sustainable Use License, f
 
 ### How much does it cost to self-host n8n?
 
-n8n charges nothing for the Community edition. You pay for the server and the database, here one Machine and a Managed Postgres database, and never for each run or step. This page shows that monthly cost before you deploy.
+{cost} n8n charges nothing for the Community edition. You pay for the server and the database, here one Machine and a Managed Postgres database, and never for each run or step.
 
 ### What are the alternatives to n8n?
 

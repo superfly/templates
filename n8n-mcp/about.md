@@ -59,7 +59,7 @@ Yes. It is open source under the MIT license, with no limit on calls when you ho
 
 ### How much does it cost to host n8n-MCP?
 
-The software costs nothing, so the cost is one small Machine that stops when idle. This page shows the most it costs in a month. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to n8n-MCP?
 

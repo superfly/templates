@@ -63,7 +63,7 @@ Yes. NextChat is open source under the MIT license, with no charge for each pers
 
 ### How much does it cost to host NextChat?
 
-The software costs nothing, so the cost is one small Machine that stops when idle, plus your OpenAI usage. This page shows the most it costs in a month on Fly.io. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The software costs nothing, so the cost is one small Machine, plus your OpenAI usage. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to NextChat?
 

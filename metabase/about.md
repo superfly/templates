@@ -63,7 +63,7 @@ The Open Source edition is free under the AGPL license, with no charge per user 
 
 ### How much does it cost to self-host Metabase?
 
-The software costs nothing, so the cost is one Machine and a small Managed Postgres database. This page shows that monthly cost before you deploy, and it stays the same when you add people.
+{cost} The software costs nothing, so the cost is one Machine and a small Managed Postgres database. It stays the same when you add people.
 
 ### What are the alternatives to Metabase?
 

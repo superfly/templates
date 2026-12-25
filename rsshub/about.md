@@ -52,7 +52,7 @@ Yes. It's open source under the AGPL-3.0 license, with every route included. On 
 
 ### How much does it cost to self-host RSSHub?
 
-One small Machine, with no disk to pay for. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one small Machine, with no disk to pay for. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to RSSHub?
 

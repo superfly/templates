@@ -57,7 +57,7 @@ Yes. It is free and open source under the MIT license, and it takes no share of 
 
 ### How much does it cost to self-host Owncast?
 
-There are two parts. One is fixed, for the Machine, a Volume and the IPv4 address, and this page shows it before you deploy. The other is the video itself, because each viewer gets their own copy, billed as outbound data. A small audience costs little, and a large one can cost more than the server.
+{cost} The fixed part covers the Machine, a Volume and the IPv4 address. The other part is the video itself, because each viewer gets their own copy, billed as outbound data. A small audience costs little, and a large one can cost more than the server.
 
 ### What are the alternatives to Owncast?
 

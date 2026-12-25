@@ -60,7 +60,7 @@ Yes. The version in this template is open source under the Apache 2.0 license, w
 
 ### How much does it cost to host a CTF?
 
-One small Machine and a Volume, and the Machine stops when nobody plays. This page shows the monthly cost before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
+{cost} The price covers one small Machine and a Volume. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and one small app like this can fit in it.
 
 ### What are the alternatives to CTFd?
 

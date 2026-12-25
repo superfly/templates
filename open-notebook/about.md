@@ -59,7 +59,7 @@ Yes. It is open source under the MIT license, with no paid edition. You pay your
 
 ### How much does it cost to self-host Open Notebook?
 
-The software costs nothing, so the cost is the server. A Sprite is billed for the time it's awake, and asleep it costs only its stored data. A Machine stays on, so it has a steady monthly cost. This page shows the cost of each choice before you deploy. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between sessions can fit in it.
+{cost} The software costs nothing, so the cost is the server. A Sprite is billed for the time it's awake, and asleep it costs only its stored data. A Machine stays on, so it has a steady monthly cost. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between sessions can fit in it.
 
 ### What are the alternatives to Open Notebook?
 

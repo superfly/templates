@@ -1,0 +1,36 @@
+{
+  "containers": [
+    {
+      "name": "n8n",
+      "image": ".",
+      "depends_on": [{ "name": "valkey", "condition": "started" }],
+      "stop": { "signal": "SIGTERM", "timeout": "35s" },
+      "secrets": [
+        { "env_var": "N8N_ENCRYPTION_KEY", "name": "N8N_ENCRYPTION_KEY" },
+        { "env_var": "DB_POSTGRESDB_PASSWORD", "name": "DB_POSTGRESDB_PASSWORD" }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "docker.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+      "cmd": ["worker"],
+      "env": {
+        "QUEUE_HEALTH_CHECK_ACTIVE": "true",
+        "QUEUE_HEALTH_CHECK_PORT": "5688",
+        "N8N_RUNNERS_BROKER_PORT": "5689"
+      },
+      "depends_on": [{ "name": "valkey", "condition": "started" }],
+      "stop": { "signal": "SIGTERM", "timeout": "35s" },
+      "secrets": [
+        { "env_var": "N8N_ENCRYPTION_KEY", "name": "N8N_ENCRYPTION_KEY" },
+        { "env_var": "DB_POSTGRESDB_PASSWORD", "name": "DB_POSTGRESDB_PASSWORD" }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1" },
+      "stop": { "signal": "SIGTERM", "timeout": "20s" }
+    }
+  ]
+}

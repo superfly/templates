@@ -1,0 +1,29 @@
+[build]
+  image = "ghcr.io/huginn/huginn:v2026.12.25.2@sha256:5eb7b66e11aa8a69cac4e48cfd07a91dab50635cf77579daa4fe6069ec1beac6"
+
+[env]
+  SEED_USERNAME = "admin"
+  DATABASE_ADAPTER = "postgresql"
+  DO_NOT_CREATE_DATABASE = "true"
+  FORCE_SSL = "true"
+  # Zero means one web process. The default, two, left 67 MB free of 1 GB.
+  WEB_CONCURRENCY = "0"
+  TIMEZONE = "UTC"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/users/sign_in"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "180s"
+    headers = { X-Forwarded-Proto = "https" }
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

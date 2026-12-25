@@ -1,6 +1,12 @@
 [build]
   image = "owncast/owncast:0.3.0@sha256:0f35b568b1098d2badbde2dbf3c73a902009c95eb687c647edea04d6da079a78"
 
+[experimental]
+  entrypoint = ["/bin/sh", "-c", """
+[ -e data/owncast.db ] || set -- -adminpassword "${ADMIN_PASSWORD:?}"
+exec /app/owncast -streamkey "$STREAM_KEY" "$@"
+"""]
+
 [[mounts]]
   source = "owncast_data"
   destination = "/app/data"

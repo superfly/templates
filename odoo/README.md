@@ -28,6 +28,7 @@ About $13.84 in Ashburn (`iad`): $13.39 for the Machine and $0.45 for the volume
 - **Community only.** Full accounting, the phone apps, Documents, Sign, Helpdesk and Studio are in Enterprise. See [the list](https://www.odoo.com/page/editions).
 - **No email until you add a server.** Under **Settings**, turn on **Use Custom Email Servers** and add an SMTP server on port 587 or 465. Until then, invitations and quotations aren't sent.
 - **The size fits a small team.** With six apps, five people at work, two printing invoices and two in the shop, no request failed and about 1.4 GB stayed free. With 1 GB, some pages took more than 10 seconds.
+- **Strangers can make a customer account** as soon as Sales or Website is on. That is Odoo's default. They see an empty customer page, and none of your orders or customers. To stop it, open **Settings > General Settings**, set **Customer Account** to **On invitation**, and choose **Save**. With Website on, the same setting is under **Settings > Website**.
 - **One Machine only.** The databases are on its volume. A deploy or a restart stops Odoo for about 20 seconds.
 - **One database is best.** With two or more, visitors must choose one before they see the website.
 - Not tested: sending and receiving email, online payments, a custom domain, and an upgrade to a new image.

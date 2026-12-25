@@ -24,7 +24,7 @@ Strong is a simple, quick notebook for lifters, on iPhone, Android and Apple Wat
 
 ### wger vs MyFitnessPal
 
-MyFitnessPal is food first. It has a very large food list, and its paid plan scans barcodes and meals and removes the ads. wger is training first, with meal plans and about 177,000 foods that you load with one job. Pick MyFitnessPal if counting calories is the main goal and speed matters at each meal. Pick wger if you plan your meals for the week and care more about the workouts.
+MyFitnessPal is food first. It has a very large food list, and its paid plan scans barcodes and meals and removes the ads. wger is training first, with meal plans and about 177,000 foods. Pick MyFitnessPal if counting calories is the main goal and speed matters at each meal. Pick wger if you plan your meals for the week and care more about the workouts.
 
 ## wger.de or self-hosting
 
@@ -34,7 +34,7 @@ Hosting your own copy keeps your weight, your photos and your habits off a share
 
 ## Hosting wger on Fly.io
 
-This template runs wger on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and your photos. The database is Postgres. It runs next to wger in the same Machine and doesn't listen on the network. The launch installs the database, loads the exercises, makes the key that signs sessions, and sets the HTTPS address. You choose a region, and that is all.
+This template runs wger on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the database and your photos. The database is Postgres. It runs next to wger in the same Machine and doesn't listen on the network. The launch installs the database, loads the exercises, the foods and the pictures, makes the key that signs sessions, and sets the HTTPS address. You choose a region, and that is all.
 
 ## Why run wger on Fly.io
 
@@ -49,9 +49,9 @@ This template runs wger on one VM that stays on, which Fly.io calls a Machine, w
 1. Follow the first step, sign in as `admin`, and change the password at once.
 2. Set your units, time zone and email in your preferences.
 3. Build a routine, or start with one day and add the rest later.
-4. Load the exercise pictures, and the foods if you plan meals. The deploy notes have the commands, which need [flyctl](https://docs.fly.io/flyctl/install) on your computer.
+4. Make a meal plan. The foods and the exercise pictures arrive by themselves in the first minutes.
 
-The deploy notes below cover updates, backups, exercise pictures, adding people, email and your own domain.
+The deploy notes below cover updates, backups, adding people, email and your own domain.
 
 ## Questions
 
@@ -77,7 +77,7 @@ Yes. Sign-up is off at the start, so strangers can't join. Turn it on for a day,
 
 ### Does wger have a food database?
 
-Yes, as a separate step, because it is large. One job loads about 177,000 foods with their calories, protein, carbs and fat. You can add your own foods too.
+Yes. This template loads about 177,000 foods with their calories, protein, carbs and fat, right after the launch. You can add your own foods too.
 
 ### Is my data safe?
 

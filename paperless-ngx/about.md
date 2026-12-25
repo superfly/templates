@@ -56,7 +56,7 @@ Yes. It is open source under the GPL-3.0, with no paid edition, no page limit an
 
 ### How much does it cost to self-host Paperless-ngx?
 
-{cost} That pays for the server that reads your documents and the disk that keeps them. Upstash Redis is billed by use, and one household uses little of it. Paperless-ngx itself charges nothing.
+{cost} That pays for the server that reads your documents and the disk that keeps them. Upstash Redis is billed for each command, and Paperless-ngx sends commands all day to check for new work, so Redis adds to the bill also when you upload nothing. Paperless-ngx itself charges nothing.
 
 ### What are the alternatives to Paperless-ngx?
 

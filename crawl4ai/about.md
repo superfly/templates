@@ -1,4 +1,4 @@
-Give your AI apps the live web, in a form they can read. Crawl4AI is a free, open source web crawler that opens a page in a real browser and hands back clean Markdown, with scripts, menus and most of the clutter left out. It is a self-hosted alternative to Firecrawl for retrieval (RAG), research agents and data pipelines, with tens of thousands of stars on GitHub.
+Give your AI apps the live web, in a form they can read. [Crawl4AI](https://docs.crawl4ai.com) is a free, open source web crawler that opens a page in a real browser and hands back clean Markdown, with scripts, menus and most of the clutter left out. It is a self-hosted alternative to Firecrawl for retrieval (RAG), research agents and data pipelines, with tens of thousands of stars on GitHub.
 
 This template runs Crawl4AI as a private API on Fly.io. Your other apps call it over the private network, and nobody else can.
 
@@ -88,7 +88,7 @@ Choose Deploy, pick a name and a region, and Fly.io starts the Machine, generate
 
 ## Links
 
-- [Crawl4AI docs](https://docs.crawl4ai.com)
+- [Crawl4AI website](https://docs.crawl4ai.com)
 - [Crawl4AI source on GitHub](https://github.com/unclecode/crawl4ai)
 - [Self-hosting guide](https://docs.crawl4ai.com/core/self-hosting/)
 - [Crawl4AI Cloud pricing](https://crawl4ai.com/pricing/)

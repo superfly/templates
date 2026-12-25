@@ -14,6 +14,7 @@ storage = "tigris"
 PENPOT_FLAGS = "disable-email-verification disable-smtp disable-admin-console enable-prepl-server"
 PENPOT_SECRET_KEY = "${hex:64}"
 PENPOT_DATABASE_PASSWORD = "${postgres.password}"
+PENPOT_SMTP_PASSWORD = "not-set"
 AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
 AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
 

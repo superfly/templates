@@ -35,12 +35,16 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 
 `PENPOT_FLAGS` is one list that turns features on and off. `fly secrets set` replaces the whole list, so keep the flags you still need. The [configuration page](https://help.penpot.app/technical-guide/configuration/) has all of them.
 
-- **Email,** for invitations and password resets: in `PENPOT_FLAGS`, change `disable-smtp` to `enable-smtp`. In `[env]` in `fly.toml`, set `PENPOT_SMTP_HOST`, `PENPOT_SMTP_PORT`, `PENPOT_SMTP_USERNAME`, `PENPOT_SMTP_TLS` and `PENPOT_SMTP_DEFAULT_FROM`. Set `PENPOT_SMTP_PASSWORD` with `fly secrets set --stage`, add it to the `secrets` of the `backend` container, and run `fly deploy`.
-- **Sign-in with Google, GitHub, GitLab or your own provider:** the configuration page has the flags and values. A container gets only the secrets it lists, so add a client secret to the `backend` container too.
+- **Email,** for invitations and password resets. Set the password and the flags, then the mail server. `fly machine list -a <app>` shows the machine ID.
+
+  ```
+  fly secrets set PENPOT_SMTP_PASSWORD=<password> PENPOT_FLAGS='enable-smtp disable-registration disable-email-verification disable-admin-console enable-prepl-server' -a <app>
+  fly machine update <machine id> -a <app> --env PENPOT_SMTP_HOST=<host> --env PENPOT_SMTP_PORT=587 --env PENPOT_SMTP_TLS=true --env PENPOT_SMTP_USERNAME=<user> --env PENPOT_SMTP_DEFAULT_FROM=<address>
+  ```
+
+- **Sign-in with Google, GitHub, GitLab or your own provider:** the configuration page has the flags and values. Set the values with `fly machine update --env`, as for email. People in your Fly.io organization can read a value set this way.
 - **Webhooks and API tokens:** add `enable-webhooks` and `enable-access-tokens` to `PENPOT_FLAGS`.
 - **No welcome questions:** add `disable-onboarding` to `PENPOT_FLAGS`.
-
-The containers are in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch.
 
 ## Known limits
 
@@ -53,11 +57,18 @@ The containers are in `containers.json`, or in `machine_config` in `fly.toml` af
 
 ## Update and back up
 
-- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **After a dashboard launch, change the app with `fly machine update`.** `fly deploy` also needs the template's `containers.json`, which isn't public yet, and `fly config save` doesn't write it. `fly machine list -a <app>` shows the machine ID. The commands below keep every setting they don't name.
 - **Back up before an update:** `fly mpg backup create <cluster id>` (`fly mpg list` shows the ID), and wait until `fly mpg backup list <cluster id>` shows it finished.
-- **Update:** read the [update notes](https://help.penpot.app/technical-guide/getting-started/docker/#update-penpot), and go up in small steps. Change the version and the `@sha256` digest of all three Penpot images, `frontend` in `fly.toml`, and `backend` and `exporter` with the containers, then run `fly deploy`. The three must have the same version. A new tag with the old digest deploys the old version. Penpot updates its database when it starts.
+- **Update:** read the [update notes](https://help.penpot.app/technical-guide/getting-started/docker/#update-penpot), and go up in small steps. All three Penpot containers must have the same version, so run the three commands one after the other. Each one restarts the app, which takes about 35 seconds. Penpot updates its database when it starts.
+
+  ```
+  fly machine update <machine id> -a <app> --container exporter --image docker.io/penpotapp/exporter:<version>
+  fly machine update <machine id> -a <app> --container backend --image docker.io/penpotapp/backend:<version>
+  fly machine update <machine id> -a <app> --container frontend --image docker.io/penpotapp/frontend:<version>
+  ```
+
 - **Your own copy:** `fly mpg proxy <cluster id>` opens the database for `pg_dump`. The images are in the bucket, which `fly storage dashboard <bucket>` opens. A person can also download a file from its menu as `.penpot`.
-- **Use a custom domain:** add it with `fly certs add`, then change `PENPOT_PUBLIC_URI` in `[env]` in `fly.toml` and run `fly deploy`.
+- **Use a custom domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Then run `fly machine update <machine id> -a <app> --env PENPOT_PUBLIC_URI=https://<domain>`.
 
 ## Troubleshooting
 
@@ -68,7 +79,6 @@ The containers are in `containers.json`, or in `machine_config` in `fly.toml` af
   ```
 
 - **You can't sign in, or images don't load.** `PENPOT_PUBLIC_URI` must be the exact address in the browser, with `https://`.
-- **The Machine never starts, and the logs are empty.** A secret listed in `containers.json` doesn't exist. Compare the list with `fly secrets list -a <app>`.
 
 ## Last tested
 
@@ -76,6 +86,6 @@ The containers are in `containers.json`, or in `machine_config` in `fly.toml` af
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.38 | `iad` | 85 s |
 
-A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. The file and the image survived a restart and a redeploy.
+A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. The three update commands ran with the same version, and a setting from `--env` reached each container. The file and the image survived a restart and a redeploy.
 
 The logo is [`favicon.svg`](https://github.com/penpot/penpot/blob/2.20.0/frontend/resources/images/favicon.svg) from Penpot's repo, on a white square.

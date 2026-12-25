@@ -40,11 +40,11 @@ GRANT ALL PRIVILEGES ON shop.* TO 'shop'@'%';
 
 ## Known limits
 
-- **One Machine only.** The data is on one volume, with no replica and no failover. A deploy or a restart stops the database for a few seconds. To restart it, use the command under [Update and back up](#update-and-back-up).
+- **One Machine only.** The data is on one volume, with no replica and no failover. A deploy or a restart stops the database for a few seconds.
 - **The passwords are set once.** MySQL reads both secrets only on its first start. To change one, run `ALTER USER 'app'@'%' IDENTIFIED BY '<new>';` as `root`, then set the secret to the same value.
 - **Everyone in your Fly.io organization can reach the ports,** so the passwords matter. They are 3306, and 33060 for MySQL's newer X Protocol, which asks for the same sign-in. `root` can sign in over the network too.
-- **MySQL keeps a log of every change for 30 days,** and it can fill the volume on a busy database. To keep 3 days, run `SET PERSIST binlog_expire_logs_seconds = 259200;` as `root`.
-- **1 GB is the size.** Twenty clients that sent 6,000 reads and writes left 300 MB free, with no errors. At 512 MB MySQL started, but with only 45 MB free and part of it in swap before any load. To free about 250 MB, turn off MySQL's own statistics as `root` with `SET PERSIST_ONLY performance_schema = OFF;`, then restart MySQL.
+- **MySQL keeps a log of every change for 3 days,** and it can fill the volume on a busy database. MySQL's own default is 30 days. To keep 1 day, run `SET PERSIST binlog_expire_logs_seconds = 86400;` as `root`.
+- **1 GB is the size.** Twenty clients that sent 6,000 reads and writes left 300 MB free, with no errors. At 512 MB MySQL started, but with only 45 MB free and part of it in swap before any load. To free about 250 MB, turn off MySQL's own statistics as `root` with `SET PERSIST_ONLY performance_schema = OFF;`, then run `fly machine restart <machine id>`.
 - Not tested: an upgrade, restoring a dump, and a real app on top.
 
 ## Update and back up
@@ -52,7 +52,6 @@ GRANT ALL PRIVILEGES ON shop.* TO 'shop'@'%';
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. MySQL changes the data files when it upgrades, and an older version can't open them again.
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Stay on 9.7 for fixes only.
-- **Restart:** `fly machine restart <machine id> --signal SIGTERM` (`fly machine list` shows the ID). Without the signal, MySQL ignores the request, and the restart takes a minute longer.
 - **Back up:** write a dump on the Machine, then download it:
 
 ```sh
@@ -78,6 +77,8 @@ fly ssh sftp get /tmp/app.sql
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 48 s |
 
-The user `app` signed in through the tunnel, and a wrong password was refused. A table and its row survived a restart and a redeploy, and MySQL shut down cleanly each time. Another app reached port 3306 on the private network, and the app had no public IP address. The dump held the table. On Dec 25, a restart with `--signal SIGTERM` took 8 seconds, and port 33060 refused a wrong password.
+The user `app` signed in through the tunnel, and a wrong password was refused. A table and its row survived a restart and a redeploy, and MySQL shut down cleanly each time. Another app reached port 3306 on the private network, and the app had no public IP address. The dump held the table. Port 33060 refused a wrong password.
+
+On Dec 25, 2026, MySQL moved into a container with its own stop signal, restart policy and 3-day change log. A new launch was healthy in 50 seconds, and `fly machine restart` took 9 seconds. The table survived that restart, a redeploy and a shutdown from inside MySQL, which came back by itself.
 
 The logo is [`mysql-logo.svg`](https://labs.mysql.com/common/logos/mysql-logo.svg) from MySQL's website.

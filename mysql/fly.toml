@@ -1,6 +1,6 @@
-# MySQL ignores SIGINT, the default. Without SIGTERM it is cut off when the Machine stops.
-kill_signal = "SIGTERM"
+container = "mysql"
 kill_timeout = "60s"
+machine_config = "containers.json"
 swap_size_mb = 512
 
 [build]

@@ -1,6 +1,6 @@
-Read a scientific paper in your own language, with the formulas, charts and tables still where they belong. PDFMathTranslate is a free, open source PDF translator made for research papers. Most translators hand you back plain text or a page with broken equations. This one puts the translation into the original layout, and also gives you a side-by-side PDF with both languages, so you can check a sentence against the source. You may know it by its short name, `pdf2zh`.
+Read a scientific paper in your own language, with the formulas, charts and tables still where they belong. [PDFMathTranslate](https://pdf2zh-next.com) is a free, open source PDF translator made for research papers. Most translators hand you back plain text or a page with broken equations. This one puts the translation into the original layout, and also gives you a side-by-side PDF with both languages, so you can check a sentence against the source. You may know it by its short name, `pdf2zh`.
 
-This template runs the project's web page on Fly.io at a private address. Upload a paper, choose the languages and download the result, with no Python to install.
+This template runs the project's web page on Fly.io at a private address. Give it your OpenAI or OpenRouter key at launch, then upload a paper, choose the languages and download the result, with no Python to install.
 
 ## What you can do with PDFMathTranslate
 
@@ -31,7 +31,7 @@ LibreTranslate is a self-hosted translation server with its own models, so it ne
 
 ## Hosting PDFMathTranslate on Fly.io
 
-The app is a Python program with a web page, and it needs layout models, fonts for many scripts and a fair amount of memory. It has no sign-in, so on a public address anyone could use it, along with the API key you typed in.
+The app is a Python program with a web page, and it needs layout models, fonts for many scripts and a fair amount of memory. It has no sign-in, so on a public address anyone could use it, along with your API key.
 
 This template installs it on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The fonts and models are downloaded once. The HTTPS address is private to your Fly.io organization, which gives the app the sign-in it doesn't have.
 
@@ -46,20 +46,20 @@ This template installs it on a Linux VM of its own that sleeps when nobody uses 
 
 1. Open the app and sign in to Fly.io if it asks.
 2. Upload a PDF, and choose the language it's in and the one you want.
-3. Pick a translation service and paste its API key. Your own key is the reliable choice, because the free services often turn away requests from servers.
-4. Start the translation, keep the page open, and download the translated and the side-by-side PDF.
+3. Select Translate, keep the page open, and download the translated and the side-by-side PDF.
+4. To use DeepL, Gemini or another service, open the settings with the gear button and add its key.
 
-The deploy notes below cover updates, sharing with your team and what to do when a service refuses a request.
+The deploy notes below cover updates, sharing with your team and what to do when a provider refuses a key.
 
 ## Questions
 
 ### Is PDFMathTranslate free?
 
-Yes. It is open source under the AGPL-3.0 license. You pay for the server, and for the translation service if you use one that charges.
+Yes. It is open source under the AGPL-3.0 license. You pay for the server, and your AI provider bills you for the text it translates.
 
 ### How much does it cost to self-host PDFMathTranslate?
 
-{cost} The software costs nothing, so the Sprite is the whole cost. Asleep, it costs only its stored data. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between papers can fit in it.
+{cost} The software costs nothing. You pay for the Sprite, and your AI provider bills the text it translates. Asleep, the Sprite costs only its stored data. Fly.io's [Free plan](https://docs.fly.io/about/free-plan) includes usage every month once you add a card, and a Sprite that sleeps between papers can fit in it.
 
 ### What are the alternatives to PDFMathTranslate?
 
@@ -71,7 +71,7 @@ Use a tool that rebuilds the page and doesn't only extract its text. PDFMathTran
 
 ### Which translation service should I use?
 
-A large language model, such as one from OpenAI, DeepSeek or Google, usually handles technical terms best, and a paper uses little enough text to be cheap. DeepL is a good choice for European languages. Try two of them on one page and compare.
+A large language model, such as one from OpenAI, DeepSeek or Google, usually handles technical terms best, and a paper uses little enough text to be cheap. DeepL is a good choice for European languages. The template starts with OpenAI's small, low-cost model, and you can change it in the settings. Try two of them on one page and compare.
 
 ### Can it translate books and other long PDFs?
 
@@ -83,7 +83,7 @@ The PDF stays on your own server. The text goes to the translation service you c
 
 ## Deploy PDFMathTranslate on Fly.io
 
-Choose Deploy, pick a name, and Fly.io creates the Sprite, installs the app and gives it a private HTTPS address. A few minutes later you upload a paper and get it back in your language.
+Choose Deploy, pick a name and paste your API key, and Fly.io creates the Sprite, installs the app and gives it a private HTTPS address. A few minutes later you upload a paper and get it back in your language.
 
 ## Links
 

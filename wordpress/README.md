@@ -45,7 +45,7 @@ About $4.44 in Ashburn (`iad`): $3.69 for the Machine and $0.75 for the volume. 
 
 - **`Error establishing a database connection`.** MariaDB isn't running or has another password. Its reason is in `fly logs -a <app>`.
 - **You changed the address under Settings and can't get in.** Add `WP_HOME` and `WP_SITEURL` to the end of `WORDPRESS_CONFIG_EXTRA` in `fly.toml`, such as `define('WP_HOME', 'https://<app>.fly.dev');`, and deploy.
-- **MariaDB stops with `/run/mysqld: No such file or directory`.** `--socket` and `--pid-file` are gone from `containers.json`. Fly.io starts each container with an empty `/run`, so both files must be on the volume.
+- **MariaDB stops with `/run/mysqld: No such file or directory`.** The MariaDB settings file in `containers.json` (`/etc/mysql/conf.d/fly.cnf`) lost its `socket` and `pid-file` lines. Fly.io starts each container with an empty `/run`, so both files must be on the volume.
 
 ## Last tested
 

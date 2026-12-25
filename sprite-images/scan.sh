@@ -20,7 +20,7 @@ find . -type f \( -name '.env' -o -name '.env.*' -o -name '*_history' -o -name .
   -o -name '*.sqlite' -o -name '*.sqlite3' \) >> "$found"
 [ ! -s etc/machine-id ] || echo ./etc/machine-id >> "$found"
 
-content -lF -e "$(hostname)" -e "$(cat /etc/machine-id 2>/dev/null || hostname)"
+content -lF -e "$(hostname)" -e "$(grep -s . /etc/machine-id || hostname)"
 content -lIPz -e '-----BEGIN ([A-Z]+ )*PRIVATE KEY-----(\\n|\s)*[A-Za-z0-9+/=]{40}|\b((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_\w{60}|xox[abprs]-[\w-]{20}|sk-(ant|proj|or)-[\w-]{20}|FlyV1 [\w+/=-]{20}|fm2_[\w+/=]{20}|hf_[A-Za-z0-9]{34}|tsec_[\w+-]{20}|AIza[\w-]{35}|npm_[A-Za-z0-9]{36})'
 
 if sort -u "$found" | grep -vxFf "$allow"; then

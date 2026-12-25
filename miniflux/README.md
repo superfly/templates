@@ -48,6 +48,6 @@ There is no sign-up page. The admin adds people under **Settings > Users**.
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 56 s |
 
-`admin` signed in with the password from the launch, and a wrong password was refused. Three feeds, their articles and a star survived a restart and a redeploy. 10 callers at once on the article list for 45 seconds gave no errors, with about 135 MB free.
+`admin` signed in with the password from the launch, and a wrong password was refused. Three feeds, their articles and a star survived a restart and a redeploy. 10 callers at once on the article list for 45 seconds gave no errors, with about 135 MB free. On Dec 25, a new launch marked its session cookie Secure, and sign-in worked after a restart and a redeploy.
 
 The logo is [`internal/ui/static/bin/icon.svg`](https://github.com/miniflux/v2/blob/61f750bf457f20be6b70cf63183a68f6ebbf97b7/internal/ui/static/bin/icon.svg) from the Miniflux repo.

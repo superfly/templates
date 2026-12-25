@@ -5,6 +5,7 @@
   RUN_MIGRATIONS = "1"
   CREATE_ADMIN = "1"
   ADMIN_USERNAME = "admin"
+  HTTPS = "1"
 
 [http_service]
   internal_port = 8080

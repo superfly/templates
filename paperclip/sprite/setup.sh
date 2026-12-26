@@ -153,6 +153,7 @@ update() {
   rm -rf "$BUNDLE/before"
   mkdir "$BUNDLE/before"
   if ! cp -a "$INSTANCE/db" "$INSTANCE/config.json" "$BUNDLE/before/"; then
+    rm -rf "$BUNDLE/before"
     start "$old"
     return 1
   fi

@@ -1,0 +1,38 @@
+format = 1
+
+name = "ClickHouse"
+summary = "A fast analytics database for events, logs and metrics, with SQL"
+category = "data"
+logo = "logo.svg"
+website = "https://clickhouse.com"
+source = "https://github.com/ClickHouse/ClickHouse"
+
+[secrets]
+CLICKHOUSE_PASSWORD = "${random:32}"
+
+[[steps]]
+title = "Save the password"
+text = "It belongs to the user app, who can do everything in this database."
+copy = "${secrets.CLICKHOUSE_PASSWORD}"
+
+[[steps]]
+title = "Run a query in the browser"
+text = "Enter the user app and the password at the top of the page."
+link = "${app.url}/play"
+link_text = "Open the query page"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Use this host with the user app, the database app and the password. It works only inside your organization."
+copy = "${app.name}.internal:9000"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running, and connect clickhouse-client to 127.0.0.1."
+copy = "fly proxy 9000 -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that use it, with its data on one volume."

@@ -1,0 +1,81 @@
+{
+  "containers": [
+    {
+      "name": "passbolt",
+      "image": ".",
+      "user": "33:0",
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/fly.conf",
+          "raw_value": "c2V0X3JlYWxfaXBfZnJvbSAxNzIuMTYuMC4wLzEyOwpyZWFsX2lwX2hlYWRlciBGbHktQ2xpZW50LUlQOwo="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DATASOURCES_DEFAULT_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "LOG_ERROR_URL",
+          "name": "LOG_ERROR_URL"
+        },
+        {
+          "env_var": "SECURITY_SALT",
+          "name": "SECURITY_SALT"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:10.11.20-jammy@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71",
+      "user": "999",
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC9ldGMvcGFzc2JvbHQvand0L215c3FsL215c3FsZC5zb2NrCgpbbWFyaWFkYmRdCmRhdGFkaXIgPSAvZXRjL3Bhc3Nib2x0L2p3dC9teXNxbApwaWQtZmlsZSA9IC9ldGMvcGFzc2JvbHQvand0L215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg=="
+        }
+      ],
+      "env": {
+        "MARIADB_DATABASE": "passbolt",
+        "MARIADB_USER": "passbolt",
+        "MARIADB_ROOT_HOST": "localhost"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "DB_ROOT_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/etc/passbolt/jwt/mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

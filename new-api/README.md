@@ -38,7 +38,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 ## Troubleshooting
 
-- **Sign-in fails with a 429, even with the right password.** There were 20 sign-in requests from your address in the last 20 minutes. Wait, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
+- **Sign-in fails with a 429, even with the right password.** There were 20 sign-in requests from your address in the last 20 minutes. Wait, or restart the Machine to clear the count: `fly apps restart <app>`. If everyone gets it, the app was made from an older version of this template: add the `TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **Strangers have accounts.** Sign-up is open until you turn off **Registration Enabled**. Turn it off, then disable their accounts in **Users**.
 - **The app restarts when several people sign in at once.** The Machine is out of memory. Keep it at 512 MB or more.
 - **The keys and logs are gone after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.

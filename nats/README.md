@@ -76,7 +76,7 @@ Then run `fly secrets set --stage SHOP_PASSWORD=<new password> -a <app>` and `fl
 - **Stay on the newest release line.** From January 15, 2027, public fixes go only to it, with 30 days for the change after each new line ([NATS's note](https://nats.io/blog/nats-server-release-process-changes)).
 - **Back up streams, buckets and files:** with the tunnel open and the connection saved, `nats backup account ./nats-backup`. To put them back on a server that doesn't have them, `nats backup restore account ./nats-backup`. The restore stops at the first stream that already exists.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID).
-- **Restart:** `fly machine restart <machine id>`.
+- **Restart:** `fly apps restart <app>`.
 - **Change the password:** `fly secrets set NATS_PASSWORD=<new password> -a <app>`. NATS restarts with it. Use letters and digits, and start with a letter: NATS reads a value such as `12345678` or `5k` as a number, and doesn't start.
 - **Grow the volume:** `fly volumes extend <volume id> -s <GB>`, then restart the Machine. NATS works out its limit at the start.
 

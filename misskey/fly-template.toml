@@ -1,0 +1,36 @@
+format = 1
+
+name = "Misskey"
+summary = "Your own social network, with emoji reactions and links to the fediverse"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://misskey-hub.net/en/"
+source = "https://github.com/misskey-dev/misskey"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_PASSWORD = "${postgres.password}"
+
+[env]
+MISSKEY_URL = "${app.url}"
+DATABASE_DB = "${postgres.database}"
+DATABASE_USER = "${postgres.user}"
+PGHOST = "${postgres.host}"
+PGPORT = "${postgres.port}"
+
+[[steps]]
+title = "Create your admin account now"
+text = "The first person who opens the site becomes the admin. Leave the initial password empty, pick a username and a password, and save the password. Handles end in ${app.host}, and that can't change later, so set up your own domain first if you want one."
+link = "${app.url}"
+link_text = "Open Misskey"
+
+[[steps]]
+title = "Answer the setup questions"
+text = "Say who will use the server, and choose Yes for the Fediverse to follow people on Mastodon and other servers. Sign-up stays closed unless you pick Public server."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Posts from other servers arrive all day, and a queue sends yours out."

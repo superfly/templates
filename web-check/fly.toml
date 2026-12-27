@@ -1,0 +1,18 @@
+[build]
+  image = "docker.io/lissy93/web-check:2.4.10@sha256:1eeee5ba663af9b6b39ecd4eade19779c440996ac159bbb1a741a278965f3add"
+
+[[restart]]
+  policy = "always"
+
+[checks.web]
+  type = "http"
+  port = 3000
+  method = "GET"
+  path = "/healthz"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

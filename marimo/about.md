@@ -1,4 +1,4 @@
-Change one cell and watch the rest of your notebook catch up. marimo is a free, open source Python notebook, and a modern alternative to Jupyter for people who are tired of "restart and run all". When you edit a cell or move a slider, marimo runs the cells that depend on it, so what you see on the page always matches the code. Each notebook is a plain Python file. It works with Git, runs as a script, and can become a small web app.
+Change one cell and watch the rest of your notebook catch up. [marimo](https://marimo.io) is a free, open source Python notebook, and a modern alternative to Jupyter for people who are tired of "restart and run all". When you edit a cell or move a slider, marimo runs the cells that depend on it, so what you see on the page always matches the code. Each notebook is a plain Python file. It works with Git, runs as a script, and can become a small web app.
 
 This template runs marimo on Fly.io behind a private address and a password. Open it in any browser, and your notebooks, packages and data are where you left them.
 

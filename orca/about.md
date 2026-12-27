@@ -1,4 +1,4 @@
-Run several coding agents at once and see all of their work in one window. Orca is a free, open source IDE for coding agents, and a popular alternative to Conductor that isn't tied to a Mac. Anthropic's Claude Code, OpenAI's Codex, Google's Gemini CLI and any other agent that runs in a terminal can work side by side, each on its own copy of your code. You watch them, answer their questions, review their changes and send them back with notes.
+Run several coding agents at once and see all of their work in one window. [Orca](https://orca.dev) is a free, open source IDE for coding agents, and a popular alternative to Conductor that isn't tied to a Mac. Anthropic's Claude Code, OpenAI's Codex, Google's Gemini CLI and any other agent that runs in a terminal can work side by side, each on its own copy of your code. You watch them, answer their questions, review their changes and send them back with notes.
 
 This template runs Orca on a computer in the cloud and opens it in your browser. Your agents get a machine of their own, your laptop stays free, and Claude Code, Codex and the Gemini CLI are already installed.
 

@@ -1,4 +1,4 @@
-Get a photo from your phone to your laptop in seconds, even when one is an iPhone and the other runs Windows. PairDrop is AirDrop for every device, in the browser. Open the same page on both, tap the other device and choose a file. There is no app to install, no account and no cable, and the files go straight from one device to the other.
+Get a photo from your phone to your laptop in seconds, even when one is an iPhone and the other runs Windows. [PairDrop](https://pairdrop.net) is AirDrop for every device, in the browser. Open the same page on both, tap the other device and choose a file. There is no app to install, no account and no cable, and the files go straight from one device to the other.
 
 This template runs your own PairDrop on Fly.io, at your own HTTPS address. It stops when nobody uses it, and there is nothing to set up.
 

@@ -1,4 +1,4 @@
-Read the sites you chose, in the order they were posted, with no algorithm in between. FreshRSS is a free, open source RSS reader that you host yourself, and a self-hosted alternative to Feedly and Inoreader. It collects new articles from blogs, news sites, podcasts and YouTube channels, and keeps your place in sync between the browser and your phone. There is no limit on feeds, no ads, and no plan to upgrade to.
+Read the sites you chose, in the order they were posted, with no algorithm in between. [FreshRSS](https://freshrss.org) is a free, open source RSS reader that you host yourself, and a self-hosted alternative to Feedly and Inoreader. It collects new articles from blogs, news sites, podcasts and YouTube channels, and keeps your place in sync between the browser and your phone. There is no limit on feeds, no ads, and no plan to upgrade to.
 
 This template runs FreshRSS on Fly.io with a disk for its data and an HTTPS address. It's installed for you, so a few minutes after you choose Deploy, you sign in and add your first site.
 

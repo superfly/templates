@@ -1,4 +1,4 @@
-Ask a question and get a written answer with links to its sources, from a search engine that belongs to you. Vane, formerly called Perplexica, is a free, open source AI search engine and a popular self-hosted alternative to Perplexity. It searches the web, reads the pages that matter, and writes an answer you can check. You choose the AI model, and there is no account, no advertising and no company building a profile from your questions.
+Ask a question and get a written answer with links to its sources, from a search engine that belongs to you. [Vane](https://github.com/ItzCrazyKns/Vane), formerly called Perplexica, is a free, open source AI search engine and a popular self-hosted alternative to Perplexity. It searches the web, reads the pages that matter, and writes an answer you can check. You choose the AI model, and there is no account, no advertising and no company building a profile from your questions.
 
 This template runs Vane on Fly.io with its own private web search, SearXNG, already connected. You add an API key for the AI model you like and ask away.
 

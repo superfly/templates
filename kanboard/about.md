@@ -1,4 +1,4 @@
-See what your team is working on, and stop it from starting ten things at once. Kanboard is a free, open source kanban board that you host yourself, and a simple self-hosted alternative to Trello. Each project is a board with columns, and each task is a card that moves across it. It's plain, quick and made for getting work finished, with limits on work in progress, swimlanes and rules that move tasks for you.
+See what your team is working on, and stop it from starting ten things at once. [Kanboard](https://kanboard.org) is a free, open source kanban board that you host yourself, and a simple self-hosted alternative to Trello. Each project is a board with columns, and each task is a card that moves across it. It's plain, quick and made for getting work finished, with limits on work in progress, swimlanes and rules that move tasks for you.
 
 This template runs Kanboard on Fly.io with a disk for its data and an HTTPS address, ready for your first board a few minutes after you choose Deploy.
 

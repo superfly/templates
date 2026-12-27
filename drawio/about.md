@@ -1,4 +1,4 @@
-Draw the diagram, save the file, and don't sign up for anything. draw.io, also called diagrams.net, is a diagram editor that runs in your browser: a free alternative to Lucidchart and Microsoft Visio for flowcharts, network plans, org charts and UML. Your diagrams stay with you, because the editor saves them to your own computer and the server never keeps a copy. People pick it because there is no limit on diagrams and no account to manage.
+Draw the diagram, save the file, and don't sign up for anything. [draw.io](https://www.drawio.com), also called diagrams.net, is a diagram editor that runs in your browser: a free alternative to Lucidchart and Microsoft Visio for flowcharts, network plans, org charts and UML. Your diagrams stay with you, because the editor saves them to your own computer and the server never keeps a copy. People pick it because there is no limit on diagrams and no account to manage.
 
 This template gives you a draw.io of your own at your own address, so you can try it with your team without sending anyone to an outside site.
 

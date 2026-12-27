@@ -1,4 +1,4 @@
-Change AI models without changing your code. LiteLLM is a free, open source LLM gateway that puts more than 100 AI providers behind one address in OpenAI's format, so your app can call OpenAI today, Anthropic's Claude tomorrow and Google's Gemini as the backup. It is a self-hosted alternative to OpenRouter and Portkey. Teams pick it because the provider keys stay in one place that they control, and because nobody adds a fee to each token.
+Change AI models without changing your code. [LiteLLM](https://www.litellm.ai) is a free, open source LLM gateway that puts more than 100 AI providers behind one address in OpenAI's format, so your app can call OpenAI today, Anthropic's Claude tomorrow and Google's Gemini as the backup. It is a self-hosted alternative to OpenRouter and Portkey. Teams pick it because the provider keys stay in one place that they control, and because nobody adds a fee to each token.
 
 This template gives you a small LiteLLM with one settings file, one master key and HTTPS, and no database to look after.
 

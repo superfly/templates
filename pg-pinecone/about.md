@@ -1,4 +1,4 @@
-Add search by meaning to your app without adding a second database. pg_pinecone is an open source Postgres extension from Pinecone, the vector database company. It puts Pinecone's search engine inside Postgres, next to your rows, with the same SQL that pgvector users already write. Use it to give an AI assistant the right context, to recommend similar products, or to find the support article that answers a question. If you outgrow one server, the same queries can run on Pinecone's cloud.
+Add search by meaning to your app without adding a second database. [pg_pinecone](https://docs.pinecone.io/guides/pg-pinecone/overview) is an open source Postgres extension from Pinecone, the vector database company. It puts Pinecone's search engine inside Postgres, next to your rows, with the same SQL that pgvector users already write. Use it to give an AI assistant the right context, to recommend similar products, or to find the support article that answers a question. If you outgrow one server, the same queries can run on Pinecone's cloud.
 
 This template runs a private Postgres with pg_pinecone and pgvector installed on Fly.io, reachable only from your own network.
 

@@ -1,4 +1,4 @@
-Have a chat server of your own, where nobody else holds the keys. Tuwunel is a free, open source server for Matrix, the open chat network. Your family, team or community gets accounts at your address, talks in private messages that are encrypted from end to end, and can still reach people on any other Matrix server. It's a light alternative to Synapse for people who want to leave Discord, Slack or WhatsApp and keep control of their conversations.
+Have a chat server of your own, where nobody else holds the keys. [Tuwunel](https://matrix-construct.github.io/tuwunel/) is a free, open source server for Matrix, the open chat network. Your family, team or community gets accounts at your address, talks in private messages that are encrypted from end to end, and can still reach people on any other Matrix server. It's a light alternative to Synapse for people who want to leave Discord, Slack or WhatsApp and keep control of their conversations.
 
 This template runs Tuwunel on Fly.io with a disk for its data and an HTTPS address. A few minutes after you choose Deploy, you create your account in Element and invite the first person.
 

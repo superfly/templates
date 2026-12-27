@@ -1,4 +1,4 @@
-Open your database from any browser, even when it isn't on the internet. DbGate is a free, open source database manager for Postgres, MySQL, MariaDB, SQL Server, MongoDB, Redis, SQLite and more, and a web-based alternative to TablePlus, DBeaver and phpMyAdmin. Look through tables like a spreadsheet, fix a row, write a query or export a report, all in one tab. There is no app to install on each computer, and no license for each device.
+Open your database from any browser, even when it isn't on the internet. [DbGate](https://www.dbgate.io/) is a free, open source database manager for Postgres, MySQL, MariaDB, SQL Server, MongoDB, Redis, SQLite and more, and a web-based alternative to TablePlus, DBeaver and phpMyAdmin. Look through tables like a spreadsheet, fix a row, write a query or export a report, all in one tab. There is no app to install on each computer, and no license for each device.
 
 This template runs DbGate on Fly.io behind a password, inside your private network, so it can reach the databases that your apps use.
 

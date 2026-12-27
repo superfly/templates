@@ -1,4 +1,4 @@
-Give Devin a machine of its own for every task, inside your own Fly.io account. Devin Outposts let Devin, the AI software engineer from Cognition, run its commands, edits and Git work on infrastructure that you control. This template makes that infrastructure for you. Each session gets a separate Linux VM that keeps its disk, sleeps when Devin pauses and is there when the work goes on. Fly.io calls these VMs Sprites.
+Give Devin a machine of its own for every task, inside your own Fly.io account. [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) let Devin, the AI software engineer from Cognition, run its commands, edits and Git work on infrastructure that you control. This template makes that infrastructure for you. Each session gets a separate Linux VM that keeps its disk, sleeps when Devin pauses and is there when the work goes on. Fly.io calls these VMs Sprites.
 
 This template runs the dispatcher that connects your outpost to Sprites, so your team can start a session and pick your own machines from Devin's menu.
 

@@ -306,7 +306,7 @@ It starts with the lead, which has no heading of its own, then has these heading
 
 | Heading | What goes under it |
 |---|---|
-| None: the lead | The win for the reader in one sentence, then what the app is and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. |
+| None: the lead | The win for the reader in one sentence, then what the app is and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. The first mention of the app's name links to its website. |
 | `## What you can do with <Name>` | 4 to 6 uses, as a list, each with a bold lead-in that names the benefit. |
 | `## <Name> compared with other tools` | The 2 to 4 tools people weigh it against, hosted and self-hosted, each under a `### <Name> vs <Tool>` heading: one real difference and when to pick which. |
 | `## <Hosted plan> or self-hosting` | Only when the app's makers sell a hosted plan, such as `## n8n Cloud or self-hosting`. What each gives, with a link to their pricing page. |

@@ -1,4 +1,4 @@
-Translate as much text as you like, without sending it to Google and without paying per character. LibreTranslate is a free, open source translation service with a web page and an API: a self-hosted alternative to Google Translate and DeepL. The translation models run on your own server, so contracts, support tickets and private messages never go to a translation company. Developers pick it because the API takes one short request, and because a busy month costs the same as a quiet one.
+Translate as much text as you like, without sending it to Google and without paying per character. [LibreTranslate](https://libretranslate.com) is a free, open source translation service with a web page and an API: a self-hosted alternative to Google Translate and DeepL. The translation models run on your own server, so contracts, support tickets and private messages never go to a translation company. Developers pick it because the API takes one short request, and because a busy month costs the same as a quiet one.
 
 This template gives you LibreTranslate with eight major languages loaded, HTTPS, and API keys that keep strangers from using your server.
 

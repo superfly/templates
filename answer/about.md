@@ -1,4 +1,4 @@
-Stop answering the same question twice. Apache Answer is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow for Teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
+Stop answering the same question twice. [Apache Answer](https://answer.apache.org) is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow for Teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
 
 This template runs Apache Answer on Fly.io with a disk for its data and an HTTPS address. You type your email and a password when you deploy, and the site is ready to use.
 

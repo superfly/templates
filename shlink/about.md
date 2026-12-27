@@ -1,4 +1,4 @@
-Shorten links from your own code, on your own domain, and see who opens them. Shlink is a free, open source URL shortener that you host yourself, built around a REST API. Your shop, your newsletter or a script can make a short link with one call. One link can even send iPhone users to the App Store and Android users to Google Play. It's a self-hosted alternative to Bitly for people who build things.
+Shorten links from your own code, on your own domain, and see who opens them. [Shlink](https://getshlink.org) is a free, open source URL shortener that you host yourself, built around a REST API. Your shop, your newsletter or a script can make a short link with one call. One link can even send iPhone users to the App Store and Android users to Google Play. It's a self-hosted alternative to Bitly for people who build things.
 
 This template runs Shlink on Fly.io with a disk for your links, an HTTPS address and a ready-made API key. A few minutes after you choose Deploy, your first short link works.
 

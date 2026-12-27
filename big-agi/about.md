@@ -1,4 +1,4 @@
-Stop guessing which AI model gives the better answer. Ask several at once and compare. Big-AGI is an open source AI chat workspace that works with models from OpenAI, Anthropic, Google, DeepSeek, OpenRouter and many others, side by side in one window. You bring your own API keys and pay the providers directly, with no markup and no monthly chat subscription. It is made for people who use AI all day: engineers, founders, researchers and writers.
+Stop guessing which AI model gives the better answer. Ask several at once and compare. [Big-AGI](https://big-agi.com) is an open source AI chat workspace that works with models from OpenAI, Anthropic, Google, DeepSeek, OpenRouter and many others, side by side in one window. You bring your own API keys and pay the providers directly, with no markup and no monthly chat subscription. It is made for people who use AI all day: engineers, founders, researchers and writers.
 
 This template runs your own private Big-AGI on Fly.io, with no public address, so only people in your Fly.io organization can reach it.
 

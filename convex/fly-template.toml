@@ -1,0 +1,39 @@
+format = 1
+
+name = "Convex"
+summary = "The reactive backend for AI-built apps: database, functions and live queries"
+category = "data"
+logo = "logo.png"
+website = "https://www.convex.dev"
+source = "https://github.com/convex/convex-backend"
+
+[secrets]
+INSTANCE_SECRET = "${hex:32}"
+
+[env]
+INSTANCE_NAME = "${app.name}"
+CONVEX_CLOUD_ORIGIN = "${app.url}"
+CONVEX_SITE_ORIGIN = "${app.url}:8443"
+NEXT_PUBLIC_DEPLOYMENT_URL = "${app.url}"
+
+[[steps]]
+title = "Get your admin key"
+text = "Run this command. It needs flyctl on your computer, and prints the key that the dashboard and the Convex CLI ask for. Anyone with it controls the whole backend, so keep it in a password manager."
+copy = '''fly ssh console -a ${app.name} --container backend -C "sh -c 'cd /convex && ./generate_admin_key.sh'"'''
+
+[[steps]]
+title = "Open the dashboard"
+text = "Paste the admin key to sign in. You see your tables, functions, files and logs there."
+link = "${app.url}:6791"
+link_text = "Open the dashboard"
+
+[[steps]]
+title = "Connect your project"
+text = "Put this line in the .env.local file of your app, and under it CONVEX_SELF_HOSTED_ADMIN_KEY='your key', with the quotes. Then run npx convex dev there."
+copy = "CONVEX_SELF_HOSTED_URL='${app.url}'"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Apps keep a live connection to it, and scheduled functions run at any hour."

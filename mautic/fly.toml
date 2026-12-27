@@ -1,0 +1,42 @@
+container = "mautic"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99"
+
+[env]
+  MARIADB_DATABASE = "mautic"
+  MARIADB_USER = "mautic"
+  MARIADB_USER_HOST = "127.0.0.1"
+  MAUTIC_DB_HOST = "127.0.0.1"
+  MAUTIC_DB_DATABASE = "mautic"
+  MAUTIC_DB_USER = "mautic"
+  MAUTIC_CONFIG_PARAMETERS = '{"log_path":"/var/www/html/config/logs","upload_dir":"/var/www/html/config/media/files","form_upload_dir":"/var/www/html/config/media/files/form","contact_export_dir":"/var/www/html/config/media/files/temp","report_temp_dir":"/var/www/html/config/media/files/temp","import_leads_dir":"/var/www/html/config/import","import_campaigns_dir":"/var/www/html/config/import","dashboard_import_user_dir":"/var/www/html/config/media/dashboards","smime_certificates_path":"/var/www/html/config/smime_certificates"}'
+  MAUTIC_EL_FINDER_PATH = "/var/www/html/config/media/images"
+  MAUTIC_MESSENGER_DSN_EMAIL = "doctrine://default"
+  MAUTIC_MESSENGER_DSN_HIT = "doctrine://default"
+  MAUTIC_MESSENGER_DSN_FAILED = "doctrine://default?queue_name=failed"
+
+[[mounts]]
+  source = "mautic_data"
+  destination = "/var/www/html/config"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/robots.txt"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

@@ -1,0 +1,25 @@
+format = 1
+
+name = "Web-Check"
+summary = "See what any website reveals: DNS, SSL, headers, open ports, trackers and more"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://web-check.xyz"
+source = "https://github.com/lissy93/web-check"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. Web-Check has no public address and no login."
+copy = "fly proxy 3000 -a ${app.name}"
+
+[[steps]]
+title = "Check your first website"
+text = "Enter a domain. The results come in over about 30 seconds."
+link = "http://localhost:3000"
+link_text = "Open Web-Check"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Private to your organization: you reach it through fly proxy."

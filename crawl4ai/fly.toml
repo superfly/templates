@@ -1,0 +1,19 @@
+[build]
+  image = "docker.io/unclecode/crawl4ai:0.9.7@sha256:4164cb5aa9e5541c9ed1ddc68e76080c6faf1224e0f3594fca1aedaaacf7be8c"
+
+[checks]
+  [checks.health]
+    type = "http"
+    port = 11235
+    method = "GET"
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "4gb"

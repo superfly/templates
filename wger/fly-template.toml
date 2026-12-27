@@ -1,0 +1,27 @@
+format = 1
+
+name = "wger"
+summary = "Workout plans, a training log, meals and body weight in one private place"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://wger.de"
+source = "https://github.com/wger-project/wger"
+
+[secrets]
+CSRF_TRUSTED_ORIGINS = "${app.url}"
+EMAIL_HOST_PASSWORD = "not-set"
+POSTGRES_PASSWORD = "${random:32}"
+SECRET_KEY = "${random:50}"
+SITE_URL = "${app.url}"
+
+[[steps]]
+title = "Change the password now"
+text = "Sign in as admin with the password adminadmin. The link then opens the page to change it. Everybody knows this password, so do it before anything else."
+link = "${app.url}/en/user/password/change"
+link_text = "Sign in and change it"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The training log is ready when you are, and your data and photos stay on one volume."

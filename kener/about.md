@@ -1,4 +1,4 @@
-Keep your users informed when something breaks, without paying per subscriber. Kener is a free, open source status page and uptime monitor that you host yourself, and a self-hosted alternative to Atlassian Statuspage and Instatus. It checks your websites, APIs, DNS and servers on a schedule, shows their uptime on a public page, and gives you a dashboard to post incidents, plan maintenance and run separate pages for each product.
+Keep your users informed when something breaks, without paying per subscriber. [Kener](https://kener.ing) is a free, open source status page and uptime monitor that you host yourself, and a self-hosted alternative to Atlassian Statuspage and Instatus. It checks your websites, APIs, DNS and servers on a schedule, shows their uptime on a public page, and gives you a dashboard to post incidents, plan maintenance and run separate pages for each product.
 
 This template runs Kener on Fly.io with its database, the Redis queue it needs and an HTTPS address, ready for your first monitor a few minutes after you choose Deploy.
 

@@ -13,7 +13,7 @@
 ## What it creates
 
 - **Machine:** one `shared-cpu-1x` with 1 GB, always on, from the official image. A 1 GB volume at `/data` holds the accounts, chats and uploads.
-- **Sprite:** one Sprite at the default size, with the same version as a service. `sprite/setup.sh` downloads Open WebUI already installed, as one read-only file from a public Tigris bucket, and checks its SHA-256. If it can't use the file, it installs Open WebUI from PyPI, which takes longer. Fly.io makes the file from the official package, unchanged, except that the script gets one audio library (`av`) from PyPI. Open WebUI's own team doesn't make it.
+- **Sprite:** one Sprite at the default size. `sprite/setup.sh` installs the same version and starts it as a service.
 - **One generated secret:** `WEBUI_SECRET_KEY`, which keeps people signed in after a deploy.
 
 It asks for the admin's email and password, the AI provider and its API key.
@@ -46,8 +46,6 @@ The AI provider bills its own usage.
 - **After you launch a Machine from the dashboard,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Before an update,** run `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. An update can change the database, and an older version can't read it afterwards.
 - **Update the Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version.
-- **Update the Sprite:** download this template's newest [`setup.sh`](https://github.com/superfly/templates/blob/main/open-webui/sprite/setup.sh) and run `fly sprites exec -o <org> -s <name> --file setup.sh:/home/sprite/setup.sh -- bash /home/sprite/setup.sh`. It makes a checkpoint, downloads the new version while the old one runs, then switches. Open WebUI is down for about half a minute, and the old version is deleted when the new one runs. If the new version doesn't start within 5 minutes, the old one runs again with its data from before the update.
-- **Go back after an update on a Sprite:** `fly sprites checkpoint list -o <org> -s <name>` shows the ID of the checkpoint `Before Open WebUI <version>`, and `fly sprites restore -o <org> -s <name> <checkpoint ID>` returns the whole Sprite to it. What you did after the update is lost.
 - **Back up:** a full backup is the data folder on the volume plus `WEBUI_SECRET_KEY`. The provider's API key is in the database as plain text, so keep copies private. Fly.io also takes a snapshot every day and keeps each one for 5 days.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Set `CORS_ALLOW_ORIGIN` in `fly.toml` to the new address and deploy, then change the WebUI URL in the admin settings.
 - **Another provider:** under Connections in the admin settings, add `https://api.anthropic.com/v1` for Anthropic, or any OpenAI-style URL. For Ollama, turn on Ollama there first, then add its URL.
@@ -66,12 +64,11 @@ The AI provider bills its own usage.
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
 | Machine | Dec 24, 2026 | v0.5.38 | `iad` | 1 min 57 s |
-| Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 34 s to 39 s (six runs) |
-| Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 38 s to 58 s, and 95 s on a slow disk (six runs) |
-| Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 72 s to 80 s (three runs) |
-| Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | chosen by Sprites | 111 s to 114 s (three runs) |
+| Sprite | Dec 24, 2026 | v0.5.38 | chosen by Sprites | 2 s to create, then 5 min 27 s |
 | Machine | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 49 s |
+| Sprite (Sprites 1) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 1 s to create, then 99 s and 170 s (two runs) |
+| Sprite (Sprites 2) | Dec 17, 2026 | v0.5.36 | chosen by Sprites | 5 s to create, then 73 s |
 
-On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. A chat survived a restart, a redeploy and an upgrade from v0.14.0. On the Machine, an uploaded file did too, and 10 readers at once for a minute gave no errors, with about 170 MB free. On the Sprite, the first page after sleep took 0.35 s. An update from v0.13.5 kept the notes, the document search and the sign-in, with Open WebUI down for 17 to 26 s. An update to a version that couldn't start went back to v0.14.3 by itself, with its data.
+On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. A chat survived a restart, a redeploy and an upgrade from v0.14.0. On the Machine, an uploaded file did too, and 10 readers at once for a minute gave no errors, with about 170 MB free. On the Sprite, the first page after sleep took 0.35 s.
 
 The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

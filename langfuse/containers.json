@@ -1,0 +1,114 @@
+{
+  "containers": [
+    {
+      "name": "web",
+      "image": ".",
+      "env": {
+        "HOSTNAME": "0.0.0.0"
+      },
+      "secrets": [
+        { "env_var": "NEXTAUTH_SECRET", "name": "NEXTAUTH_SECRET" },
+        { "env_var": "LANGFUSE_INIT_USER_EMAIL", "name": "LANGFUSE_INIT_USER_EMAIL" },
+        { "env_var": "LANGFUSE_INIT_USER_PASSWORD", "name": "LANGFUSE_INIT_USER_PASSWORD" },
+        { "env_var": "AUTH_DISABLE_SIGNUP", "name": "AUTH_DISABLE_SIGNUP" },
+        { "env_var": "SMTP_CONNECTION_URL", "name": "SMTP_CONNECTION_URL" },
+        { "env_var": "EMAIL_FROM_ADDRESS", "name": "EMAIL_FROM_ADDRESS" },
+        { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
+        { "env_var": "CLICKHOUSE_PASSWORD", "name": "CLICKHOUSE_PASSWORD" },
+        { "env_var": "SALT", "name": "SALT" },
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" },
+        { "env_var": "LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" },
+        { "env_var": "LANGFUSE_S3_BATCH_EXPORT_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_BATCH_EXPORT_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" }
+      ],
+      "depends_on": [
+        { "name": "clickhouse", "condition": "healthy" },
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "healthchecks": [
+        {
+          "http": {
+            "port": 3000,
+            "method": "GET",
+            "path": "/api/public/health",
+            "scheme": "http"
+          },
+          "interval": 10,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 30
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "docker.io/langfuse/langfuse-worker:4.105.0@sha256:7f25047285bf1dc7f3e76bcf58cf96f8875543499595a4440819983f0d09823a",
+      "secrets": [
+        { "env_var": "SMTP_CONNECTION_URL", "name": "SMTP_CONNECTION_URL" },
+        { "env_var": "EMAIL_FROM_ADDRESS", "name": "EMAIL_FROM_ADDRESS" },
+        { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
+        { "env_var": "CLICKHOUSE_PASSWORD", "name": "CLICKHOUSE_PASSWORD" },
+        { "env_var": "SALT", "name": "SALT" },
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" },
+        { "env_var": "LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" },
+        { "env_var": "LANGFUSE_S3_BATCH_EXPORT_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "LANGFUSE_S3_BATCH_EXPORT_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" }
+      ],
+      "depends_on": [
+        { "name": "web", "condition": "healthy" }
+      ]
+    },
+    {
+      "name": "clickhouse",
+      "image": "docker.io/clickhouse/clickhouse-server:26.3.85.2@sha256:60aadc8d1d0a0ca166512d0d89e1f80d253101c423586405d99118bb5576e5c4",
+      "files": [
+        {
+          "guest_path": "/etc/clickhouse-server/config.d/docker_related_config.xml",
+          "raw_value": "PGNsaWNraG91c2U+CiAgICA8bGlzdGVuX2hvc3Q+MTI3LjAuMC4xPC9saXN0ZW5faG9zdD4KICAgIDxtYXhfc2VydmVyX21lbW9yeV91c2FnZV90b19yYW1fdXNhZ2VfcmF0aW8+MC40PC9tYXhfc2VydmVyX21lbW9yeV91c2FnZV90b19yYW1fdXNhZ2VfcmF0aW8+CiAgICA8bWFya19jYWNoZV9zaXplPjI2ODQzNTQ1NjwvbWFya19jYWNoZV9zaXplPgogICAgPGxvZ2dlcj4KICAgICAgICA8bGV2ZWw+d2FybmluZzwvbGV2ZWw+CiAgICAgICAgPGNvbnNvbGU+MTwvY29uc29sZT4KICAgICAgICA8c2l6ZT41ME08L3NpemU+CiAgICAgICAgPGNvdW50PjI8L2NvdW50PgogICAgPC9sb2dnZXI+CiAgICA8cXVlcnlfbG9nPgogICAgICAgIDx0dGw+ZXZlbnRfZGF0ZSArIElOVEVSVkFMIDcgREFZIERFTEVURTwvdHRsPgogICAgPC9xdWVyeV9sb2c+CiAgICA8YXN5bmNocm9ub3VzX21ldHJpY19sb2cgcmVtb3ZlPSIxIi8+CiAgICA8YmFja2dyb3VuZF9zY2hlZHVsZV9wb29sX2xvZyByZW1vdmU9IjEiLz4KICAgIDxtZXRyaWNfbG9nIHJlbW92ZT0iMSIvPgogICAgPHBhcnRfbG9nIHJlbW92ZT0iMSIvPgogICAgPHByb2Nlc3NvcnNfcHJvZmlsZV9sb2cgcmVtb3ZlPSIxIi8+CiAgICA8cXVlcnlfbWV0cmljX2xvZyByZW1vdmU9IjEiLz4KICAgIDx0ZXh0X2xvZyByZW1vdmU9IjEiLz4KICAgIDx0cmFjZV9sb2cgcmVtb3ZlPSIxIi8+CjwvY2xpY2tob3VzZT4K"
+        }
+      ],
+      "secrets": [
+        { "env_var": "CLICKHOUSE_PASSWORD", "name": "CLICKHOUSE_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8123/ping"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "user": "101",
+      "depends_on": [
+        { "name": "clickhouse", "condition": "healthy" }
+      ],
+      "env": {
+        "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --maxmemory-policy noeviction --dir /var/lib/clickhouse --appendonly yes --appenddirname valkey --save \"\""
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["valkey-cli", "ping"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 6
+        }
+      ]
+    }
+  ]
+}

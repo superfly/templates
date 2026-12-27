@@ -1,0 +1,38 @@
+format = 1
+
+name = "Neo4j"
+summary = "A graph database for connected data, with Cypher and a browser"
+category = "data"
+logo = "logo.svg"
+website = "https://neo4j.com"
+source = "https://github.com/neo4j/neo4j"
+
+[secrets]
+NEO4J_AUTH = "neo4j/${random:32}"
+
+[[steps]]
+title = "Save the password"
+text = "The user is neo4j, and the password is the part after the slash."
+copy = "${secrets.NEO4J_AUTH}"
+
+[[steps]]
+title = "Open Neo4j Browser"
+text = "Sign in with the user neo4j and the password, then run your first query."
+link = "${app.url}/browser/?dbms=neo4j%2Bs://neo4j@${app.host}:7687"
+link_text = "Open Neo4j Browser"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Use this address with the same user and password. It works only inside your organization."
+copy = "bolt://${app.name}.internal:7687"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running, and connect a driver or cypher-shell to bolt://127.0.0.1:7687."
+copy = "fly proxy 7687 -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that use it, with its data on one volume."

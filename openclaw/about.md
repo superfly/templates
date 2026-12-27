@@ -1,4 +1,4 @@
-Send a message from your phone, and come back to finished work. OpenClaw is a free, open source AI agent that lives in the chat apps you already use, such as WhatsApp, Telegram, Slack and Discord. It remembers what you tell it, runs jobs on a schedule, and works with files and commands on a computer of its own. You may know it by its first names, Clawdbot and Moltbot. It's a self-hosted alternative to assistants such as OpenAI's ChatGPT, with the AI model you choose.
+Send a message from your phone, and come back to finished work. [OpenClaw](https://openclaw.ai) is a free, open source AI agent that lives in the chat apps you already use, such as WhatsApp, Telegram, Slack and Discord. It remembers what you tell it, runs jobs on a schedule, and works with files and commands on a computer of its own. You may know it by its first names, Clawdbot and Moltbot. It's a self-hosted alternative to assistants such as OpenAI's ChatGPT, with the AI model you choose.
 
 This template runs OpenClaw on Fly.io on a private server that never goes to sleep, with no public address for strangers to find. A few minutes after you choose Deploy, you connect a model and say hello.
 

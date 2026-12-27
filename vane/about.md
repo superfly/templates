@@ -1,4 +1,4 @@
-Ask a question and get a written answer with links to its sources, from a search engine that belongs to you. Vane, formerly called Perplexica, is a free, open source AI search engine and a popular self-hosted alternative to Perplexity. It searches the web, reads the pages that matter, and writes an answer you can check. You choose the AI model, and there is no account, no advertising and no company building a profile from your questions.
+Ask a question and get a written answer with links to its sources, from a search engine that belongs to you. [Vane](https://github.com/ItzCrazyKns/Vane), formerly called Perplexica, is a free, open source AI search engine and a popular self-hosted alternative to Perplexity. It searches the web, reads the pages that matter, and writes an answer you can check. You choose the AI model, and there is no account, no advertising and no company building a profile from your questions.
 
 This template runs Vane on Fly.io with its own private web search, SearXNG, already connected. You add an API key for the AI model you like and ask away.
 
@@ -49,7 +49,7 @@ This template sets up all three. It runs on a Linux VM of its own that sleeps wh
 3. Ask something you'd normally type into a search box, and open a source or two to see how it did.
 4. Bookmark the page, or set it as your browser's start page.
 
-The first setup builds Vane from source, which takes about 12 minutes. The deploy notes below cover updates, backups and sharing with your team.
+The first setup builds Vane from source, which takes 5 to 15 minutes. The deploy notes below cover updates, backups and sharing with your team.
 
 ## Questions
 

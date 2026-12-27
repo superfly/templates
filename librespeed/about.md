@@ -1,4 +1,4 @@
-Find out whether it's the connection or the app. LibreSpeed is a free, open source, self-hosted internet speed test for you and your customers. It measures download, upload, ping and jitter from any browser to a server you chose, with nothing to install and no ads. A public speed test tells you about the nearest test server. This one tells you about the road to yours, which is the one your users take.
+Find out whether it's the connection or the app. [LibreSpeed](https://librespeed.org) is a free, open source, self-hosted internet speed test for you and your customers. It measures download, upload, ping and jitter from any browser to a server you chose, with nothing to install and no ads. A public speed test tells you about the nearest test server. This one tells you about the road to yours, which is the one your users take.
 
 This template runs LibreSpeed on Fly.io in the region you pick, with an HTTPS address you can send to anyone. A few minutes after you choose Deploy, you run the first test.
 

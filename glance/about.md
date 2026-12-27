@@ -1,4 +1,4 @@
-Open one page in the morning and know what's going on. Glance is a free, open source dashboard and start page that puts your feeds, YouTube channels, Hacker News, the weather, markets and new software releases side by side. It loads quickly, looks good on a phone, and shows only what you picked. It's a self-hosted alternative to start.me and to a browser window full of pinned tabs.
+Open one page in the morning and know what's going on. [Glance](https://github.com/glanceapp/glance) is a free, open source dashboard and start page that puts your feeds, YouTube channels, Hacker News, the weather, markets and new software releases side by side. It loads quickly, looks good on a phone, and shows only what you picked. It's a self-hosted alternative to start.me and to a browser window full of pinned tabs.
 
 This template runs Glance on Fly.io behind a password, with an HTTPS address. You type your city for the weather, choose Deploy, and a few minutes later you have a start page to make your own.
 

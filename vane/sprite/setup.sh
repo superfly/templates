@@ -2,6 +2,7 @@
 set -euo pipefail
 
 VERSION="${VERSION:-1.12.2}"
+NODE_VERSION="${NODE_VERSION:-24.24.0}"
 SEARXNG_COMMIT="${SEARXNG_COMMIT:-2396f9f9c5cc870e03c83d8c7f9c668c08f6458b}"
 PORT=3000
 SEARXNG_PORT=8080
@@ -9,6 +10,7 @@ ROOT="$HOME/vane"
 SRC="$ROOT/src-$VERSION"
 APP="$ROOT/app-$VERSION"
 SEARX="$ROOT/searxng"
+NODE="$ROOT/node-$NODE_VERSION"
 export PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64
 
 mkdir -p "$ROOT/data" "$ROOT/uploads"
@@ -18,11 +20,28 @@ if ! command -v xsltproc >/dev/null || ! dpkg -s python3-venv >/dev/null 2>&1; t
   sudo apt-get install -y -qq python3-venv python3-dev build-essential libxslt-dev zlib1g-dev libffi-dev libssl-dev xsltproc >/dev/null
 fi
 
+if [ ! -x "$NODE/bin/node" ]; then
+  rm -rf "$NODE.new"
+  mkdir -p "$NODE.new"
+  curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz" | tar -xJ -C "$NODE.new" --strip-components=1
+  mv "$NODE.new" "$NODE"
+fi
+export PATH="$NODE/bin:$PATH"
+
 if [ ! -f "$APP/.installed" ]; then
   if [ ! -f "$SRC/.next/standalone/server.js" ]; then
     rm -rf "$SRC"
     git clone -q --depth 1 --branch "v$VERSION" https://github.com/ItzCrazyKns/Vane.git "$SRC"
-    (cd "$SRC" && npx --yes yarn@1.22.22 install --frozen-lockfile --network-timeout 600000 && npx --yes yarn@1.22.22 build)
+    (cd "$SRC" && npx --yes yarn@1.22.22 install --frozen-lockfile --network-timeout 600000)
+    for try in 1 2 3; do
+      (cd "$SRC" && npx --yes yarn@1.22.22 build) && break
+      if [ "$try" = 3 ]; then
+        echo "Vane's build failed 3 times. The build needs fonts.googleapis.com to answer: run the script again later." >&2
+        exit 1
+      fi
+      echo "Vane's build failed. Trying again in 20 seconds." >&2
+      sleep 20
+    done
   fi
   rm -rf "$APP"
   cp -r "$SRC/.next/standalone" "$APP"
@@ -62,7 +81,7 @@ sprite-env services restart searxng
 
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$APP" --cmd /bin/bash \
-  --args "-c,PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=$PLAYWRIGHT_HOST_PLATFORM_OVERRIDE SEARXNG_API_URL=http://127.0.0.1:$SEARXNG_PORT HOSTNAME=127.0.0.1 PORT=$PORT exec node server.js"
+  --args "-c,PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=$PLAYWRIGHT_HOST_PLATFORM_OVERRIDE SEARXNG_API_URL=http://127.0.0.1:$SEARXNG_PORT HOSTNAME=127.0.0.1 PORT=$PORT exec '$NODE/bin/node' server.js"
 sprite-env services restart http
 
 for _ in $(seq 120); do

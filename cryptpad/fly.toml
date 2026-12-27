@@ -1,0 +1,66 @@
+kill_signal = "SIGTERM"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/cryptpad/cryptpad:version-2026.10.2@sha256:b6755f9337ffbf84636ab76031362896547ade43cab5c56023132b592d9486e7"
+
+[[files]]
+  guest_path = "/cryptpad/config/config.js"
+  raw_value = """
+const defaults = require('../config.local/config.example.js');
+
+module.exports = {
+    ...defaults,
+    adminKeys: (process.env.CRYPTPAD_ADMIN_KEYS || '').split(',').map((key) => key.trim()).filter(Boolean),
+    filePath: './data/datastore/',
+    blockPath: './data/block',
+    blobPath: './data/blob',
+    logToStdout: true,
+};
+"""
+
+[[files]]
+  guest_path = "/cryptpad/config/infra.js"
+  raw_value = """
+module.exports = require('../config.local/infra.example.js');
+"""
+
+[[mounts]]
+  source = "cryptpad_data"
+  destination = "/cryptpad/data"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "3gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.http_options.response.headers]
+    Strict-Transport-Security = "max-age=63072000"
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/config"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3001
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 8443
+    handlers = ["tls", "http"]
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

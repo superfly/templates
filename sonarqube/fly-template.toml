@@ -1,0 +1,30 @@
+format = 1
+
+name = "SonarQube"
+summary = "Finds bugs, security risks and messy code in more than 20 languages"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.sonarsource.com/products/sonarqube/"
+source = "https://github.com/SonarSource/sonarqube"
+
+postgres = "basic"
+
+[secrets]
+SONAR_JDBC_PASSWORD = "${postgres.password}"
+
+[env]
+SONAR_JDBC_URL = "jdbc:postgresql://${postgres.host}:${postgres.port}/${postgres.database}"
+SONAR_JDBC_USERNAME = "${postgres.user}"
+SONAR_CORE_SERVERBASEURL = "${app.url}"
+
+[[steps]]
+title = "Change the admin password now"
+text = "Sign in as admin with the password admin. SonarQube asks for a new password at once. Until you do this, anyone who opens the address can."
+link = "${app.url}"
+link_text = "Sign in"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Build pipelines send code to it at any hour, and its search engine takes a minute to start."

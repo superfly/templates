@@ -109,36 +109,13 @@ Run the steps in the table's order, all in one region, and time them from the fi
 8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 9. **Every file `fly.toml` names is in the folder:** each `[[files]]` `local_path` and the `machine_config` file is a bare name of a file next to `fly.toml`, and `[build]` holds only `image`. The dashboard sends those files' contents with the config, so a path outside the folder fails its deploy ([rule 10](FORMAT.md#rules-for-a-template)).
 
+`fly deploy` stops a `release_command` after 5 minutes. If it can take more than 3 minutes on a first launch, set a longer `release_command_timeout`, such as `"20m"`, in `[deploy]` in `fly.toml`.
+
 For an app with limits per visitor address, fail a sign-in and read the address it logs. Behind Fly.io's proxy, `X-Forwarded-For` is `<visitor>, <Fly.io edge>` and `Fly-Client-IP` is the visitor; if the app logs another address, the README says that visitors share its limits.
 
+Test a Sprite target on Sprites 2, which new customers get. Test it on Sprites 1 too if the script must work there. An organization creates one kind, so name the kind you tested in the README's "Last tested" table. The two come with different versions of Node and Python, so the script [pins the one it needs](FORMAT.md#targets).
+
 On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
-
-### An image for a Sprite
-
-An app that takes long to install can launch on a Sprite from an image: one compressed, read-only file with the app already installed. `setup.sh` downloads the file, checks its SHA-256, mounts it and starts the app. If any step fails, `setup.sh` installs the app, so the launch is slower but doesn't fail. `open-webui/sprite/setup.sh` is the example.
-
-The files that build an image are in `sprite-images/`, not in the template's folder:
-
-| File | What it does |
-|---|---|
-| `<id>.sh` | Runs on a new Sprite with the version in `VERSION`, and writes the image to `$OUT/app.sqfs`. The template's `sprite/` folder is beside it. |
-| `<id>.licenses.toml`, or `<id>.licenses.json` for an npm app | The license, or a link to its text, for each package that doesn't include its own. |
-| `<id>.allow` | Files that look like they hold a secret but are public, such as an example key in a package. |
-
-To build and publish an image:
-
-```sh
-sprite-images/build.sh open-webui 0.14.3 <org>
-```
-
-You need to be signed in with `fly`, and have [uv](https://docs.astral.sh/uv) and a key for the `fly-template-images` bucket in `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. The command creates a Sprite, runs only the install, scans the image for secrets, uploads it, prints its SHA-256 and destroys the Sprite. It takes about 3 minutes. The key never goes to the Sprite, which gets a signed URL for that one upload.
-
-- **Nothing from a first start goes in an image:** no database, key, password or setting. Every Sprite would get the same one.
-- **The user's data stays outside it,** in a normal folder. Use the app's own settings to move each folder it writes to.
-- **Read the license of everything in it.** An image gives out copies. The build stops at a license that `notices.py`, or `notices.mjs` for an npm app, doesn't know. Leave out what Fly.io may not give out, and have `setup.sh` install it at the launch, as Open WebUI's does with `av` and Paperclip's with the Claude SDK.
-- **A published image never changes.** To build one again, give it a new version, such as `0.14.3-2`.
-
-Then put the version and the SHA-256 in `setup.sh`, and test the launch on Sprites 1 and on Sprites 2: once with the image, and once with a wrong SHA-256, so the install runs too. Test an update from the version before it as well.
 
 ### A new version of a template
 
@@ -166,7 +143,7 @@ Send those guide fixes as their own pull request.
 
 ## The pull request
 
-Add the folder, and a line for it in the table in [README.md](README.md). In the description, give a short test report:
+Add the folder. In the description, give a short test report:
 
 - the date, `fly version`, and the region
 - the time to healthy and the monthly cost

@@ -1,4 +1,4 @@
-Convert nearly any file without handing it to a website you have never heard of. ConvertX is a self-hosted file converter, and an open source alternative to CloudConvert, Convertio and Zamzar. Drop in a photo, a document, an ebook, a song or a video, choose from more than 1,000 formats, and download the result. There are no ads, no daily limit and no "upgrade to convert larger files".
+Convert nearly any file without handing it to a website you have never heard of. [ConvertX](https://github.com/C4illin/ConvertX) is a self-hosted file converter, and an open source alternative to CloudConvert, Convertio and Zamzar. Drop in a photo, a document, an ebook, a song or a video, choose from more than 1,000 formats, and download the result. There are no ads, no daily limit and no "upgrade to convert larger files".
 
 This template runs ConvertX on Fly.io behind your own sign-in. It stops when you aren't converting, so it costs little between jobs.
 

@@ -37,6 +37,7 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 ## Known limits
 
 - **Pay-as-you-go Redis costs more here.** Idle, Outline sent about 11 Redis commands a second: about $60 a month at $0.20 per 100,000. The fixed plan is $10.
+- **One background job at a time** for each queue, set by `WORKER_CONCURRENCY_EVENTS` and `WORKER_CONCURRENCY_TASKS` in `fly.toml`. With Outline's default of 10, jobs waited up to 12 seconds: the worker keeps 10 reads open on one connection, and Upstash can hold an answer until the others time out. A long export or import holds up other tasks, but not notifications. Raise both only with a Redis server of your own.
 - **Never change `SECRET_KEY`.** Outline encrypts data with it.
 - **512 MB is the smallest size.** About 180 MB stays free. With 256 MB, Outline wasn't healthy in 4 minutes.
 - **One Machine only** in this template.
@@ -67,6 +68,7 @@ Only Google was tried, with placeholder values. The other rows come from Outline
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 25, 2026 | v0.5.41 | `iad` | 2 min 16 s |
 | Dec 24, 2026 | v0.5.38 | `iad` | 1 min 41 s |
 | Dec 17, 2026 | v0.5.36 | `iad` | 1 min 40 s |
 | Dec 15, 2026 | v0.5.34 | `iad` | 2 min 28 s |

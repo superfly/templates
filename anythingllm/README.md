@@ -8,7 +8,7 @@ AnythingLLM saves the settings from its UI (AI provider, model, API keys) to a f
 
 ## What it creates
 
-One Sprite that runs AnythingLLM as two services: `http`, the server and the web page, and `collector`, which reads your documents. The app, its database, your documents and the settings are in `~/anything-llm`, about 3.2 GB after the install. Only your organization's admins can open the Sprite's address, and AnythingLLM asks for its own password too.
+One Sprite that runs AnythingLLM as two services: `http`, the server and the web page, and `collector`, which reads your documents. The app, its database, your documents and the settings are in `~/anything-llm`, about 3.2 GB after the install. The collector opens web pages with Chrome, which the setup script installs with the system libraries it needs. Only your organization's admins can open the Sprite's address, and AnythingLLM asks for its own password too.
 
 The setup script makes `JWT_SECRET`, `SIG_KEY` and `SIG_SALT`, for sign-ins and for encrypting saved data, and keeps them in `~/anything-llm/server/.env`. It asks for the password, which AnythingLLM reads from `AUTH_TOKEN`.
 
@@ -25,7 +25,7 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 ## Known limits
 
-- **The first setup takes about 15 minutes.** It installs the server, the collector and the web page with their packages, and builds the web page.
+- **The first setup takes up to 10 minutes.** It installs the server, the collector and the web page with their packages, Chrome for reading websites, and builds the web page.
 - **One password for everyone.** This is AnythingLLM's single-user mode. For accounts for several people, turn on multi-user mode in **Settings** > **Security**.
 - Not tested: a real answer from a model, document embedding on a Sprite, agents, multi-user mode and an upgrade. The test used a placeholder key.
 
@@ -45,8 +45,12 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 2) | | 4 min 14 s |
+| Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 1) | | 9 min 18 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 14 min 38 s |
 
-The password from the setup signed in, and a wrong password was refused. An AI provider and key saved through the app's settings API, and a workspace, were still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted both services. A second run took 51 s.
+On Dec 25, on both, the password signed in and a wrong one was refused. A single link to a page that adds its text with JavaScript came in with that text, and the Bulk Link Scraper read a site's pages. Both still worked on Sprites 2 after a second run of the setup script, which took 32 s. A text file uploaded into a workspace.
+
+On Dec 18, the password from the setup signed in, and a wrong password was refused. An AI provider and key saved through the app's settings API, and a workspace, were still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted both services. A second run took 51 s.
 
 The logo is [`frontend/src/media/logo/anything-llm-icon.png`](https://github.com/Mintplex-Labs/anything-llm/blob/05e3446c45084a31ae9dbcde3d7aab8cfea667c6/frontend/src/media/logo/anything-llm-icon.png) from the AnythingLLM repo, made smaller.

@@ -1,4 +1,4 @@
-Push and pull your own container images, with no pull limits and no count of private repositories. Docker Registry is the open source server behind the `registry` image, and the simplest self-hosted alternative to Docker Hub. It works with the commands you already know, `docker push` and `docker pull`, under an address of your own. The images your CI builds, the base images your team shares and copies of public images all have one private place.
+Push and pull your own container images, with no pull limits and no count of private repositories. [Docker Registry](https://distribution.github.io/distribution/) is the open source server behind the `registry` image, and the simplest self-hosted alternative to Docker Hub. It works with the commands you already know, `docker push` and `docker pull`, under an address of your own. The images your CI builds, the base images your team shares and copies of public images all have one private place.
 
 This template runs a private Docker Registry on Fly.io with a password, a disk that grows and an HTTPS address, so `docker login` works a minute after you deploy.
 

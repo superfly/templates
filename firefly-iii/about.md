@@ -1,4 +1,4 @@
-Find out where your money goes, and keep the answer to yourself. Firefly III is a free, open source personal finance manager that you host yourself, and it tracks every account, bill and transfer. People pick it as a self-hosted alternative to Monarch and YNAB, or as the place to go after Mint closed, because the records stay with them. There is no subscription, and it sends nothing to other servers unless you tell it to.
+Find out where your money goes, and keep the answer to yourself. [Firefly III](https://www.firefly-iii.org) is a free, open source personal finance manager that you host yourself, and it tracks every account, bill and transfer. People pick it as a self-hosted alternative to Monarch and YNAB, or as the place to go after Mint closed, because the records stay with them. There is no subscription, and it sends nothing to other servers unless you tell it to.
 
 This template runs Firefly III on Fly.io with HTTPS, a database and an encrypted disk already set up, ready for your first account a few minutes after you choose Deploy.
 

@@ -1,0 +1,24 @@
+{
+  "containers": [
+    {
+      "name": "mysql",
+      "image": ".",
+      "files": [{ "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W215c3FsZF0KYmlubG9nX2V4cGlyZV9sb2dzX3NlY29uZHMgPSAyNTkyMDAK" }],
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "55s" },
+      "secrets": [
+        { "env_var": "MYSQL_PASSWORD", "name": "MYSQL_PASSWORD" },
+        { "env_var": "MYSQL_ROOT_PASSWORD", "name": "MYSQL_ROOT_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

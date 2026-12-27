@@ -1,4 +1,4 @@
-Run an AI model of your own, with no charge for each token and no company reading your prompts. llama.cpp is the free, open source engine that made it practical to run open models on ordinary computers, without a GPU. Many local AI tools are built on it. It comes with a chat page and a server that speaks the same API as OpenAI, so an app made for OpenAI can use your model by changing one address and one key.
+Run an AI model of your own, with no charge for each token and no company reading your prompts. [llama.cpp](https://github.com/ggml-org/llama.cpp) is the free, open source engine that made it practical to run open models on ordinary computers, without a GPU. Many local AI tools are built on it. It comes with a chat page and a server that speaks the same API as OpenAI, so an app made for OpenAI can use your model by changing one address and one key.
 
 This template runs llama.cpp on Fly.io with a small Qwen model from Alibaba, an API key and an HTTPS address. A few minutes after you choose Deploy, you can chat with it or call it from your code.
 

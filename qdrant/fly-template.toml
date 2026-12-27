@@ -1,0 +1,33 @@
+format = 1
+
+name = "Qdrant"
+summary = "A vector database for AI search, RAG and recommendations, with a dashboard"
+category = "data"
+logo = "logo.svg"
+website = "https://qdrant.tech"
+source = "https://github.com/qdrant/qdrant"
+
+[secrets]
+QDRANT__SERVICE__API_KEY = "${random:32}"
+
+[[steps]]
+title = "Save your API key"
+text = "The dashboard and every client ask for it. It can read, change and delete everything."
+copy = "${secrets.QDRANT__SERVICE__API_KEY}"
+
+[[steps]]
+title = "Open the dashboard"
+text = "Paste the API key. The Tutorial page builds a first collection with you."
+link = "${app.url}/dashboard"
+link_text = "Open dashboard"
+
+[[steps]]
+title = "Connect your app"
+text = "Use this address as the client's URL, with your API key. In a client that asks for a port, use 443."
+copy = "${app.url}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that search it, with its data on one volume."

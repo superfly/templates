@@ -1,0 +1,83 @@
+{
+  "containers": [
+    {
+      "name": "peertube",
+      "image": ".",
+      "secrets": [
+        { "env_var": "NODE_CONFIG_DIR", "name": "NODE_CONFIG_DIR" },
+        { "env_var": "PEERTUBE_LOCAL_CONFIG", "name": "PEERTUBE_LOCAL_CONFIG" },
+        { "env_var": "PEERTUBE_SECRET", "name": "PEERTUBE_SECRET" },
+        { "env_var": "PEERTUBE_ADMIN_EMAIL", "name": "PEERTUBE_ADMIN_EMAIL" },
+        { "env_var": "PT_INITIAL_ROOT_PASSWORD", "name": "PT_INITIAL_ROOT_PASSWORD" },
+        { "env_var": "PEERTUBE_SMTP_HOSTNAME", "name": "PEERTUBE_SMTP_HOSTNAME" },
+        { "env_var": "PEERTUBE_SMTP_PORT", "name": "PEERTUBE_SMTP_PORT" },
+        { "env_var": "PEERTUBE_SMTP_TLS", "name": "PEERTUBE_SMTP_TLS" },
+        { "env_var": "PEERTUBE_SMTP_USERNAME", "name": "PEERTUBE_SMTP_USERNAME" },
+        { "env_var": "PEERTUBE_SMTP_PASSWORD", "name": "PEERTUBE_SMTP_PASSWORD" },
+        { "env_var": "PEERTUBE_SMTP_FROM", "name": "PEERTUBE_SMTP_FROM" },
+        { "env_var": "PEERTUBE_DB_PASSWORD", "name": "POSTGRES_PASSWORD" }
+      ],
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" },
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "healthchecks": [
+        {
+          "http": {
+            "port": 9000,
+            "method": "GET",
+            "path": "/api/v1/ping",
+            "scheme": "http"
+          },
+          "interval": 10,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 18
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "depends_on": [
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "env": {
+        "POSTGRES_USER": "peertube",
+        "POSTGRES_DB": "peertube",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "PGDATA", "name": "PGDATA" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["pg_isready", "-h", "127.0.0.1", "-U", "peertube", "-d", "peertube"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": {
+        "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --appendonly yes --appenddirname valkey --save \"\""
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["valkey-cli", "ping"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 6
+        }
+      ]
+    }
+  ]
+}

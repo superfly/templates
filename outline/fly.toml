@@ -4,6 +4,9 @@
 [env]
   # Outline's default list leaves out cron, so scheduled cleanups never run.
   SERVICES = "collaboration,websockets,worker,web,cron"
+  # With more, Upstash can hold a job's answer for seconds: https://github.com/superfly/templates/issues/305
+  WORKER_CONCURRENCY_EVENTS = "1"
+  WORKER_CONCURRENCY_TASKS = "1"
   FILE_STORAGE = "s3"
   # 25 MB. Outline's default is 1 MB.
   FILE_STORAGE_UPLOAD_MAX_SIZE = "26214400"

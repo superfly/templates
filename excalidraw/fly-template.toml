@@ -1,0 +1,20 @@
+format = 1
+
+name = "Excalidraw"
+summary = "An online whiteboard for diagrams and sketches that look drawn by hand"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://excalidraw.com"
+source = "https://github.com/excalidraw/excalidraw"
+
+[[steps]]
+title = "Open your whiteboard"
+text = "It has no accounts. Drawings stay in your browser, so save the ones you keep to a file."
+link = "${app.url}"
+link_text = "Open Excalidraw"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A static site that stops when nobody uses it and starts again on the next visit."

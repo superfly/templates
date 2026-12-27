@@ -1,4 +1,4 @@
-Have a cloud drive with your name on it, and decide yourself who gets how much space. Cloudreve is a self-hosted alternative to Google Drive and Dropbox for files. People sign in, drop in files, look at them in the browser and share them by link. You set the storage for each group, and the files sit on your own disk or in a bucket that you pay for directly.
+Have a cloud drive with your name on it, and decide yourself who gets how much space. [Cloudreve](https://cloudreve.org) is a self-hosted alternative to Google Drive and Dropbox for files. People sign in, drop in files, look at them in the browser and share them by link. You set the storage for each group, and the files sit on your own disk or in a bucket that you pay for directly.
 
 This template runs Cloudreve on Fly.io, always on, with a disk for the files and an HTTPS address, so a link you share works at any hour.
 

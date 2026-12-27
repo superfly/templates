@@ -1,0 +1,31 @@
+format = 1
+
+name = "Apache Superset"
+summary = "Dashboards, charts and a SQL editor on the databases you already have"
+category = "data"
+logo = "logo.png"
+website = "https://superset.apache.org"
+source = "https://github.com/apache/superset"
+
+postgres = "dev-256"
+
+[secrets]
+SUPERSET__SQLALCHEMY_DATABASE_URI = "${postgres.url}"
+SUPERSET_SECRET_KEY = "${random:48}"
+SUPERSET_ADMIN_PASSWORD = "${random:24}"
+
+[[steps]]
+title = "Save your admin password"
+text = "Your username is admin."
+copy = "${secrets.SUPERSET_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+link = "${app.url}/login/"
+link_text = "Open Superset"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "People open the dashboards at any hour."

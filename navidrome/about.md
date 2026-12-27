@@ -1,4 +1,4 @@
-Play the music you own on every device, with no subscription and no song that disappears. Navidrome is a self-hosted music server, a kind of personal Spotify for your own collection. Copy in your albums, and they appear with covers and artists in a web player and in dozens of phone and desktop apps. Your CDs, your Bandcamp purchases and that live recording nobody else has are all in one place.
+Play the music you own on every device, with no subscription and no song that disappears. [Navidrome](https://www.navidrome.org) is a self-hosted music server, a kind of personal Spotify for your own collection. Copy in your albums, and they appear with covers and artists in a web player and in dozens of phone and desktop apps. Your CDs, your Bandcamp purchases and that live recording nobody else has are all in one place.
 
 This template runs Navidrome on Fly.io with a disk for the music and an HTTPS address. It stops when nobody listens and starts again with the next play.
 

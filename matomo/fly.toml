@@ -1,0 +1,44 @@
+container = "matomo"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# Its "files" are in base64: Apache passes on the visitor's address from Fly-Client-IP, and MariaDB keeps its data on the volume.
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/matomo:6.0.1-apache@sha256:f1ce5d6f3462d2f3e62839ebfa9653134c36772111bd3ff7cdd57ed7b17ab051"
+
+[env]
+  MATOMO_DATABASE_HOST = "127.0.0.1"
+  MATOMO_DATABASE_ADAPTER = "mysql"
+  MATOMO_DATABASE_SCHEMA = "Mariadb"
+  MATOMO_DATABASE_USERNAME = "matomo"
+  MATOMO_DATABASE_DBNAME = "matomo"
+  MATOMO_DATABASE_TABLES_PREFIX = "matomo_"
+  MARIADB_DATABASE = "matomo"
+  MARIADB_USER = "matomo"
+  MARIADB_AUTO_UPGRADE = "1"
+
+# Apache serves only /var/www/html, so the database in /var/www/mysql isn't on the web.
+[[mounts]]
+  source = "matomo_data"
+  destination = "/var/www"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/matomo.js"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

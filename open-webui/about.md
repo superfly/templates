@@ -1,4 +1,4 @@
-Give yourself, your family or your whole team a private AI chat, without paying for a seat each. Open WebUI is a chat site that you run yourself: a self-hosted alternative to OpenAI's ChatGPT and Anthropic's Claude that works with the models of your choice. Connect OpenAI, OpenRouter, Anthropic or your own Ollama, and every model shows up in one familiar chat window. People pick it because the chats and files stay on their own server, and because they pay for the tokens they use and not for seats.
+Give yourself, your family or your whole team a private AI chat, without paying for a seat each. [Open WebUI](https://openwebui.com) is a chat site that you run yourself: a self-hosted alternative to OpenAI's ChatGPT and Anthropic's Claude that works with the models of your choice. Connect OpenAI, OpenRouter, Anthropic or your own Ollama, and every model shows up in one familiar chat window. People pick it because the chats and files stay on their own server, and because they pay for the tokens they use and not for seats.
 
 This template gives you Open WebUI with an admin account, HTTPS and your AI provider already connected, so you can sign in and start chatting.
 

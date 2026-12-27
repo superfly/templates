@@ -1,4 +1,4 @@
-Write the thought down before it's gone. Memos is a free, open source app for quick notes that land on a timeline, like a private feed only you can post to: a self-hosted alternative to Google Keep and to messages you send yourself. There's no title to invent and no folder to choose. People use it as a journal, a work log or a tiny blog, and pick it because it opens fast, speaks Markdown and keeps the notes on their own server.
+Write the thought down before it's gone. [Memos](https://usememos.com) is a free, open source app for quick notes that land on a timeline, like a private feed only you can post to: a self-hosted alternative to Google Keep and to messages you send yourself. There's no title to invent and no folder to choose. People use it as a journal, a work log or a tiny blog, and pick it because it opens fast, speaks Markdown and keeps the notes on their own server.
 
 This template gives you Memos at an address of your own, with HTTPS, ready for the first note a few minutes from now.
 

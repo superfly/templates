@@ -1,0 +1,37 @@
+container = "dolibarr"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/dolibarr/dolibarr:24.0.4-php8.5@sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4"
+
+[env]
+  DOLI_CRON_USER = "firstadmin"
+  DOLI_ENABLE_MODULES = "Societe,Propale,Commande,Facture,Product,Service,Banque,Agenda,Cron"
+  MARIADB_DATABASE = "dolidb"
+  MARIADB_USER = "dolidbuser"
+  MARIADB_USER_HOST = "127.0.0.1"
+  MARIADB_AUTO_UPGRADE = "1"
+
+[[mounts]]
+  source = "dolibarr_data"
+  destination = "/var/www/documents"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/robots.txt"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

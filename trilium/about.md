@@ -1,4 +1,4 @@
-Keep everything you know in one place, and find it again years later. Trilium Notes is a free, open source app for a personal knowledge base: a self-hosted alternative to Evernote, Microsoft OneNote and Obsidian. Your notes grow as a tree, as deep as you like, and one note can sit in several branches at once. People with thousands of notes pick it, because it stays quick and orderly when other apps turn into a pile, and because sync between their computers is free.
+Keep everything you know in one place, and find it again years later. [Trilium Notes](https://triliumnotes.org) is a free, open source app for a personal knowledge base: a self-hosted alternative to Evernote, Microsoft OneNote and Obsidian. Your notes grow as a tree, as deep as you like, and one note can sit in several branches at once. People with thousands of notes pick it, because it stays quick and orderly when other apps turn into a pile, and because sync between their computers is free.
 
 This template gives you a Trilium server with HTTPS that your browser, your phone and the desktop app can all use.
 

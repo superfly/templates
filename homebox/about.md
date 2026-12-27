@@ -1,4 +1,4 @@
-Find the drill, the warranty and the receipt in one search. Homebox is a free, open source inventory for your home: what you own, where it is, what it cost and when the warranty ends, with photos and paperwork attached. When the washing machine breaks or an insurer asks for proof, you're ready. It is a self-hosted alternative to apps like Sortly, made for a household and not a warehouse.
+Find the drill, the warranty and the receipt in one search. [Homebox](https://homebox.software/en/) is a free, open source inventory for your home: what you own, where it is, what it cost and when the warranty ends, with photos and paperwork attached. When the washing machine breaks or an insurer asks for proof, you're ready. It is a self-hosted alternative to apps like Sortly, made for a household and not a warehouse.
 
 This template runs Homebox on Fly.io with HTTPS and its own encrypted disk, so you can start with the closest shelf a few minutes after you choose Deploy.
 

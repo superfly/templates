@@ -1,4 +1,4 @@
-Write your story with the characters, the world and the AI model that you choose. SillyTavern is a free, open source chat app for AI characters and role-play, and a popular step up from Character.AI for people who want more control. It gives you character cards, lorebooks, group chats, voices and pictures, and it connects to models from OpenAI, Anthropic, Mistral, OpenRouter, NovelAI and many more. No service decides which characters exist or how long a chat can be. The app is yours.
+Write your story with the characters, the world and the AI model that you choose. [SillyTavern](https://sillytavern.app) is a free, open source chat app for AI characters and role-play, and a popular step up from Character.AI for people who want more control. It gives you character cards, lorebooks, group chats, voices and pictures, and it connects to models from OpenAI, Anthropic, Mistral, OpenRouter, NovelAI and many more. No service decides which characters exist or how long a chat can be. The app is yours.
 
 This template runs SillyTavern on Fly.io behind a password, with a disk for your characters and chats, so you can open it from your phone, tablet and computer.
 

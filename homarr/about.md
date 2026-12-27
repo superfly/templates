@@ -1,4 +1,4 @@
-Put every app you use behind one good-looking page. Homarr is a free, open source dashboard that you build in the browser: drag tiles into place, add widgets for calendars, weather and media, and give each person the board they need. There are no YAML files to edit. It's a favorite homelab dashboard, and it works just as well as a start page for a small team that has lost track of its own tools.
+Put every app you use behind one good-looking page. [Homarr](https://homarr.dev) is a free, open source dashboard that you build in the browser: drag tiles into place, add widgets for calendars, weather and media, and give each person the board they need. There are no YAML files to edit. It's a favorite homelab dashboard, and it works just as well as a start page for a small team that has lost track of its own tools.
 
 This template runs Homarr on Fly.io with a disk for its data and an HTTPS address, so the dashboard opens from anywhere. A few minutes after you choose Deploy, you create your account and place the first tile.
 

@@ -1,0 +1,35 @@
+[build]
+  image = "docker.io/listmonk/listmonk:v6.2.0@sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286"
+
+[deploy]
+  release_command = "sh -c './listmonk --install --idempotent --yes && ./listmonk --upgrade --yes'"
+
+[env]
+  LISTMONK_app__address = "0.0.0.0:9000"
+  LISTMONK_db__port = "5432"
+  LISTMONK_db__ssl_mode = "disable"
+  # The Developer plan allows 20 connections. Listmonk's default is 25.
+  LISTMONK_db__max_open = "15"
+  LISTMONK_db__max_idle = "5"
+
+[mounts]
+  source = "listmonk_uploads"
+  destination = "/listmonk/uploads"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

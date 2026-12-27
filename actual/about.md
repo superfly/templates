@@ -1,4 +1,4 @@
-Know what you can spend before you spend it, without paying a subscription to find out. Actual Budget is a free, open source budgeting app and a self-hosted alternative to YNAB. You give every dollar a job, see what is left in each category, and carry the rest into next month. It is fast because your budget lives on your device and syncs through a server you own, so it opens at once and works offline. There is no subscription, no ads, and nobody else reading your spending.
+Know what you can spend before you spend it, without paying a subscription to find out. [Actual Budget](https://actualbudget.org) is a free, open source budgeting app and a self-hosted alternative to YNAB. You give every dollar a job, see what is left in each category, and carry the rest into next month. It is fast because your budget lives on your device and syncs through a server you own, so it opens at once and works offline. There is no subscription, no ads, and nobody else reading your spending.
 
 This template gives you that server on Fly.io, with HTTPS and an encrypted disk, so your budget is on your laptop and your phone a few minutes after you choose Deploy.
 

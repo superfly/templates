@@ -1,0 +1,29 @@
+format = 1
+
+name = "Hasura"
+summary = "Instant GraphQL and REST APIs on Postgres, with permissions for each role"
+category = "data"
+logo = "logo.svg"
+website = "https://hasura.io"
+source = "https://github.com/hasura/graphql-engine"
+
+postgres = "dev-256"
+
+[secrets]
+HASURA_GRAPHQL_DATABASE_URL = "${postgres.url}"
+HASURA_GRAPHQL_ADMIN_SECRET = "${random:48}"
+
+[[steps]]
+title = "Save your admin secret"
+copy = "${secrets.HASURA_GRAPHQL_ADMIN_SECRET}"
+
+[[steps]]
+title = "Open the console with your admin secret"
+link = "${app.url}/console"
+link_text = "Open the Hasura console"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps can call the API at any hour, and event triggers need a running server."

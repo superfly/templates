@@ -1,4 +1,4 @@
-Write Markdown with your whole team at once, and see the finished page as you type. HedgeDoc is a free, open source editor for shared notes, slides and diagrams: a self-hosted alternative to HackMD, whose open source version it grew from. Developers and research groups pick it because the notes are plain Markdown, there is no charge per seat, and a page of notes becomes a slide deck with a few dashes.
+Write Markdown with your whole team at once, and see the finished page as you type. [HedgeDoc](https://hedgedoc.org) is a free, open source editor for shared notes, slides and diagrams: a self-hosted alternative to HackMD, whose open source version it grew from. Developers and research groups pick it because the notes are plain Markdown, there is no charge per seat, and a page of notes becomes a slide deck with a few dashes.
 
 This template gives you HedgeDoc with HTTPS, a database, image uploads and sign-up closed to strangers.
 

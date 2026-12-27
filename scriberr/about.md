@@ -1,4 +1,4 @@
-Get a written transcript of any recording without sending it to a transcription company. Scriberr is a free, open source app that turns audio and video into text on your own server, a private alternative to Otter.ai and Rev. It runs OpenAI's Whisper and other open speech models by itself, can mark who said what, and lets you annotate and summarize the result. There are no monthly minutes to run out of.
+Get a written transcript of any recording without sending it to a transcription company. [Scriberr](https://scriberr.app) is a free, open source app that turns audio and video into text on your own server, a private alternative to Otter.ai and Rev. It runs OpenAI's Whisper and other open speech models by itself, can mark who said what, and lets you annotate and summarize the result. There are no monthly minutes to run out of.
 
 This template runs Scriberr on Fly.io with its speech models downloaded and an HTTPS address that only you can open. Upload a recording and read it a little later.
 

@@ -1,4 +1,4 @@
-Share your team's npm packages without making them public and without a monthly price for each person. Verdaccio is a free, open source private npm registry that you host yourself. Your team publishes to it with plain `npm publish`, and everyone installs from it as usual. It also passes public packages through from npmjs.com and keeps a copy of each one, so installs still work when npm has a bad day. It works with npm, pnpm, Yarn and Bun.
+Share your team's npm packages without making them public and without a monthly price for each person. [Verdaccio](https://verdaccio.org) is a free, open source private npm registry that you host yourself. Your team publishes to it with plain `npm publish`, and everyone installs from it as usual. It also passes public packages through from npmjs.com and keeps a copy of each one, so installs still work when npm has a bad day. It works with npm, pnpm, Yarn and Bun.
 
 This template runs Verdaccio on Fly.io, closed to strangers, with a disk for your packages and an HTTPS address for laptops and CI.
 

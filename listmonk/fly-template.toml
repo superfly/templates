@@ -1,0 +1,46 @@
+format = 1
+
+name = "Listmonk"
+summary = "Newsletters and mailing lists, sent through your own email provider"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://listmonk.app"
+source = "https://github.com/knadh/listmonk"
+
+postgres = "dev-256"
+
+[secrets]
+LISTMONK_ADMIN_PASSWORD = "${random:24}"
+LISTMONK_db__password = "${postgres.password}"
+
+[env]
+LISTMONK_ADMIN_USER = "admin"
+LISTMONK_db__host = "${postgres.host}"
+LISTMONK_db__user = "${postgres.user}"
+LISTMONK_db__database = "${postgres.database}"
+
+[[steps]]
+title = "Save the admin password"
+copy = "${secrets.LISTMONK_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "With the username admin and this password."
+link = "${app.url}/admin"
+link_text = "Open Listmonk"
+
+[[steps]]
+title = "Set the Root URL"
+text = "Set it to your app's URL. Until you do, unsubscribe and tracking links in emails point to localhost."
+link = "${app.url}/admin/settings"
+link_text = "Open settings"
+
+[[steps]]
+title = "Add your email provider"
+text = "Under SMTP, enter the server, username and password from your provider. Listmonk can't send mail without one."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Campaigns go out on a schedule, and links in sent emails open at any hour."

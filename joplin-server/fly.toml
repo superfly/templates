@@ -1,0 +1,31 @@
+# Joplin Server reads a visitor's address only from X-Real-IP, which Fly Proxy doesn't send. nginx sets it.
+container = "joplin"
+machine_config = "containers.json"
+swap_size_mb = 512
+
+[build]
+  image = "joplin/server:3.8.1@sha256:389203934a6cd710742db0d760be0a71e0fe18777a7f6851dd6bfca6372fb232"
+
+[env]
+  APP_PORT = "22300"
+  DB_CLIENT = "pg"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+# Joplin Server answers HTTP only on its public address, so the check is TCP. It opens the port after the database is ready.
+[checks]
+  [checks.joplin]
+    type = "tcp"
+    port = 22300
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

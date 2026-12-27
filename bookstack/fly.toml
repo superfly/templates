@@ -1,0 +1,43 @@
+container = "bookstack"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "lscr.io/linuxserver/bookstack:26.12.1@sha256:cf3c407ddca8e1bdfac13d0ef46e9c8cc1ae9972ac4b417a153fc5c7e90b3b78"
+
+[env]
+  APP_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+  SESSION_SECURE_COOKIE = "true"
+  STORAGE_TYPE = "local_secure"
+  DB_HOST = "127.0.0.1"
+  DB_PORT = "3306"
+  DB_DATABASE = "bookstack"
+  DB_USERNAME = "bookstack"
+  MYSQL_DATABASE = "bookstack"
+  MYSQL_USER = "bookstack"
+  CLI_OPTS = "--bind-address=127.0.0.1"
+
+[[mounts]]
+  source = "bookstack_data"
+  destination = "/config"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/status"
+    grace_period = "90s"
+    interval = "15s"
+    timeout = "5s"
+    headers = { X-Forwarded-Proto = "https" }
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

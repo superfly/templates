@@ -1,0 +1,38 @@
+container = "openproject"
+machine_config = "containers.json"
+swap_size_mb = 1024
+kill_timeout = "60s"
+
+[build]
+  image = "docker.io/openproject/openproject:18.0.3@sha256:0fa5d6268bcd863f011ec204d56656b6df3fcee497983e79644234e4cec9bf40"
+
+[deploy]
+  wait_timeout = "10m"
+
+[env]
+  # The number in OpenProject's Compose file. The image alone starts up to 16, which needs more memory.
+  RAILS_MIN_THREADS = "5"
+  RAILS_MAX_THREADS = "5"
+  OPENPROJECT_CACHE__REDIS__URL = "redis://127.0.0.1:6379/0"
+
+[[mounts]]
+  source = "openproject_data"
+  destination = "/var/openproject"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health_checks/default"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "4gb"

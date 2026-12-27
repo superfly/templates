@@ -1,4 +1,4 @@
-Find any photo from the last twenty years by typing "beach" or a name, without giving your family album to Google. PhotoPrism is a self-hosted alternative to Google Photos and iCloud Photos. It recognizes faces, labels what is in the picture and puts your trips on a map, and that work happens on your own server. Your originals stay ordinary files that you can copy away whenever you like.
+Find any photo from the last twenty years by typing "beach" or a name, without giving your family album to Google. [PhotoPrism](https://www.photoprism.app) is a self-hosted alternative to Google Photos and iCloud Photos. It recognizes faces, labels what is in the picture and puts your trips on a map, and that work happens on your own server. Your originals stay ordinary files that you can copy away whenever you like.
 
 This template runs PhotoPrism on Fly.io, always on, with a sign-in, a disk for your photos and an HTTPS address for every phone in the family.
 

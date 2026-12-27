@@ -1,0 +1,35 @@
+format = 1
+
+name = "Passbolt"
+summary = "Password manager for teams that shares each password with the right people"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.passbolt.com"
+source = "https://github.com/passbolt/passbolt_api"
+
+[secrets]
+DB_PASSWORD = "${random:32}"
+DB_ROOT_PASSWORD = "${random:32}"
+SECURITY_SALT = "${hex:64}"
+# The value from the image. As an image setting, a container gets it cut at the second "=".
+LOG_ERROR_URL = "console://?levels[]=warning&levels[]=error&levels[]=critical&levels[]=alert&levels[]=emergency"
+
+[env]
+APP_FULL_BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Put your email and your name in this command and run it. It needs flyctl on your computer, and prints a link."
+copy = 'fly ssh console -a ${app.name} --container passbolt -C "/usr/share/php/passbolt/bin/cake passbolt register_user -r admin -u you@example.com -f First -l Last"'
+
+[[steps]]
+title = "Open the link that the command printed"
+text = "Passbolt asks you to add its browser extension, choose a passphrase and save a recovery kit. After that, you sign in here."
+link = "${app.url}"
+link_text = "Open Passbolt"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your team needs its passwords at any hour, and the database runs next to the app."

@@ -1,4 +1,4 @@
-Hand your coding work to an AI agent that lives on its own computer, and open it from any browser. OpenCode is a free, open source coding agent: an alternative to Anthropic's Claude Code, OpenAI's Codex and Cursor that works with the model you choose. Tell it what you want changed, and it reads the code, edits the files, runs the tests and tells you what it did. Developers pick it because it isn't tied to one AI company, and because they can read every line of the agent itself.
+Hand your coding work to an AI agent that lives on its own computer, and open it from any browser. [OpenCode](https://opencode.ai) is a free, open source coding agent: an alternative to Anthropic's Claude Code, OpenAI's Codex and Cursor that works with the model you choose. Tell it what you want changed, and it reads the code, edits the files, runs the tests and tells you what it did. Developers pick it because it isn't tied to one AI company, and because they can read every line of the agent itself.
 
 This template gives you OpenCode in the browser, on a cloud computer where it can run any command without touching your laptop.
 

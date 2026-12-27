@@ -1,4 +1,4 @@
-Follow almost anything from your feed reader, even the sites that stopped offering RSS. RSSHub is a free, open source RSS feed generator that you host yourself. It turns pages, social accounts, release lists and forums into feeds, with ready-made routes for thousands of sites that its community looks after. Put a short path after your server's address, and your reader gets a normal feed. It's a self-hosted alternative to paid services such as RSS.app.
+Follow almost anything from your feed reader, even the sites that stopped offering RSS. [RSSHub](https://docs.rsshub.app) is a free, open source RSS feed generator that you host yourself. It turns pages, social accounts, release lists and forums into feeds, with ready-made routes for thousands of sites that its community looks after. Put a short path after your server's address, and your reader gets a normal feed. It's a self-hosted alternative to paid services such as RSS.app.
 
 This template runs RSSHub on Fly.io behind an access key, with an HTTPS address that any feed reader can use. A few minutes after you choose Deploy, you add your first route.
 

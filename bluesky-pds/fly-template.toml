@@ -1,0 +1,39 @@
+format = 1
+
+name = "Bluesky PDS"
+summary = "Host your own Bluesky account, posts and pictures on a server you control"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://atproto.com"
+source = "https://github.com/bluesky-social/pds"
+
+[secrets]
+PDS_JWT_SECRET = "${hex:16}"
+PDS_ADMIN_PASSWORD = "${random:32}"
+PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX = "${hex:32}"
+
+[env]
+PDS_HOSTNAME = "${app.host}"
+
+[[steps]]
+title = "Get an invite code"
+text = "Nobody can sign up without one. Run this on your computer and copy the code it prints."
+copy = "fly ssh console -a ${app.name} -C \"goat pds admin create-invites\""
+
+[[steps]]
+title = "Create your account"
+text = "In Bluesky, choose Create account, change the hosting provider to Custom, and enter ${app.url} and your invite code. Any handle will do for now."
+link = "https://bsky.app"
+link_text = "Open Bluesky"
+
+[[steps]]
+title = "Set your own domain as your handle"
+text = "You need a domain of your own. In Bluesky, open Settings, Account, Handle, choose I have my own domain, and add the DNS record it shows. Until then, others see Invalid Handle."
+link = "https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial"
+link_text = "Read the guide"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so the Bluesky network can fetch your posts at any time."

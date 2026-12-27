@@ -1,0 +1,42 @@
+format = 1
+
+name = "OpenHands"
+summary = "A coding agent for your repositories, on a Linux computer of its own"
+category = "agents"
+logo = "logo.svg"
+website = "https://openhands.dev"
+source = "https://github.com/OpenHands/OpenHands"
+
+[inputs.LOCAL_BACKEND_API_KEY]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "OpenHands calls it the API key of the backend. Anyone with it can run commands on the agent's computer and spend your model key."
+
+[inputs.ANTHROPIC_API_KEY]
+label = "Anthropic API key"
+type = "password"
+max_bytes = 512
+link = "https://console.anthropic.com/settings/keys"
+link_text = "Get a key"
+help = "Optional. You can add a key from Anthropic, OpenAI or another provider in OpenHands."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.LOCAL_BACKEND_API_KEY}"
+
+[[steps]]
+title = "Sign in"
+text = "Paste the password in the API Key field and choose Next. The other fields are filled in for you."
+link = "${app.url}"
+link_text = "Open OpenHands"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A full Linux computer for the agent: it sleeps when you close the tab."
+setup = "sprite/setup.sh"
+auto_idle = true

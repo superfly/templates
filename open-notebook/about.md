@@ -1,4 +1,4 @@
-Turn a pile of papers, videos and web pages into notes you can question, search and even listen to. Open Notebook is a free, open source alternative to Google's NotebookLM, now called Gemini Notebook, that you host yourself. Add your sources, chat with them, keep the good answers as notes, and make a podcast that explains it all on your way to work. You choose the AI models, from Anthropic, OpenAI, Google and many other providers, and your library stays on your own server.
+Turn a pile of papers, videos and web pages into notes you can question, search and even listen to. [Open Notebook](https://www.open-notebook.ai) is a free, open source alternative to Google's NotebookLM, now called Gemini Notebook, that you host yourself. Add your sources, chat with them, keep the good answers as notes, and make a podcast that explains it all on your way to work. You choose the AI models, from Anthropic, OpenAI, Google and many other providers, and your library stays on your own server.
 
 This template runs Open Notebook on Fly.io with its database, its background worker and a password already set up. You add an API key and your first source.
 

@@ -1,4 +1,4 @@
-Convert PDF to Markdown that an AI can read, tables included, a whole folder at a time. Docling Serve is the API for Docling, the free, open source document converter that began at IBM: a self-hosted alternative to LlamaParse and Unstructured. Send it a PDF, a Microsoft Office file or a scan, and it returns Markdown, JSON or HTML with the headings, tables and reading order kept. Teams pick it because there is no charge per page, and because confidential documents stay on their own server.
+Convert PDF to Markdown that an AI can read, tables included, a whole folder at a time. [Docling Serve](https://www.docling.ai) is the API for Docling, the free, open source document converter that began at IBM: a self-hosted alternative to LlamaParse and Unstructured. Send it a PDF, a Microsoft Office file or a scan, and it returns Markdown, JSON or HTML with the headings, tables and reading order kept. Teams pick it because there is no charge per page, and because confidential documents stay on their own server.
 
 This template gives you Docling Serve with its models already inside, a web page to try files on, and an API key that protects it.
 

@@ -1,4 +1,4 @@
-Lose your phone without losing your accounts. 2FAuth is a free, open source web app for your two-factor codes: a self-hosted alternative to Google Authenticator and Authy that opens in any browser. The codes live on a server of your own, so you can read them from your laptop, your tablet or a new phone after you sign in. One person can use it, and so can a family or a team, with an account for each and no charge per user.
+Lose your phone without losing your accounts. [2FAuth](https://docs.2fauth.app) is a free, open source web app for your two-factor codes: a self-hosted alternative to Google Authenticator and Authy that opens in any browser. The codes live on a server of your own, so you can read them from your laptop, your tablet or a new phone after you sign in. One person can use it, and so can a family or a team, with an account for each and no charge per user.
 
 This template runs 2FAuth on Fly.io with HTTPS and an encrypted disk, ready for your first code a few minutes after you choose Deploy.
 

@@ -1,4 +1,4 @@
-Test every email your app sends, and never send one to a real customer by mistake. Mailpit is a free, open source email testing tool, a modern replacement for MailHog and a self-hosted alternative to Mailtrap's Email Sandbox. Point your staging app at it in place of a real mail server, and every message lands in one web inbox, whoever it is addressed to. You see the message as your customer would, check its links and its HTML, and let your automated tests read it too.
+Test every email your app sends, and never send one to a real customer by mistake. [Mailpit](https://mailpit.axllent.org) is a free, open source email testing tool, a modern replacement for MailHog and a self-hosted alternative to Mailtrap's Email Sandbox. Point your staging app at it in place of a real mail server, and every message lands in one web inbox, whoever it is addressed to. You see the message as your customer would, check its links and its HTML, and let your automated tests read it too.
 
 This template runs Mailpit on Fly.io, always on, with separate sign-ins for sending and reading, so your whole team can share one test inbox.
 

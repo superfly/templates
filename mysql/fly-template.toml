@@ -1,0 +1,43 @@
+format = 1
+
+name = "MySQL"
+summary = "The SQL database behind WordPress and Laravel apps, on a private network"
+category = "data"
+logo = "logo.svg"
+website = "https://www.mysql.com"
+source = "https://github.com/mysql/mysql-server"
+
+[secrets]
+MYSQL_ROOT_PASSWORD = "${random:32}"
+MYSQL_PASSWORD = "${random:32}"
+
+[[steps]]
+title = "Save the password for your app"
+text = "It belongs to the user app, who owns the database app."
+copy = "${secrets.MYSQL_PASSWORD}"
+
+[[steps]]
+title = "Save the root password"
+text = "For admin work only, such as adding databases and users."
+copy = "${secrets.MYSQL_ROOT_PASSWORD}"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Use this host with the user app, the database app and the password. It works only inside your organization."
+copy = "${app.name}.internal:3306"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running. If port 3306 is in use, run fly proxy 13306:3306 and use port 13306."
+copy = "fly proxy 3306 -a ${app.name}"
+
+[[steps]]
+title = "Open the database"
+text = "In a second terminal. Paste the password of the user app when it asks."
+copy = "mysql -h 127.0.0.1 -u app -p app"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that use it, with its data on one volume."

@@ -1,0 +1,41 @@
+container = "nodebb"
+swap_size_mb = 1024
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/nodebb/nodebb:4.17.3@sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13"
+
+[env]
+  NODEBB_INIT_VERB = "setup"
+  START_BUILD = "true"
+  NODEBB_ADMIN_USERNAME = "admin"
+  NODEBB_DB = "postgres"
+  NODEBB_DB_PORT = "5432"
+  upload_path = "/opt/config/uploads"
+  trust_proxy = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+  # The Developer plan allows 20 connections. NodeBB's default is 20.
+  postgres__options__max = "10"
+
+[[mounts]]
+  source = "nodebb_data"
+  destination = "/opt/config"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 4567
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/ping"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

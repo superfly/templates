@@ -1,0 +1,27 @@
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/chromadb/chroma:1.5.9@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6"
+
+[env]
+  CHROMA_LISTEN_ADDRESS = "::"
+
+[[mounts]]
+  source = "chroma_data"
+  destination = "/data"
+  initial_size = "10gb"
+
+[checks.chroma]
+  type = "http"
+  port = 8000
+  method = "GET"
+  path = "/api/v2/heartbeat"
+  grace_period = "30s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

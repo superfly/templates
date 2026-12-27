@@ -1,0 +1,35 @@
+format = 1
+
+name = "Evolution API"
+summary = "A WhatsApp API to send and receive messages from your bots, CRM and workflows"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://evolutionfoundation.com.br"
+source = "https://github.com/evolution-foundation/evolution-api"
+
+postgres = "dev-256"
+
+[secrets]
+AUTHENTICATION_API_KEY = "${random:32}"
+WA_BUSINESS_TOKEN_WEBHOOK = "${random:32}"
+DATABASE_CONNECTION_URI = "${postgres.url}"
+
+[env]
+SERVER_URL = "${app.url}"
+
+[[steps]]
+title = "Save your API key"
+text = "Anyone with it can send messages from your WhatsApp number."
+copy = "${secrets.AUTHENTICATION_API_KEY}"
+
+[[steps]]
+title = "Connect your WhatsApp number"
+text = "Sign in with the API key and create an instance: Cloud API for a business number, Baileys (a QR code) for a spare one."
+link = "${app.url}/manager"
+link_text = "Open the manager"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "WhatsApp messages arrive at any time, over a connection that has to stay open."

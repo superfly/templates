@@ -1,0 +1,48 @@
+container = "nextcloud"
+swap_size_mb = 512
+kill_timeout = "30s"
+
+# In containers.json, image "." is the one from [build].
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/library/nextcloud:35.0.4-apache@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
+
+[env]
+  NEXTCLOUD_ADMIN_USER = "admin"
+  OVERWRITEPROTOCOL = "https"
+  # Fly Proxy puts the app's own address last in X-Forwarded-For, so these three use Fly-Client-IP instead.
+  APACHE_DISABLE_REWRITE_IP = "1"
+  TRUSTED_PROXIES = "172.16.0.0/12"
+  FORWARDED_FOR_HEADERS = "HTTP_FLY_CLIENT_IP"
+  NC_maintenance_window_start = "1"
+
+[[mounts]]
+  source = "nextcloud_data"
+  destination = "/var/www/html"
+  initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.http_options.response.headers]
+    Strict-Transport-Security = "max-age=63072000"
+
+  [[http_service.checks]]
+    path = "/status.php"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "120s"
+    # Nextcloud refuses a host it doesn't know. It always trusts localhost.
+    headers = { Host = "localhost" }
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

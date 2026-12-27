@@ -50,8 +50,8 @@ A new forum's dashboard shows a red **Restart required**, but nothing is wrong a
 
 ## Troubleshooting
 
-- **The forum doesn't start after you turn on a plugin.** Turn the plugin off with `fly ssh console -a <app> --container nodebb -C "/usr/src/app/nodebb reset -p <plugin> --config=/opt/config/config.json"`, then run `fly machine restart <machine id>`.
-- **A new forum has no editor or styles.** Something cut off the first setup. Run `fly ssh console -a <app> --container nodebb -C "rm /opt/config/config.json"`, then `fly machine restart <machine id>`. The setup runs again and keeps what's there.
+- **The forum doesn't start after you turn on a plugin.** Turn the plugin off with `fly ssh console -a <app> --container nodebb -C "/usr/src/app/nodebb reset -p <plugin> --config=/opt/config/config.json"`, then run `fly apps restart <app>`.
+- **A new forum has no editor or styles.** Something cut off the first setup. Run `fly ssh console -a <app> --container nodebb -C "rm /opt/config/config.json"`, then `fly apps restart <app>`. The setup runs again and keeps what's there.
 - **You lost the admin password.** `fly ssh console -a <app> --container nodebb -C "/usr/src/app/nodebb user reset 1 --password=<new password> --config=/opt/config/config.json"` sets a new one. It works after a few seconds.
 - **"Error 503" on a busy day.** NodeBB turns visitors away when the CPU can't keep up. Use a bigger size on the `[[vm]]` lines in `fly.toml`.
 - **`nodebb container exited with code 0` in the first logs.** That's the end of the setup. The forum starts next.

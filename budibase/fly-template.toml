@@ -1,0 +1,45 @@
+format = 1
+
+name = "Budibase"
+summary = "A low-code builder for internal tools, forms, admin panels and automations"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://budibase.com"
+source = "https://github.com/Budibase/budibase"
+
+[inputs.BB_ADMIN_USER_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "You sign in to Budibase with it, as the admin."
+
+[secrets]
+BB_ADMIN_USER_PASSWORD = "${random:24}"
+JWT_SECRET = "${hex:32}"
+API_ENCRYPTION_KEY = "${hex:32}"
+INTERNAL_API_KEY = "${hex:32}"
+COUCHDB_USER = "budibase"
+COUCHDB_PASSWORD = "${hex:24}"
+COUCHDB_ERLANG_COOKIE = "${hex:24}"
+REDIS_PASSWORD = "${hex:24}"
+MINIO_ACCESS_KEY = "${hex:10}"
+MINIO_SECRET_KEY = "${hex:24}"
+
+[env]
+PLATFORM_URL = "${app.url}"
+
+[[steps]]
+title = "Save your admin password"
+copy = "${secrets.BB_ADMIN_USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in and build your first app"
+text = "Use your email and that password."
+link = "${app.url}"
+link_text = "Open Budibase"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "The apps you build must answer at any time, and automations run on a schedule."

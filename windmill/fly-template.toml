@@ -1,0 +1,26 @@
+format = 1
+
+name = "Windmill"
+summary = "Turn scripts into workflows, scheduled jobs, webhooks and internal apps"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.windmill.dev"
+source = "https://github.com/windmill-labs/windmill"
+
+[secrets]
+POSTGRES_PASSWORD = "${hex:24}"    # Postgres reads it on its first start only
+
+[env]
+BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Replace the default login"
+text = "Do this now. Sign in as admin@windmill.dev with the password changeme, and set your own on the last page of the setup."
+link = "${app.url}"
+link_text = "Open Windmill"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Schedules and webhooks need Windmill to keep running, and its database runs next to it."

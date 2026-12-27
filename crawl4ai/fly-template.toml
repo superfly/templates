@@ -1,0 +1,38 @@
+format = 1
+
+name = "Crawl4AI"
+summary = "A web crawler with an API that turns pages into Markdown for AI apps"
+category = "ai"
+logo = "logo.svg"
+website = "https://docs.crawl4ai.com"
+source = "https://github.com/unclecode/crawl4ai"
+
+[secrets]
+CRAWL4AI_API_TOKEN = "${random:32}"
+
+[[steps]]
+title = "Save your API token"
+text = "Every crawl request needs it."
+copy = "${secrets.CRAWL4AI_API_TOKEN}"
+
+[[steps]]
+title = "Connect from your terminal"
+text = "Leave this running. Crawl4AI has no public address. Apps in the same Fly.io organization call http://${app.name}.internal:11235."
+copy = "fly proxy 11235 -a ${app.name}"
+
+[[steps]]
+title = "Turn a page into Markdown"
+text = "Run this in a second terminal, with your token in place of <token>."
+copy = "curl http://localhost:11235/md -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' -d '{\"url\": \"https://example.com\"}'"
+
+[[steps]]
+title = "Try it in the browser"
+text = "The playground builds a request for you. Enter your token there."
+link = "http://localhost:11235/playground"
+link_text = "Open the playground"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Private to your organization: your other apps call it on the private network."

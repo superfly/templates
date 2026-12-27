@@ -152,6 +152,7 @@ In `containers.json`:
 ```
 
 - **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
+- **`[[files]]` in `fly.toml` doesn't reach a container,** and nothing warns. Put the file in the container's own `files`, such as `"files": [{ "guest_path": "/etc/app.conf", "raw_value": "…" }]`, with its contents in Base64.
 - **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
 - **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
 - **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.
@@ -256,6 +257,8 @@ Which target fits:
 | Sprite | A tool for one person, who opens it, uses it and leaves | A personal chat site or agent used from a browser |
 
 The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
+
+The script pins the Node or Python version that the app needs, and doesn't use the Sprite's own. In December 2026, Sprites 2, which new customers get, comes with Node 26 and Python 3.14, and Sprites 1 with Node 24 and Python 3.13. For Python, use `uv`, such as `uv venv --python 3.13`. For Node, download the version from [nodejs.org](https://nodejs.org/dist/) into the app's folder.
 
 ## Steps
 

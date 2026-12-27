@@ -1,0 +1,33 @@
+kill_timeout = "30s"
+
+[build]
+  image = "qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23"
+
+[env]
+  # Qdrant listens on IPv4 only by default. The private network is IPv6.
+  QDRANT__SERVICE__HOST = "::"
+  QDRANT__STORAGE__SNAPSHOTS_PATH = "/qdrant/storage/snapshots"
+  QDRANT__TELEMETRY_DISABLED = "true"
+
+[[mounts]]
+  source = "qdrant_data"
+  destination = "/qdrant/storage"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 6333
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    grace_period = "30s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

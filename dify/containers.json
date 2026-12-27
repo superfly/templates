@@ -1,0 +1,431 @@
+{
+  "containers": [
+    {
+      "name": "nginx",
+      "image": ".",
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "c2VydmVyIHsKICAgIGxpc3RlbiA4MDgwOwogICAgY2xpZW50X21heF9ib2R5X3NpemUgMTAwbTsKICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICBwcm94eV9zZXRfaGVhZGVyIEhvc3QgJGh0dHBfaG9zdDsKICAgIHByb3h5X3NldF9oZWFkZXIgWC1Gb3J3YXJkZWQtRm9yICRodHRwX2ZseV9jbGllbnRfaXA7CiAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLVByb3RvICRodHRwX3hfZm9yd2FyZGVkX3Byb3RvOwogICAgcHJveHlfc2V0X2hlYWRlciBDb25uZWN0aW9uICIiOwogICAgcHJveHlfYnVmZmVyaW5nIG9mZjsKICAgIHByb3h5X3JlYWRfdGltZW91dCAzNjAwczsKICAgIHByb3h5X3NlbmRfdGltZW91dCAzNjAwczsKCiAgICBsb2NhdGlvbiAvIHsgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjMwMDA7IH0KICAgIGxvY2F0aW9uIH4gXi8oY29uc29sZS9hcGl8YXBpfHYxfG9wZW5hcGl8ZmlsZXN8bWNwfHRyaWdnZXJzfGNhbGxiYWNrcy9odW1hbi1pbnB1dC92Mi9pbXxcLndlbGwta25vd24vb2F1dGgtKHByb3RlY3RlZC1yZXNvdXJjZXxhdXRob3JpemF0aW9uLXNlcnZlcikpKC98JCkgeyBwcm94eV9wYXNzIGh0dHA6Ly8xMjcuMC4wLjE6NTAwMTsgfQogICAgbG9jYXRpb24gL3NvY2tldC5pby8gewogICAgICAgIHByb3h5X3Bhc3MgaHR0cDovLzEyNy4wLjAuMTo1MDAxOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaHR0cF9ob3N0OwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgWC1Gb3J3YXJkZWQtUHJvdG8gJGh0dHBfeF9mb3J3YXJkZWRfcHJvdG87CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBVcGdyYWRlICRodHRwX3VwZ3JhZGU7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBDb25uZWN0aW9uICJ1cGdyYWRlIjsKICAgIH0KICAgIGxvY2F0aW9uIC9lLyB7CiAgICAgICAgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjUwMDI7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBIb3N0ICRodHRwX2hvc3Q7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Gb3IgJGh0dHBfZmx5X2NsaWVudF9pcDsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIERpZnktSG9vay1VcmwgJGh0dHBfeF9mb3J3YXJkZWRfcHJvdG86Ly8kaHR0cF9ob3N0JHJlcXVlc3RfdXJpOwogICAgfQp9Cg=="
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "image": "docker.io/langgenius/dify-web:1.21.1@sha256:c736a87326839b6c24432a2bdbe6f9221bb48e9c3f5f1d1ef74dbcf8b9e0d660",
+      "secrets": [
+        {
+          "env_var": "CONSOLE_API_URL",
+          "name": "CONSOLE_API_URL"
+        },
+        {
+          "env_var": "CONSOLE_WEB_URL",
+          "name": "CONSOLE_WEB_URL"
+        },
+        {
+          "env_var": "APP_API_URL",
+          "name": "APP_API_URL"
+        },
+        {
+          "env_var": "APP_WEB_URL",
+          "name": "APP_WEB_URL"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "image": "docker.io/langgenius/dify-api:1.21.1@sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942",
+      "env": {
+        "MODE": "api",
+        "MIGRATION_ENABLED": "true",
+        "DIFY_BIND_ADDRESS": "127.0.0.1",
+        "SERVER_WORKER_CONNECTIONS": "200",
+        "GUNICORN_TIMEOUT": "360"
+      },
+      "secrets": [
+        {
+          "env_var": "CONSOLE_API_URL",
+          "name": "CONSOLE_API_URL"
+        },
+        {
+          "env_var": "CONSOLE_WEB_URL",
+          "name": "CONSOLE_WEB_URL"
+        },
+        {
+          "env_var": "APP_API_URL",
+          "name": "APP_API_URL"
+        },
+        {
+          "env_var": "APP_WEB_URL",
+          "name": "APP_WEB_URL"
+        },
+        {
+          "env_var": "SERVICE_API_URL",
+          "name": "SERVICE_API_URL"
+        },
+        {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
+        },
+        {
+          "env_var": "SMTP_PASSWORD",
+          "name": "SMTP_PASSWORD"
+        },
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "DB_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "PGVECTOR_PASSWORD",
+          "name": "PGVECTOR_PASSWORD"
+        },
+        {
+          "env_var": "REDIS_PASSWORD",
+          "name": "REDIS_PASSWORD"
+        },
+        {
+          "env_var": "CELERY_BROKER_URL",
+          "name": "CELERY_BROKER_URL"
+        },
+        {
+          "env_var": "CODE_EXECUTION_API_KEY",
+          "name": "CODE_EXECUTION_API_KEY"
+        },
+        {
+          "env_var": "PLUGIN_DAEMON_KEY",
+          "name": "PLUGIN_DAEMON_KEY"
+        },
+        {
+          "env_var": "INNER_API_KEY_FOR_PLUGIN",
+          "name": "INNER_API_KEY_FOR_PLUGIN"
+        },
+        {
+          "env_var": "INIT_PASSWORD",
+          "name": "INIT_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "valkey",
+          "condition": "started"
+        }
+      ],
+      "healthchecks": [
+        {
+          "name": "api",
+          "kind": "readiness",
+          "http": {
+            "port": 5001,
+            "method": "GET",
+            "path": "/health",
+            "scheme": "http"
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 120,
+          "failure_threshold": 60
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "docker.io/langgenius/dify-api:1.21.1@sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942",
+      "env": {
+        "MODE": "worker",
+        "CELERY_WORKER_AMOUNT": "4"
+      },
+      "secrets": [
+        {
+          "env_var": "CONSOLE_API_URL",
+          "name": "CONSOLE_API_URL"
+        },
+        {
+          "env_var": "CONSOLE_WEB_URL",
+          "name": "CONSOLE_WEB_URL"
+        },
+        {
+          "env_var": "APP_API_URL",
+          "name": "APP_API_URL"
+        },
+        {
+          "env_var": "APP_WEB_URL",
+          "name": "APP_WEB_URL"
+        },
+        {
+          "env_var": "SERVICE_API_URL",
+          "name": "SERVICE_API_URL"
+        },
+        {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
+        },
+        {
+          "env_var": "SMTP_PASSWORD",
+          "name": "SMTP_PASSWORD"
+        },
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "DB_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "PGVECTOR_PASSWORD",
+          "name": "PGVECTOR_PASSWORD"
+        },
+        {
+          "env_var": "REDIS_PASSWORD",
+          "name": "REDIS_PASSWORD"
+        },
+        {
+          "env_var": "CELERY_BROKER_URL",
+          "name": "CELERY_BROKER_URL"
+        },
+        {
+          "env_var": "CODE_EXECUTION_API_KEY",
+          "name": "CODE_EXECUTION_API_KEY"
+        },
+        {
+          "env_var": "PLUGIN_DAEMON_KEY",
+          "name": "PLUGIN_DAEMON_KEY"
+        },
+        {
+          "env_var": "INNER_API_KEY_FOR_PLUGIN",
+          "name": "INNER_API_KEY_FOR_PLUGIN"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "api",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "beat",
+      "image": "docker.io/langgenius/dify-api:1.21.1@sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942",
+      "env": {
+        "MODE": "beat"
+      },
+      "secrets": [
+        {
+          "env_var": "CONSOLE_API_URL",
+          "name": "CONSOLE_API_URL"
+        },
+        {
+          "env_var": "CONSOLE_WEB_URL",
+          "name": "CONSOLE_WEB_URL"
+        },
+        {
+          "env_var": "APP_API_URL",
+          "name": "APP_API_URL"
+        },
+        {
+          "env_var": "APP_WEB_URL",
+          "name": "APP_WEB_URL"
+        },
+        {
+          "env_var": "SERVICE_API_URL",
+          "name": "SERVICE_API_URL"
+        },
+        {
+          "env_var": "MAIL_TYPE",
+          "name": "MAIL_TYPE"
+        },
+        {
+          "env_var": "MAIL_DEFAULT_SEND_FROM",
+          "name": "MAIL_DEFAULT_SEND_FROM"
+        },
+        {
+          "env_var": "SMTP_SERVER",
+          "name": "SMTP_SERVER"
+        },
+        {
+          "env_var": "SMTP_PORT",
+          "name": "SMTP_PORT"
+        },
+        {
+          "env_var": "SMTP_USE_TLS",
+          "name": "SMTP_USE_TLS"
+        },
+        {
+          "env_var": "SMTP_OPPORTUNISTIC_TLS",
+          "name": "SMTP_OPPORTUNISTIC_TLS"
+        },
+        {
+          "env_var": "SMTP_USERNAME",
+          "name": "SMTP_USERNAME"
+        },
+        {
+          "env_var": "SMTP_PASSWORD",
+          "name": "SMTP_PASSWORD"
+        },
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "DB_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "PGVECTOR_PASSWORD",
+          "name": "PGVECTOR_PASSWORD"
+        },
+        {
+          "env_var": "REDIS_PASSWORD",
+          "name": "REDIS_PASSWORD"
+        },
+        {
+          "env_var": "CELERY_BROKER_URL",
+          "name": "CELERY_BROKER_URL"
+        },
+        {
+          "env_var": "CODE_EXECUTION_API_KEY",
+          "name": "CODE_EXECUTION_API_KEY"
+        },
+        {
+          "env_var": "PLUGIN_DAEMON_KEY",
+          "name": "PLUGIN_DAEMON_KEY"
+        },
+        {
+          "env_var": "INNER_API_KEY_FOR_PLUGIN",
+          "name": "INNER_API_KEY_FOR_PLUGIN"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "api",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "plugins",
+      "image": "docker.io/langgenius/dify-plugin-daemon:0.6.17-local@sha256:3dab8af5bfe6182f7f79b96e7014ba34b0f7814ddc134247b85aa37a7a24d57f",
+      "env": {
+        "SERVER_HOST": "127.0.0.1",
+        "DB_MAX_OPEN_CONNS": "5",
+        "DB_MAX_IDLE_CONNS": "2",
+        "PLUGIN_STORAGE_LOCAL_ROOT": "/var/lib/dify/plugins",
+        "PLUGIN_WORKING_PATH": "/var/lib/dify/plugins/cwd",
+        "PLUGIN_REMOTE_INSTALLING_ENABLED": "false",
+        "FORCE_VERIFYING_SIGNATURE": "true"
+      },
+      "secrets": [
+        {
+          "env_var": "SERVER_KEY",
+          "name": "PLUGIN_DAEMON_KEY"
+        },
+        {
+          "env_var": "DIFY_INNER_API_KEY",
+          "name": "INNER_API_KEY_FOR_PLUGIN"
+        },
+        {
+          "env_var": "DB_PASSWORD",
+          "name": "DB_PASSWORD"
+        },
+        {
+          "env_var": "REDIS_PASSWORD",
+          "name": "REDIS_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "valkey",
+          "condition": "started"
+        }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "image": "docker.io/langgenius/dify-sandbox:0.2.15@sha256:750e1111426ef31a9217b81c98cccfb750f17b182af3221102e420afa9f0928e",
+      "env": {
+        "ENABLE_NETWORK": "true",
+        "WORKER_TIMEOUT": "15",
+        "ALLOWED_SYSCALLS": "0,1,2,3,5,7,8,9,10,11,12,13,14,15,16,24,25,28,35,39,60,63,72,89,96,102,105,106,110,116,131,138,186,201,202,204,217,228,230,231,233,234,257,262,270,271,273,274,281,291,292,318,334,435"
+      },
+      "secrets": [
+        {
+          "env_var": "API_KEY",
+          "name": "CODE_EXECUTION_API_KEY"
+        }
+      ]
+    },
+    {
+      "name": "proxy",
+      "image": "docker.io/ubuntu/squid:7.2-26.04_stable@sha256:70dc38bde1704c88ec1d8c1e05a915f88ea0530236468b53b19942aafa264698",
+      "files": [
+        {
+          "guest_path": "/etc/squid/squid.conf",
+          "raw_value": "YWNsIHRvX3ByaXZhdGVfbmV0d29ya3MgZHN0IDAuMC4wLjAvOAphY2wgdG9fcHJpdmF0ZV9uZXR3b3JrcyBkc3QgMTAuMC4wLjAvOAphY2wgdG9fcHJpdmF0ZV9uZXR3b3JrcyBkc3QgMTAwLjY0LjAuMC8xMAphY2wgdG9fcHJpdmF0ZV9uZXR3b3JrcyBkc3QgMTI3LjAuMC4wLzgKYWNsIHRvX3ByaXZhdGVfbmV0d29ya3MgZHN0IDE2OS4yNTQuMC4wLzE2CmFjbCB0b19wcml2YXRlX25ldHdvcmtzIGRzdCAxNzIuMTYuMC4wLzEyCmFjbCB0b19wcml2YXRlX25ldHdvcmtzIGRzdCAxOTIuMTY4LjAuMC8xNgphY2wgdG9fcHJpdmF0ZV9uZXR3b3JrcyBkc3QgMjI0LjAuMC4wLzQKYWNsIHRvX3ByaXZhdGVfbmV0d29ya3MgZHN0IDI0MC4wLjAuMC80CmFjbCB0b19wcml2YXRlX25ldHdvcmtzIGRzdCA6Oi8xMjgKYWNsIHRvX3ByaXZhdGVfbmV0d29ya3MgZHN0IDo6MS8xMjgKYWNsIHRvX3ByaXZhdGVfbmV0d29ya3MgZHN0IDo6Lzk2CmFjbCB0b19wcml2YXRlX25ldHdvcmtzIGRzdCBmYzAwOjovNwphY2wgdG9fcHJpdmF0ZV9uZXR3b3JrcyBkc3QgZmU4MDo6LzEwCmFjbCB3ZWJfcG9ydHMgcG9ydCA4MCA0NDMgMTAyNS02NTUzNQpodHRwX3BvcnQgMTI3LjAuMC4xOjMxMjgKaHR0cF9hY2Nlc3MgZGVueSB0b19wcml2YXRlX25ldHdvcmtzCmh0dHBfYWNjZXNzIGRlbnkgIXdlYl9wb3J0cwpodHRwX2FjY2VzcyBhbGxvdyBsb2NhbGhvc3QKaHR0cF9hY2Nlc3MgZGVueSBhbGwKY2FjaGUgZGVueSBhbGwKY2FjaGVfbWVtIDggTUIKbWF4X2ZpbGVkZXNjcmlwdG9ycyAxNjM4NApwaW5nZXJfZW5hYmxlIG9mZgpzaHV0ZG93bl9saWZldGltZSAzIHNlY29uZHMK"
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "user": "1001",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "secrets": [
+        {
+          "env_var": "VALKEY_EXTRA_FLAGS",
+          "name": "VALKEY_EXTRA_FLAGS"
+        }
+      ]
+    }
+  ]
+}

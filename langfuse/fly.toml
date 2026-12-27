@@ -1,0 +1,50 @@
+container = "web"
+swap_size_mb = 1024
+kill_timeout = "20s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/langfuse/langfuse:4.105.0@sha256:e624f3c74093c8c3824adae1e2aca9e671f4a570fd77a514b83702ae8322a2b7"
+
+[env]
+  CLICKHOUSE_URL = "http://127.0.0.1:8123"
+  CLICKHOUSE_MIGRATION_URL = "clickhouse://127.0.0.1:9000"
+  CLICKHOUSE_USER = "langfuse"
+  CLICKHOUSE_CLUSTER_ENABLED = "false"
+  REDIS_HOST = "127.0.0.1"
+  REDIS_PORT = "6379"
+  LANGFUSE_S3_EVENT_UPLOAD_REGION = "auto"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX = "events/"
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION = "auto"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX = "media/"
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED = "true"
+  LANGFUSE_S3_BATCH_EXPORT_REGION = "auto"
+  LANGFUSE_S3_BATCH_EXPORT_PREFIX = "exports/"
+  LANGFUSE_INIT_ORG_ID = "main"
+  LANGFUSE_INIT_ORG_NAME = "My organization"
+  LANGFUSE_INIT_PROJECT_ID = "main"
+  LANGFUSE_INIT_PROJECT_NAME = "My project"
+  TELEMETRY_ENABLED = "false"
+
+[[mounts]]
+  source = "langfuse_data"
+  destination = "/var/lib/clickhouse"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/public/health"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "4gb"

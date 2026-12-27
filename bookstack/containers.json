@@ -1,0 +1,36 @@
+{
+  "containers": [
+    {
+      "name": "bookstack",
+      "image": ".",
+      "secrets": [
+        { "env_var": "APP_KEY", "name": "APP_KEY" },
+        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "MAIL_HOST", "name": "MAIL_HOST" },
+        { "env_var": "MAIL_PORT", "name": "MAIL_PORT" },
+        { "env_var": "MAIL_USERNAME", "name": "MAIL_USERNAME" },
+        { "env_var": "MAIL_PASSWORD", "name": "MAIL_PASSWORD" },
+        { "env_var": "MAIL_FROM", "name": "MAIL_FROM" }
+      ],
+      "depends_on": [{ "name": "mariadb", "condition": "healthy" }]
+    },
+    {
+      "name": "mariadb",
+      "image": "lscr.io/linuxserver/mariadb:11.8.10@sha256:47ccee764b4749c5071013575333f5a24c50b0aba678179b3fd30637cbcce7ee",
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "MYSQL_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "MYSQL_ROOT_PASSWORD", "name": "DB_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["mariadb-admin", "ping", "-h", "127.0.0.1", "--silent"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

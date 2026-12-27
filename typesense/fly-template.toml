@@ -1,0 +1,33 @@
+format = 1
+
+name = "Typesense"
+summary = "A search engine for sites and apps: typo-tolerant results as people type"
+category = "data"
+logo = "logo.png"
+website = "https://typesense.org"
+source = "https://github.com/typesense/typesense"
+
+[secrets]
+TYPESENSE_API_KEY = "${random:32}"
+
+[[steps]]
+title = "Save your admin API key"
+text = "It can read, change and delete everything, so keep it on your server and never in a web page."
+copy = "${secrets.TYPESENSE_API_KEY}"
+
+[[steps]]
+title = "Connect your app"
+text = "Use this as the host in a Typesense client, with port 443 and protocol https."
+copy = "${app.host}"
+
+[[steps]]
+title = "Add your first records"
+text = "Typesense has no web page of its own. Its guide takes you from an empty server to a first search."
+link = "https://typesense.org/docs/guide/building-a-search-application.html"
+link_text = "Open the guide"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Keeps the search index in memory, so it stays on to answer as people type."

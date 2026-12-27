@@ -1,0 +1,32 @@
+format = 1
+
+name = "RStudio Server"
+summary = "The RStudio editor for R in your browser, with your files and packages kept"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://posit.co/products/open-source/rstudio/"
+source = "https://github.com/rocker-org/rocker-versioned2"
+
+[inputs.PASSWORD]
+label = "Password"
+type = "password"
+required = true
+default = "${random:24}"
+max_bytes = 256
+help = "Anyone with it can run code on the server, and RStudio doesn't limit wrong tries. Keep it long."
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "The username is rstudio."
+link = "${app.url}"
+link_text = "Open RStudio"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts from the Rocker Project's image, keeps files and packages on a volume, and stops when nobody uses it."

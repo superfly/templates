@@ -1,0 +1,24 @@
+[build]
+  image = "ghcr.io/reactive-resume/reactive-resume:v6.1.3@sha256:70a8d99ae3180c737d5745b65d620bdeb5e25aa08da8cfb7800d87bc8a8d2ce1"
+
+[env]
+  STORAGE_BACKEND = "s3"
+  TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    grace_period = "60s"
+    interval = "60s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

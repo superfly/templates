@@ -1,0 +1,31 @@
+format = 1
+
+name = "Jellyfin"
+summary = "Stream your own films, series and music, with no subscription"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://jellyfin.org"
+source = "https://github.com/jellyfin/jellyfin"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you finish the setup guide, anyone who opens the URL can. Skip the media libraries page for the moment."
+link = "${app.url}"
+link_text = "Start setup"
+
+[[steps]]
+title = "Copy your films and series to the server"
+text = "Run this on your computer, with your own folder in place of ./media. Inside it, make a folder for each kind, such as Movies, Shows and Music."
+copy = "fly ssh sftp put -R ./media /config/media -a ${app.name}"
+
+[[steps]]
+title = "Add your libraries"
+text = "Choose the content type, then a folder such as /config/media/Movies."
+link = "${app.url}/web/#/dashboard/libraries"
+link_text = "Open libraries"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your TV, phone and browser can press play at any time."

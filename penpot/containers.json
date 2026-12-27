@@ -1,0 +1,39 @@
+{
+  "containers": [
+    {
+      "name": "frontend",
+      "image": ".",
+      "secrets": [{ "env_var": "PENPOT_FLAGS", "name": "PENPOT_FLAGS" }]
+    },
+    {
+      "name": "backend",
+      "image": "docker.io/penpotapp/backend:2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "secrets": [
+        { "env_var": "PENPOT_FLAGS", "name": "PENPOT_FLAGS" },
+        { "env_var": "PENPOT_SECRET_KEY", "name": "PENPOT_SECRET_KEY" },
+        { "env_var": "PENPOT_DATABASE_PASSWORD", "name": "PENPOT_DATABASE_PASSWORD" },
+        { "env_var": "PENPOT_SMTP_PASSWORD", "name": "PENPOT_SMTP_PASSWORD" },
+        { "env_var": "PENPOT_GOOGLE_CLIENT_SECRET", "name": "PENPOT_GOOGLE_CLIENT_SECRET" },
+        { "env_var": "PENPOT_GITHUB_CLIENT_SECRET", "name": "PENPOT_GITHUB_CLIENT_SECRET" },
+        { "env_var": "PENPOT_GITLAB_CLIENT_SECRET", "name": "PENPOT_GITLAB_CLIENT_SECRET" },
+        { "env_var": "PENPOT_OIDC_CLIENT_SECRET", "name": "PENPOT_OIDC_CLIENT_SECRET" },
+        { "env_var": "AWS_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "AWS_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" }
+      ]
+    },
+    {
+      "name": "exporter",
+      "image": "docker.io/penpotapp/exporter:2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "env": { "PENPOT_WASM_WORKER_POOL_MIN": "0", "PENPOT_WASM_WORKER_POOL_MAX": "1" },
+      "secrets": [
+        { "env_var": "PENPOT_FLAGS", "name": "PENPOT_FLAGS" },
+        { "env_var": "PENPOT_SECRET_KEY", "name": "PENPOT_SECRET_KEY" }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:8.1@sha256:77155c89fcd7fd7a2c129f308630ca0807dc152b913897c7b03e5cfc29197dc0",
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --maxmemory 128mb --maxmemory-policy volatile-lfu" }
+    }
+  ]
+}

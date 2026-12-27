@@ -37,7 +37,7 @@ LibreTranslate runs on one VM that stops when nobody uses it, which Fly.io calls
 
 ## Why run LibreTranslate on Fly.io
 
-- **Your text stays in one place.** The models translate on your Machine, in the region you choose, such as Frankfurt or São Paulo.
+- **Your text stays in one place.** The models translate on your Machine, in the region you choose, such as Frankfurt or Tokyo.
 - **You pay for busy hours.** The Machine stops when no requests come in, and starts on the next one.
 - **Close to your app.** Run it in the same region as your app, and each translation takes a shorter trip.
 - **More languages when you need them.** Add a code to one setting and deploy again.

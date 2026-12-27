@@ -1,0 +1,40 @@
+swap_size_mb = 1024
+
+[build]
+  image = "budibase/budibase:v4.6.0@sha256:5427faba683ecaa4a7dca5546d866292bf45ef53bc9011565b36d3c283ef0a4a"
+
+[env]
+  # Without a UTF-8 locale, the image makes its AI database in SQL_ASCII, and LiteLLM fails after a restart.
+  LANG = "C.UTF-8"
+  # Behind Fly Proxy, all visitors share one address, so they share this limit. The default is 50.
+  PROXY_RATE_LIMIT_API_PER_SECOND = "500"
+
+# PM2 passes this variable to LiteLLM, and Node.js 26 aborts on it. Budibase 4.6.0 has no AI without this line.
+[[files]]
+  guest_path = "/opt/venv/litellm/lib/python3.11/site-packages/fly.pth"
+  raw_value = 'import os; os.environ.pop("NODE_CHANNEL_FD", None)'
+
+[[mounts]]
+  source = "budibase_data"
+  destination = "/data"
+  initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/builder"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-8x"
+  memory = "4gb"

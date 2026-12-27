@@ -1,0 +1,25 @@
+format = 1
+
+name = "Jenkins"
+summary = "The open source automation server: build, test and deploy with pipelines"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.jenkins.io"
+source = "https://github.com/jenkinsci/jenkins"
+
+[[steps]]
+title = "Get the setup password"
+text = "Finish the setup now, right after the deploy. This command prints the password that the setup page asks for. It needs flyctl on your computer."
+copy = 'fly ssh console -a ${app.name} -C "cat /var/jenkins_home/secrets/initialAdminPassword"'
+
+[[steps]]
+title = "Finish the setup"
+text = "Paste the password, choose Install suggested plugins, and make your admin account. Keep the Jenkins URL that it suggests."
+link = "${app.url}"
+link_text = "Open Jenkins"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Webhooks and scheduled builds come at any hour, and a build can run for a long time."

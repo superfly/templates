@@ -1,0 +1,63 @@
+{
+  "containers": [
+    {
+      "name": "librechat",
+      "image": ".",
+      "files": [{ "guest_path": "/app/librechat.yaml", "raw_value": "dmVyc2lvbjogMS4zLjE5CmNhY2hlOiB0cnVlCmZpbGVTdHJhdGVneTogczMKZW5kcG9pbnRzOgogIGN1c3RvbToKICAgIC0gbmFtZTogT3BlblJvdXRlcgogICAgICBhcGlLZXk6ICR7T1BFTlJPVVRFUl9LRVl9CiAgICAgIGJhc2VVUkw6IGh0dHBzOi8vb3BlbnJvdXRlci5haS9hcGkvdjEKICAgICAgbW9kZWxzOgogICAgICAgIGRlZmF1bHQ6IFtvcGVucm91dGVyL2F1dG9dCiAgICAgICAgZmV0Y2g6IHRydWUKICAgICAgdGl0bGVDb252bzogdHJ1ZQogICAgICB0aXRsZU1vZGVsOiBvcGVucm91dGVyL2F1dG8KICAgICAgZHJvcFBhcmFtczogW3N0b3BdCiAgICAgIG1vZGVsRGlzcGxheUxhYmVsOiBPcGVuUm91dGVyCg==" }],
+      "secrets": [
+        { "env_var": "ALLOW_REGISTRATION", "name": "ALLOW_REGISTRATION" },
+        { "env_var": "MONGO_URI", "name": "MONGO_URI" },
+        { "env_var": "CREDS_KEY", "name": "CREDS_KEY" },
+        { "env_var": "CREDS_IV", "name": "CREDS_IV" },
+        { "env_var": "JWT_SECRET", "name": "JWT_SECRET" },
+        { "env_var": "JWT_REFRESH_SECRET", "name": "JWT_REFRESH_SECRET" },
+        { "env_var": "MEILI_MASTER_KEY", "name": "MEILI_MASTER_KEY" },
+        { "env_var": "AWS_ACCESS_KEY_ID", "name": "AWS_ACCESS_KEY_ID" },
+        { "env_var": "AWS_SECRET_ACCESS_KEY", "name": "AWS_SECRET_ACCESS_KEY" },
+        { "env_var": "OPENAI_API_KEY", "name": "OPENAI_API_KEY" },
+        { "env_var": "ANTHROPIC_API_KEY", "name": "ANTHROPIC_API_KEY" },
+        { "env_var": "GOOGLE_KEY", "name": "GOOGLE_KEY" },
+        { "env_var": "OPENROUTER_KEY", "name": "OPENROUTER_KEY" }
+      ],
+      "depends_on": [
+        { "name": "mongodb", "condition": "healthy" },
+        { "name": "meilisearch", "condition": "healthy" }
+      ]
+    },
+    {
+      "name": "mongodb",
+      "image": "docker.io/library/mongo:8.0.20@sha256:098862b1339f031900ca66cf8fef799e616d6324fa41b9a263f2ec899552c1ef",
+      "files": [{ "guest_path": "/docker-entrypoint-initdb.d/librechat.js", "raw_value": "Y29uc3QgeyB1c2VybmFtZSwgcGFzc3dvcmQgfSA9IG5ldyBVUkwocHJvY2Vzcy5lbnYuTU9OR09fVVJJKTsKZGIuZ2V0U2libGluZ0RCKCdMaWJyZUNoYXQnKS5jcmVhdGVVc2VyKHsKICB1c2VyOiB1c2VybmFtZSwKICBwd2Q6IHBhc3N3b3JkLAogIHJvbGVzOiBbeyByb2xlOiAnZGJPd25lcicsIGRiOiAnTGlicmVDaGF0JyB9XSwKfSk7Cg==" }],
+      "secrets": [
+        { "env_var": "GLIBC_TUNABLES", "name": "GLIBC_TUNABLES" },
+        { "env_var": "MONGO_INITDB_ROOT_PASSWORD", "name": "MONGO_INITDB_ROOT_PASSWORD" },
+        { "env_var": "MONGO_URI", "name": "MONGO_URI" }
+      ],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "healthchecks": [
+        {
+          "exec": { "command": ["mongosh", "--quiet", "--host", "127.0.0.2", "--eval", "db.adminCommand('ping').ok"] },
+          "interval": 10,
+          "timeout": 10,
+          "grace_period": 60,
+          "failure_threshold": 6
+        }
+      ]
+    },
+    {
+      "name": "meilisearch",
+      "image": "docker.io/getmeili/meilisearch:v1.35.1@sha256:8b57fc3c7f46535ddef3828df1538465ac19d892eb57c9a10da6df0880bd5856",
+      "secrets": [{ "env_var": "MEILI_MASTER_KEY", "name": "MEILI_MASTER_KEY" }],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "healthchecks": [
+        {
+          "http": { "port": 7700, "method": "GET", "path": "/health", "scheme": "http" },
+          "interval": 10,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 6
+        }
+      ]
+    }
+  ]
+}

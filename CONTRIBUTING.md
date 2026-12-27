@@ -109,7 +109,11 @@ Run the steps in the table's order, all in one region, and time them from the fi
 8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 9. **Every file `fly.toml` names is in the folder:** each `[[files]]` `local_path` and the `machine_config` file is a bare name of a file next to `fly.toml`, and `[build]` holds only `image`. The dashboard sends those files' contents with the config, so a path outside the folder fails its deploy ([rule 10](FORMAT.md#rules-for-a-template)).
 
+`fly deploy` stops a `release_command` after 5 minutes. If it can take more than 3 minutes on a first launch, set a longer `release_command_timeout`, such as `"20m"`, in `[deploy]` in `fly.toml`.
+
 For an app with limits per visitor address, fail a sign-in and read the address it logs. Behind Fly.io's proxy, `X-Forwarded-For` is `<visitor>, <Fly.io edge>` and `Fly-Client-IP` is the visitor; if the app logs another address, the README says that visitors share its limits.
+
+Test a Sprite target on Sprites 2, which new customers get. Test it on Sprites 1 too if the script must work there. An organization creates one kind, so name the kind you tested in the README's "Last tested" table. The two come with different versions of Node and Python, so the script [pins the one it needs](FORMAT.md#targets).
 
 On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
 
@@ -139,7 +143,7 @@ Send those guide fixes as their own pull request.
 
 ## The pull request
 
-Add the folder, and a line for it in the table in [README.md](README.md). In the description, give a short test report:
+Add the folder. In the description, give a short test report:
 
 - the date, `fly version`, and the region
 - the time to healthy and the monthly cost

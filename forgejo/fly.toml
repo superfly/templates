@@ -1,0 +1,34 @@
+[build]
+  image = "codeberg.org/forgejo/forgejo:15.0.15@sha256:bdd1a2a2f684d323e865dfcfa0344ce2c84a9b2a0565b7721d18b1ca79080749"
+
+[env]
+  FORGEJO__database__DB_TYPE = "sqlite3"
+  FORGEJO__security__INSTALL_LOCK = "true"
+  FORGEJO__server__DISABLE_SSH = "true"
+  FORGEJO__service__REGISTER_MANUAL_CONFIRM = "true"
+
+[[mounts]]
+  source = "forgejo_data"
+  destination = "/data"
+  initial_size = "1gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/healthz"
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

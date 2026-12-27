@@ -6,6 +6,7 @@ kill_timeout = "30s"
 
 [deploy]
   release_command = "env POSTGRES_STATEMENT_TIMEOUT=600s bundle exec rails db:chatwoot_prepare"
+  release_command_timeout = "10m"
 
   # A release command gets 512 MB by default, too little for Rails.
   [deploy.release_command_vm]

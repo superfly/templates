@@ -1,0 +1,20 @@
+format = 1
+
+name = "SilverBullet"
+summary = "A Markdown notebook and wiki you can link, query and script"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://silverbullet.md"
+source = "https://github.com/silverbulletmd/silverbullet"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this right after the deploy, before you share the address. Whoever opens it first becomes the admin."
+link = "${app.url}"
+link_text = "Create the admin account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts from the official image, and stops when nobody uses it."

@@ -1,0 +1,24 @@
+format = 1
+
+name = "Chroma"
+summary = "A private vector database for AI search, RAG and agent memory"
+category = "data"
+logo = "logo.svg"
+website = "https://www.trychroma.com"
+source = "https://github.com/chroma-core/chroma"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Use this host with port 8000. Chroma has no password, so the address works only inside your organization."
+copy = "${app.name}.internal"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running, and connect a Chroma client to localhost, port 8000."
+copy = "fly proxy 8000 -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that use it, with its data on one volume."

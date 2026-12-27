@@ -1,0 +1,58 @@
+format = 1
+
+name = "Ente"
+summary = "Encrypted photo backup and albums, a private Google Photos alternative"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://ente.com"
+source = "https://github.com/ente/ente"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+ENTE_API_ORIGIN = "${app.url}:8080"
+ENTE_DB_PASSWORD = "${postgres.password}"
+ENTE_KEY_ENCRYPTION = "${random:43}="
+ENTE_KEY_HASH = "${random:86}=="
+ENTE_JWT_SECRET = "${random:43}="
+ENTE_S3_B2_EU_CEN_KEY = "${storage.access_key_id}"
+ENTE_S3_B2_EU_CEN_SECRET = "${storage.secret_access_key}"
+ENTE_SMTP_PASSWORD = "unset"
+
+[env]
+ENTE_APPS_ACCOUNTS = "${app.url}:3001"
+ENTE_APPS_PUBLIC_ALBUMS = "${app.url}:3002"
+ENTE_APPS_CAST = "${app.url}:3004"
+ENTE_WEBAUTHN_RPID = "${app.host}"
+ENTE_WEBAUTHN_RPORIGINS = "${app.url}:3001"
+ENTE_DB_HOST = "${postgres.host}"
+ENTE_DB_PORT = "${postgres.port}"
+ENTE_DB_NAME = "${postgres.database}"
+ENTE_DB_USER = "${postgres.user}"
+ENTE_S3_B2_EU_CEN_ENDPOINT = "${storage.endpoint}"
+ENTE_S3_B2_EU_CEN_REGION = "${storage.region}"
+ENTE_S3_B2_EU_CEN_BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Create the first account"
+text = "Choose Signup, then type your email and a password. The first account is the admin."
+link = "${app.url}"
+link_text = "Open Ente"
+
+[[steps]]
+title = "Get the code from the log"
+text = "Ente asks for a six-digit code. Without an email service, the server writes the code to its log. Look for the words Verification code."
+link = "https://fly.io/apps/${app.name}/monitoring"
+link_text = "Open the log"
+
+[[steps]]
+title = "Connect the phone and desktop apps"
+text = "In the Ente Photos app, tap the first screen seven times. Paste this address as the server endpoint, save it, and sign in."
+copy = "${app.url}:8080"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Phones back up photos at any hour, and the server cleans up deleted files on a schedule."

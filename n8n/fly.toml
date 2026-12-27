@@ -1,5 +1,9 @@
+container = "n8n"
+machine_config = "containers.json"
+swap_size_mb = 512
+
 [build]
-  image = "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
+  image = "docker.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
 
 [env]
   DB_TYPE = "postgresdb"
@@ -8,6 +12,9 @@
   N8N_REINSTALL_MISSING_PACKAGES = "true"
   # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, so the visitor is second from the right.
   N8N_PROXY_HOPS = "2"
+  N8N_RUNNERS_MODE = "external"
+  # n8n's default stops an idle runner after 15 seconds, and the next Code node waits for a new one.
+  N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT = "0"
 
 [http_service]
   internal_port = 5678

@@ -1,4 +1,4 @@
-Get screenshots, PDFs and scraped pages without fighting Chrome on your own server. Browserless is headless Chrome as an API: your app sends a URL or some HTML, and gets back an image, a PDF or the finished page. It also takes over as the remote browser for scripts written with Microsoft's Playwright or Google's Puppeteer. The browser, its fonts and its memory problems move out of your app and into a service of its own.
+Get screenshots, PDFs and scraped pages without fighting Chrome on your own server. [Browserless](https://www.browserless.io) is headless Chrome as an API: your app sends a URL or some HTML, and gets back an image, a PDF or the finished page. It also takes over as the remote browser for scripts written with Microsoft's Playwright or Google's Puppeteer. The browser, its fonts and its memory problems move out of your app and into a service of its own.
 
 This template runs a self-hosted Browserless on Fly.io with a private token and an HTTPS address. It stops when no job is running, so you don't pay for an idle browser.
 

@@ -1,4 +1,4 @@
-Keep your code, your issues and your packages on a Git server that belongs to you. Gitea is a free, open source alternative to GitHub and GitLab that you host yourself. It has the parts a team uses every day: repositories, pull requests with code review, issues, project boards, a wiki, a package registry and CI that runs workflows written for GitHub Actions. If you know GitHub, you know your way around Gitea on the first day, and there is no price per user.
+Keep your code, your issues and your packages on a Git server that belongs to you. [Gitea](https://about.gitea.com) is a free, open source alternative to GitHub and GitLab that you host yourself. It has the parts a team uses every day: repositories, pull requests with code review, issues, project boards, a wiki, a package registry and CI that runs workflows written for GitHub Actions. If you know GitHub, you know your way around Gitea on the first day, and there is no price per user.
 
 This template runs Gitea on Fly.io with a disk for your repositories and an HTTPS address, ready for your first push a few minutes after you choose Deploy.
 

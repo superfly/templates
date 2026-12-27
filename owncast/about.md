@@ -1,4 +1,4 @@
-Go live on your own page, with your own name on it and no ads before the show. Owncast is a self-hosted live streaming server with chat, and an open source alternative to Twitch and YouTube Live. You stream from OBS as you do now. Viewers open your address, watch and talk, and they don't need an account. No algorithm decides who sees you, and the chat, the look and the settings are yours.
+Go live on your own page, with your own name on it and no ads before the show. [Owncast](https://owncast.online) is a self-hosted live streaming server with chat, and an open source alternative to Twitch and YouTube Live. You stream from OBS as you do now. Viewers open your address, watch and talk, and they don't need an account. No algorithm decides who sees you, and the chat, the look and the settings are yours.
 
 This template runs Owncast on Fly.io, with an address for OBS, an HTTPS page for viewers and a disk for your settings.
 

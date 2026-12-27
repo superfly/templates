@@ -1,4 +1,4 @@
-Keep every recipe your family likes in one place, without the ads and the life story above them. Mealie is a free, open source recipe manager and meal planner that you host yourself. Paste a link, and it saves the ingredients, the steps and the photo. Then plan the week, and it fills the shopping list. It is a self-hosted alternative to Paprika and Plan to Eat, made for households: everyone cooks from the same collection, on any phone, tablet or laptop.
+Keep every recipe your family likes in one place, without the ads and the life story above them. [Mealie](https://mealie.io) is a free, open source recipe manager and meal planner that you host yourself. Paste a link, and it saves the ingredients, the steps and the photo. Then plan the week, and it fills the shopping list. It is a self-hosted alternative to Paprika and Plan to Eat, made for households: everyone cooks from the same collection, on any phone, tablet or laptop.
 
 This template runs Mealie on Fly.io with HTTPS and its own encrypted disk, so your family can open it from the kitchen or the supermarket a few minutes after you choose Deploy.
 

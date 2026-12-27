@@ -1,0 +1,12 @@
+{
+  "containers": [{
+    "name": "paperless",
+    "image": ".",
+    "stop": { "signal": "SIGTERM", "timeout": "25s" },
+    "secrets": [
+      { "env_var": "PAPERLESS_REDIS", "name": "PAPERLESS_REDIS" },
+      { "env_var": "PAPERLESS_SECRET_KEY", "name": "PAPERLESS_SECRET_KEY" },
+      { "env_var": "PAPERLESS_ADMIN_PASSWORD", "name": "PAPERLESS_ADMIN_PASSWORD" }
+    ]
+  }]
+}

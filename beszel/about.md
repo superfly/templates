@@ -1,4 +1,4 @@
-See every server you run on one screen, and hear about a full disk before it takes a site down. Beszel is a free, open source server monitor that you host yourself, a light alternative to Datadog and Netdata for people with a handful to a few dozen machines. A small agent on each server reports to a hub, and the hub charts CPU, memory, disk, network and Docker containers, keeps the history, and alerts you when a value crosses your limit.
+See every server you run on one screen, and hear about a full disk before it takes a site down. [Beszel](https://beszel.dev) is a free, open source server monitor that you host yourself, a light alternative to Datadog and Netdata for people with a handful to a few dozen machines. A small agent on each server reports to a hub, and the hub charts CPU, memory, disk, network and Docker containers, keeps the history, and alerts you when a value crosses your limit.
 
 This template runs the Beszel hub on Fly.io with a disk for its history and an HTTPS address, so your first server can report in a few minutes after you choose Deploy.
 

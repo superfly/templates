@@ -1,4 +1,4 @@
-Get documents signed without paying for each one you send. DocuSeal is a free, open source tool for signing documents online, and a self-hosted alternative to DocuSign. Upload a PDF, drag in the fields for signatures, dates and checkboxes, and send each person a link. They sign in the browser on a phone or a computer, with no account to create. There is no limit on how many documents you send.
+Get documents signed without paying for each one you send. [DocuSeal](https://www.docuseal.com) is a free, open source tool for signing documents online, and a self-hosted alternative to DocuSign. Upload a PDF, drag in the fields for signatures, dates and checkboxes, and send each person a link. They sign in the browser on a phone or a computer, with no account to create. There is no limit on how many documents you send.
 
 This template runs DocuSeal on Fly.io with a disk for your documents and an HTTPS address, ready for your first contract a few minutes after you choose Deploy.
 

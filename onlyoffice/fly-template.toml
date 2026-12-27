@@ -1,0 +1,27 @@
+format = 1
+
+name = "ONLYOFFICE Docs"
+summary = "Edit Word, Excel and PowerPoint files together, inside your own apps"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.onlyoffice.com"
+source = "https://github.com/ONLYOFFICE/DocumentServer"
+
+[secrets]
+JWT_SECRET = "${random:48}"
+
+[[steps]]
+title = "Save the secret key"
+text = "Every app that uses this server needs it."
+copy = "${secrets.JWT_SECRET}"
+
+[[steps]]
+title = "Connect Nextcloud"
+text = "In Nextcloud, install the ONLYOFFICE app. Under Administration settings, ONLYOFFICE, paste this address and the secret key, then save."
+copy = "${app.url}/"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "People keep a document open for hours, and the server holds their changes in memory."

@@ -1,0 +1,15 @@
+{
+  "containers": [
+    {
+      "name": "nodebb",
+      "image": ".",
+      "user": "root",
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "NODEBB_ADMIN_PASSWORD", "name": "NODEBB_ADMIN_PASSWORD" },
+        { "env_var": "NODEBB_DB_PASSWORD", "name": "NODEBB_DB_PASSWORD" }
+      ]
+    }
+  ]
+}

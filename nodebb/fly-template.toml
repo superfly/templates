@@ -1,0 +1,49 @@
+format = 1
+
+name = "NodeBB"
+summary = "A modern community forum with live updates, chat and themes"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://nodebb.org"
+source = "https://github.com/NodeBB/NodeBB"
+
+postgres = "dev-256"
+
+[secrets]
+NODEBB_ADMIN_PASSWORD = "${random:24}"
+NODEBB_DB_PASSWORD = "${postgres.password}"
+
+[env]
+NODEBB_URL = "${app.url}"
+NODEBB_ADMIN_EMAIL = "admin@${app.host}"
+NODEBB_DB_HOST = "${postgres.host}"
+NODEBB_DB_USER = "${postgres.user}"
+NODEBB_DB_NAME = "${postgres.database}"
+
+[[steps]]
+title = "Save the admin password"
+copy = "${secrets.NODEBB_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "With the username admin and this password. Then put your own email in your profile."
+link = "${app.url}/login"
+link_text = "Open your forum"
+
+[[steps]]
+title = "Choose who can join"
+text = "Anyone can register at first. Under Registration Type, you can ask for an invitation or close it."
+link = "${app.url}/admin/settings/user"
+link_text = "Open user settings"
+
+[[steps]]
+title = "Add your email provider"
+text = "NodeBB can't send mail, such as password resets, without one. Turn on SMTP Transport and enter the server and login."
+link = "${app.url}/admin/settings/email"
+link_text = "Open email settings"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A forum has to answer at any hour, and it sends live updates to everyone who has it open."

@@ -1,0 +1,54 @@
+container = "snipe-it"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/snipe/snipe-it:v8.8.7@sha256:9e28c4fb0da8d4f55f542eab2ebb854fa6010efa0517d70a6a2be86cbbf31846"
+
+[env]
+  APP_ENV = "production"
+  APP_DEBUG = "false"
+  APP_TIMEZONE = "UTC"
+  APP_LOCALE = "en-US"
+  APP_TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+  APP_TRUSTED_HEADERS = "HEADER_X_FORWARDED_FOR,HEADER_X_FORWARDED_PROTO"
+  SECURE_COOKIES = "true"
+  LOG_CHANNEL = "stderr"
+  PHP_UPLOAD_LIMIT = "100"
+  BACKUP_PURGE_OLDEST_AT_MEGS = "2000"
+  # Apache's own lock folder is under /run, which Fly.io empties for each container.
+  APACHE_ENVVARS = "/etc/apache2/fly.envvars"
+  DB_CONNECTION = "mariadb"
+  DB_HOST = "127.0.0.1"
+  DB_PORT = "3306"
+  DB_DATABASE = "snipeit"
+  DB_USERNAME = "snipeit"
+  MARIADB_DATABASE = "snipeit"
+  MARIADB_USER = "snipeit"
+  MAIL_PORT = "587"
+  MAIL_FROM_NAME = "Snipe-IT"
+  MAIL_REPLYTO_NAME = "Snipe-IT"
+
+[[mounts]]
+  source = "snipeit_data"
+  destination = "/var/lib/snipeit"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

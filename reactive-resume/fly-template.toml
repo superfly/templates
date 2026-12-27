@@ -1,0 +1,47 @@
+format = 1
+
+name = "Reactive Resume"
+summary = "A free resume builder with PDF export, sharing and a job tracker"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://rxresu.me"
+source = "https://github.com/reactive-resume/reactive-resume"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+AUTH_SECRET = "${hex:32}"
+ENCRYPTION_SECRET = "${hex:32}"
+S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+APP_URL = "${app.url}"
+S3_ENDPOINT = "${storage.endpoint}"
+S3_REGION = "${storage.region}"
+S3_BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Create your account"
+text = "Enter a name, an email address and a password. You are signed in right away, with no email to confirm."
+link = "${app.url}/auth/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Close sign-up"
+text = "Until you do, anyone with the address can make an account. They can't see your resumes. Leave it open if you run this for a class or a team."
+copy = "fly secrets set FLAG_DISABLE_SIGNUPS=true -a ${app.name}"
+
+[[steps]]
+title = "Write your resume"
+text = "Import a PDF, Word or JSON file, or choose Try a sample. Download PDF is at the top right of the editor."
+link = "${app.url}/dashboard"
+link_text = "Open Reactive Resume"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A public resume link has to open at any hour, so the app stays on."

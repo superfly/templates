@@ -1,4 +1,4 @@
-Send a password, a log or a piece of code without leaving it in a chat history for years. PrivateBin is a self-hosted pastebin that can't read what you paste. The browser encrypts the text before it leaves your computer, and the key is only in the link. The paste can vanish after one read, after an hour or after a week. It is an open source alternative to Pastebin and One-Time Secret, on an address your team knows.
+Send a password, a log or a piece of code without leaving it in a chat history for years. [PrivateBin](https://privatebin.info) is a self-hosted pastebin that can't read what you paste. The browser encrypts the text before it leaves your computer, and the key is only in the link. The paste can vanish after one read, after an hour or after a week. It is an open source alternative to Pastebin and One-Time Secret, on an address your team knows.
 
 This template runs PrivateBin on Fly.io with HTTPS and a small encrypted disk. It stops when nobody uses it, so it costs little to keep around.
 

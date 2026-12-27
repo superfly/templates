@@ -1,4 +1,4 @@
-Make PDFs from the HTML you already write, with one request and no PDF library. Gotenberg is a free, open source HTML to PDF API that turns web pages, HTML, Markdown and Microsoft Office files into PDFs: a self-hosted alternative to DocRaptor and other paid PDF services. It uses Chromium, the engine behind Google Chrome, so an invoice looks the way it does in your browser. Developers pick it because it works with any programming language and doesn't charge per document.
+Make PDFs from the HTML you already write, with one request and no PDF library. [Gotenberg](https://gotenberg.dev) is a free, open source HTML to PDF API that turns web pages, HTML, Markdown and Microsoft Office files into PDFs: a self-hosted alternative to DocRaptor and other paid PDF services. It uses Chromium, the engine behind Google Chrome, so an invoice looks the way it does in your browser. Developers pick it because it works with any programming language and doesn't charge per document.
 
 This template gives you Gotenberg with HTTPS and a password, ready for your app to call.
 

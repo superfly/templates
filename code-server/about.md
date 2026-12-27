@@ -1,4 +1,4 @@
-Open VS Code in a browser tab and find your project exactly as you left it. code-server is a free, open source way to run VS Code on a server that you own, and a self-hosted alternative to GitHub Codespaces. The editor, the terminal, your extensions and your files are all on the server, so a tablet or an old laptop is enough to work on a real project.
+Open VS Code in a browser tab and find your project exactly as you left it. [code-server](https://coder.com/docs/code-server) is a free, open source way to run VS Code on a server that you own, and a self-hosted alternative to GitHub Codespaces. The editor, the terminal, your extensions and your files are all on the server, so a tablet or an old laptop is enough to work on a real project.
 
 This template runs code-server on Fly.io behind HTTPS and a password. A few minutes after you choose Deploy, you're writing code.
 

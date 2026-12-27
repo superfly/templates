@@ -1,4 +1,4 @@
-Plan the work, review the code and ship the build without three different tools. OneDev is a self-hosted Git server with issues, pull requests, CI/CD pipelines and package registries in one app, and an open source alternative to GitHub, GitLab and Jira. The parts know about each other. Open an issue, and you see the commits that fixed it and the build that shipped it. The Community Edition is free, with no limit on users.
+Plan the work, review the code and ship the build without three different tools. [OneDev](https://onedev.io) is a self-hosted Git server with issues, pull requests, CI/CD pipelines and package registries in one app, and an open source alternative to GitHub, GitLab and Jira. The parts know about each other. Open an issue, and you see the commits that fixed it and the build that shipped it. The Community Edition is free, with no limit on users.
 
 This template runs OneDev on Fly.io with an admin account, a disk for your code and an HTTPS address, so you can create your first project a few minutes after you choose Deploy.
 

@@ -1,0 +1,47 @@
+format = 1
+
+name = "Invoice Ninja"
+summary = "Send invoices and quotes, take payments online and track expenses"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://invoiceninja.com"
+source = "https://github.com/invoiceninja/invoiceninja"
+
+[inputs.IN_USER_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "Invoice Ninja makes your admin account with it."
+
+[secrets]
+APP_KEY = "${random:32}"
+IN_PASSWORD = "${random:24}"
+UPDATE_SECRET = "${random:32}"
+MARIADB_PASSWORD = "${hex:24}"         # MariaDB reads both on its first start only
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+# A container can't start without a secret that it lists.
+MAIL_MAILER = "log"
+MAIL_HOST = "127.0.0.1"
+MAIL_USERNAME = "none"
+MAIL_PASSWORD = "none"
+MAIL_FROM_ADDRESS = "invoices@example.com"
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Save your admin password"
+text = "Invoice Ninja made your account when it started. Sign in with your email."
+copy = "${secrets.IN_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "Connect your mail server first. Until you do, invoices don't reach your clients, and no error shows."
+link = "${app.url}"
+link_text = "Open Invoice Ninja"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Clients can open and pay an invoice at any hour, and the database runs next to the app."

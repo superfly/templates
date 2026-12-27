@@ -1,0 +1,20 @@
+format = 1
+
+name = "IT-Tools"
+summary = "Online tools for developers: converters, generators, formatters and parsers"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://it-tools.tech"
+source = "https://github.com/CorentinTh/it-tools"
+
+[[steps]]
+title = "Open your tools"
+text = "It has no accounts. What you paste stays in your browser."
+link = "${app.url}"
+link_text = "Open IT-Tools"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A static site that stops when nobody uses it and starts again on the next visit."

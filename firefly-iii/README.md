@@ -53,4 +53,6 @@ The first account registered, and a stranger then got "Registration is currently
 
 On Dec 24, one address entered wrong passwords until it was refused, and the right password still worked from another address.
 
+Changed after these tests: `COOKIE_SECURE` is on, so the session cookie is only sent over HTTPS. Checked on Dec 25 in a local container.
+
 The logo is [`public/images/logo.png`](https://github.com/firefly-iii/firefly-iii/blob/b9a5f2f5393328d05eec154b2fcbc0754443a9ac/public/images/logo.png) from the Firefly III repo.

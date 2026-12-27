@@ -1,4 +1,4 @@
-Send a proper invoice in two minutes, and stop paying a monthly fee for the privilege. InvoiceShelf is free, open source invoicing software for freelancers and small businesses, and a self-hosted alternative to FreshBooks and Invoice Ninja. It handles estimates, invoices, payments and expenses, keeps your customer list, and makes clean PDFs with your logo on them. There is no limit on clients or invoices, no charge per user, and no paid tier waiting behind a button.
+Send a proper invoice in two minutes, and stop paying a monthly fee for the privilege. [InvoiceShelf](https://invoiceshelf.com) is free, open source invoicing software for freelancers and small businesses, and a self-hosted alternative to FreshBooks and Invoice Ninja. It handles estimates, invoices, payments and expenses, keeps your customer list, and makes clean PDFs with your logo on them. There is no limit on clients or invoices, no charge per user, and no paid tier waiting behind a button.
 
 This template runs InvoiceShelf on Fly.io at a private address, with its database included. Finish the setup wizard and your first invoice can go out today.
 

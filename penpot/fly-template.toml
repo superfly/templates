@@ -1,0 +1,54 @@
+format = 1
+
+name = "Penpot"
+summary = "Design and prototype interfaces in the browser, with your whole team"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://penpot.app"
+source = "https://github.com/penpot/penpot"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+PENPOT_FLAGS = "disable-email-verification disable-smtp disable-admin-console enable-prepl-server"
+PENPOT_SECRET_KEY = "${hex:64}"
+PENPOT_DATABASE_PASSWORD = "${postgres.password}"
+PENPOT_SMTP_PASSWORD = "not-set"
+PENPOT_GOOGLE_CLIENT_SECRET = "not-set"
+PENPOT_GITHUB_CLIENT_SECRET = "not-set"
+PENPOT_GITLAB_CLIENT_SECRET = "not-set"
+PENPOT_OIDC_CLIENT_SECRET = "not-set"
+AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+PENPOT_PUBLIC_URI = "${app.url}"
+PENPOT_DATABASE_URI = "postgresql://${postgres.host}:${postgres.port}/${postgres.database}"
+PENPOT_DATABASE_USERNAME = "${postgres.user}"
+PENPOT_OBJECTS_STORAGE_S3_ENDPOINT = "${storage.endpoint}"
+PENPOT_OBJECTS_STORAGE_S3_REGION = "${storage.region}"
+PENPOT_OBJECTS_STORAGE_S3_BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Create your account"
+text = "Enter a name, an email address and a password. You are signed in right away, with no email to confirm."
+link = "${app.url}/#/auth/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Close sign-up"
+text = "Until you do, anyone with the address can make an account. They can't see your files. People with an invitation link can still join."
+copy = "fly secrets set PENPOT_FLAGS='disable-registration disable-email-verification disable-smtp disable-admin-console enable-prepl-server' -a ${app.name}"
+
+[[steps]]
+title = "Invite your team"
+text = "Name a team, then invite people by email address under Invitations in the team menu. Copy the link beside each name and send it yourself, as this copy sends no email."
+link = "${app.url}"
+link_text = "Open Penpot"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "People open shared designs at any hour, and Penpot takes most of a minute to start, so it stays on."

@@ -1,0 +1,29 @@
+format = 1
+
+name = "Appsmith"
+summary = "Build admin panels and internal tools on top of your databases and APIs"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.appsmith.com"
+source = "https://github.com/appsmithorg/appsmith"
+
+[inputs.APPSMITH_ADMIN_EMAILS]
+label = "Admin email"
+type = "email"
+required = true
+help = "Only this address can sign up. No email is sent."
+
+[env]
+APPSMITH_BASE_URL = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Sign up with the admin email you gave, and choose a password. Nobody else can sign up."
+link = "${app.url}/user/signup"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Appsmith runs its own database next to the app, so it needs to keep running."

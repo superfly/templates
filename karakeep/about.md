@@ -1,4 +1,4 @@
-Save the whole page, so you can still read it after the site is gone. Karakeep, once called Hoarder, is a free, open source app for keeping links, notes, images and PDFs in one place. When you save a link, it opens the page in a real browser and keeps the title, a screenshot and the readable text. It's a self-hosted alternative to Raindrop.io and mymind, and a good place to go after Pocket, which closed in 2025.
+Save the whole page, so you can still read it after the site is gone. [Karakeep](https://karakeep.com), once called Hoarder, is a free, open source app for keeping links, notes, images and PDFs in one place. When you save a link, it opens the page in a real browser and keeps the title, a screenshot and the readable text. It's a self-hosted alternative to Raindrop.io and mymind, and a good place to go after Pocket, which closed in 2025.
 
 This template runs Karakeep on Fly.io together with the Chrome browser it needs, with a disk for what you save and an HTTPS address. A few minutes after you choose Deploy, you save your first page.
 

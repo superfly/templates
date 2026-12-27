@@ -1,0 +1,46 @@
+format = 1
+
+name = "Kimai"
+summary = "Track your team's working hours and turn them into invoices and reports"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.kimai.org"
+source = "https://github.com/kimai/kimai"
+
+[inputs.ADMINMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "Kimai makes your admin account with it."
+
+# The image sets its own value for most of these names, and only a secret replaces it in a container.
+[secrets]
+ADMINPASS = "${random:24}"
+APP_SECRET = "${hex:32}"
+DATABASE_URL = "mysql://kimai:kimai@127.0.0.1:3306/kimai?charset=utf8mb4&serverVersion=11.8.10-MariaDB"
+MAILER_FROM = "kimai@example.com"
+MAILER_URL = "null://localhost"
+MARIADB_ROOT_PASSWORD = "${hex:24}"    # MariaDB reads it on its first start only
+TRUSTED_HOSTS = "^${app.host}$"
+USER_ID = "999"
+GROUP_ID = "999"
+
+[env]
+DEFAULT_URI = "${app.url}"
+
+[[steps]]
+title = "Save your admin password"
+text = "Kimai made your account when it started. Your username is admin."
+copy = "${secrets.ADMINPASS}"
+
+[[steps]]
+title = "Sign in"
+text = "Then add a customer, a project and an activity, and start the clock."
+link = "${app.url}"
+link_text = "Open Kimai"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "People start and stop the clock all day, and the database runs next to the app."

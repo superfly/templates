@@ -1,0 +1,40 @@
+format = 1
+
+name = "Monica"
+summary = "A personal CRM to remember birthdays, talks and gifts for the people you love"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://www.monicahq.com"
+source = "https://github.com/monicahq/monica"
+
+[secrets]
+APP_KEY = "${random:32}"
+HASH_SALT = "${random:32}"
+DB_PASSWORD = "${hex:24}"
+MAIL_MAILER = "log"
+MAIL_HOST = ""
+MAIL_PORT = "587"
+MAIL_USERNAME = ""
+MAIL_PASSWORD = ""
+MAIL_FROM_ADDRESS = "monica@${app.host}"
+
+[env]
+APP_URL = "${app.url}"
+
+[[steps]]
+title = "Create your account"
+text = "Do this now. The first person to open the page gets the account, and after that nobody else can sign up. Your password needs a capital letter, a number and a symbol."
+link = "${app.url}/register"
+link_text = "Create your account"
+
+[[steps]]
+title = "Add the first person"
+text = "Start with someone you want to call more often, and add their birthday."
+link = "${app.url}/people/add"
+link_text = "Add a person"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Reminders go out on time only when the app is always on, and its database runs next to it."

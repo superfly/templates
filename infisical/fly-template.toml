@@ -1,0 +1,50 @@
+format = 1
+
+name = "Infisical"
+summary = "Secrets management for your team, apps and CI: API keys, passwords, .env files"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://infisical.com"
+source = "https://github.com/Infisical/infisical"
+
+[secrets]
+ENCRYPTION_KEY = "${hex:16}"    # must be exactly 32 characters
+AUTH_SECRET = "${hex:32}"
+INSTANCE_SETUP_TOKEN = "${random:32}"    # 32 characters is the longest it accepts
+DB_PASSWORD = "${random:32}"
+SMTP_HOST = ""
+SMTP_PORT = "587"
+SMTP_USERNAME = ""
+SMTP_PASSWORD = ""
+SMTP_FROM_ADDRESS = ""
+# The images set these three. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+PGDATA = "/data/postgres"
+# Your other apps reach this one over IPv6, and the image listens on IPv4 only.
+HOST = "::"
+# The same value as the image's, which loses the text after its second "=" in a container.
+NODE_OPTIONS = "--max-old-space-size=2048"
+
+[env]
+SITE_URL = "${app.url}"
+
+[[steps]]
+title = "Copy the setup token"
+text = "Only the person who has it can create the admin account."
+copy = "${secrets.INSTANCE_SETUP_TOKEN}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Paste the setup token when the form asks for it."
+link = "${app.url}/admin/signup"
+link_text = "Create account"
+
+[[steps]]
+title = "Save the encryption key"
+text = "This command prints it. Keep it outside Infisical: without it, nobody can read your secrets, not even from a backup."
+copy = "fly ssh console -a ${app.name} --container infisical -C \"printenv ENCRYPTION_KEY\""
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your apps and CI fetch secrets at any time, so Infisical has to answer at once."

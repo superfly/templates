@@ -1,0 +1,48 @@
+format = 1
+
+name = "Hoppscotch"
+summary = "An open source alternative to Postman for building, testing and sharing APIs"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://hoppscotch.com"
+source = "https://github.com/hoppscotch/hoppscotch"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+DATA_ENCRYPTION_KEY = "${random:32}"
+WEBAPP_SERVER_SIGNING_SECRET = "${random:32}"
+
+[env]
+VITE_BASE_URL = "${app.url}"
+VITE_SHORTCODE_BASE_URL = "${app.url}"
+VITE_ADMIN_URL = "${app.url}/admin"
+VITE_BACKEND_GQL_URL = "${app.url}/backend/graphql"
+VITE_BACKEND_WS_URL = "wss://${app.host}/backend/graphql"
+VITE_BACKEND_API_URL = "${app.url}/backend/v1"
+WHITELISTED_ORIGINS = "${app.url},app://localhost_3200,app://hoppscotch"
+
+[[steps]]
+title = "Set up sign-in now"
+text = "Until you do, anyone who opens this page can. Have the SMTP details of an email service ready, or an OAuth app from GitHub, Google or Microsoft."
+link = "${app.url}/admin"
+link_text = "Open the setup"
+
+[[steps]]
+title = "Become the admin"
+text = "Sign in on the same page when the setup is saved. The first person who signs in is the admin."
+link = "${app.url}/admin"
+link_text = "Sign in"
+
+[[steps]]
+title = "Send your first request"
+text = "This part works without an account. Sign in to save your work on the server and share it."
+link = "${app.url}"
+link_text = "Open Hoppscotch"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Teammates share one server that syncs their work live, so it stays on."

@@ -62,4 +62,4 @@ A visitor with no account was refused. The first account claimed the instance, s
 
 On Dec 25 the setup ran again on new Sprites: healthy in 100 s on Sprites 2 and in 158 s on Sprites 1. The sign-up, the claim and the sign-in worked. With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI. Paperclip's check of an OpenCode agent started OpenCode and stopped only at the sign-in.
 
-The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.
+The logo is [`ui/public/android-chrome-512x512.png`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/android-chrome-512x512.png) from the Paperclip repo.

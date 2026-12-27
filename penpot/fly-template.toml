@@ -3,7 +3,7 @@ format = 1
 name = "Penpot"
 summary = "Design and prototype interfaces in the browser, with your whole team"
 category = "self-hosted"
-logo = "logo.png"
+logo = "logo.svg"
 website = "https://penpot.app"
 source = "https://github.com/penpot/penpot"
 

@@ -101,7 +101,7 @@ Run the steps in the table's order, all in one region, and time them from the fi
 
 1. **Healthy:** `fly checks list -a <app>` shows every check passing.
 2. **First sign-in works,** by the template's steps.
-3. **A restart keeps the data:** make something in the app, run `fly machine restart <machine id> -a <app>`, and check that it is still there.
+3. **A restart keeps the data:** make something in the app, run `fly apps restart <app>`, and check that it is still there.
 4. **A redeploy keeps the data:** run `fly deploy` again and check the same.
 5. **Time to healthy,** from the first command to the first passing check. With no health check, time it to the first answer, through `fly proxy` when the app has no public address.
 6. **The smallest size that holds:** put a load on a page or webhook that does the app's real work, such as `ab -c 10 -t 60 https://<app>.fly.dev/<path>`. For a monitor or a bot, add its real work, such as 30 monitors. Try the next smaller size with `fly scale memory <MB> -a <app>`; the next `fly deploy` sets the size from `fly.toml` again. A size passes when no request fails with a 5xx or a timeout (an app's own 429 is fine) and every check stays passing. Read the free memory with `fly ssh console -a <app> -C "grep MemAvailable /proc/meminfo"`. A size that fails makes `fly scale memory` wait about 5 minutes and end with an error, and that error is the result. Use the smallest one that passes with room to spare.

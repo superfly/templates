@@ -39,7 +39,7 @@ The admin account exists before anyone opens the URL, so a stranger can't take i
 
 ## Troubleshooting
 
-- **The app stops answering after several exports.** Chromium filled the memory. Restart the Machine: `fly machine restart <machine id> -a <app>`.
+- **The app stops answering after several exports.** Chromium filled the memory. Restart the Machine: `fly apps restart <app>`.
 - **You lost the admin password.** Set a new one with `fly secrets set AUTH_PASSWORD=<new> RESET_AUTH=true -a <app>`, sign in, then run `fly secrets unset RESET_AUTH -a <app>`. This also deletes every API key made in Presenton.
 - **The decks are gone after a deploy.** The volume isn't mounted at `/app_data`. Check `[[mounts]]` and `fly volumes list`.
 

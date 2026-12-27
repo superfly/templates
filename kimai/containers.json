@@ -3,6 +3,7 @@
     {
       "name": "kimai",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         { "guest_path": "/var/run/apache2/.keep", "raw_value": "" },
         { "guest_path": "/etc/apache2/conf-enabled/fly.conf", "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLgpMb2FkTW9kdWxlIHJlbW90ZWlwX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX3JlbW90ZWlwLnNvClJlbW90ZUlQSGVhZGVyIEZseS1DbGllbnQtSVAKUmVtb3RlSVBJbnRlcm5hbFByb3h5IDE3Mi4xNi4wLjAvMTIKU2V0RW52SWYgWC1Gb3J3YXJkZWQtUHJvdG8gIl5odHRwcyQiIEhUVFBTPW9uCg==" }
@@ -23,6 +24,7 @@
     {
       "name": "mariadb",
       "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
       "files": [{ "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC9vcHQva2ltYWkvdmFyL2RhdGEvbXlzcWwvbXlzcWxkLnNvY2sKClttYXJpYWRiZF0KZGF0YWRpciA9IC9vcHQva2ltYWkvdmFyL2RhdGEvbXlzcWwKcGlkLWZpbGUgPSAvb3B0L2tpbWFpL3Zhci9kYXRhL215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg==" }],
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "secrets": [{ "env_var": "MARIADB_ROOT_PASSWORD", "name": "MARIADB_ROOT_PASSWORD" }],

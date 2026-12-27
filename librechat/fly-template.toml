@@ -1,0 +1,84 @@
+format = 1
+
+name = "LibreChat"
+summary = "One chat app for OpenAI, Anthropic, Google and OpenRouter models"
+category = "ai"
+logo = "logo.svg"
+website = "https://www.librechat.ai"
+source = "https://github.com/LibreChat-AI/LibreChat"
+
+storage = "tigris"
+
+[secrets]
+ALLOW_REGISTRATION = "true"
+MONGO_URI = "mongodb://librechat:${hex:24}@127.0.0.1:27017/LibreChat"
+MONGO_INITDB_ROOT_PASSWORD = "${hex:24}"    # MongoDB reads both on its first start only
+# The same value as the MongoDB image's, which loses the text after its second "=" in a container.
+GLIBC_TUNABLES = "glibc.pthread.rseq=0"
+CREDS_KEY = "${hex:32}"    # must be exactly 64 hex characters
+CREDS_IV = "${hex:16}"     # must be exactly 32 hex characters
+JWT_SECRET = "${hex:32}"
+JWT_REFRESH_SECRET = "${hex:32}"
+MEILI_MASTER_KEY = "${random:32}"
+AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+DOMAIN_CLIENT = "${app.url}"
+DOMAIN_SERVER = "${app.url}"
+AWS_ENDPOINT_URL = "${storage.endpoint}"
+AWS_REGION = "${storage.region}"
+AWS_BUCKET_NAME = "${storage.bucket}"
+
+[inputs.OPENROUTER_KEY]
+label = "OpenRouter API key"
+type = "password"
+default = "user_provided"
+max_bytes = 512
+help = "Everyone with an account can use it. Leave it empty, and each person adds their own key."
+link = "https://openrouter.ai/settings/keys"
+link_text = "Get an OpenRouter key"
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+default = "user_provided"
+max_bytes = 512
+help = "Works the same way."
+link = "https://platform.openai.com/api-keys"
+link_text = "Get an OpenAI key"
+
+[inputs.ANTHROPIC_API_KEY]
+label = "Anthropic API key"
+type = "password"
+default = "user_provided"
+max_bytes = 512
+help = "Works the same way."
+link = "https://platform.claude.com/settings/keys"
+link_text = "Get an Anthropic key"
+
+[inputs.GOOGLE_KEY]
+label = "Google Gemini API key"
+type = "password"
+default = "user_provided"
+max_bytes = 512
+help = "Works the same way."
+link = "https://aistudio.google.com/app/apikey"
+link_text = "Get a Gemini key"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account is the admin."
+link = "${app.url}/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Close sign-ups"
+text = "Run this once your account exists. Until you do, anyone who opens the site can make an account and use the keys you gave."
+copy = "fly secrets set ALLOW_REGISTRATION=false -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Its database and search run beside it, and a group can use it at any time."

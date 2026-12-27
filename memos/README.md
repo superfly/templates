@@ -52,7 +52,7 @@
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you turn on **Disallow user registration**. Turn it on, then delete their accounts in **Settings**, **Member**.
-- **Sign-in fails with the right password.** In the last 15 minutes there were 30 wrong passwords from your address, or 10 for your account from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `MEMOS_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
+- **Sign-in fails with the right password.** In the last 15 minutes there were 30 wrong passwords from your address, or 10 for your account from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly apps restart <app>`. If everyone gets it, the app was made from an older version of this template: add the `MEMOS_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **The switch doesn't stick.** Select **Save** at the bottom of the section after you change it.
 - **The memos are gone after a deploy.** The volume isn't mounted at `/var/opt/memos`. Check `[[mounts]]` and `fly volumes list`.
 - **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.

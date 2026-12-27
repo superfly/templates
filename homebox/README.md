@@ -41,7 +41,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you set `HBOX_OPTIONS_ALLOW_REGISTRATION=false`. Each stranger gets their own empty inventory and can't see yours.
-- **Sign-in fails with "too many authentication attempts".** Someone entered wrong passwords in the last few minutes. Wait up to 5 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **Sign-in fails with "too many authentication attempts".** Someone entered wrong passwords in the last few minutes. Wait up to 5 minutes, or restart the Machine to clear the count: `fly apps restart <app>`.
 - **The app stops answering.** The Machine is out of memory. Restart it, and keep it at 512 MB or more.
 - **The items are gone after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
 

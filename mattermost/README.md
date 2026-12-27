@@ -1,6 +1,6 @@
 # Mattermost
 
-[Mattermost](https://mattermost.com) is a team chat server with channels, threads, file sharing, and apps for desktop and phone. This template runs the official image of Team Edition, version 12.2.1. Team Edition is the free, open source build, with no paid features inside.
+[Mattermost®](https://mattermost.com) is a team chat server with channels, threads, file sharing, and apps for desktop and phone. This template runs the official image of Team Edition, version 12.2.1. Team Edition is the free, open source build, with no paid features inside.
 
 ## What it creates
 

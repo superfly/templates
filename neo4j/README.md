@@ -103,4 +103,4 @@ fly ssh console -C "sh -c 'cypher-shell -u neo4j -p \${NEO4J_AUTH#neo4j/} -f /tm
 
 A sign-in without a password, with a wrong one, or as `neo4j`/`neo4j` was refused over HTTPS and over Bolt. Neo4j Browser over TLS, the Python driver through the tunnel and over TLS, and another app on the private network all worked. The graph, a vector index and a second user survived an update from 2026.10.2, Neo4j shut down cleanly on a restart, and a backup restored on a second server. The link above filled in the address and the user in a browser, and signed in with only the password.
 
-The logo is [`neo4j-icon.svg`](https://github.com/neo4j/neo4j-browser/blob/f0a62183d3efcb98f9051fb4e1fbd07e5e21cf96/src/browser/components/icons/svgs/neo4j-icon.svg) from Neo4j Browser's repository.
+The logo is [`neo4j-icon.svg`](https://github.com/neo4j/neo4j-browser/blob/f0a62183d3efcb98f9051fb4e1fbd07e5e21cf96/src/browser/components/icons/svgs/neo4j-icon.svg) from Neo4j Browser's repository. Neo4j is a trademark or registered trademark of Neo4j, Inc. or its subsidiaries in the United States and/or other countries.

@@ -70,7 +70,7 @@ The Community Edition is free and open source under the GPL v3 license, and you 
 
 ### How much does it cost to self-host Neo4j?
 
-{cost} The database costs nothing, so the cost is the server: here, one Machine and a Volume, billed by Fly.io. If you use Neo4j with a language model, the model's provider bills that part.
+{cost} The database costs nothing. Fly.io bills one Machine and a Volume. If you use Neo4j with a language model, the model's provider bills that part.
 
 ### Can I use Neo4j for GraphRAG?
 
@@ -98,7 +98,7 @@ Memgraph, for a graph in memory with the same query language. Amazon Neptune, fo
 
 ## Deploy Neo4j on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the password and both secure ports. A few minutes later you sign in to Neo4j Browser, draw your first two nodes, and connect them.
+Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Volume, the password and both secure ports. A few minutes later you connect your first two nodes in Neo4j Browser.
 
 ## Links
 
@@ -109,3 +109,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Neo4j GraphRAG for Python](https://neo4j.com/docs/neo4j-graphrag-python/current/)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)
+
+Neo4j is a trademark or registered trademark of Neo4j, Inc. or its subsidiaries in the United States and/or other countries.

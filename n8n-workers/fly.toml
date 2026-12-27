@@ -1,0 +1,46 @@
+container = "n8n"
+machine_config = "containers.json"
+kill_timeout = "40s"
+
+[build]
+  image = "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
+
+[env]
+  EXECUTIONS_MODE = "queue"
+  QUEUE_BULL_REDIS_HOST = "127.0.0.1"
+  DB_TYPE = "postgresdb"
+  N8N_DEFAULT_BINARY_DATA_MODE = "database"
+  N8N_REINSTALL_MISSING_PACKAGES = "true"
+  # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, so the visitor is second from the right.
+  N8N_PROXY_HOPS = "2"
+
+[[mounts]]
+  source = "valkey_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 5678
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/healthz/readiness"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[checks]
+  [checks.worker]
+    type = "http"
+    port = 5688
+    path = "/healthz/readiness"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

@@ -3,6 +3,7 @@
     {
       "name": "mautic",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
@@ -50,6 +51,7 @@
     {
       "name": "cron",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
@@ -94,6 +96,7 @@
     {
       "name": "worker",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/var/www/html/docroot/app/config/paths_local.php",
@@ -128,6 +131,7 @@
     {
       "name": "mariadb",
       "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/mysql/conf.d/fly.cnf",

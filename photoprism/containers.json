@@ -1,6 +1,7 @@
 {
   "containers": [{
     "name": "photoprism",
+    "restart": { "policy": "always" },
     "secrets": [
       { "env_var": "PHOTOPRISM_ADMIN_PASSWORD" }
     ]

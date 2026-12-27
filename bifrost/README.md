@@ -12,7 +12,7 @@
 
 ## Monthly cost
 
-About $0.15 a month for the volume while the Machine is stopped. Running all month, the Machine adds $6.70 in Ashburn (`iad`). Provider usage is billed by each provider.
+About $0.15 a month for the volume. Running all month, the Machine adds $6.70 in Ashburn (`iad`). While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.21 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)). Provider usage is billed by each provider.
 
 ## First sign-in
 
@@ -56,4 +56,4 @@ Until the admin exists, every management call needs the setup token. Calls to `/
 
 The setup token created the admin; a wrong token got 403, and the token stopped working after the admin existed. Calls to `/v1` with no key or a wrong key got 401. With a virtual key and a test provider key, Bifrost sent the request on to OpenAI, which refused the test key. The admin, provider and virtual key survived a restart and a redeploy. 26 requests a second for 60 seconds through the virtual key left 362 MB of 965 MB free.
 
-The logo is [`.github/assets/bifrost-logo.png`](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/.github/assets/bifrost-logo.png) from the Bifrost repo, scaled to 512 px.
+The logo is [`.github/assets/bifrost-logo.png`](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/.github/assets/bifrost-logo.png) from the Bifrost repo.

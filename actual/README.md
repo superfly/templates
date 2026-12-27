@@ -41,7 +41,7 @@
 
 - **The budget list is empty after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
 - **"Too many requests" when you open the app.** Your address sent more than 500 requests in a minute. Wait a minute.
-- **Sign-in fails with `too-many-requests` and the right password.** Someone at your address entered 5 wrong passwords in the last 15 minutes. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `ACTUAL_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
+- **Sign-in fails with `too-many-requests` and the right password.** Someone at your address entered 5 wrong passwords in the last 15 minutes. Wait 15 minutes, or restart the Machine to clear the count: `fly apps restart <app>`. If everyone gets it, the app was made from an older version of this template: add the `ACTUAL_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **On a Sprite, the service starts and stops at once.** `actual-server` isn't on the Sprite's `PATH`. The setup script runs it by its full path in `npm prefix --global`; run the script again.
 
 ## Last tested

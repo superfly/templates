@@ -3,6 +3,7 @@
     {
       "name": "affine",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [{ "name": "valkey", "condition": "started" }],
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "secrets": [
@@ -19,6 +20,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1" }
     }
   ]

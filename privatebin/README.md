@@ -13,7 +13,7 @@ Destroying the app deletes the volume and every paste.
 
 ## Monthly cost
 
-At most $2.34 in Ashburn (`iad`): $2.19 for the Machine if it never stops, and $0.15 for the volume. A stopped Machine costs nothing, so light use costs about $0.15. Outbound data is extra.
+At most $2.34 in Ashburn (`iad`): $2.19 for the Machine if it never stops, and $0.15 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.18 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)), and light use adds a few cents. Outbound data is extra.
 
 ## First sign-in
 

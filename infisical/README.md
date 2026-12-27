@@ -77,4 +77,4 @@ fly secrets set -a <app> SMTP_HOST=smtp.example.com SMTP_PORT=587 SMTP_USERNAME=
 
 A wrong setup token was refused, and the right one made the Super Admin. 60 secrets read back the same after a restart, and 5 after an update from v0.167.23, each time with an empty cache. A copy of the database was restored on the same app and on a second one with the old key. 500 waiting jobs were all still there after a restart, and after Valkey was killed. With the command under Email, a password reset reached a test mail server.
 
-The logo is the mark from [`img/logoname-black.svg`](https://github.com/Infisical/infisical/blob/96a07f87989270b49cf6f56adf98546e6200253e/img/logoname-black.svg) in the Infisical repo.
+The logo is the [Infisical organization's picture](https://github.com/Infisical) on GitHub.

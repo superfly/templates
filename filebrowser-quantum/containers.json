@@ -3,6 +3,7 @@
     {
       "name": "filebrowser",
       "image": ".",
+      "restart": { "policy": "always" },
       "user": "root",
       "stop": {
         "signal": "SIGTERM",

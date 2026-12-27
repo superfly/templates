@@ -67,7 +67,7 @@ Declare the queue as durable, send messages as persistent, and turn on publisher
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the release notes before a new minor version, such as 4.5.
 - **After each update,** run `fly ssh console -a <app> -C "rabbitmqctl enable_feature_flag all"`. A later version can refuse to start without it. RabbitMQ has no setting that does this. By itself, it turns new features on only on its first start.
 - **Back up users, queues and rights:** `fly ssh console -a <app> -C "rabbitmqctl export_definitions /tmp/definitions.json"`, then `fly ssh sftp get /tmp/definitions.json -a <app>`. The file has password hashes, so keep it private. It doesn't hold messages. Fly.io's daily snapshots do.
-- **Restart:** `fly machine restart <machine id>`. RabbitMQ stops cleanly first, so no saved message is lost.
+- **Restart:** `fly apps restart <app>`. RabbitMQ stops cleanly first, so no saved message is lost.
 - **Change the password:** `fly ssh console -a <app> -C "rabbitmqctl change_password admin <new password>"`. RabbitMQ reads the secret only on its first start, so set `RABBITMQ_DEFAULT_PASS` to the same value to keep them equal.
 - **Grow the volume:** `fly volumes extend <volume id> -s <GB>`.
 

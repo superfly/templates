@@ -1,0 +1,24 @@
+format = 1
+
+name = "WordPress"
+summary = "A website builder and blog, with themes and plugins for shops, forms and more"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://wordpress.org"
+source = "https://github.com/WordPress/WordPress"
+
+[secrets]
+MARIADB_PASSWORD = "${hex:24}"    # MariaDB reads both on its first start only
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. Until you do, anyone who opens the site can."
+link = "${app.url}/wp-admin/install.php"
+link_text = "Set up WordPress"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A public site must answer at any time, and its database runs next to it."

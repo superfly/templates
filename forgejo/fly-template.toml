@@ -1,0 +1,27 @@
+format = 1
+
+name = "Forgejo"
+summary = "A community-run Git server with pull requests, issues and packages"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://forgejo.org"
+source = "https://codeberg.org/forgejo/forgejo"
+
+[secrets]
+FORGEJO__security__SECRET_KEY = "${random:64}"
+
+[env]
+FORGEJO__server__ROOT_URL = "${app.url}/"
+FORGEJO__server__DOMAIN = "${app.host}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account becomes the admin."
+link = "${app.url}/user/sign_up"
+link_text = "Create the admin account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Starts from the official image, and stops when nobody uses it."

@@ -51,4 +51,4 @@ The admin signed in with `abc123` and changed the password and the stream key; a
 
 On Dec 24, in local Docker, a stream with `abc123` was accepted after a new key was added, and rejected after the default key was deleted.
 
-The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo.
+The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo. It is by Owncast, under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license. This template is not endorsed by or affiliated with Owncast.

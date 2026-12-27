@@ -1,0 +1,41 @@
+container = "affine"
+machine_config = "containers.json"
+swap_size_mb = 1024
+kill_timeout = "30s"
+
+[build]
+  image = "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099"
+
+[deploy]
+  # AFFiNE can't start without this step. The command is from its Compose file.
+  release_command = "node ./scripts/self-host-predeploy.js"
+
+  # A release command gets 512 MB by default.
+  [deploy.release_command_vm]
+    size = "shared-cpu-2x"
+    memory = "2gb"
+
+[env]
+  AFFINE_INDEXER_ENABLED = "false"
+
+[[mounts]]
+  source = "affine_data"
+  destination = "/root/.affine/storage"
+  initial_size = "5gb"
+
+[http_service]
+  internal_port = 3010
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/info"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

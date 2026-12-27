@@ -1,4 +1,4 @@
-Write a handbook that you can still open in twenty years. DokuWiki is a free, open source wiki that keeps every page as a plain text file, with no database behind it: a small, self-hosted alternative to Confluence and Notion. People have trusted it with manuals, school wikis and company notes since 2004, because there is little that can break and nothing that locks the text in.
+Write a handbook that you can still open in twenty years. [DokuWiki](https://www.dokuwiki.org) is a free, open source wiki that keeps every page as a plain text file, with no database behind it: a small, self-hosted alternative to Confluence and Notion. People have trusted it with manuals, school wikis and company notes since 2004, because there is little that can break and nothing that locks the text in.
 
 This template gives you DokuWiki with HTTPS and a disk that keeps your pages, on one of the smallest servers you can rent.
 

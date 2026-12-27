@@ -1,4 +1,4 @@
-Give your whole team access to AI models, and decide how much each person can use. New API is a free, open source gateway that puts OpenAI, Anthropic, Google, DeepSeek and other providers behind one address, with accounts, quotas and a usage log for each user. It is a self-hosted alternative to OpenRouter, and a more complete successor to the well-known One API project it grew from. People pick it because one person can add the provider keys once, and everybody else gets a key of their own.
+Give your whole team access to AI models, and decide how much each person can use. [New API](https://www.newapi.ai) is a free, open source gateway that puts OpenAI, Anthropic, Google, DeepSeek and other providers behind one address, with accounts, quotas and a usage log for each user. It is a self-hosted alternative to OpenRouter, and a more complete successor to the well-known One API project it grew from. People pick it because one person can add the provider keys once, and everybody else gets a key of their own.
 
 This template gives you New API with HTTPS, a database that needs no setup, and a console where you do everything by clicking.
 

@@ -1,4 +1,4 @@
-Listen to the audiobooks you own like a streaming service, and never lose your place. Audiobookshelf is a self-hosted audiobook and podcast server, and a home for the books that Audible doesn't cover. Stop a chapter in the car, and pick it up at the same minute on your laptop. Covers, authors and series are filled in for you, podcasts download on a schedule, and everyone in the house has their own progress.
+Listen to the audiobooks you own like a streaming service, and never lose your place. [Audiobookshelf](https://www.audiobookshelf.org) is a self-hosted audiobook and podcast server, and a home for the books that Audible doesn't cover. Stop a chapter in the car, and pick it up at the same minute on your laptop. Covers, authors and series are filled in for you, podcasts download on a schedule, and everyone in the house has their own progress.
 
 This template runs Audiobookshelf on Fly.io, always on, with a disk for your library and an HTTPS address that your phone can reach from anywhere.
 

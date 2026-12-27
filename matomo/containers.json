@@ -1,0 +1,68 @@
+{
+  "containers": [
+    {
+      "name": "matomo",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/apache2/conf-enabled/fly.conf",
+          "raw_value": "TG9hZE1vZHVsZSBoZWFkZXJzX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX2hlYWRlcnMuc28KUmVxdWVzdEhlYWRlciBzZXQgWC1Gb3J3YXJkZWQtRm9yIGV4cHI9JXtyZXE6Rmx5LUNsaWVudC1JUH0gImV4cHI9LW4gcmVxKCdGbHktQ2xpZW50LUlQJykiCg=="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "MATOMO_DATABASE_PASSWORD",
+          "name": "MARIADB_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W215c3FsZF0KZGF0YWRpcj0vdmFyL3d3dy9teXNxbApzb2NrZXQ9L3Zhci93d3cvbXlzcWwvbXlzcWxkLnNvY2sKcGlkLWZpbGU9L3Zhci93d3cvbXlzcWwvbXlzcWxkLnBpZApiaW5kLWFkZHJlc3M9MTI3LjAuMC4xCm1heC1hbGxvd2VkLXBhY2tldD02NE0KW2NsaWVudF0Kc29ja2V0PS92YXIvd3d3L215c3FsL215c3FsZC5zb2NrCg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "MARIADB_PASSWORD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "MARIADB_ROOT_PASSWORD"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/var/www/mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

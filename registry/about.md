@@ -1,4 +1,4 @@
-Push and pull your own container images, with no pull limits and no count of private repositories. Docker Registry is the open source server behind the `registry` image, and the simplest self-hosted alternative to Docker Hub. It works with the commands you already know, `docker push` and `docker pull`, under an address of your own. The images your CI builds, the base images your team shares and copies of public images all have one private place.
+Push and pull your own container images, with no pull limits and no count of private repositories. [Docker Registry](https://distribution.github.io/distribution/) is the open source server behind the `registry` image, and the simplest self-hosted alternative to Docker Hub. It works with the commands you already know, `docker push` and `docker pull`, under an address of your own. The images your CI builds, the base images your team shares and copies of public images all have one private place.
 
 This template runs a private Docker Registry on Fly.io with a password, a disk that grows and an HTTPS address, so `docker login` works a minute after you deploy.
 
@@ -53,7 +53,7 @@ The deploy notes below cover more users, deleting images, updates and backups.
 
 ### Is Docker Registry free?
 
-Yes. The project is called Distribution, it belongs to the Cloud Native Computing Foundation, and it is open source under the Apache 2.0 license. There is no limit on images, pulls or repositories. You pay Fly.io for the server and the storage.
+Yes. The project is called Distribution™, it belongs to the Cloud Native Computing Foundation, and it is open source under the Apache 2.0 license. There is no limit on images, pulls or repositories. You pay Fly.io for the server and the storage. Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.
 
 ### How much does it cost to host a private Docker registry?
 

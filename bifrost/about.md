@@ -1,4 +1,4 @@
-Give every app and every teammate an AI key with a budget, and keep the real keys to yourself. Bifrost is a free, open source AI gateway from Maxim AI that puts OpenAI, Anthropic, Google and many other providers behind one address. It is a self-hosted alternative to OpenRouter and Portkey, with a dashboard that shows who asked what and what it cost. Teams pick it because it ends two worries at once: provider keys copied into chat messages, and a surprise bill at the end of the month.
+Give every app and every teammate an AI key with a budget, and keep the real keys to yourself. [Bifrost](https://www.getmaxim.ai/bifrost) is a free, open source AI gateway from Maxim AI that puts OpenAI, Anthropic, Google and many other providers behind one address. It is a self-hosted alternative to OpenRouter and Portkey, with a dashboard that shows who asked what and what it cost. Teams pick it because it ends two worries at once: provider keys copied into chat messages, and a surprise bill at the end of the month.
 
 This template gives you Bifrost with HTTPS, encrypted provider keys and a setup that no stranger can take over.
 

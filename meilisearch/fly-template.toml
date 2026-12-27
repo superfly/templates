@@ -1,0 +1,27 @@
+format = 1
+
+name = "Meilisearch"
+summary = "A search engine for your site or app, with typo tolerance and search as you type"
+category = "data"
+logo = "logo.svg"
+website = "https://www.meilisearch.com"
+source = "https://github.com/meilisearch/meilisearch"
+
+[secrets]
+MEILI_MASTER_KEY = "${random:32}"
+
+[[steps]]
+title = "Save your master key"
+text = "It controls everything in your search engine. Keep it on your server, never in a web page."
+copy = "${secrets.MEILI_MASTER_KEY}"
+
+[[steps]]
+title = "Get the keys for your app"
+text = "Put your master key in place of <master key>. Use the search key in web pages and the admin key on your server."
+copy = "curl ${app.url}/keys -H 'Authorization: Bearer <master key>'"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Search must answer at any time, so the Machine stays on with its index on a Volume."

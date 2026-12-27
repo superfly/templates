@@ -1,4 +1,4 @@
-Make short links that carry your name, not somebody else's. Kutt is a free, open source URL shortener that you host yourself, on your own domain. Paste a long address, choose the ending, and share something like `go.example.com/spring-sale`. You see how often each link is opened, and nobody puts a limit on how many you make. It's a self-hosted alternative to Bitly and TinyURL, with a clean page that your whole team can use.
+Make short links that carry your name, not somebody else's. [Kutt](https://kutt.to) is a free, open source URL shortener that you host yourself, on your own domain. Paste a long address, choose the ending, and share something like `go.example.com/spring-sale`. You see how often each link is opened, and nobody puts a limit on how many you make. It's a self-hosted alternative to Bitly and TinyURL, with a clean page that your whole team can use.
 
 This template runs Kutt on Fly.io with a disk for your links and an HTTPS address. A few minutes after you choose Deploy, you create your account and make the first short link.
 

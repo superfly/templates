@@ -1,4 +1,4 @@
-Answer every customer from one inbox, and stop paying for each person who answers. Chatwoot is an open source customer support platform, and a popular self-hosted alternative to Intercom and Zendesk. It brings your website's live chat, email, Meta's WhatsApp, Telegram and SMS into one place, where your team replies, assigns and leaves notes together. The community edition is free, with no charge per agent and no limit on conversations.
+Answer every customer from one inbox, and stop paying for each person who answers. [Chatwoot](https://www.chatwoot.com) is an open source customer support platform, and a popular self-hosted alternative to Intercom and Zendesk. It brings your website's live chat, email, Meta's WhatsApp, Telegram and SMS into one place, where your team replies, assigns and leaves notes together. The community edition is free, with no charge per agent and no limit on conversations.
 
 This template runs Chatwoot on Fly.io with its database, Redis and file storage already connected. Choose Deploy, create your account, and paste a chat widget into your website.
 

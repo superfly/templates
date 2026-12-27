@@ -1,0 +1,40 @@
+[build]
+  image = "ghcr.io/bluesky-social/pds:0.4.7001@sha256:3d8625e1294ccd4642fdc9a1e23eb6f502847e582f9599262761beaac57dbdfa"
+
+[env]
+  PDS_DATA_DIRECTORY = "/pds"
+  PDS_BLOBSTORE_DISK_LOCATION = "/pds/blocks"
+  PDS_BLOB_UPLOAD_LIMIT = "314572800"
+  PDS_DID_PLC_URL = "https://plc.directory"
+  PDS_BSKY_APP_VIEW_URL = "https://api.bsky.app"
+  PDS_BSKY_APP_VIEW_DID = "did:web:api.bsky.app"
+  PDS_REPORT_SERVICE_URL = "https://mod.bsky.app"
+  PDS_REPORT_SERVICE_DID = "did:plc:ar7c4by46qjdydhdevvrndac"
+  PDS_CRAWLERS = "https://bsky.network"
+  PDS_INVITE_REQUIRED = "true"
+  PDS_RATE_LIMITS_ENABLED = "true"
+  PDS_TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+  LOG_ENABLED = "true"
+
+[mounts]
+  source = "pds_data"
+  destination = "/pds"
+  initial_size = "10gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/xrpc/_health"
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

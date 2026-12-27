@@ -144,19 +144,24 @@ In `containers.json`:
 {
   "containers": [
     { "name": "web", "image": ".",
+      "restart": { "policy": "always" },
       "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] },
     { "name": "worker", "image": "docker.io/example/worker:1.2.3@sha256:…",
+      "restart": { "policy": "always" },
       "secrets": [{ "env_var": "DATABASE_URL", "name": "DATABASE_URL" }] }
   ]
 }
 ```
 
 - **A container gets only the secrets it lists.** With no `secrets` list it gets none. `[env]` reaches every container.
+- **`[[files]]` in `fly.toml` doesn't reach a container,** and nothing warns. Put the file in the container's own `files`, such as `"files": [{ "guest_path": "/etc/app.conf", "raw_value": "…" }]`, with its contents in Base64.
+- **Every container has `"restart": { "policy": "always" }`,** the main one too. Without it, a container stays stopped when its program ends normally, and after 10 failed restarts. The health check asks only the main container, so nobody sees that a worker or a queue is gone.
 - **The containers share the Machine's network and its volume.** They reach each other at `127.0.0.1`, and each one sees the volume at the `[[mounts]]` destination.
 - **A container that keeps data has a `stop` setting,** such as `{ "signal": "SIGTERM", "timeout": "20s" }`. Without it, the database is cut off when the Machine stops.
 - **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.
 - **Image names are written in full,** such as `docker.io/library/mysql:8.4.13@sha256:…`. flyctl refuses a short name with a digest.
 - **An image's own `ENV` wins over the container's `env`.** Docker does the opposite.
+- **A file in a container's `files` makes every folder above it owned by root,** `/tmp` included. An app that runs as another user can't write there any more, so mount the file in a folder that the app only reads. `[[files]]` in `fly.toml` leaves the folders as they are.
 - **No Compose.** `[build.compose]` drops named volumes and never sets a container's secrets.
 
 An app that needs more than one Machine and a database that Fly.io doesn't run needs a second app. This format doesn't describe one yet.
@@ -257,6 +262,8 @@ Which target fits:
 
 The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
 
+The script pins the Node or Python version that the app needs, and doesn't use the Sprite's own. In December 2026, Sprites 2, which new customers get, comes with Node 26 and Python 3.14, and Sprites 1 with Node 24 and Python 3.13. For Python, use `uv`, such as `uv venv --python 3.13`. For Node, download the version from [nodejs.org](https://nodejs.org/dist/) into the app's folder.
+
 ## Steps
 
 Steps tell the user what to do when the launch ends: create the admin, save a password, open the app. The deployment's page shows them in order, numbered when there are two or more. Hermes Agent's:
@@ -306,7 +313,7 @@ It starts with the lead, which has no heading of its own, then has these heading
 
 | Heading | What goes under it |
 |---|---|
-| None: the lead | The win for the reader in one sentence, then what the app is and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. |
+| None: the lead | The win for the reader in one sentence, then what the app is and why people pick it, in the words they search for ("a self-hosted alternative to Zapier"). Then one sentence on what this template gives them. The first mention of the app's name links to its website. |
 | `## What you can do with <Name>` | 4 to 6 uses, as a list, each with a bold lead-in that names the benefit. |
 | `## <Name> compared with other tools` | The 2 to 4 tools people weigh it against, hosted and self-hosted, each under a `### <Name> vs <Tool>` heading: one real difference and when to pick which. |
 | `## <Hosted plan> or self-hosting` | Only when the app's makers sell a hosted plan, such as `## n8n Cloud or self-hosting`. What each gives, with a link to their pricing page. |

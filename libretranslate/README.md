@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-At most $13.84 in Ashburn (`iad`): $13.39 for the Machine if it runs all month, and $0.45 for the volume. A stopped Machine costs nothing.
+At most $13.84 in Ashburn (`iad`): $13.39 for the Machine if it runs all month, and $0.45 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.55 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 
@@ -53,4 +53,4 @@ LibreTranslate has no accounts. Every request needs an API key, the web page inc
 
 A request without a key and one with a wrong key were refused; a key from `ltmanage` translated. The key and the models survived a restart and a redeploy. The image's digest is the one Fly.io resolved for the tag.
 
-The logo is [`libretranslate/static/icon.svg`](https://github.com/LibreTranslate/LibreTranslate/blob/9ea7a9939fc60d329465ca49f7870123f0cc57d0/libretranslate/static/icon.svg) from the LibreTranslate repo, with its white fill made black, so it shows on a white page.
+The logo is the [LibreTranslate organization's picture](https://github.com/LibreTranslate) on GitHub. This template is not officially associated with LibreTranslate or its products.

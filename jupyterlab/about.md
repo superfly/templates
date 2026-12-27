@@ -1,4 +1,4 @@
-Open your notebooks from any computer, with your data and packages already there. JupyterLab is the free, open source workspace that data scientists, researchers and students use to write Python, draw charts and keep notes in one document. On your own server it becomes a self-hosted alternative to Google Colab, and you don't upload your files again for every session.
+Open your notebooks from any computer, with your data and packages already there. [JupyterLab](https://jupyter.org) is the free, open source workspace that data scientists, researchers and students use to write Python, draw charts and keep notes in one document. On your own server it becomes a self-hosted alternative to Google Colab, and you don't upload your files again for every session.
 
 This template runs JupyterLab on Fly.io with NumPy, pandas, SciPy and Matplotlib installed, an HTTPS address and a token that only you have. Start analyzing a few minutes after you choose Deploy.
 
@@ -53,7 +53,7 @@ Keep the tab open while a long cell runs, because the server sleeps when nobody 
 
 ### Is JupyterLab free?
 
-Yes. JupyterLab is open source under the BSD license, and it's developed by the Jupyter community. There is no paid edition.
+Yes. JupyterLab is open source under the BSD license, and it's developed by the Jupyter community. There is no paid edition. Jupyter® and the Jupyter logos are trademarks or registered trademarks of LF Charities.
 
 ### How much does it cost to self-host JupyterLab?
 

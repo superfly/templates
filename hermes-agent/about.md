@@ -1,4 +1,4 @@
-Have an assistant that is always on, remembers you, and gets better at your work each week. Hermes Agent is a free, open source AI agent from Nous Research that you message like a friend, from Telegram, Discord, Slack or WhatsApp. It is a self-hosted alternative to assistants such as OpenAI's ChatGPT, and to OpenClaw. What sets it apart is that it learns: when it works out how to do something, it saves the steps as a skill and uses them the next time.
+Have an assistant that is always on, remembers you, and gets better at your work each week. [Hermes Agent](https://hermesagent.com) is a free, open source AI agent from Nous Research that you message like a friend, from Telegram, Discord, Slack or WhatsApp. It is a self-hosted alternative to assistants such as OpenAI's ChatGPT, and to OpenClaw. What sets it apart is that it learns: when it works out how to do something, it saves the steps as a skill and uses them the next time.
 
 This template gives you a Hermes that never goes to sleep, on a server of its own, with a dashboard that only you can reach.
 

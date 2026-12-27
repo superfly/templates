@@ -1,0 +1,150 @@
+{
+  "containers": [
+    {
+      "name": "postiz",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/nginx/nginx.conf",
+          "raw_value": "dXNlciAgICAgICAgICAgICAgICAgICAgICAgICAgICB3d3c7Cndvcmtlcl9wcm9jZXNzZXMgICAgICAgICAgICAgICAgYXV0bzsgIyBpdCB3aWxsIGJlIGRldGVybWluYXRlIGF1dG9tYXRpY2FsbHkgYnkgdGhlIG51bWJlciBvZiBjb3JlCgpldmVudHMgewogICAgd29ya2VyX2Nvbm5lY3Rpb25zICAgICAgICAgIDEwMjQ7Cn0KCmh0dHAgewogICAgaW5jbHVkZSAgICAgICAgICAgICAgICAgICAgIC9ldGMvbmdpbngvbWltZS50eXBlczsKICAgIGRlZmF1bHRfdHlwZSAgICAgICAgICAgICAgICBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW07CiAgICBzZW5kZmlsZSAgICAgICAgICAgICAgICAgICAgb247CiAgICBhY2Nlc3NfbG9nICAgICAgICAgICAgICAgICAgL3Zhci9sb2cvbmdpbngvYWNjZXNzLmxvZzsKICAgIGNsaWVudF9tYXhfYm9keV9zaXplIDJHOwogICAgc2VydmVyIHsKICAgICAgICBsaXN0ZW4gNTAwMDsKICAgICAgICBzZXJ2ZXJfbmFtZSBfOwogICAgICAgICMgQnJvd3NlcnMgcmVmdXNlIGEgY29va2llIGZvciBhbGwgb2YgZmx5LmRldi4KICAgICAgICBwcm94eV9jb29raWVfZG9tYWluIGZseS5kZXYgJGhvc3Q7CiAgICAgICAgZ3ppcCBvbjsKICAgICAgICBnemlwX3R5cGVzIHRleHQvcGxhaW4gdGV4dC9jc3MgYXBwbGljYXRpb24vanNvbiBhcHBsaWNhdGlvbi9qYXZhc2NyaXB0IHRleHQveG1sIGFwcGxpY2F0aW9uL3htbCBhcHBsaWNhdGlvbi94bWwrcnNzIHRleHQvamF2YXNjcmlwdDsKCiAgICAgICAgbG9jYXRpb24gL2FwaS8gewogICAgICAgICAgICBwcm94eV9wYXNzIGh0dHA6Ly9sb2NhbGhvc3Q6MzAwMC87CiAgICAgICAgICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaG9zdDsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLVJlYWwtSVAgJHJlbW90ZV9hZGRyOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkcHJveHlfYWRkX3hfZm9yd2FyZGVkX2ZvcjsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkc2NoZW1lOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFJlbG9hZCAkaHR0cF9yZWxvYWQ7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgT25ib2FyZGluZyAkaHR0cF9vbmJvYXJkaW5nOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIEFjdGl2YXRlICRodHRwX2FjdGl2YXRlOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIEF1dGggJGh0dHBfYXV0aDsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBTaG93b3JnICRodHRwX3Nob3dvcmc7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgSW1wZXJzb25hdGUgJGh0dHBfaW1wZXJzb25hdGU7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgQWNjZXB0LUxhbmd1YWdlICRodHRwX2FjY2VwdF9sYW5ndWFnZTsKICAgICAgICB9CgogICAgICAgIGxvY2F0aW9uIC91cGxvYWRzLyB7CiAgICAgICAgICAgIGFsaWFzIC92YXIvbGliL3Bvc3RncmVzcWwvdXBsb2Fkcy87CiAgICAgICAgICAgIGFkZF9oZWFkZXIgWC1Db250ZW50LVR5cGUtT3B0aW9ucyAibm9zbmlmZiIgYWx3YXlzOwogICAgICAgICAgICBhZGRfaGVhZGVyIENvbnRlbnQtU2VjdXJpdHktUG9saWN5ICJkZWZhdWx0LXNyYyAnbm9uZSc7IGltZy1zcmMgJ3NlbGYnOyBtZWRpYS1zcmMgJ3NlbGYnOyBzdHlsZS1zcmMgJ25vbmUnOyBzY3JpcHQtc3JjICdub25lJzsgZnJhbWUtYW5jZXN0b3JzICdub25lJzsgc2FuZGJveCIgYWx3YXlzOwogICAgICAgICAgICB0eXBlcyB7CiAgICAgICAgICAgICAgICBpbWFnZS9qcGVnIGpwZyBqcGVnOwogICAgICAgICAgICAgICAgaW1hZ2UvcG5nIHBuZzsKICAgICAgICAgICAgICAgIGltYWdlL2dpZiBnaWY7CiAgICAgICAgICAgICAgICBpbWFnZS93ZWJwIHdlYnA7CiAgICAgICAgICAgICAgICBpbWFnZS9hdmlmIGF2aWY7CiAgICAgICAgICAgICAgICBpbWFnZS9ibXAgYm1wOwogICAgICAgICAgICAgICAgaW1hZ2UvdGlmZiB0aWYgdGlmZjsKICAgICAgICAgICAgICAgIHZpZGVvL21wNCBtcDQ7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZGVmYXVsdF90eXBlIGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbTsKICAgICAgICB9CgogICAgICAgIGxvY2F0aW9uIC8gewogICAgICAgICAgICBwcm94eV9wYXNzIGh0dHA6Ly9sb2NhbGhvc3Q6NDIwMC87CiAgICAgICAgICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaG9zdDsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLVJlYWwtSVAgJHJlbW90ZV9hZGRyOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkcHJveHlfYWRkX3hfZm9yd2FyZGVkX2ZvcjsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkc2NoZW1lOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFJlbG9hZCAkaHR0cF9yZWxvYWQ7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgT25ib2FyZGluZyAkaHR0cF9vbmJvYXJkaW5nOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIEFjdGl2YXRlICRodHRwX2FjdGl2YXRlOwogICAgICAgICAgICBwcm94eV9zZXRfaGVhZGVyIEF1dGggJGh0dHBfYXV0aDsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBTaG93b3JnICRodHRwX3Nob3dvcmc7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgSW1wZXJzb25hdGUgJGh0dHBfaW1wZXJzb25hdGU7CiAgICAgICAgICAgIHByb3h5X3NldF9oZWFkZXIgQWNjZXB0LUxhbmd1YWdlICRodHRwX2FjY2VwdF9sYW5ndWFnZTsKICAgICAgICAgICAgcHJveHlfc2V0X2hlYWRlciBpMThuZXh0ICRodHRwX2kxOG5leHQ7CiAgICAgICAgfQogICAgfQp9Cg=="
+        }
+      ],
+      "secrets": [
+        { "env_var": "JWT_SECRET", "name": "JWT_SECRET" },
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "X_API_KEY", "name": "X_API_KEY" },
+        { "env_var": "X_API_SECRET", "name": "X_API_SECRET" },
+        { "env_var": "LINKEDIN_CLIENT_ID", "name": "LINKEDIN_CLIENT_ID" },
+        { "env_var": "LINKEDIN_CLIENT_SECRET", "name": "LINKEDIN_CLIENT_SECRET" },
+        { "env_var": "FACEBOOK_APP_ID", "name": "FACEBOOK_APP_ID" },
+        { "env_var": "FACEBOOK_APP_SECRET", "name": "FACEBOOK_APP_SECRET" },
+        { "env_var": "THREADS_APP_ID", "name": "THREADS_APP_ID" },
+        { "env_var": "THREADS_APP_SECRET", "name": "THREADS_APP_SECRET" },
+        { "env_var": "YOUTUBE_CLIENT_ID", "name": "YOUTUBE_CLIENT_ID" },
+        { "env_var": "YOUTUBE_CLIENT_SECRET", "name": "YOUTUBE_CLIENT_SECRET" },
+        { "env_var": "TIKTOK_CLIENT_ID", "name": "TIKTOK_CLIENT_ID" },
+        { "env_var": "TIKTOK_CLIENT_SECRET", "name": "TIKTOK_CLIENT_SECRET" },
+        { "env_var": "PINTEREST_CLIENT_ID", "name": "PINTEREST_CLIENT_ID" },
+        { "env_var": "PINTEREST_CLIENT_SECRET", "name": "PINTEREST_CLIENT_SECRET" },
+        { "env_var": "REDDIT_CLIENT_ID", "name": "REDDIT_CLIENT_ID" },
+        { "env_var": "REDDIT_CLIENT_SECRET", "name": "REDDIT_CLIENT_SECRET" },
+        { "env_var": "DISCORD_CLIENT_ID", "name": "DISCORD_CLIENT_ID" },
+        { "env_var": "DISCORD_CLIENT_SECRET", "name": "DISCORD_CLIENT_SECRET" },
+        { "env_var": "DISCORD_BOT_TOKEN_ID", "name": "DISCORD_BOT_TOKEN_ID" },
+        { "env_var": "SLACK_ID", "name": "SLACK_ID" },
+        { "env_var": "SLACK_SECRET", "name": "SLACK_SECRET" },
+        { "env_var": "MASTODON_CLIENT_ID", "name": "MASTODON_CLIENT_ID" },
+        { "env_var": "MASTODON_CLIENT_SECRET", "name": "MASTODON_CLIENT_SECRET" },
+        { "env_var": "TELEGRAM_TOKEN", "name": "TELEGRAM_TOKEN" },
+        { "env_var": "TELEGRAM_BOT_NAME", "name": "TELEGRAM_BOT_NAME" },
+        { "env_var": "OPENAI_API_KEY", "name": "OPENAI_API_KEY" },
+        { "env_var": "RESEND_API_KEY", "name": "RESEND_API_KEY" }
+      ],
+      "depends_on": [
+        {
+          "name": "temporal",
+          "condition": "healthy"
+        },
+        {
+          "name": "valkey",
+          "condition": "started"
+        }
+      ]
+    },
+    {
+      "name": "temporal",
+      "image": "docker.io/temporalio/auto-setup:1.29.7@sha256:f14912b699cf73015ad5c4fc18d522d4b014db90e794039214dfb7c022c2644f",
+      "restart": { "policy": "always" },
+      "env": {
+        "BIND_ON_IP": "127.0.0.1",
+        "DB": "postgres12",
+        "DB_PORT": "5432",
+        "POSTGRES_SEEDS": "127.0.0.1",
+        "POSTGRES_USER": "postiz",
+        "SKIP_ADD_CUSTOM_SEARCH_ATTRIBUTES": "true"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PWD", "name": "POSTGRES_PASSWORD" }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "temporal",
+              "operator",
+              "namespace",
+              "describe",
+              "--namespace",
+              "default"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 120,
+          "failure_threshold": 12
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "restart": { "policy": "always" },
+      "env": {
+        "POSTGRES_USER": "postiz",
+        "POSTGRES_DB": "postiz",
+        "POSTGRES_INITDB_ARGS": "-c listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "pg_isready",
+              "-h",
+              "127.0.0.1",
+              "-U",
+              "postiz",
+              "-d",
+              "postiz"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
+      "env": {
+        "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /var/lib/postgresql/18/docker --appendonly yes --appenddirname valkey --save \"\""
+      },
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        }
+      ]
+    }
+  ]
+}

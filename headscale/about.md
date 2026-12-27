@@ -1,4 +1,4 @@
-Reach your home server from a hotel, or your office from the train, without opening a port on any router. Headscale is a self-hosted Tailscale control server, open source and free. Your laptops, phones and servers keep using the normal Tailscale apps, but they join a private network that you run, with no Tailscale account and no charge per user. It is a community project, not a product of Tailscale Inc.
+Reach your home server from a hotel, or your office from the train, without opening a port on any router. [Headscale](https://headscale.net) is a self-hosted Tailscale control server, open source and free. Your laptops, phones and servers keep using the normal Tailscale apps, but they join a private network that you run, with no Tailscale account and no charge per user. It is a community project, not a product of Tailscale Inc.
 
 This template runs Headscale on Fly.io with the public HTTPS address that every device needs to reach it, ready for your first device a few minutes after you choose Deploy.
 

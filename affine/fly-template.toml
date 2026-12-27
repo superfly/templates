@@ -1,0 +1,37 @@
+format = 1
+
+name = "AFFiNE"
+summary = "Docs, whiteboards and databases in one workspace, like Notion and Miro together"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://affine.pro"
+source = "https://github.com/toeverything/AFFiNE"
+
+# AFFiNE's own database user can't turn this extension on.
+postgres = { plan = "dev-256", extensions = ["vector"] }
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+# An Ed25519 key: the PEM header's fixed bytes, then 42 random letters and digits as the key.
+AFFINE_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIA${random:42}\n-----END PRIVATE KEY-----\n"
+
+[env]
+AFFINE_SERVER_EXTERNAL_URL = "${app.url}"
+
+[[steps]]
+title = "Create the admin account now"
+text = "The first person to open this page becomes the admin."
+link = "${app.url}/admin/setup"
+link_text = "Create the admin account"
+
+[[steps]]
+title = "Create a workspace on your server"
+text = "The Demo Workspace is saved only in your browser. Open its menu and choose Create workspace."
+link = "${app.url}"
+link_text = "Open AFFiNE"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Devices sync and people edit together at any hour."

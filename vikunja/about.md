@@ -1,4 +1,4 @@
-Keep every list, plan and project in one place that belongs to you. Vikunja is a free, open source to-do app that you host yourself, and a self-hosted alternative to Todoist, Trello and Microsoft To Do. Use it for tonight's shopping, a kitchen renovation or your team's next release. See the same tasks as a list, a kanban board, a table or a Gantt chart. There's no limit on projects, tasks or people.
+Keep every list, plan and project in one place that belongs to you. [Vikunja](https://vikunja.io) is a free, open source to-do app that you host yourself, and a self-hosted alternative to Todoist, Trello and Microsoft To Do. Use it for tonight's shopping, a kitchen renovation or your team's next release. See the same tasks as a list, a kanban board, a table or a Gantt chart. There's no limit on projects, tasks or people.
 
 This template runs Vikunja on Fly.io with a disk for its data and an HTTPS address, ready for your first task a few minutes after you choose Deploy.
 

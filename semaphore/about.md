@@ -1,4 +1,4 @@
-Turn the scripts only you can run into buttons your whole team can press. Semaphore UI is an open source web interface for Red Hat's Ansible, HashiCorp's Terraform, OpenTofu, PowerShell and shell scripts, and a light alternative to AWX and Ansible Tower. It keeps the SSH keys and passwords your jobs need, runs them on a click, a schedule or a webhook, and saves the full output of every run. No more "it works from my laptop", and no more keys passed around in chat.
+Turn the scripts only you can run into buttons your whole team can press. [Semaphore UI](https://semaphoreui.com) is an open source web interface for Red Hat's Ansible, HashiCorp's Terraform, OpenTofu, PowerShell and shell scripts, and a light alternative to AWX and Ansible Tower. It keeps the SSH keys and passwords your jobs need, runs them on a click, a schedule or a webhook, and saves the full output of every run. No more "it works from my laptop", and no more keys passed around in chat.
 
 This template runs Semaphore UI on Fly.io, always on, with an admin account, a disk for its data and an HTTPS address.
 

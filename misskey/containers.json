@@ -1,0 +1,54 @@
+{
+  "containers": [
+    {
+      "name": "misskey",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/misskey/.config/default.yml",
+          "raw_value": "cG9ydDogMzAwMAp0cnVzdFByb3h5OgogIC0gMTcyLjE2LjAuMC8xMgogIC0gNjYuMjQxLjEyNC4wLzIzCiAgLSAyYTA5OjgyODA6MTo6LzQ4CmRiOiB7fQpyZWRpczoKICBob3N0OiAxMjcuMC4wLjEKICBwb3J0OiA2Mzc5CmlkOiBhaWR4Cg=="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DATABASE_PASSWORD",
+          "name": "DATABASE_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "valkey",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
+      "user": "999",
+      "env": {
+        "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /misskey/files --appendonly yes --appenddirname valkey"
+      },
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "valkey-cli",
+              "ping"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

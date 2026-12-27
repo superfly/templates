@@ -1,0 +1,34 @@
+kill_timeout = "30s"
+
+[build]
+  image = "typesense/typesense:30.2@sha256:610f2d34b1f93d00762869da2c67736775e5798d19a2c8b91b014b8a0cc1e110"
+
+[env]
+  TYPESENSE_DATA_DIR = "/data"
+  # Typesense listens on IPv4 only by default. The private network is IPv6.
+  TYPESENSE_API_ADDRESS = "::"
+  # By default Typesense stores the Machine's private address, and starts slowly after it changes.
+  TYPESENSE_PEERING_ADDRESS = "127.0.0.1"
+
+[[mounts]]
+  source = "typesense_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8108
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "30s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

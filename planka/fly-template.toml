@@ -1,0 +1,46 @@
+format = 1
+
+name = "Planka"
+summary = "A Trello-style kanban board where a team moves cards together, live"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://planka.app"
+source = "https://github.com/plankanban/planka"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[inputs.DEFAULT_ADMIN_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "You sign in with it. No email is sent."
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+SECRET_KEY = "${hex:32}"
+DEFAULT_ADMIN_PASSWORD = "${random:24}"
+S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+BASE_URL = "${app.url}"
+S3_ENDPOINT = "${storage.endpoint}"
+S3_REGION = "${storage.region}"
+S3_BUCKET = "${storage.bucket}"
+
+[[steps]]
+title = "Save your password"
+copy = "${secrets.DEFAULT_ADMIN_PASSWORD}"
+
+[[steps]]
+title = "Sign in as admin"
+text = "Use the admin email you gave, or the username admin."
+link = "${app.url}"
+link_text = "Open Planka"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A board for a team, at one public address that is always ready."

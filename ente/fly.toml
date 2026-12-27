@@ -1,0 +1,84 @@
+container = "museum"
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/ente/server:0ff1d2c49460a197e041035aceab44a4a1b1a132@sha256:a6017ea58c2499bc0c5818d368093e1e8e68fcc8c261c6c49cdcc981a03996e4"
+
+[env]
+  ENTE_INTERNAL_TRUSTED_CLIENT_IP_HEADER = "Fly-Client-IP"
+  ENTE_S3_USE_PATH_STYLE_URLS = "true"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [services.concurrency]
+    type = "requests"
+    soft_limit = 4
+    hard_limit = 5
+
+  [[services.ports]]
+    port = 8080
+    handlers = ["tls", "http"]
+
+  [[services.http_checks]]
+    method = "GET"
+    path = "/ping"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3001
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 3001
+    handlers = ["tls", "http"]
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3002
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 3002
+    handlers = ["tls", "http"]
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3004
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 3004
+    handlers = ["tls", "http"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

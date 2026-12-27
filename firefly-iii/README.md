@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-About $3.84 in Ashburn (`iad`) if it runs all month: $3.69 for the Machine and $0.15 for the volume. While it is stopped, only the volume costs.
+About $3.84 in Ashburn (`iad`) if it runs all month: $3.69 for the Machine and $0.15 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.28 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 
@@ -52,5 +52,7 @@ Open `https://<app>.fly.dev/register` right after the deploy and create your acc
 The first account registered, and a stranger then got "Registration is currently not available". An asset account and its balance survived a restart, a redeploy and an upgrade from 6.7.21.
 
 On Dec 24, one address entered wrong passwords until it was refused, and the right password still worked from another address.
+
+Changed after these tests: `COOKIE_SECURE` is on, so the session cookie is only sent over HTTPS. Checked on Dec 25 in a local container.
 
 The logo is [`public/images/logo.png`](https://github.com/firefly-iii/firefly-iii/blob/b9a5f2f5393328d05eec154b2fcbc0754443a9ac/public/images/logo.png) from the Firefly III repo.

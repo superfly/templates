@@ -52,4 +52,4 @@ About $6.85 in Ashburn (`iad`): $6.70 for the Machine and $0.15 for the volume. 
 
 The admin signed in with the email and password from the launch, and a wrong password was refused. A stranger was refused from the first start, and a person with an invite could join. A table, its row and the sign-up setting survived a restart, a redeploy and an upgrade from 2026.11.0. 10 writers and 10 readers at once for a minute gave no errors, with about 225 MB free.
 
-The logo is [`packages/nc-gui/assets/img/brand/nocodb-logo.svg`](https://github.com/nocodb/nocodb/blob/97aaa5aee6ab5da50f1348a46f8dbb8a2640f4bc/packages/nc-gui/assets/img/brand/nocodb-logo.svg) from the NocoDB repo, at 2026.11.0.
+The logo is [`packages/nc-gui/assets/img/brand/nocodb-logo.svg`](https://github.com/nocodb/nocodb/blob/97aaa5aee6ab5da50f1348a46f8dbb8a2640f4bc/packages/nc-gui/assets/img/brand/nocodb-logo.svg) from the NocoDB repo, at 2026.11.0. NocoDB and the NocoDB trademark are trademarks of NocoDB Inc doing business as NocoDB.

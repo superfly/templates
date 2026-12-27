@@ -1,4 +1,4 @@
-Send the video, the photo shoot or the print file that email refuses, from your own address. PsiTransfer is a self-hosted WeTransfer alternative. Drop in the files, choose how long they stay, and send one link. The person who gets it clicks and downloads, with no account, no ads and no app. When the time is up, the files are gone.
+Send the video, the photo shoot or the print file that email refuses, from your own address. [PsiTransfer](https://github.com/psi-4ward/psitransfer) is a self-hosted WeTransfer alternative. Drop in the files, choose how long they stay, and send one link. The person who gets it clicks and downloads, with no account, no ads and no app. When the time is up, the files are gone.
 
 This template runs PsiTransfer on Fly.io with a password on uploads, so only you and the people you trust can send. It stops between transfers, so you pay little for the quiet days.
 

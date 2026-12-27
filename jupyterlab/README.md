@@ -53,4 +53,4 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 
 Without the token and with a wrong one, the API answered 403. With it, a notebook ran pandas code and saved its file. The notebook survived a restart and a redeploy on both targets.
 
-The logo is [`docs/source/_static/logo-rectangle.svg`](https://github.com/jupyterlab/jupyterlab/blob/33c8f8ecafe4547341202bfa709f92a209dd9c28/docs/source/_static/logo-rectangle.svg) from the JupyterLab repo.
+The logo is [`docs/source/_static/logo-rectangle.svg`](https://github.com/jupyterlab/jupyterlab/blob/33c8f8ecafe4547341202bfa709f92a209dd9c28/docs/source/_static/logo-rectangle.svg) from the JupyterLab repo. Jupyter® and the Jupyter logos are trademarks or registered trademarks of LF Charities.

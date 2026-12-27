@@ -1,4 +1,4 @@
-Find out which pages people read and where they came from, with analytics that sets no cookies and costs little to run. GoatCounter is a free, open source web analytics tool that you host yourself, and a lightweight alternative to Google Analytics and Matomo. It shows your pages, referrers, campaigns, browsers, screen sizes and countries on one simple dashboard, without tracking people across sites. You add one small script to your site, or a tracking pixel for readers without JavaScript.
+Find out which pages people read and where they came from, with analytics that sets no cookies and costs little to run. [GoatCounter](https://www.goatcounter.com) is a free, open source web analytics tool that you host yourself, and a lightweight alternative to Google Analytics and Matomo. It shows your pages, referrers, campaigns, browsers, screen sizes and countries on one simple dashboard, without tracking people across sites. You add one small script to your site, or a tracking pixel for readers without JavaScript.
 
 This template runs GoatCounter on Fly.io with a disk for its database and an HTTPS address, ready for your first site a few minutes after you choose Deploy.
 

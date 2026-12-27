@@ -1,0 +1,28 @@
+format = 1
+
+name = "Matomo"
+summary = "Web analytics on your own server, an alternative to Google Analytics"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://matomo.org"
+source = "https://github.com/matomo-org/matomo"
+
+[secrets]
+MARIADB_PASSWORD = "${hex:24}"    # MariaDB reads both on its first start only
+MARIADB_ROOT_PASSWORD = "${hex:24}"
+
+[[steps]]
+title = "Set up Matomo now"
+text = "Do this before you share the address. Until you do, anyone who opens it can make the superuser. Keep the database values that the setup shows. The setup closes when you press Continue to Matomo on its last page."
+link = "${app.url}"
+link_text = "Start the setup"
+
+[[steps]]
+title = "Add the tracking code to your site"
+text = "The setup shows it on the page before the last. Paste it into every page, just before the closing head tag."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your sites send a visit at any moment, and the database runs next to Matomo."

@@ -1,0 +1,90 @@
+{
+  "containers": [
+    {
+      "name": "odoo",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "env": {
+        "PGHOST": "127.0.0.1",
+        "PGPORT": "5432",
+        "PGUSER": "odoo",
+        "ODOO_DATA_DIR": "/var/lib/postgresql/odoo",
+        "ODOO_HTTP_INTERFACE": "127.0.0.1",
+        "ODOO_PROXY_MODE": "true",
+        "ODOO_LIMIT_TIME_REAL": "900"
+      },
+      "secrets": [
+        {
+          "env_var": "ODOO_ADMIN_PASSWD",
+          "name": "ODOO_ADMIN_PASSWD"
+        },
+        {
+          "env_var": "PGPASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "restart": { "policy": "always" },
+      "env": {
+        "POSTGRES_USER": "odoo",
+        "POSTGRES_DB": "postgres",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        {
+          "env_var": "POSTGRES_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "pg_isready",
+              "-h",
+              "127.0.0.1",
+              "-U",
+              "odoo",
+              "-d",
+              "postgres"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "nginx",
+      "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "bWFwICRodHRwX3VwZ3JhZGUgJGNvbm5lY3Rpb25fdXBncmFkZSB7CiAgZGVmYXVsdCB1cGdyYWRlOwogICcnIGNsb3NlOwp9CgpzZXJ2ZXIgewogIGxpc3RlbiA4MDgwOwogIGNsaWVudF9tYXhfYm9keV9zaXplIDA7CgogIGxvY2F0aW9uIC8gewogICAgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjgwNjk7CiAgICBwcm94eV9odHRwX3ZlcnNpb24gMS4xOwogICAgcHJveHlfcmVhZF90aW1lb3V0IDkwMHM7CiAgICBwcm94eV9zZXRfaGVhZGVyIEhvc3QgJGhvc3Q7CiAgICBwcm94eV9zZXRfaGVhZGVyIFVwZ3JhZGUgJGh0dHBfdXBncmFkZTsKICAgIHByb3h5X3NldF9oZWFkZXIgQ29ubmVjdGlvbiAkY29ubmVjdGlvbl91cGdyYWRlOwogICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Ib3N0ICRob3N0OwogICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkaHR0cF94X2ZvcndhcmRlZF9wcm90bzsKICAgIHByb3h5X3NldF9oZWFkZXIgWC1Gb3J3YXJkZWQtRm9yICRodHRwX2ZseV9jbGllbnRfaXA7CiAgfQp9Cg=="
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "odoo",
+          "condition": "started"
+        }
+      ]
+    }
+  ]
+}

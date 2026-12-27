@@ -1,4 +1,4 @@
-Run your own capture the flag contest this week, without building a website for it first. CTFd is a free, open source platform for CTFs, the security contests where each solved puzzle gives up a flag that players submit for points. You write the challenges. CTFd handles the sign-ups, teams, scoring, hints and live scoreboard. Universities, security clubs and companies use it for competitions, classes and training.
+Run your own capture the flag contest this week, without building a website for it first. [CTFd](https://ctfd.io) is a free, open source platform for CTFs, the security contests where each solved puzzle gives up a flag that players submit for points. You write the challenges. CTFd handles the sign-ups, teams, scoring, hints and live scoreboard. Universities, security clubs and companies use it for competitions, classes and training.
 
 This template runs CTFd on Fly.io with a disk for its data and a public HTTPS address. A few minutes after you choose Deploy, you name your contest and add the first challenge.
 

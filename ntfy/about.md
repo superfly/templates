@@ -1,4 +1,4 @@
-Get a notification on your phone from any script, with one line of code and no account anywhere else. ntfy (said "notify") is a free, open source push notification server that you host yourself, and a self-hosted alternative to Pushover and Pushbullet. A script, a cron job or a server sends one HTTP request to a topic, such as `/backups`, and every phone and browser subscribed to that topic shows the message. There are ntfy apps for Android and iPhone, and a web app for your browser.
+Get a notification on your phone from any script, with one line of code and no account anywhere else. [ntfy](https://ntfy.sh) (said "notify") is a free, open source push notification server that you host yourself, and a self-hosted alternative to Pushover and Pushbullet. A script, a cron job or a server sends one HTTP request to a topic, such as `/backups`, and every phone and browser subscribed to that topic shows the message. There are ntfy apps for Android and iPhone, and a web app for your browser.
 
 This template runs ntfy on Fly.io with a disk for its users and messages and an HTTPS address, locked so that only the users you create can send or read.
 

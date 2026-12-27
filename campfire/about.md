@@ -1,4 +1,4 @@
-Give your team a chat room without a bill for every person in it. Campfire is a free, open source group chat that you host yourself, and a simple self-hosted alternative to Slack. It's made by 37signals, the company behind Basecamp. You get rooms, direct messages, file sharing, search and bots, in an app that people understand in a minute. There are no seats to buy and no plan that hides your old messages.
+Give your team a chat room without a bill for every person in it. [Campfire](https://once.com/campfire) is a free, open source group chat that you host yourself, and a simple self-hosted alternative to Slack. It's made by 37signals, the company behind Basecamp. You get rooms, direct messages, file sharing, search and bots, in an app that people understand in a minute. There are no seats to buy and no plan that hides your old messages.
 
 This template runs Campfire on Fly.io with a disk for your messages and an HTTPS address. A few minutes after you choose Deploy, you create your account and send your team one link to join.
 

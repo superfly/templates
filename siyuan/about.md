@@ -1,4 +1,4 @@
-Build a second brain that you own, and open it from any browser. SiYuan is a free, open source note app where every paragraph can be linked, reused and searched: a self-hosted alternative to Notion and Obsidian. It puts the databases that people know from Notion and the linked notes that they know from Obsidian in one place. People pick it because the notes are theirs, there's no subscription, and flashcards and daily notes are built in.
+Build a second brain that you own, and open it from any browser. [SiYuan](https://b3log.org/siyuan/en/) is a free, open source note app where every paragraph can be linked, reused and searched: a self-hosted alternative to Notion and Obsidian. It puts the databases that people know from Notion and the linked notes that they know from Obsidian in one place. People pick it because the notes are theirs, there's no subscription, and flashcards and daily notes are built in.
 
 This template puts your SiYuan on a server of its own with HTTPS and an access code, so the same notes are there on every computer.
 

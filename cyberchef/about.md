@@ -1,4 +1,4 @@
-Paste something unreadable, and find out what it is. CyberChef is a free, open source web app for decoding, decrypting, unpacking and inspecting data, often called the Swiss Army knife of cyber security. Decode Base64, read a JWT, unzip a file, or pull every address out of a log. You drag operations into a recipe, and the answer changes as you type. It was made at GCHQ, the UK's intelligence, security and cyber agency.
+Paste something unreadable, and find out what it is. [CyberChef](https://gchq.github.io/CyberChef/) is a free, open source web app for decoding, decrypting, unpacking and inspecting data, often called the Swiss Army knife of cyber security. Decode Base64, read a JWT, unzip a file, or pull every address out of a log. You drag operations into a recipe, and the answer changes as you type. It was made at GCHQ, the UK's intelligence, security and cyber agency.
 
 This template runs your own copy of CyberChef on Fly.io, with an HTTPS address for your team. Everything you paste is handled in your browser, not on the server. A few minutes after you choose Deploy, it's ready to use.
 

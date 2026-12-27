@@ -18,7 +18,7 @@
 
 ## Monthly cost
 
-- **Machine:** at most $28.29 in Ashburn (`iad`): $26.79 for the Machine if it runs all month, and $1.50 for the volume. A stopped Machine costs only the volume.
+- **Machine:** at most $28.29 in Ashburn (`iad`): $26.79 for the Machine if it runs all month, and $1.50 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $1.64 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 - **Sprite:** billed for the CPU and memory it uses while awake. Answering uses all its CPUs, so a busy hour costs more than an idle one. Asleep, it pays only for the disk.
 
 ## First sign-in

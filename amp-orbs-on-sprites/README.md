@@ -79,4 +79,4 @@ Rotation is manual. Request a replacement Sprites token with the same restrictio
 
 Strict config validation passed. Pulled the public Linux x86-64 image anonymously by digest, matched it to the release tag and checked status writes and the verified Amp CLI download locally. A Fly deployment and a live Orb remain unverified. For the live test, write a marker in the Orb, record its Sprite ID and the dispatcher's volume ID, then restart the Machine and redeploy separately. After each operation, resume the same Orb and confirm both IDs and the marker are unchanged.
 
-The logo is [Amp's favicon](https://ampcode.com/favicon.svg?v=2).
+The logo is [Amp's favicon](https://ampcode.com/favicon.svg?v=2). The Amp name and logo belong to Amp. This template is not made or endorsed by Amp.

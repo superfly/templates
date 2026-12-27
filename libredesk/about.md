@@ -1,4 +1,4 @@
-Run your whole support desk from one light, free app. Libredesk is an open source help desk that brings customer email, live chat and Meta's WhatsApp into one shared inbox. It's a self-hosted alternative to Zendesk, Help Scout and Intercom, with no paid edition: SLAs, automation, single sign-on, reports and the AI assistant are all in the free version. Add as many agents as you like, and the price stays the same.
+Run your whole support desk from one light, free app. [Libredesk](https://libredesk.io) is an open source help desk that brings customer email, live chat and Meta's WhatsApp into one shared inbox. It's a self-hosted alternative to Zendesk, Help Scout and Intercom, with no paid edition: SLAs, automation, single sign-on, reports and the AI assistant are all in the free version. Add as many agents as you like, and the price stays the same.
 
 This template runs Libredesk on Fly.io with its database, Redis and file storage already connected. A few minutes after you choose Deploy, you sign in and connect your first mailbox.
 

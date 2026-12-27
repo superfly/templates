@@ -1,0 +1,20 @@
+{
+  "containers": [
+    {
+      "name": "ghostfolio",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "secrets": [
+        { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
+        { "env_var": "ACCESS_TOKEN_SALT", "name": "ACCESS_TOKEN_SALT" },
+        { "env_var": "JWT_SECRET_KEY", "name": "JWT_SECRET_KEY" }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:8.1.13-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1",
+      "restart": { "policy": "always" },
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1" }
+    }
+  ]
+}

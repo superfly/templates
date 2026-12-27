@@ -1,0 +1,68 @@
+{
+  "containers": [
+    {
+      "name": "infisical",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" },
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "secrets": [
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "AUTH_SECRET", "name": "AUTH_SECRET" },
+        { "env_var": "INSTANCE_SETUP_TOKEN", "name": "INSTANCE_SETUP_TOKEN" },
+        { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "NODE_OPTIONS", "name": "NODE_OPTIONS" },
+        { "env_var": "HOST", "name": "HOST" },
+        { "env_var": "SMTP_HOST", "name": "SMTP_HOST" },
+        { "env_var": "SMTP_PORT", "name": "SMTP_PORT" },
+        { "env_var": "SMTP_USERNAME", "name": "SMTP_USERNAME" },
+        { "env_var": "SMTP_PASSWORD", "name": "SMTP_PASSWORD" },
+        { "env_var": "SMTP_FROM_ADDRESS", "name": "SMTP_FROM_ADDRESS" }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:16.16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+      "restart": { "policy": "always" },
+      "depends_on": [
+        { "name": "valkey", "condition": "healthy" }
+      ],
+      "env": {
+        "POSTGRES_USER": "infisical",
+        "POSTGRES_INITDB_ARGS": "--data-checksums --auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "DB_PASSWORD" },
+        { "env_var": "PGDATA", "name": "PGDATA" }
+      ],
+      "stop": { "signal": "SIGINT", "timeout": "25s" },
+      "healthchecks": [
+        {
+          "exec": { "command": ["pg_isready", "-h", "127.0.0.1", "-U", "infisical"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --appendonly yes --appenddirname valkey --save \"\"" },
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "healthchecks": [
+        {
+          "exec": { "command": ["valkey-cli", "ping"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+container = "passbolt"
+kill_timeout = "30s"
+machine_config = "containers.json"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/passbolt/passbolt:5.19.0-1-ce-openshift@sha256:e4f79af76f0f510613a5740480499915f25a5aa1c98c2593d0d33d64e6194647"
+
+[env]
+  DATASOURCES_DEFAULT_DATABASE = "passbolt"
+  DATASOURCES_DEFAULT_HOST = "127.0.0.1"
+  DATASOURCES_DEFAULT_USERNAME = "passbolt"
+  HTTPS = "on"
+  PASSBOLT_GPG_SERVER_KEY_PRIVATE = "/etc/passbolt/jwt/serverkey_private.asc"
+  PASSBOLT_GPG_SERVER_KEY_PUBLIC = "/etc/passbolt/jwt/serverkey.asc"
+  PASSBOLT_SSL_FORCE = "true"
+
+[[mounts]]
+  source = "passbolt_data"
+  destination = "/etc/passbolt/jwt"
+  initial_size = "3gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthcheck/status"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

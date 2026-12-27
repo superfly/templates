@@ -1,0 +1,36 @@
+container = "misskey"
+kill_timeout = "30s"
+machine_config = "containers.json"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/misskey/misskey:2026.12.0@sha256:b8ab7fe234c70c4f43db6c615e296a1cea388fb050430dd7cb980f2793f87db6"
+
+[deploy]
+  wait_timeout = "10m"
+
+[[mounts]]
+  source = "misskey_data"
+  destination = "/misskey/files"
+  initial_size = "5gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

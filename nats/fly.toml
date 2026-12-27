@@ -1,0 +1,24 @@
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/library/nats:2.15.4-alpine@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523"
+
+[[files]]
+  guest_path = "/etc/nats/nats-server.conf"
+  local_path = "nats-server.conf"
+
+[[mounts]]
+  source = "nats_data"
+  destination = "/data"
+  initial_size = "3gb"
+
+[checks.nats]
+  type = "tcp"
+  port = 4222
+  grace_period = "30s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

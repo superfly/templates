@@ -1,0 +1,38 @@
+format = 1
+
+name = "Paperclip"
+summary = "A task manager for teams of AI agents, with an org chart and budgets"
+category = "agents"
+logo = "logo.svg"
+website = "https://paperclip.ing"
+source = "https://github.com/paperclipai/paperclip"
+
+[inputs.ANTHROPIC_API_KEY]
+label = "Anthropic API key"
+type = "password"
+max_bytes = 512
+link = "https://console.anthropic.com/settings/keys"
+link_text = "Get a key"
+help = "For agents that run Claude Code. Paperclip needs one model key or subscription, and its setup asks for it again."
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+max_bytes = 512
+link = "https://platform.openai.com/api-keys"
+link_text = "Get a key"
+help = "For agents that run Codex. Paperclip needs one model key or subscription, and its setup asks for it again."
+
+[[steps]]
+title = "Create your account and claim the instance"
+text = "Do this right away: the first person to sign up and claim it becomes the admin."
+link = "${app.url}"
+link_text = "Open Paperclip"
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "A Linux computer for your agents, with Claude Code and Codex on it, that sleeps when you leave."
+setup = "sprite/setup.sh"
+auto_idle = true

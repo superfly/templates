@@ -1,0 +1,122 @@
+{
+  "containers": [
+    {
+      "name": "wger",
+      "image": ".",
+      "user": "root",
+      "files": [
+        {
+          "guest_path": "/home/wger/gunicorn.conf.py",
+          "raw_value": "aW1wb3J0IHN1YnByb2Nlc3MKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgoKZGVmIHdoZW5fcmVhZHkoc2VydmVyKToKICAgIGRhdGEgPSBQYXRoKCcvdmFyL2xpYi9wb3N0Z3Jlc3FsL3dnZXInKQogICAgaWYgbm90IGFsbCgoZGF0YSAvIGYne25hbWV9LWxvYWRlZCcpLmV4aXN0cygpIGZvciBuYW1lIGluICgnZm9vZHMnLCAncGljdHVyZXMnKSk6CiAgICAgICAgc3VicHJvY2Vzcy5Qb3BlbihbJ25pY2UnLCAnLW4nLCAnMTknLCAncHl0aG9uMycsICcvaG9tZS93Z2VyL2ZpcnN0LWxvYWQucHknXSkK"
+        },
+        {
+          "guest_path": "/home/wger/first-load.py",
+          "raw_value": "aW1wb3J0IGlvCmltcG9ydCBqc29uCmltcG9ydCB0ZW1wZmlsZQppbXBvcnQgdGltZQppbXBvcnQgemlwZmlsZQpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmltcG9ydCBkamFuZ28KaW1wb3J0IHJlcXVlc3RzCgpkamFuZ28uc2V0dXAoKQoKZnJvbSBkamFuZ28uY29uZiBpbXBvcnQgc2V0dGluZ3MKZnJvbSBkamFuZ28uY29yZS5tYW5hZ2VtZW50IGltcG9ydCBjYWxsX2NvbW1hbmQKZnJvbSBkamFuZ28uY29yZS5tYW5hZ2VtZW50LmNvbG9yIGltcG9ydCBub19zdHlsZQpmcm9tIGRqYW5nby5jb3JlLnNlcmlhbGl6ZXJzLnB5dGhvbiBpbXBvcnQgRGVzZXJpYWxpemVyCmZyb20gZGphbmdvLmRiIGltcG9ydCBjb25uZWN0aW9uLCB0cmFuc2FjdGlvbgpmcm9tIHdnZXIubnV0cml0aW9uLm1vZGVscyBpbXBvcnQgSW5ncmVkaWVudApmcm9tIHdnZXIudGFza3MgaW1wb3J0IEZJWFRVUkVfVVJMCgoKZGVmIHJlYWRfcm93cyhzdHJlYW0pOgogICAgZGVjb2RlciA9IGpzb24uSlNPTkRlY29kZXIoKQogICAgdGV4dCA9IHN0cmVhbS5yZWFkKDEgPDwgMjApLmxzdHJpcCgnWycpCiAgICB3aGlsZSB0ZXh0OgogICAgICAgIHBvc2l0aW9uID0gMAogICAgICAgIHdoaWxlIHBvc2l0aW9uIDwgbGVuKHRleHQpOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICByb3csIGVuZCA9IGRlY29kZXIucmF3X2RlY29kZSh0ZXh0LCBwb3NpdGlvbikKICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3I6CiAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICB5aWVsZCByb3cKICAgICAgICAgICAgcG9zaXRpb24gPSBlbmQKICAgICAgICAgICAgd2hpbGUgcG9zaXRpb24gPCBsZW4odGV4dCkgYW5kIHRleHRbcG9zaXRpb25dIGluICcsIFxuJzoKICAgICAgICAgICAgICAgIHBvc2l0aW9uICs9IDEKICAgICAgICBjaHVuayA9IHN0cmVhbS5yZWFkKDEgPDwgMjApCiAgICAgICAgaWYgbm90IGNodW5rOgogICAgICAgICAgICByZXR1cm4KICAgICAgICB0ZXh0ID0gdGV4dFtwb3NpdGlvbjpdLmxzdHJpcCgnLCBcbicpICsgY2h1bmsKCgpkZWYgc2F2ZV9mb29kcyhyb3dzKToKICAgIEluZ3JlZGllbnQub2JqZWN0cy5idWxrX2NyZWF0ZShbaXRlbS5vYmplY3QgZm9yIGl0ZW0gaW4gRGVzZXJpYWxpemVyKHJvd3MpXSwgaWdub3JlX2NvbmZsaWN0cz1UcnVlKQoKCmRlZiBsb2FkX2Zvb2RzKCk6CiAgICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeUZpbGUoKSBhcyBmaWxlLCB0cmFuc2FjdGlvbi5hdG9taWMoKToKICAgICAgICB3aXRoIHJlcXVlc3RzLmdldChmJ3tGSVhUVVJFX1VSTH1pbmdyZWRpZW50cy5qc29uLnppcCcsIHN0cmVhbT1UcnVlLCB0aW1lb3V0PTYwKSBhcyByZXNwb25zZToKICAgICAgICAgICAgcmVzcG9uc2UucmFpc2VfZm9yX3N0YXR1cygpCiAgICAgICAgICAgIGZvciBwYXJ0IGluIHJlc3BvbnNlLml0ZXJfY29udGVudCgxIDw8IDIwKToKICAgICAgICAgICAgICAgIGZpbGUud3JpdGUocGFydCkKICAgICAgICByb3dzID0gW10KICAgICAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShmaWxlKSBhcyBhcmNoaXZlLCBhcmNoaXZlLm9wZW4oYXJjaGl2ZS5uYW1lbGlzdCgpWzBdKSBhcyByYXc6CiAgICAgICAgICAgIGZvciByb3cgaW4gcmVhZF9yb3dzKGlvLlRleHRJT1dyYXBwZXIocmF3LCBlbmNvZGluZz0ndXRmLTgnKSk6CiAgICAgICAgICAgICAgICByb3dzLmFwcGVuZChyb3cpCiAgICAgICAgICAgICAgICBpZiBsZW4ocm93cykgPT0gMTAwMDoKICAgICAgICAgICAgICAgICAgICBzYXZlX2Zvb2RzKHJvd3MpCiAgICAgICAgICAgICAgICAgICAgcm93cyA9IFtdCiAgICAgICAgICAgIHNhdmVfZm9vZHMocm93cykKICAgICAgICB3aXRoIGNvbm5lY3Rpb24uY3Vyc29yKCkgYXMgY3Vyc29yOgogICAgICAgICAgICBmb3Igc3FsIGluIGNvbm5lY3Rpb24ub3BzLnNlcXVlbmNlX3Jlc2V0X3NxbChub19zdHlsZSgpLCBbSW5ncmVkaWVudF0pOgogICAgICAgICAgICAgICAgY3Vyc29yLmV4ZWN1dGUoc3FsKQoKCmRlZiBsb2FkX3BpY3R1cmVzKCk6CiAgICBjYWxsX2NvbW1hbmQoJ2Rvd25sb2FkLWV4ZXJjaXNlLWltYWdlcycsIHN0ZG91dD1pby5TdHJpbmdJTygpKQoKCmRlZiBsb2FkX29uY2UobmFtZSwgbG9hZCk6CiAgICBtYXJrZXIgPSBQYXRoKHNldHRpbmdzLk1FRElBX1JPT1QpLnBhcmVudCAvIGYne25hbWV9LWxvYWRlZCcKICAgIGlmIG1hcmtlci5leGlzdHMoKToKICAgICAgICByZXR1cm4KICAgIGZvciBhdHRlbXB0IGluIHJhbmdlKDMpOgogICAgICAgIHByaW50KGYnRmlyc3QgbG9hZDoge25hbWV9IHN0YXJ0ZWQnLCBmbHVzaD1UcnVlKQogICAgICAgIHRyeToKICAgICAgICAgICAgbG9hZCgpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlcnJvcjoKICAgICAgICAgICAgcHJpbnQoZidGaXJzdCBsb2FkOiB7bmFtZX0gZmFpbGVkLCB7ZXJyb3Ihcn0nLCBmbHVzaD1UcnVlKQogICAgICAgICAgICB0aW1lLnNsZWVwKDYwKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIG1hcmtlci50b3VjaCgpCiAgICAgICAgICAgIHByaW50KGYnRmlyc3QgbG9hZDoge25hbWV9IGRvbmUnLCBmbHVzaD1UcnVlKQogICAgICAgICAgICByZXR1cm4KCgpsb2FkX29uY2UoJ2Zvb2RzJywgbG9hZF9mb29kcykKbG9hZF9vbmNlKCdwaWN0dXJlcycsIGxvYWRfcGljdHVyZXMpCg=="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "CSRF_TRUSTED_ORIGINS",
+          "name": "CSRF_TRUSTED_ORIGINS"
+        },
+        {
+          "env_var": "DJANGO_DB_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        },
+        {
+          "env_var": "EMAIL_HOST_PASSWORD",
+          "name": "EMAIL_HOST_PASSWORD"
+        },
+        {
+          "env_var": "SECRET_KEY",
+          "name": "SECRET_KEY"
+        },
+        {
+          "env_var": "SITE_URL",
+          "name": "SITE_URL"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "wget",
+              "-q",
+              "-O",
+              "/dev/null",
+              "http://127.0.0.1:8000/api/v2/version/"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 240,
+          "failure_threshold": 12
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "env": {
+        "POSTGRES_USER": "wger",
+        "POSTGRES_DB": "wger",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        {
+          "env_var": "POSTGRES_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "pg_isready",
+              "-h",
+              "127.0.0.1",
+              "-U",
+              "wger",
+              "-d",
+              "wger"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "nginx",
+      "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "depends_on": [
+        {
+          "name": "wger",
+          "condition": "healthy"
+        }
+      ],
+      "files": [
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "c2VydmVyIHsKICBsaXN0ZW4gODA7CiAgY2xpZW50X21heF9ib2R5X3NpemUgMTAwTTsKCiAgbG9jYXRpb24gLyB7CiAgICBwcm94eV9wYXNzIGh0dHA6Ly8xMjcuMC4wLjE6ODAwMDsKICAgIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgICBwcm94eV9yZWFkX3RpbWVvdXQgMjQwczsKICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaG9zdDsKICAgIHByb3h5X3NldF9oZWFkZXIgWC1SZWFsLUlQICRodHRwX2ZseV9jbGllbnRfaXA7CiAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkaHR0cF9mbHlfY2xpZW50X2lwOwogICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkaHR0cF94X2ZvcndhcmRlZF9wcm90bzsKICAgIHByb3h5X2Nvb2tpZV9mbGFncyB+IHNlY3VyZTsKICB9CgogIGxvY2F0aW9uIC9zdGF0aWMvIHsKICAgIGFsaWFzIC92YXIvbGliL3Bvc3RncmVzcWwvd2dlci9zdGF0aWMvOwogICAgYWRkX2hlYWRlciBDYWNoZS1Db250cm9sICJuby1jYWNoZSIgYWx3YXlzOwoKICAgIGxvY2F0aW9uIH4gIl4vc3RhdGljLyguK1wuWzAtOWEtZl17MTJ9XC5bXi4vXSspJCIgewogICAgICBhbGlhcyAvdmFyL2xpYi9wb3N0Z3Jlc3FsL3dnZXIvc3RhdGljLyQxOwogICAgICBhZGRfaGVhZGVyIENhY2hlLUNvbnRyb2wgInB1YmxpYywgbWF4LWFnZT0zMTUzNjAwMCwgaW1tdXRhYmxlIiBhbHdheXM7CiAgICB9CiAgfQoKICBsb2NhdGlvbiAvbWVkaWEvIHsKICAgIGFsaWFzIC92YXIvbGliL3Bvc3RncmVzcWwvd2dlci9tZWRpYS87CiAgfQp9Cg=="
+        }
+      ]
+    }
+  ]
+}

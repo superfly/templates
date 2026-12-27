@@ -1,0 +1,27 @@
+container = "ghostfolio"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/ghostfolio/ghostfolio:3.108.0@sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e"
+
+[env]
+  REDIS_HOST = "127.0.0.1"
+  REDIS_PORT = "6379"
+
+[http_service]
+  internal_port = 3333
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/v1/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

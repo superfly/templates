@@ -1,0 +1,77 @@
+{
+  "containers": [
+    {
+      "name": "opensearch",
+      "image": ".",
+      "env": {
+        "OPENSEARCH_JAVA_OPTS": "-Xms1536m -Xmx1536m",
+        "DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI": "true"
+      },
+      "files": [
+        {
+          "guest_path": "/usr/share/opensearch/config/opensearch.yml",
+          "raw_value": "Y2x1c3Rlci5uYW1lOiBvcGVuc2VhcmNoCm5vZGUubmFtZTogb3BlbnNlYXJjaApkaXNjb3ZlcnkudHlwZTogc2luZ2xlLW5vZGUKbmV0d29yay5ob3N0OiAwLjAuMC4wCnRyYW5zcG9ydC5ob3N0OiAxMjcuMC4wLjEKY2x1c3Rlci5kZWZhdWx0X251bWJlcl9vZl9yZXBsaWNhczogMApzZWFyY2guY2FuY2VsX2FmdGVyX3RpbWVfaW50ZXJ2YWw6IDYwcwpwbHVnaW5zLnNlY3VyaXR5LnNzbC5odHRwLmVuYWJsZWQ6IGZhbHNlCnBsdWdpbnMuc2VjdXJpdHkuc3NsLmh0dHAucGVtY2VydF9maWxlcGF0aDogZXNub2RlLnBlbQpwbHVnaW5zLnNlY3VyaXR5LnNzbC5odHRwLnBlbWtleV9maWxlcGF0aDogZXNub2RlLWtleS5wZW0KcGx1Z2lucy5zZWN1cml0eS5zc2wuaHR0cC5wZW10cnVzdGVkY2FzX2ZpbGVwYXRoOiByb290LWNhLnBlbQpwbHVnaW5zLnNlY3VyaXR5LnNzbC50cmFuc3BvcnQucGVtY2VydF9maWxlcGF0aDogZXNub2RlLnBlbQpwbHVnaW5zLnNlY3VyaXR5LnNzbC50cmFuc3BvcnQucGVta2V5X2ZpbGVwYXRoOiBlc25vZGUta2V5LnBlbQpwbHVnaW5zLnNlY3VyaXR5LnNzbC50cmFuc3BvcnQucGVtdHJ1c3RlZGNhc19maWxlcGF0aDogcm9vdC1jYS5wZW0KcGx1Z2lucy5zZWN1cml0eS5zc2wudHJhbnNwb3J0LmVuZm9yY2VfaG9zdG5hbWVfdmVyaWZpY2F0aW9uOiBmYWxzZQpwbHVnaW5zLnNlY3VyaXR5LmFsbG93X3Vuc2FmZV9kZW1vY2VydGlmaWNhdGVzOiB0cnVlCnBsdWdpbnMuc2VjdXJpdHkuYWxsb3dfZGVmYXVsdF9pbml0X3NlY3VyaXR5aW5kZXg6IHRydWUKcGx1Z2lucy5zZWN1cml0eS5yZXN0YXBpLnJvbGVzX2VuYWJsZWQ6IFthbGxfYWNjZXNzLCBzZWN1cml0eV9yZXN0X2FwaV9hY2Nlc3NdCnBsdWdpbnMuc2VjdXJpdHkuZW5hYmxlX3NuYXBzaG90X3Jlc3RvcmVfcHJpdmlsZWdlOiB0cnVlCnBsdWdpbnMuc2VjdXJpdHkuY2hlY2tfc25hcHNob3RfcmVzdG9yZV93cml0ZV9wcml2aWxlZ2VzOiB0cnVlCnBsdWdpbnMuc2VjdXJpdHkuc3lzdGVtX2luZGljZXMuZW5hYmxlZDogdHJ1ZQo="
+        },
+        {
+          "guest_path": "/usr/share/opensearch/config/opensearch-security/internal_users.yml",
+          "raw_value": "X21ldGE6CiAgdHlwZTogaW50ZXJuYWx1c2VycwogIGNvbmZpZ192ZXJzaW9uOiAyCmFkbWluOgogIGhhc2g6ICIke2VudmJjLk9QRU5TRUFSQ0hfSU5JVElBTF9BRE1JTl9QQVNTV09SRH0iCiAgcmVzZXJ2ZWQ6IGZhbHNlCiAgYmFja2VuZF9yb2xlczogW2FkbWluXQogIGRlc2NyaXB0aW9uOiBBZG1pbmlzdHJhdG9yCmtpYmFuYXNlcnZlcjoKICBoYXNoOiAiJHtlbnZiYy5EQVNIQk9BUkRTX1BBU1NXT1JEfSIKICByZXNlcnZlZDogdHJ1ZQogIGRlc2NyaXB0aW9uOiBBY2NvdW50IG9mIHRoZSBPcGVuU2VhcmNoIERhc2hib2FyZHMgc2VydmVyCg=="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "OPENSEARCH_INITIAL_ADMIN_PASSWORD",
+          "name": "OPENSEARCH_INITIAL_ADMIN_PASSWORD"
+        },
+        {
+          "env_var": "DASHBOARDS_PASSWORD",
+          "name": "DASHBOARDS_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "50s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "curl",
+              "-sf",
+              "http://127.0.0.1:9200/_plugins/_security/health"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 120,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "dashboards",
+      "image": "docker.io/opensearchproject/opensearch-dashboards:3.10.0@sha256:e4370aec7ab2eef7b99678101d0fa0c686669f3d85817bfefc97f5822ac05393",
+      "files": [
+        {
+          "guest_path": "/usr/share/opensearch-dashboards/config/opensearch_dashboards.yml",
+          "raw_value": "c2VydmVyLmhvc3Q6IDAuMC4wLjAKb3BlbnNlYXJjaC5ob3N0czogW2h0dHA6Ly8xMjcuMC4wLjE6OTIwMF0Kb3BlbnNlYXJjaC51c2VybmFtZToga2liYW5hc2VydmVyCm9wZW5zZWFyY2gucGFzc3dvcmQ6ICR7REFTSEJPQVJEU19QQVNTV09SRH0Kb3BlbnNlYXJjaC5yZXF1ZXN0SGVhZGVyc0FsbG93bGlzdDogW2F1dGhvcml6YXRpb24sIHNlY3VyaXR5dGVuYW50XQpvcGVuc2VhcmNoX3NlY3VyaXR5Lm11bHRpdGVuYW5jeS5lbmFibGVkOiB0cnVlCm9wZW5zZWFyY2hfc2VjdXJpdHkubXVsdGl0ZW5hbmN5LnRlbmFudHMucHJlZmVycmVkOiBbR2xvYmFsLCBQcml2YXRlXQpvcGVuc2VhcmNoX3NlY3VyaXR5LnJlYWRvbmx5X21vZGUucm9sZXM6IFtraWJhbmFfcmVhZF9vbmx5XQpvcGVuc2VhcmNoX3NlY3VyaXR5LmNvb2tpZS5zZWN1cmU6IHRydWUKb3BlbnNlYXJjaF9zZWN1cml0eS5jb29raWUucGFzc3dvcmQ6ICR7REFTSEJPQVJEU19DT09LSUVfUEFTU1dPUkR9CmhvbWUuZGlzYWJsZUV4cGVyaWVuY2VNb2RhbDogdHJ1ZQo="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DASHBOARDS_PASSWORD",
+          "name": "DASHBOARDS_PASSWORD"
+        },
+        {
+          "env_var": "DASHBOARDS_COOKIE_PASSWORD",
+          "name": "DASHBOARDS_COOKIE_PASSWORD"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "opensearch",
+          "condition": "healthy"
+        }
+      ]
+    }
+  ]
+}

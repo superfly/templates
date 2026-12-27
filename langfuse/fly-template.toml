@@ -1,0 +1,65 @@
+format = 1
+
+name = "Langfuse"
+summary = "See, score and debug what your AI app does, call by call"
+category = "ai"
+logo = "logo.svg"
+website = "https://langfuse.com"
+source = "https://github.com/langfuse/langfuse"
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+CLICKHOUSE_PASSWORD = "${hex:24}"
+NEXTAUTH_SECRET = "${hex:32}"
+SALT = "${hex:32}"
+ENCRYPTION_KEY = "${hex:32}"    # must be exactly 64 hex characters
+AWS_ACCESS_KEY_ID = "${storage.access_key_id}"
+AWS_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+AUTH_DISABLE_SIGNUP = "true"
+SMTP_CONNECTION_URL = ""
+EMAIL_FROM_ADDRESS = ""
+
+[env]
+NEXTAUTH_URL = "${app.url}"
+LANGFUSE_S3_EVENT_UPLOAD_BUCKET = "${storage.bucket}"
+LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT = "${storage.endpoint}"
+LANGFUSE_S3_MEDIA_UPLOAD_BUCKET = "${storage.bucket}"
+LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT = "${storage.endpoint}"
+LANGFUSE_S3_BATCH_EXPORT_BUCKET = "${storage.bucket}"
+LANGFUSE_S3_BATCH_EXPORT_ENDPOINT = "${storage.endpoint}"
+
+[inputs.LANGFUSE_INIT_USER_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "You sign in with it. Nobody else can sign up."
+
+[inputs.LANGFUSE_INIT_USER_PASSWORD]
+label = "Your password"
+type = "password"
+default = "Lf1-${random:20}"
+max_bytes = 72
+help = "Leave it empty to get a generated one."
+
+[[steps]]
+title = "Save your password"
+text = "You sign in with it and the email you gave."
+copy = "${secrets.LANGFUSE_INIT_USER_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "Your first project is ready."
+link = "${app.url}/auth/sign-in"
+link_text = "Open Langfuse"
+
+[[steps]]
+title = "Create API keys"
+text = "In the project's settings, create a key pair for your app. Copy the secret key at once, because Langfuse shows it only then."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your app can send traces at any hour, and the worker saves them in the background."

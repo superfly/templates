@@ -158,6 +158,7 @@ In `containers.json`:
 - **A container that keeps data means one Machine.** A second Machine would start with its own empty copy, so the template can't set `ha = true`.
 - **Image names are written in full,** such as `docker.io/library/mysql:8.4.13@sha256:…`. flyctl refuses a short name with a digest.
 - **An image's own `ENV` wins over the container's `env`.** Docker does the opposite.
+- **A file in a container's `files` makes every folder above it owned by root,** `/tmp` included. An app that runs as another user can't write there any more, so mount the file in a folder that the app only reads. `[[files]]` in `fly.toml` leaves the folders as they are.
 - **No Compose.** `[build.compose]` drops named volumes and never sets a container's secrets.
 
 An app that needs more than one Machine and a database that Fly.io doesn't run needs a second app. This format doesn't describe one yet.

@@ -57,7 +57,7 @@ Yes. It is open source under the MIT license. The two models this template offer
 
 ### How much does it cost to self-host an LLM with llama.cpp?
 
-{cost} There is no charge for the software or for tokens, so the cost is the server, billed by Fly.io for the time it runs. A model needs more memory than most small apps. When the Machine stops, you pay only for its Volume.
+{cost} There is no charge for the software or for tokens, so the cost is the server, billed by Fly.io for the time it runs. A model needs more memory than most small apps. When the Machine stops, you pay only for its disk and its Volume.
 
 ### What are the alternatives to llama.cpp?
 

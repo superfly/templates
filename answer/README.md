@@ -11,7 +11,7 @@ It asks for three values: the admin email, a contact email that visitors can see
 
 ## Monthly cost
 
-About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. A stopped Machine costs only the volume.
+About $3.84 in Ashburn (`iad`) if it stays on: $3.69 for the Machine and $0.15 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.17 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 
 ## First sign-in
 

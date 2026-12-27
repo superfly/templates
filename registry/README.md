@@ -69,4 +69,4 @@ fly logs -a <app> --no-tail | grep 'default user'
 
 With no password and with a wrong one, the registry answered 401. With the logged password, `docker login` worked, and an image was pushed and pulled back. The images and the password survived a restart and a redeploy. An app on 3.1.4 upgraded to 3.1.5 with one deploy, and kept its images and password. The lost-password steps above were last tested on 3.1.4: they gave a new password, the old one stopped working, and the images stayed.
 
-The logo is [`distribution-logo.svg`](https://github.com/distribution/distribution/blob/fc2200e74c2adf7378c96147770e1c13f1fb286f/distribution-logo.svg) from the distribution repo.
+The logo is [`distribution-logo.svg`](https://github.com/distribution/distribution/blob/fc2200e74c2adf7378c96147770e1c13f1fb286f/distribution-logo.svg) from the distribution repo. Distribution™ is a trademark of The Linux Foundation. Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.

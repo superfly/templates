@@ -62,4 +62,4 @@ The account, a published package and a cached public package survived a restart 
 
 On Dec 24, one address tried wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
-The logo is [`assets/svg/logo-small.svg`](https://github.com/verdaccio/website/blob/1c39ca7783907f271111065445128572b9bd4c8c/assets/svg/logo-small.svg) from the Verdaccio website repo.
+The logo is [`assets/svg/logo-small.svg`](https://github.com/verdaccio/website/blob/1c39ca7783907f271111065445128572b9bd4c8c/assets/svg/logo-small.svg) from the Verdaccio website repo. It is by Breno Rodrigues, under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

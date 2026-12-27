@@ -90,3 +90,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Verdaccio docs](https://verdaccio.org/docs/what-is-verdaccio)
 - [Package access rules](https://verdaccio.org/docs/packages)
 - [Fly.io's Free plan](https://docs.fly.io/about/free-plan)
+
+The [Verdaccio logo](https://verdaccio.org/docs/logo) is by Breno Rodrigues, under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

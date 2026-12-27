@@ -94,3 +94,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [PrivateBin FAQ](https://github.com/PrivateBin/PrivateBin/wiki/FAQ)
 - [PrivateBin configuration](https://github.com/PrivateBin/PrivateBin/wiki/Configuration)
 - [Fly.io's Free plan](https://docs.fly.io/about/free-plan)
+
+The [PrivateBin logo](https://github.com/PrivateBin/assets) is by [rugk](https://github.com/rugk), under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

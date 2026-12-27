@@ -49,4 +49,4 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 
 The admin signed in with `abc123` and changed the password and the stream key; afterwards `abc123` got 401. A stream with the old key was rejected. A 720p test stream with the new key went live, and the HLS segments played back. During the stream, 49 playlist requests a second for 30 seconds all answered 200, and the Machine kept 225 MB of 460 MB free. The password and stream key survived a restart and a redeploy.
 
-The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo.
+The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo. It is by Owncast, under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license. This template is not endorsed by or affiliated with Owncast.

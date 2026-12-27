@@ -1,6 +1,6 @@
 # Docling Serve
 
-[Docling Serve](https://github.com/docling-project/docling-serve) is an API that turns PDFs, Word, PowerPoint, HTML and image files into Markdown, JSON or HTML, with layout, tables and reading order, for AI apps and search. Its models run on your Machine, so your documents go to no outside service. This template runs the official CPU image, v1.43.0, with the models in the image and the web page at `/ui`.
+[Docling™ Serve](https://github.com/docling-project/docling-serve) is an API that turns PDFs, Word, PowerPoint, HTML and image files into Markdown, JSON or HTML, with layout, tables and reading order, for AI apps and search. Its models run on your Machine, so your documents go to no outside service. This template runs the official CPU image, v1.43.0, with the models in the image and the web page at `/ui`.
 
 ## What it creates
 
@@ -51,4 +51,4 @@ At most $26.79 in Ashburn (`iad`), if the Machine runs all month. While it is st
 
 Requests with no key and a wrong key got 401; the generated key converted a PDF to Markdown, before and after a restart and a redeploy.
 
-The logo is [`ui/public/logo.svg`](https://github.com/docling-project/docling-serve/blob/0c53a1ab393384cf8911b1b1cbe92bff5b0e4a81/ui/public/logo.svg) from the Docling Serve repo.
+The logo is [`ui/public/logo.svg`](https://github.com/docling-project/docling-serve/blob/0c53a1ab393384cf8911b1b1cbe92bff5b0e4a81/ui/public/logo.svg) from the Docling Serve repo. Docling is a trademark of LF Projects, LLC.

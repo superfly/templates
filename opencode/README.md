@@ -57,4 +57,4 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 The password opened the web app in Chrome, and the API refused a missing or wrong password with 401. A session stayed after a second run of the setup script.
 
-The logo is [`packages/ui/src/assets/favicon/favicon-v3.svg`](https://github.com/anomalyco/opencode/blob/af61279cc079a90a911258eea4d20790a4ad2ac7/packages/ui/src/assets/favicon/favicon-v3.svg) from the OpenCode repo.
+The logo is [`packages/ui/src/assets/favicon/favicon-v3.svg`](https://github.com/anomalyco/opencode/blob/af61279cc079a90a911258eea4d20790a4ad2ac7/packages/ui/src/assets/favicon/favicon-v3.svg) from the OpenCode repo. This template is not built by the OpenCode team and is not affiliated with it in any way. OpenCode and the OpenCode logo are trademarks of Anomaly.

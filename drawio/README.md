@@ -43,4 +43,4 @@ draw.io has no accounts. Open `https://<app>.fly.dev`, choose where to save, and
 
 The editor loaded in a browser and drew a shape, and the page answered after a restart, a redeploy and a stop and start. An app on 32.8.8 upgraded to 33.0.9 with one deploy.
 
-The logo is [`src/main/webapp/images/drawio.svg`](https://github.com/jgraph/drawio/blob/2b09b3e228467cb4b74c2318ad364d5542ec76fb/src/main/webapp/images/drawio.svg) from the draw.io repo.
+The logo is [`src/main/webapp/images/drawio.svg`](https://github.com/jgraph/drawio/blob/2b09b3e228467cb4b74c2318ad364d5542ec76fb/src/main/webapp/images/drawio.svg) from the draw.io repo. This template is not made or endorsed by draw.io Ltd. draw.io is a registered trademark of draw.io Ltd.

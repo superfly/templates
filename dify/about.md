@@ -59,7 +59,7 @@ The deploy notes below cover email, updates, backups and your own domain.
 
 ### Is Dify free?
 
-The Community Edition is free to run yourself. Its license is Apache 2.0 with two extra conditions. You need permission from Dify's makers to run one copy as a service for many separate customers, and you keep the Dify logo in the interface. You pay for the server and the models.
+The Community Edition is free to run yourself. Its license is Apache 2.0 with two extra conditions. You need permission from Dify's makers to run one copy as a service for many separate customers, and you keep the Dify logo in the interface. You pay for the server and the models. Dify is a trademark of LangGenius, Inc. This template is not affiliated with or endorsed by Dify.
 
 ### How much does it cost to self-host Dify?
 

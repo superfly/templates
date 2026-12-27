@@ -53,7 +53,7 @@ The deploy notes below cover more users, deleting images, updates and backups.
 
 ### Is Docker Registry free?
 
-Yes. The project is called Distribution, it belongs to the Cloud Native Computing Foundation, and it is open source under the Apache 2.0 license. There is no limit on images, pulls or repositories. You pay Fly.io for the server and the storage.
+Yes. The project is called Distribution™, it belongs to the Cloud Native Computing Foundation, and it is open source under the Apache 2.0 license. There is no limit on images, pulls or repositories. You pay Fly.io for the server and the storage. Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries.
 
 ### How much does it cost to host a private Docker registry?
 

@@ -1,6 +1,6 @@
 # Node-RED
 
-[Node-RED](https://github.com/node-red/node-red) wires devices, APIs and online services together in a flow editor in the browser. Flows run on a schedule, answer webhooks, and can run your own JavaScript. A password keeps the editor for you. This template runs the official image, version 5.0.11.
+[Node-RED®](https://github.com/node-red/node-red) wires devices, APIs and online services together in a flow editor in the browser. Flows run on a schedule, answer webhooks, and can run your own JavaScript. A password keeps the editor for you. This template runs the official image, version 5.0.11.
 
 ## What it creates
 
@@ -52,4 +52,4 @@ With no password and with a wrong one, the editor's API refused access. With the
 
 On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
-The logo is [`node-red-256.svg`](https://github.com/node-red/node-red/blob/da85f1cf05a581560f0571ad24332903c7804bfc/packages/node_modules/@node-red/editor-client/src/images/node-red-256.svg) from the Node-RED repo.
+The logo is [`node-red-256.svg`](https://github.com/node-red/node-red/blob/da85f1cf05a581560f0571ad24332903c7804bfc/packages/node_modules/@node-red/editor-client/src/images/node-red-256.svg) from the Node-RED repo. Node-RED and the Node-RED logo are trademarks of the OpenJS Foundation.

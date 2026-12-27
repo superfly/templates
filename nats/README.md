@@ -1,6 +1,6 @@
 # NATS
 
-[NATS](https://nats.io) is a messaging server. One app publishes a message on a subject, such as `orders.new`, and every app that listens to that subject gets it. Its storage part, JetStream, also keeps messages on disk until your apps have read them. This template runs the Docker official image, version 2.15.4, with a private address for your apps.
+[NATS™](https://nats.io) is a messaging server. One app publishes a message on a subject, such as `orders.new`, and every app that listens to that subject gets it. Its storage part, JetStream, also keeps messages on disk until your apps have read them. This template runs the Docker official image, version 2.15.4, with a private address for your apps.
 
 ## What it creates
 
@@ -98,4 +98,4 @@ From another app in the organization, port 4222 answered and 8222 and 6222 were 
 
 An update from 2.14.11 to 2.15.4 kept 5,000 stored messages, the place of their reader, a key-value entry and a 3 MB file. After a hard stop, all 275 confirmed messages were there. With the store full, new messages were refused, and accepted again after a purge. The backup brought back a stream, a bucket and a file. The user `shop` was refused outside its subjects.
 
-The logo is [`nats-icon-color.svg`](https://github.com/cncf/artwork/blob/d8ed92555f9aae960ebd04788b788b8e8d65b9f6/projects/nats/icon/color/nats-icon-color.svg) from the CNCF artwork repository.
+The logo is [`nats-icon-color.svg`](https://github.com/cncf/artwork/blob/d8ed92555f9aae960ebd04788b788b8e8d65b9f6/projects/nats/icon/color/nats-icon-color.svg) from the CNCF artwork repository. NATS is a trademark of The Linux Foundation.

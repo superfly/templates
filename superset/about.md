@@ -61,7 +61,7 @@ The deploy notes below cover database drivers, updates, backups and settings.
 
 ### Is Apache Superset free?
 
-Yes. It is a project of the Apache Software Foundation under the Apache License 2.0, with no paid edition. You pay for the server it runs on.
+Yes. It is a project of the Apache Software Foundation under the Apache License 2.0, with no paid edition. You pay for the server it runs on. Apache, Apache Superset, Superset and the Superset logo are either registered trademarks or trademarks of the [Apache Software Foundation](https://www.apache.org) in the United States and/or other countries.
 
 ### How much does it cost to self-host Superset?
 

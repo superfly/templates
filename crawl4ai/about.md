@@ -93,3 +93,5 @@ Choose Deploy, pick a name and a region, and Fly.io starts the Machine, generate
 - [Self-hosting guide](https://docs.crawl4ai.com/core/self-hosting/)
 - [Crawl4AI Cloud pricing](https://crawl4ai.com/pricing/)
 - [Private networking on Fly.io](https://docs.fly.io/networking/private-networking)
+
+This product includes software developed by UncleCode (<https://x.com/unclecode>) as part of the Crawl4AI project (<https://github.com/unclecode/crawl4ai>).

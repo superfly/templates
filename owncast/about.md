@@ -94,3 +94,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Owncast docs](https://owncast.online/docs/)
 - [Object storage for Owncast](https://owncast.online/docs/storage/)
 - [Dedicated IPv4 and services on Fly.io](https://docs.fly.io/networking/services)
+
+This template is not endorsed by or affiliated with Owncast. The logo is by [Owncast](https://owncast.online), under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license.

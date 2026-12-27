@@ -2,6 +2,8 @@ Give your coding agents a computer of their own, and run them from a browser tab
 
 This template runs T3 Code on a private server that you open in your browser, with Claude Code and Codex already installed. Start a task, watch it work, and leave your laptop out of it.
 
+This template is unofficial: it is not affiliated with, endorsed by or maintained by T3 Tools, Inc. It installs their official release unchanged. T3 Code and its logo are their trademarks.
+
 ## What you can do with T3 Code
 
 - **Keep every agent in one place.** Start a thread with Claude, start the next with Codex, and see both in the same list instead of in two apps.
@@ -30,8 +32,6 @@ The apps from OpenAI and Anthropic are made for their own agents, and they get n
 T3 Code has a server, which runs the agents, and a web app that connects to it. The server needs a machine that has your code, your agents and an address you can reach safely from elsewhere. That last part is why most people keep it on a laptop.
 
 This template puts it on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. Claude Code and Codex are already there, along with the browser that agents use for previews. The HTTPS address is private to your Fly.io organization, and T3 Code opens only in a browser that you pair with a one-time link.
-
-This template is unofficial. It installs the T3 Code release unchanged, and it isn't affiliated with or endorsed by T3 Tools, Inc.
 
 ## Why run T3 Code on Fly.io
 

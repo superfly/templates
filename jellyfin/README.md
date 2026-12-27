@@ -64,4 +64,4 @@ About $8.89 in Ashburn (`iad`): $7.39 for the Machine and $1.50 for the 10 GB vo
 |---|---|---|---|
 | Dec 25, 2026 | v0.5.42 | `iad` | 44 s |
 
-The logo is [`icon-transparent.svg`](https://github.com/jellyfin/jellyfin-ux/blob/69a2b7b1237732a134dd501ff55b9404cf2d1601/branding/SVG/icon-transparent.svg) from the Jellyfin UX repository, under CC BY-SA 4.0.
+The logo is [`icon-transparent.svg`](https://github.com/jellyfin/jellyfin-ux/blob/69a2b7b1237732a134dd501ff55b9404cf2d1601/branding/SVG/icon-transparent.svg) from the Jellyfin UX repository, under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.

@@ -81,4 +81,4 @@ The user `app` signed in through the tunnel, and a wrong password was refused. A
 
 On Dec 25, 2026, MySQL moved into a container with its own stop signal, restart policy and 3-day change log. A new launch was healthy in 50 seconds, and `fly machine restart` took 9 seconds. The table survived that restart, a redeploy and a shutdown from inside MySQL, which came back by itself.
 
-The logo is [`mysql-logo.svg`](https://labs.mysql.com/common/logos/mysql-logo.svg) from MySQL's website.
+The logo is [`mysql-logo.svg`](https://labs.mysql.com/common/logos/mysql-logo.svg) from MySQL's website. Oracle and MySQL are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.

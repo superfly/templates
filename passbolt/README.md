@@ -2,6 +2,8 @@
 
 [Passbolt](https://www.passbolt.com) is an open source password manager for teams. Each person has their own key, and each password is encrypted for the people who may see it. This template runs Passbolt Community Edition 5.19.0 and its own MariaDB 10.11 database, as two containers in one Machine.
 
+Passbolt and the Passbolt logo are registered trademarks of Passbolt S.A. This template is not affiliated with Passbolt S.A.
+
 ## What it creates
 
 - **One Machine:** `shared-cpu-2x` with 1 GB and 512 MB of swap, always on.

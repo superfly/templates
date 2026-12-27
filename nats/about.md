@@ -1,4 +1,4 @@
-Let your services talk to each other without knowing each other's address. [NATS](https://nats.io) is an open source messaging server. One program says "a new order came in", and every program that cares hears it at once. People pick it because it is one small server that does the work of several: live messages, questions and answers between services, streams that are kept on disk, and a key-value store.
+Let your services talk to each other without knowing each other's address. [NATS™](https://nats.io) is an open source messaging server. One program says "a new order came in", and every program that cares hears it at once. People pick it because it is one small server that does the work of several: live messages, questions and answers between services, streams that are kept on disk, and a key-value store.
 
 This template gives you a NATS server on Fly.io with a strong password already made, a private address for your apps, and storage turned on, so your messages can wait on disk until somebody reads them.
 
@@ -62,7 +62,7 @@ The deploy notes below show each command, and how to give every app its own user
 
 ### Is NATS free?
 
-Yes. NATS is open source under the Apache 2.0 license, for commercial use too, with no limit on messages, streams or connections. It is a graduated project of the Cloud Native Computing Foundation, the home of Kubernetes. On Fly.io you pay only for the Machine and its Volume.
+Yes. NATS is open source under the Apache 2.0 license, for commercial use too, with no limit on messages, streams or connections. It is a graduated project of the Cloud Native Computing Foundation, the home of Kubernetes. On Fly.io you pay only for the Machine and its Volume. NATS is a trademark of The Linux Foundation.
 
 ### How much does it cost to self-host NATS?
 
@@ -74,7 +74,7 @@ JetStream is the storage part of NATS, in the same server. You name the subjects
 
 ### Does NATS lose messages?
 
-A plain NATS message goes to whoever listens at that moment, and nobody else. That is what makes it quick. For messages that matter, make a stream, and let your app wait for the confirmation when it publishes. Those messages are there after a restart.
+A plain NATS message goes to whoever listens at that moment. That makes it quick. For messages that matter, make a stream, and let your app wait for the confirmation when it publishes. Those messages are there after a restart.
 
 ### Which languages can use NATS?
 

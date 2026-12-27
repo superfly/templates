@@ -59,7 +59,7 @@ An outpost is a named queue of Devin sessions that run on your own machines inst
 
 ### Is Devin Outposts free?
 
-Outposts are part of Devin's Pro, Max and Teams plans, and the dispatcher in this template is open source under the Apache 2.0 license. Fly.io bills for the small Machine and for the Sprites while they work.
+Outposts are part of Devin's Pro, Max and Teams plans, and the dispatcher in this template is open source under the Apache 2.0 license. Fly.io bills for the small Machine and for the Sprites while they work. The Devin name and logo belong to Cognition. This template is not made or endorsed by Cognition.
 
 ### How much does it cost to self-host Devin's machines?
 

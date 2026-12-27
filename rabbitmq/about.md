@@ -1,4 +1,4 @@
-Give the slow work to a queue, and let your app answer the visitor right away. [RabbitMQ](https://www.rabbitmq.com) is an open source message broker. One program drops off a job, such as an email to send or a video to convert, and another picks it up when it has time. People pick it because it has done this job for many years, almost every programming language has a library for it, and a job waits safely when the worker is busy, slow or down.
+Give the slow work to a queue, and let your app answer the visitor right away. [RabbitMQ®](https://www.rabbitmq.com) is an open source message broker. One program drops off a job, such as an email to send or a video to convert, and another picks it up when it has time. People pick it because it has done this job for many years, almost every programming language has a library for it, and a job waits safely when the worker is busy, slow or down.
 
 This template gives you a RabbitMQ server on Fly.io with a user and a strong password already made, a private address for your apps, and a page in the browser where you watch the queues fill and empty.
 
@@ -64,7 +64,7 @@ The deploy notes below show how to connect from your own computer, give each app
 
 ### Is RabbitMQ free?
 
-Yes. RabbitMQ is open source under the Mozilla Public License 2.0, for commercial use too, with no limit on queues or messages. Broadcom, which leads its development, sells support and an enterprise version. On Fly.io you pay only for the Machine and its Volume.
+Yes. RabbitMQ is open source under the Mozilla Public License 2.0, for commercial use too, with no limit on queues or messages. Broadcom, which leads its development, sells support and an enterprise version. On Fly.io you pay only for the Machine and its Volume. RabbitMQ is a trademark of Broadcom, Inc. in the U.S. and other countries.
 
 ### How much does it cost to self-host RabbitMQ?
 
@@ -72,7 +72,7 @@ Yes. RabbitMQ is open source under the Mozilla Public License 2.0, for commercia
 
 ### Does RabbitMQ work with Celery?
 
-Yes, and it's Celery's default broker. Give Celery the URL from the deploy notes. Current and older versions of Celery both work with this template.
+Yes, and it's Celery's default broker. Give Celery the URL from the deploy notes. Older versions of Celery work too.
 
 ### Which languages can use RabbitMQ?
 
@@ -92,7 +92,7 @@ On one server, a classic durable queue is simple and quick. Quorum queues keep c
 
 ### What are the alternatives to RabbitMQ?
 
-Kafka or Redpanda for long event histories, Redis or Valkey with a job library for simple queues, NATS for very light messages between services, and Amazon SQS or Google Pub/Sub for a hosted queue.
+Kafka or Redpanda for long event histories, Redis or Valkey with a job library for simple queues, NATS for light messages, and Amazon SQS or Google Pub/Sub for a hosted queue.
 
 ## Deploy RabbitMQ on Fly.io
 

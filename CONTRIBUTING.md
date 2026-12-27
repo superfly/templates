@@ -139,7 +139,7 @@ Send those guide fixes as their own pull request.
 
 ## The pull request
 
-Add the folder, and a line for it in the table in [README.md](README.md). In the description, give a short test report:
+Add the folder. In the description, give a short test report:
 
 - the date, `fly version`, and the region
 - the time to healthy and the monthly cost

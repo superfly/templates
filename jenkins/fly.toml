@@ -1,0 +1,35 @@
+kill_signal = "SIGTERM"
+kill_timeout = "60s"
+
+[build]
+  image = "docker.io/jenkins/jenkins:2.580.3-lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5"
+
+[env]
+  JAVA_OPTS = "-XX:MaxRAMPercentage=50"
+  JENKINS_SLAVE_AGENT_PORT = "-1"
+
+[[mounts]]
+  source = "jenkins_home"
+  destination = "/var/jenkins_home"
+  initial_size = "5gb"
+  auto_extend_size_threshold = 70
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/login"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

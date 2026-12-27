@@ -1,0 +1,39 @@
+format = 1
+
+name = "Mattermost"
+summary = "Self-hosted team chat with channels, threads and file sharing, like Slack"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://mattermost.com"
+source = "https://github.com/mattermost/mattermost"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+MM_SQLSETTINGS_DATASOURCE = "${postgres.url}"
+# Mattermost refuses postgresql:// here.
+MM_CONFIG = "postgres://${postgres.user}:${postgres.password}@${postgres.host}:${postgres.port}/${postgres.database}"
+MM_FILESETTINGS_AMAZONS3ACCESSKEYID = "${storage.access_key_id}"
+MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY = "${storage.secret_access_key}"
+
+[env]
+MM_SERVICESETTINGS_SITEURL = "${app.url}"
+MM_FILESETTINGS_AMAZONS3BUCKET = "${storage.bucket}"
+MM_FILESETTINGS_AMAZONS3REGION = "${storage.region}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account becomes the admin, and until you make it, anyone who opens the URL can."
+link = "${app.url}"
+link_text = "Create account"
+
+[[steps]]
+title = "Name your team and invite people"
+text = "Mattermost gives you an invite link. Only people with the link can join."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Chat needs Mattermost to keep running, so messages and notifications arrive at any time."

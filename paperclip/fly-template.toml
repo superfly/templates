@@ -3,7 +3,7 @@ format = 1
 name = "Paperclip"
 summary = "A task manager for teams of AI agents, with an org chart and budgets"
 category = "agents"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://paperclip.ing"
 source = "https://github.com/paperclipai/paperclip"
 

@@ -80,4 +80,4 @@ fly secrets set -a <app> MAIL_SMTP_HOST=<server> MAIL_SMTP_USER=<username> MAIL_
 
 The setup made the admin account and then closed: a second visitor got the booking page. A wrong password was refused, and the admin pages sent a visitor to the sign-in page. A visitor booked a time, and it showed in the admin's calendar, also after a restart and after a redeploy. After 100 requests, more were refused, also with a faked address. With port 465 set as in [Email](#email), the app reached a public mail server, which refused the made-up password. The update command took version 1.5.2 to 1.6.1 in 54 seconds and kept the accounts.
 
-The logo is a frame of the project's own [WordPress plugin icon](https://ps.w.org/easyappointments/assets/icon-256x256.gif), saved as a PNG.
+The logo is [`logo.png`](https://github.com/alextselegidis/easyappointments/blob/d30cba6d90772e3a76dcba358322e55746704339/logo.png) from the Easy!Appointments repo.

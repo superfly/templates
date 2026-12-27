@@ -1,0 +1,29 @@
+format = 1
+
+name = "Odoo"
+summary = "Open source ERP and CRM: sales, invoices, stock, projects and a website"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://www.odoo.com"
+source = "https://github.com/odoo/odoo"
+
+[secrets]
+ODOO_ADMIN_PASSWD = "${random:32}"
+POSTGRES_PASSWORD = "${random:32}"
+
+[[steps]]
+title = "Save your master password"
+text = "Odoo asks for it when you create, back up or delete a database."
+copy = "${secrets.ODOO_ADMIN_PASSWD}"
+
+[[steps]]
+title = "Create your database"
+text = "Enter the master password, a database name, your email and a password of your own. You sign in with the email and that password."
+link = "${app.url}/web/database/manager"
+link_text = "Create database"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so scheduled jobs and email run while nobody is signed in."

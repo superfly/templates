@@ -1,0 +1,48 @@
+{
+  "containers": [
+    {
+      "name": "openproject",
+      "image": ".",
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" },
+        { "name": "valkey", "condition": "started" }
+      ],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" },
+      "secrets": [
+        { "env_var": "DATABASE_URL", "name": "DATABASE_URL" },
+        { "env_var": "PGPASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "SECRET_KEY_BASE", "name": "SECRET_KEY_BASE" },
+        { "env_var": "OPENPROJECT_RAILS__CACHE__STORE", "name": "OPENPROJECT_RAILS__CACHE__STORE" },
+        { "env_var": "OPENPROJECT_SEED_ADMIN_USER_PASSWORD", "name": "OPENPROJECT_SEED_ADMIN_USER_PASSWORD" },
+        { "env_var": "OPENPROJECT_SEED_ADMIN_USER_MAIL", "name": "OPENPROJECT_SEED_ADMIN_USER_MAIL" }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/openproject/postgres:18@sha256:ba29a9c3e5bc62654dfdab1a2dac1e312d41e6dcfc620eae58445f226ef38873",
+      "env": {
+        "POSTGRES_DB": "openproject",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "PGDATA", "name": "PGDATA" }
+      ],
+      "stop": { "signal": "SIGINT", "timeout": "50s" },
+      "healthchecks": [
+        {
+          "exec": { "command": ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "openproject"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --save \"\" --maxmemory 128mb --maxmemory-policy allkeys-lru" }
+    }
+  ]
+}

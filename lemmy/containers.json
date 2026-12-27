@@ -1,0 +1,144 @@
+{
+  "containers": [
+    {
+      "name": "lemmy",
+      "image": ".",
+      "env": {
+        "LEMMY_CONFIG_LOCATION": "/var/lib/postgresql/lemmy/config.hjson"
+      },
+      "depends_on": [
+        {
+          "name": "postgres",
+          "condition": "healthy"
+        },
+        {
+          "name": "nginx",
+          "condition": "healthy"
+        },
+        {
+          "name": "pictrs",
+          "condition": "started"
+        }
+      ]
+    },
+    {
+      "name": "lemmy-ui",
+      "image": "docker.io/dessalines/lemmy-ui:0.19.22@sha256:3ea6fa8a9d7ef552fb7e315a73f45fb65b7d4ba0ece0789c0b50b4116c753a6c",
+      "env": {
+        "LEMMY_UI_HOST": "127.0.0.1:1234",
+        "LEMMY_UI_LEMMY_INTERNAL_HOST": "127.0.0.1:8536",
+        "LEMMY_UI_HTTPS": "true"
+      },
+      "depends_on": [
+        {
+          "name": "lemmy",
+          "condition": "started"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "env": {
+        "POSTGRES_USER": "lemmy",
+        "POSTGRES_INITDB_ARGS": "--data-checksums --auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
+      },
+      "secrets": [
+        {
+          "env_var": "POSTGRES_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "25s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "pg_isready",
+              "-h",
+              "127.0.0.1",
+              "-U",
+              "lemmy"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "pictrs",
+      "image": "docker.io/asonix/pictrs:0.5.25@sha256:6c64d7d282b67931716861b92bce48392791b57b571f5b7bbe132a10b4f0c39e",
+      "env": {
+        "PICTRS__SERVER__ADDRESS": "127.0.0.1:8080",
+        "PICTRS__STORE__TYPE": "filesystem",
+        "PICTRS__STORE__PATH": "/var/lib/postgresql/pictrs/files",
+        "PICTRS__REPO__TYPE": "sled",
+        "PICTRS__REPO__PATH": "/var/lib/postgresql/pictrs/sled-repo"
+      },
+      "secrets": [
+        {
+          "env_var": "PICTRS__SERVER__API_KEY",
+          "name": "PICTRS_API_KEY"
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      }
+    },
+    {
+      "name": "nginx",
+      "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "env": {
+        "NGINX_ENVSUBST_OUTPUT_DIR": "/var/lib/postgresql",
+        "NGINX_ENVSUBST_FILTER": "^(LEMMY_EMAIL|LEMMY_HOSTNAME|PICTRS_API_KEY|POSTGRES_PASSWORD)$"
+      },
+      "secrets": [
+        {
+          "env_var": "POSTGRES_PASSWORD",
+          "name": "POSTGRES_PASSWORD"
+        },
+        {
+          "env_var": "PICTRS_API_KEY",
+          "name": "PICTRS_API_KEY"
+        },
+        {
+          "env_var": "LEMMY_EMAIL",
+          "name": "LEMMY_EMAIL"
+        }
+      ],
+      "files": [
+        {
+          "guest_path": "/etc/nginx/templates/lemmy/config.hjson.template",
+          "raw_value": "ewogIGhvc3RuYW1lOiAiJHtMRU1NWV9IT1NUTkFNRX0iCiAgYmluZDogIjEyNy4wLjAuMSIKICBkYXRhYmFzZTogewogICAgdXJpOiAicG9zdGdyZXNxbDovL2xlbW15OiR7UE9TVEdSRVNfUEFTU1dPUkR9QDEyNy4wLjAuMTo1NDMyL2xlbW15IgogICAgcG9vbF9zaXplOiA1CiAgfQogIHBpY3RyczogewogICAgdXJsOiAiaHR0cDovLzEyNy4wLjAuMTo4MDgwLyIKICAgIGFwaV9rZXk6ICIke1BJQ1RSU19BUElfS0VZfSIKICB9CiAgJHtMRU1NWV9FTUFJTH0KfQo="
+        },
+        {
+          "guest_path": "/etc/nginx/conf.d/default.conf",
+          "raw_value": "bWFwICIkcmVxdWVzdF9tZXRob2Q6JGh0dHBfYWNjZXB0IiAkbGVtbXlfb3JfdWkgewogIGRlZmF1bHQgImh0dHA6Ly8xMjcuMC4wLjE6MTIzNCI7CiAgIn5eKD86R0VUfEhFQUQpOi4qP2FwcGxpY2F0aW9uLyg/OmFjdGl2aXR5fGxkKVwranNvbiIgImh0dHA6Ly8xMjcuMC4wLjE6ODUzNiI7CiAgIn5eKD8hKEdFVHxIRUFEKSkuKjoiICJodHRwOi8vMTI3LjAuMC4xOjg1MzYiOwp9CgpzZXJ2ZXIgewogIGxpc3RlbiA4MDAwOwogIHNlcnZlcl90b2tlbnMgb2ZmOwogIGFic29sdXRlX3JlZGlyZWN0IG9mZjsKICBjbGllbnRfbWF4X2JvZHlfc2l6ZSAyMG07CgogIHByb3h5X2h0dHBfdmVyc2lvbiAxLjE7CiAgcHJveHlfc2V0X2hlYWRlciBIb3N0ICRodHRwX2hvc3Q7CiAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkaHR0cF94X2ZvcndhcmRlZF9wcm90bzsKICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciAkaHR0cF9mbHlfY2xpZW50X2lwOwoKICBsb2NhdGlvbiAvIHsKICAgIHByb3h5X3Bhc3MgJGxlbW15X29yX3VpOwogICAgcmV3cml0ZSBeKC4rKS8rJCAkMSBwZXJtYW5lbnQ7CiAgfQoKICBsb2NhdGlvbiA9IC8ud2VsbC1rbm93bi9zZWN1cml0eS50eHQgewogICAgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjEyMzQ7CiAgfQoKICBsb2NhdGlvbiB+IF4vKGFwaXxwaWN0cnN8ZmVlZHN8bm9kZWluZm98XC53ZWxsLWtub3dufHZlcnNpb258c2l0ZW1hcFwueG1sKSB7CiAgICBwcm94eV9wYXNzIGh0dHA6Ly8xMjcuMC4wLjE6ODUzNjsKICB9Cn0K"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "nc",
+              "-z",
+              "127.0.0.1",
+              "8000"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 30,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

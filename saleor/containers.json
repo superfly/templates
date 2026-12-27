@@ -3,6 +3,7 @@
     {
       "name": "api",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [
         {
           "name": "postgres",
@@ -43,6 +44,7 @@
     {
       "name": "worker",
       "image": "ghcr.io/saleor/saleor:3.23.56@sha256:17896fcbc27764150c6a881a67ec9d657ac332a6d319a5f7e6a7924a5d0a5056",
+      "restart": { "policy": "always" },
       "cmd": [
         "celery",
         "-A",
@@ -84,6 +86,7 @@
     {
       "name": "dashboard",
       "image": "ghcr.io/saleor/saleor-dashboard:3.23.47@sha256:19eb2f6bb231e5dea4c60efd6562a7c9bf53cfbfcf0b894ea0ee83e935624c74",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/nginx/conf.d/default.conf",
@@ -94,6 +97,7 @@
     {
       "name": "postgres",
       "image": "docker.io/library/postgres:16.16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+      "restart": { "policy": "always" },
       "env": {
         "POSTGRES_USER": "saleor",
         "POSTGRES_INITDB_ARGS": "--data-checksums --auth-host=scram-sha-256 --set listen_addresses=127.0.0.1"
@@ -133,6 +137,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "depends_on": [
         {
           "name": "postgres",

@@ -41,32 +41,6 @@ For port 465, use `N8N_SMTP_PORT=465` and `N8N_SMTP_SSL=true`.
 
 **Any other secret needs one more edit.** A container gets only the secrets it lists, so also add the secret's name to the `secrets` of the `n8n` container, in `containers.json`, or on the `machine_config` line of `fly.toml` after a dashboard launch. Then run `fly deploy`.
 
-## Move an older install to the runner
-
-An install whose `fly.toml` has no `machine_config` line runs Code nodes inside n8n. It keeps working. To move it over:
-
-1. Back up the database: `fly mpg backup create <cluster id>`.
-2. Get the app's `fly.toml`. If you launched from the dashboard, run `fly config save -a <app>` in an empty folder.
-3. Copy this folder's `containers.json` next to `fly.toml`. Run `fly secrets list -a <app>`, and make the `n8n` container's `secrets` match it: add each secret you set yourself, and delete each `N8N_SMTP_` line your app has no secret for. n8n stops getting any secret you leave out.
-4. In `fly.toml`, add these lines above the first `[section]`:
-
-   ```toml
-   container = "n8n"
-   machine_config = "containers.json"
-   swap_size_mb = 512
-   ```
-
-   Add these to `[env]`:
-
-   ```toml
-   N8N_RUNNERS_MODE = "external"
-   N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT = "0"
-   ```
-
-   Then replace the `image` line with the one in this folder's `fly.toml`.
-5. Create the runner's token: `fly secrets set --stage N8N_RUNNERS_AUTH_TOKEN=$(openssl rand -hex 32) -a <app>`. Without it, the deploy fails and the old version keeps running.
-6. Run `fly deploy`.
-
 ## Known limits
 
 - **Never change `N8N_ENCRYPTION_KEY`.** n8n can't read its saved credentials without it.

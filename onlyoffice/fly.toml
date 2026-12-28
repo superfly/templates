@@ -28,7 +28,7 @@ kill_timeout = "300s"
   timeout = "5s"
   grace_period = "180s"
 
-[mounts]
+[[mounts]]
   source = "data"
   destination = "/var/lib/onlyoffice"
   initial_size = "3gb"

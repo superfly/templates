@@ -24,7 +24,7 @@ copy = '''fly ssh console -a ${app.name} --container backend -C "sh -c 'cd /conv
 [[steps]]
 title = "Open the dashboard"
 text = "Paste the admin key to sign in. You see your tables, functions, files and logs there."
-link = "${app.url}:6791"
+link = "https://${app.host}:6791"
 link_text = "Open the dashboard"
 
 [[steps]]

@@ -19,7 +19,7 @@ Slack is the one everybody knows, with a huge app directory and calls built in. 
 
 ### Zulip vs Mattermost
 
-Mattermost looks and works much like Slack, on your own server, with playbooks for incidents in its paid plans. People feel at home in it on the first day. Zulip takes a day longer to learn, and pays that back each time somebody catches up. Pick Mattermost if you want Slack's layout. Pick Zulip if you want calmer reading. Fly.io has a template for each.
+Mattermost looks and works much like Slack, on your own server. People feel at home in it on the first day. Zulip takes a day longer to learn, and pays that back each time somebody catches up. Pick Mattermost if you want Slack's layout. Pick Zulip if you want calmer reading. Fly.io has a template for each.
 
 ### Zulip vs Microsoft Teams
 

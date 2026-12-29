@@ -4,7 +4,7 @@ This template runs CWA on Fly.io with a disk for your books and an HTTPS address
 
 ## What you can do with Calibre-Web Automated
 
-- **Stop sorting books by hand.** Drag in your downloads. CWA reads 45 formats, converts what needs converting, finds the title, author, series and cover, and writes them into the file.
+- **Stop sorting books by hand.** Drag in your downloads. CWA reads 45 formats and converts what needs converting. Turn on one switch, and it also looks up a missing author, series or cover online and writes it into the file.
 - **Send a new novel to your Kindle.** CWA can email a book to your e-reader from its page, or send each new one by itself. Before it does, it repairs the faults that make Amazon turn a file away.
 - **Give your Kobo a library of its own.** Point the Kobo at your address once. It then downloads your books, shows your shelves as collections and sends your page and highlights back, with no change to its software.
 - **Pick up on another screen.** Read a chapter in the browser and carry on in KOReader or on the Kobo, at the same place.
@@ -15,7 +15,7 @@ This template runs CWA on Fly.io with a disk for your books and an HTTPS address
 
 ### Calibre-Web Automated vs Calibre-Web
 
-Calibre-Web puts an existing Calibre library on the web, where you can browse, read, edit and send books. CWA grew out of it, keeps those features and adds the automation: a folder that imports whatever lands in it, conversion, Kindle repairs, and sync with KOReader. Pick Calibre-Web if you do the sorting in desktop Calibre and want a light window onto it. Pick Calibre-Web Automated if you want the server to do the sorting.
+Calibre-Web puts an existing Calibre library on the web, where you can browse, read, edit and send books. CWA grew out of it, keeps those features and adds the automation: a folder that imports and converts whatever lands in it, Kindle repairs, and sync with KOReader. Pick Calibre-Web if you do the sorting in desktop Calibre and want a light window onto it. Pick Calibre-Web Automated if you want the server to do the sorting.
 
 ### Calibre-Web Automated vs Calibre
 
@@ -40,9 +40,10 @@ This template runs Calibre-Web Automated on one VM that stays on, which Fly.io c
 ## After you deploy
 
 1. Open the app, sign in with the default login that the deploy's steps show, and set your own password right away.
-2. Drag in a few books on the Upload page and watch them land on the shelf.
-3. Turn on Kobo or KOReader sync in the settings, or add your Kindle's email address to your profile.
-4. Add an account for each person who reads with you.
+2. Turn on **Fetch metadata for new books** under Settings > Metadata, so CWA fills in what a file doesn't say.
+3. Drag in a few books on the Upload page and watch them land on the shelf.
+4. Turn on Kobo or KOReader sync in the settings, or add your Kindle's email address to your profile.
+5. Add an account for each person who reads with you.
 
 The deploy notes below cover copying in a folder of books, updates, backups and more room.
 
@@ -54,7 +55,7 @@ Yes. It is open source under the GPL-3.0 license, with no paid tier and no limit
 
 ### How much does it cost to self-host Calibre-Web Automated?
 
-{cost} The software costs nothing, so that covers one Machine and a Volume the size of your collection.
+{cost} The software costs nothing. The price covers one Machine and a Volume for a starter collection, and a bigger Volume adds to it.
 
 ### What are the alternatives to Calibre-Web Automated?
 
@@ -66,15 +67,15 @@ Yes, by email. Add your Kindle's address to your profile, connect a mail account
 
 ### Does it work with a Kobo?
 
-Yes, with the software the Kobo came with. An admin turns on Kobo sync, and you change one line in a settings file on the Kobo over USB. Books, shelves, your place and your highlights then sync over Wi-Fi.
+Yes, with the software the Kobo came with. An admin turns on Kobo sync, and you change one line in a settings file on the Kobo over USB. Books, shelves, your place and your highlights then sync over Wi-Fi. If you still buy from the Kobo store, the admin also turns on the setting that keeps the store working.
 
 ### Can I use the Calibre library I already have?
 
-Yes. CWA works on the same library that desktop Calibre does, so you can also take the folder back to Calibre at any time. You can start with an empty library and drop your books in, and CWA files them for you.
+Yes. CWA works on the same library that desktop Calibre does, so you can also take the folder back to Calibre at any time. You can copy the whole folder in and keep your tags and series, or start empty and drop your books in.
 
 ### Is my library private?
 
-Nobody sees a cover or a page without an account, and only an admin can add people unless you turn on registration. Change the default password as your first step, because that login is the same on every new install. Once a day the app asks its makers' server for the newest version, and one switch in the settings stops that.
+Nobody sees a cover or a page without an account, and only an admin can add people unless you turn on registration. Change the default password as your first step, because that login is the same on every new install. Once a day the app asks its makers' server for the newest version, and one switch in the settings stops that. If you turn on the search for book details, CWA asks services such as Google Books and Amazon about each new title.
 
 ### Can I use my own domain?
 

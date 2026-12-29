@@ -1,0 +1,46 @@
+container = "zulip"
+machine_config = "containers.json"
+swap_size_mb = 2048
+kill_timeout = "60s"
+
+[build]
+  image = "ghcr.io/zulip/zulip-server:13.5-0@sha256:1c928100b3e7744ab34da01418dbf8529a2403188ad4d7e1c5bc20792cf95fa6"
+
+[deploy]
+  wait_timeout = "15m"
+
+[env]
+  # Not 127.0.0.1: for that address, Zulip makes a password that Valkey doesn't know.
+  SETTING_REDIS_HOST = "localhost"
+  SETTING_EMAIL_PORT = "587"
+  SETTING_EMAIL_USE_TLS = "True"
+  SETTING_ADD_TOKENS_TO_NOREPLY_ADDRESS = "False"
+  LOADBALANCER_IPS = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
+  # The daily dump uses pg_dump 14, which refuses Postgres 18.
+  AUTO_BACKUP_ENABLED = "False"
+  CONFIG_application_server__queue_workers_multiprocess = "false"
+
+[[mounts]]
+  source = "zulip_data"
+  destination = "/zulip-data"
+  initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "100gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "15s"
+    timeout = "10s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "3gb"

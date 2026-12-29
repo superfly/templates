@@ -7,13 +7,6 @@ logo = "logo.svg"
 website = "https://saleor.io"
 source = "https://github.com/saleor/saleor"
 
-[inputs.RSA_PRIVATE_KEY]
-label = "Signing key"
-type = "password"
-required = true
-max_bytes = 4096
-help = "Run this in a terminal on macOS or Linux, and paste the one line that it prints: echo $(openssl genrsa 2048 2>/dev/null)"
-
 [inputs.DJANGO_SUPERUSER_EMAIL]
 label = "Your email address"
 type = "email"
@@ -23,6 +16,7 @@ help = "You sign in to the dashboard with it."
 [secrets]
 DJANGO_SUPERUSER_PASSWORD = "${random:24}"
 SECRET_KEY = "${random:50}"
+RSA_PRIVATE_KEY = "${rsa_pem:2048}"
 DB_PASSWORD = "${random:32}"
 # The Postgres image sets PGDATA. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
 PGDATA = "/app/media/postgres"

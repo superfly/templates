@@ -2,21 +2,11 @@
 
 [Saleor](https://saleor.io) is an open-source headless commerce platform, with a GraphQL API and a dashboard for staff. This template runs Saleor 3.23.56 with its dashboard, background worker, Postgres and Valkey in one Machine.
 
-## Before you deploy
-
-Saleor signs every login with an RSA key that only you have, and it doesn't start without one. Run this in a terminal on macOS or Linux, and paste the one line that it prints as the **Signing key**:
-
-```
-echo $(openssl genrsa 2048 2>/dev/null)
-```
-
-Keep a copy in your password manager. With a new key, everyone has to sign in again.
-
 ## What it creates
 
 - **One Machine:** `shared-cpu-4x` with 2 GB and 1 GB of swap, always on. It has five containers: `api`, `worker` (background jobs), `dashboard` (nginx, which also serves the images), `postgres` (products, customers and orders) and `valkey` (the job queue and the cache). Postgres and Valkey listen on `127.0.0.1` only, so nothing outside the Machine can reach them.
 - **One volume:** 10 GB at `/app/media`, for the product images, and for the database and the job queue in `postgres`. nginx never serves that folder. The volume grows by 1 GB each time it is 80% full, up to 50 GB. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Generated secrets,** such as `DJANGO_SUPERUSER_PASSWORD`, your first password. Only nginx answers on the public address.
+- **Generated secrets,** such as `DJANGO_SUPERUSER_PASSWORD`, your first password, and `RSA_PRIVATE_KEY`, the key that signs every login. Only nginx answers on the public address.
 
 Destroying the app deletes the volume, with the whole shop.
 
@@ -88,20 +78,27 @@ Your storefront talks to `https://<app>.fly.dev/graphql/`. Saleor's [Next.js sto
   ```
 
 - **Postgres and Valkey** are in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Stay on Postgres 16: a new major version can't read the old files.
+- **Replace the signing key** if someone else gets it. This makes a new one and restarts the shop, and everyone signs in again:
+
+  ```sh
+  { printf 'RSA_PRIVATE_KEY="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048; echo '"""'; } | fly secrets import -a <app>
+  ```
+
 - **Your own domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Replace `<app>.fly.dev` with the domain under `[env]` in `fly.toml`, and run `fly deploy`.
 
 ## Troubleshooting
 
 - **"Internal Server Error" on a new shop, or a sign-in that fails.** The database has no tables yet. Run the first command in [First sign-in](#first-sign-in).
-- **The deploy never gets healthy, and `fly logs` names `RSA_PRIVATE_KEY` or a `PEM private key`.** The key is missing or cut off. Make a new one with the command above, and set it: `fly secrets set RSA_PRIVATE_KEY="$(openssl genrsa 2048 2>/dev/null)" -a <app>`. That restarts the shop too.
 - **You lost your password.** Run `fly ssh console -a <app> --container api -C "python /app/manage.py changepassword <email>"`, and type a new one twice. The terminal shows it while you type.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 25, 2026 | v0.5.42 | `iad` | 43 s |
+| Dec 29, 2026 | v0.5.43 | `iad` | 1 min |
 
-The first setup command took another 4 to 5 minutes. Tested: the setup, also after a cut connection, a sign-in, an uploaded image, 300 waiting jobs that were all still there after Valkey was killed and after a restart, a dump and its restore, an update from 3.23.40, and the load above.
+The first setup command took another 3 to 5 minutes. With the generated signing key, a sign-in gave a token, and the public key at `/.well-known/jwks.json` verified it. The same was true after the key was replaced.
+
+Tested on Dec 25, 2026: the setup, also after a cut connection, a sign-in, an uploaded image, 300 waiting jobs that were all still there after Valkey was killed and after a restart, a dump and its restore, an update from 3.23.40, and the load above.
 
 The logo is [`safari-pinned-tab.svg`](https://github.com/saleor/saleor-dashboard/blob/3.23.47/public/favicons/safari-pinned-tab.svg) from Saleor's dashboard repo.

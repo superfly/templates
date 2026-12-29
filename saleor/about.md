@@ -36,13 +36,7 @@ With your own copy there is no plan and no fee on your orders. You get the same 
 
 This template runs Saleor on one VM that stays on, which Fly.io calls a Machine. The API, the dashboard and the background worker run side by side. Postgres holds your products, customers and orders, and Valkey, which works like Redis, holds the queue of background jobs. They run on the same Machine. The database and your product images are on a disk, which Fly.io calls a Volume.
 
-**One thing to do before you deploy: make a signing key.** Saleor signs every login with an RSA key that only you have. Run this in a terminal on macOS or Linux, and paste the one line that it prints into the form:
-
-```
-echo $(openssl genrsa 2048 2>/dev/null)
-```
-
-**And one thing to do right after: run the setup command.** Until you do, the shop answers with errors, because its database has no tables. The first step gives you the command, ready to copy.
+**One thing to do right after you deploy: run the setup command.** Until you do, the shop answers with errors, because its database has no tables. The first step gives you the command, ready to copy.
 
 The dashboard and the API share one address with HTTPS. Your storefront can run anywhere, on Fly.io or not, and talk to that address.
 
@@ -90,7 +84,7 @@ Shopify, if you want no servers and a ready theme. WooCommerce, if your site run
 
 ## Deploy Saleor on Fly.io
 
-Make the signing key, deploy the template, and add one product. Then ask the API for it from your storefront, and you have the first page of your shop.
+Deploy the template, run the setup command, and add one product. Then ask the API for it from your storefront, and you have the first page of your shop.
 
 ## Links
 

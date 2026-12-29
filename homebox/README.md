@@ -22,7 +22,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **512 MB, not 256 MB.** Each sign-in and sign-up hashes the password with 64 MB of memory. At 256 MB, a few failed sign-ins in a row used all the memory and the Machine stopped answering until a restart. At 512 MB, under 10 searches at a time for a minute, 380 MB stayed free with no failures.
 - **Visitors share one address.** Homebox sees Fly.io's proxy in place of each visitor, so all visitors share its sign-in limit: after 5 failed sign-ins in a minute from anyone, sign-in fails for everyone for 10 seconds to 5 minutes. Homebox's `trust_proxy` setting would read `X-Real-IP` or the first address in `X-Forwarded-For`, which a visitor can write, so it stays off.
 - **No email.** Password resets and notices by email need SMTP settings (`HBOX_MAILER_*`).
-- **Keep the swap and `GOMEMLIMIT`.** `GOMEMLIMIT` makes Homebox free the memory of each sign-in sooner. Without both, ten sign-ins at the same moment ran the Machine out of memory. With both, the Machine stays up and six at once work. Of ten at once, some can fail, because Homebox drops an answer that takes more than 10 seconds. Those people can sign in again soon after. If you raise `memory` to 1 GB, raise `GOMEMLIMIT` to `800MiB`.
+- **Keep the swap and `GOMEMLIMIT`.** `GOMEMLIMIT` makes Homebox free the memory of each sign-in sooner. Without both, ten sign-ins at the same moment ran the Machine out of memory. With both, six at once worked every time. Ten at once need 640 MB, more than the Machine has, so they are slow, some can fail, and they can run it out of memory. It then restarts. For more people at once, set `memory` to `1gb` and `GOMEMLIMIT` to `800MiB`.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, sign-in through an identity provider, label printing, and an upgrade.
 
@@ -54,6 +54,6 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 The first account signed up, and an item with an attachment survived a restart and a redeploy. A stranger's sign-up worked before `HBOX_OPTIONS_ALLOW_REGISTRATION=false` and got a 403 after it.
 
-The swap and `GOMEMLIMIT` were added on Dec 29. With them, six sign-ins at the same moment all worked. The Machine stayed up in four rounds of ten at once: 5, 9 and 10 worked in three of them, and in the other none got an answer in 25 seconds.
+The swap and `GOMEMLIMIT` were added on Dec 29. With them, six sign-ins at the same moment worked every time. In four rounds of ten at once, 5, 9 and 10 worked in three of them, and in the other none got an answer in 25 seconds. With 1 GB and `800MiB`, three rounds of ten all worked.
 
 The logo is [`frontend/public/favicon.svg`](https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/frontend/public/favicon.svg) from the Homebox repo.

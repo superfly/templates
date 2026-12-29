@@ -27,7 +27,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Known limits
 
 - **512 MB is the size.** Ten clients that each asked for a summary without a pause got 1,362 answers in a minute, with none failed and at least 370 MB free. At 256 MB, the same load left 5 MB free and the Machine stopped answering for more than 5 minutes.
-- **Keep the swap and `GOMEMLIMIT`.** Each sign-in uses 64 MB for a moment, and `GOMEMLIMIT` makes Wakapi free it sooner. Without both, ten sign-ins at the same moment ran the Machine out of memory, and all ten failed. With both, all ten work, but take about 30 seconds. If you raise `memory` to 1 GB, raise `GOMEMLIMIT` to `800MiB`.
+- **Keep the swap and `GOMEMLIMIT`.** Each sign-in uses 64 MB for a moment, and `GOMEMLIMIT` makes Wakapi free it sooner. Without both, ten sign-ins at the same moment ran the Machine out of memory, and all ten failed. With both, six at once take less than a second. Ten at once need 640 MB, more than the Machine has, so they are slow, some can fail, and they can run it out of memory. It then restarts. For more people at once, set `memory` to `1gb` and `GOMEMLIMIT` to `800MiB`.
 - **One Machine only.** The data is in SQLite on one volume.
 - **Sign-in limits are per visitor address.** After 10 tries in a minute, that address gets a 429 until the minute ends. `WAKAPI_TRUST_REVERSE_PROXY_IPS` in `fly.toml` lists Fly.io's addresses, so that Wakapi finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **The image has no shell,** so `fly ssh console` can't run commands in it.
@@ -62,6 +62,6 @@ The admin signed up and signed in, a heartbeat sent with the API key was kept af
 
 On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 
-The swap and `GOMEMLIMIT` were added on Dec 29. With them, six sign-ins at the same moment took less than a second, and three rounds of ten at once all worked. Sign-up, turning sign-up off and a heartbeat with the API key worked again.
+The swap and `GOMEMLIMIT` were added on Dec 29. With them, six sign-ins at the same moment took less than a second, and three rounds of ten at once all worked, but took 25 to 30 seconds each. With 1 GB and `800MiB`, ten at once took 2 seconds. Sign-up, turning sign-up off and a heartbeat with the API key worked again.
 
 The logo is [`static/assets/images/icon.svg`](https://github.com/muety/wakapi/blob/d7437571287ef0e54f4bd77ef876cf14192f8146/static/assets/images/icon.svg) from the Wakapi repo.

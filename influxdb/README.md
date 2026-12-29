@@ -99,7 +99,7 @@ fly secrets set INFLUXDB3_AUTH_TOKEN="<new token>" -a <app>
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 29, 2026 | v0.5.43 | `iad` | 20 s |
+| Dec 29, 2026 | v0.5.43 | `iad` | 40 s |
 
 Requests with no token asked for a new admin token and for the list of databases, again and again. All were refused, from the first answer after the launch, through a restart and through a deploy. The generated token wrote and read data, and after `--regenerate` only the new one worked.
 

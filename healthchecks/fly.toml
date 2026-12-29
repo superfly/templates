@@ -1,3 +1,5 @@
+swap_size_mb = 512
+
 [build]
   image = "docker.io/healthchecks/healthchecks:v5.1@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b"
 

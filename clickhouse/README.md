@@ -68,14 +68,15 @@ fly ssh sftp get /var/lib/clickhouse/backups/app.zip clickhouse-$(date +%F-%H%M)
 fly ssh console -C "rm /var/lib/clickhouse/backups/app.zip"
 ```
 
-  The file needs room on the volume until you remove it, and a second backup with the same name is refused. Users aren't in it. Fly.io's daily snapshots, kept 5 days, are a second copy.
+  The file needs room on the volume until you remove it. If ClickHouse answers `BACKUP_ALREADY_EXISTS`, an earlier `app.zip` is still on the server: run the last line to delete it, then all three again. Users aren't in it. Fly.io's daily snapshots, kept 5 days, are a second copy.
 - **Restore on a new server:** put the file in place, remove the empty database, and restore. In the second line, put the name of your backup file:
 
 ```sh
-fly ssh console -C "mkdir -p /var/lib/clickhouse/backups"
-fly ssh sftp put clickhouse-<date>.zip /var/lib/clickhouse/backups/app.zip
-fly ssh console -C "clickhouse-client -q \"DROP DATABASE app SYNC\""
-fly ssh console -C "clickhouse-client -q \"RESTORE DATABASE app FROM File('app.zip')\""
+fly ssh console -C "install -d -o clickhouse -g clickhouse /var/lib/clickhouse/backups" && \
+fly ssh sftp put clickhouse-<date>.zip /var/lib/clickhouse/backups/app.zip && \
+fly ssh console -C "clickhouse-client -q \"DROP DATABASE app SYNC\"" && \
+fly ssh console -C "clickhouse-client -q \"RESTORE DATABASE app FROM File('app.zip')\"" && \
+fly ssh console -C "rm /var/lib/clickhouse/backups/app.zip"
 ```
 
 - **Update:** make a backup, change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Stay on 26.8 for fixes only, and go to the next LTS release when it is out.

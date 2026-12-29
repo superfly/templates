@@ -15,7 +15,7 @@ This template runs GlitchTip on Fly.io with its own Postgres database, a disk fo
 
 ### GlitchTip vs Sentry
 
-Sentry does more: session replay, profiling, cron monitoring and an AI agent that looks for the cause. It also bills by how much you send, and a busy week or a noisy bug can use up the plan. GlitchTip keeps to errors, performance, logs and uptime, uses the same SDKs, and has no quota when you run it yourself. Pick Sentry if you want replays and the deepest tools. Pick GlitchTip if you want to know what broke, for a fixed cost.
+Sentry does more: session replay, profiling, cron monitoring and an AI agent that looks for the cause. Its free plan is for one person, and the paid plans bill by how much you send, so a busy week or a noisy bug can use up the plan. GlitchTip keeps to errors, performance, logs and uptime, uses the same SDKs, and has no quota when you run it yourself. Pick Sentry if you want replays and the deepest tools. Pick GlitchTip if you want to know what broke, for a fixed cost.
 
 ### GlitchTip vs self-hosted Sentry
 
@@ -29,7 +29,7 @@ Rollbar is a hosted error tracker with a free plan, good grouping and links betw
 
 GlitchTip's makers run a hosted version, with a free plan for side projects and paid plans by the number of events. They look after the server, and the paid plans come with support. See [GlitchTip's pricing](https://glitchtip.com/pricing).
 
-Self-hosting gives you the same features with no limit on events, projects or people. It normally means a server, a database, a job queue, storage for files, HTTPS and someone who notices when it stops. This template prepares all of that. If GlitchTip helps you, its makers ask for a small donation, which pays for their work.
+Self-hosting gives you the same features with no limit on events, projects or people. It normally means a server, a database, a job queue, storage for files, HTTPS and someone who notices when it stops. This template prepares all of that. If GlitchTip helps you, its makers ask for an optional monthly donation for each user, which pays for their work.
 
 ## Hosting GlitchTip on Fly.io
 
@@ -41,7 +41,7 @@ This template runs GlitchTip and its Postgres database side by side on one VM th
 - **Strangers can't join.** Sign-ups close as soon as you have your account, so nobody else can look for your stack traces.
 - **One small bill.** GlitchTip, its database and its files share one Machine and one Volume, so there is no second service to pay for.
 - **Errors point to the visitor, not the proxy.** The template tells GlitchTip which proxies to trust, a setting that is easy to miss behind any proxy.
-- **It holds up when everything breaks at once.** That is when an error tracker matters most, so this template is tuned for it: a flood of reports waits its turn, and GlitchTip keeps answering.
+- **It holds up when everything breaks at once.** That is when an error tracker matters most, so this template is tuned for it: a burst of reports waits its turn, and GlitchTip stays up.
 
 ## After you deploy
 
@@ -72,7 +72,7 @@ Yes, that is how it receives errors. Install the Sentry SDK for your language, s
 
 ### How do I move from Sentry to GlitchTip?
 
-Make a project in GlitchTip and replace the DSN in your app's settings. New errors arrive in GlitchTip from the next deploy. Old issues stay in Sentry, so many teams keep both for a few weeks.
+Make a project in GlitchTip and replace the DSN in your app's settings. New errors arrive in GlitchTip from the next deploy. Old issues stay in Sentry, so keep your account there until you no longer need them.
 
 ### How long does GlitchTip keep errors?
 
@@ -80,11 +80,11 @@ For 90 days, and you can change it with one setting. GlitchTip deletes older dat
 
 ### Can my team use it?
 
-Yes, with no charge for each person. Open sign-ups for a moment, send each teammate an invitation link, and close them again.
+Yes, with no charge for each person. Open sign-ups, send each teammate an invitation link, and close sign-ups again when everyone has joined.
 
 ### Is my data safe?
 
-It is on a Volume that is encrypted at rest, and Fly.io takes a snapshot of it every day. Error reports can hold personal details, so set your SDK to leave out what you don't need. GlitchTip can also remove passwords and card numbers before it saves them.
+It is on a Volume that is encrypted at rest, and Fly.io takes a snapshot of it every day. Error reports can hold personal details, so set your SDK to leave out what you don't need. GlitchTip can also remove passwords and card numbers before it saves them, once you turn that on.
 
 ## Deploy GlitchTip on Fly.io
 

@@ -26,7 +26,7 @@ link_text = "Create account"
 
 [[steps]]
 title = "Let your team in"
-text = "Nobody else can join while sign-ups are closed. This opens them. Invite people from Members, and close sign-ups again after."
+text = "Nobody else can join while sign-ups are closed. This opens them. Invite people from Members, and close sign-ups again when everyone has joined. The README has the command."
 copy = "fly secrets set ENABLE_USER_REGISTRATION=True -a ${app.name}"
 
 [targets]

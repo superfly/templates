@@ -18,14 +18,14 @@ machine_config = "containers.json"
   GLITCHTIP_EVENT_HOT_DAYS = "7"
   GLITCHTIP_LOG_HOT_DAYS = "7"
   # GlitchTip stalls when requests outnumber its database connections. With hard_limit instead, Fly.io's proxy answers some with a 502.
-  GRANIAN_BACKPRESSURE = "12"
+  GRANIAN_BACKPRESSURE = "20"
   # Granian counts an open connection against GRANIAN_BACKPRESSURE, also when it is idle.
   GRANIAN_HTTP1_KEEP_ALIVE = "false"
   # At INFO, the default, GlitchTip logs three lines a second while idle.
   LOG_LEVEL = "WARNING"
   MEDIA_ROOT = "/var/lib/postgresql/glitchtip/uploads"
   # Fly.io's proxy adds the app's own public address to X-Forwarded-For.
-  TRUSTED_PROXIES = "private,66.241.112.0/20,2a09:8280:1::/48"
+  TRUSTED_PROXIES = "private,66.241.124.0/23,2a09:8280:1::/48"
   # Empty means no Redis. Unset, GlitchTip looks for one at redis:6379.
   VALKEY_URL = ""
   VTASKS_CONCURRENCY = "4"

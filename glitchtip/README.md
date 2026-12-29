@@ -96,6 +96,8 @@ sentry-cli sourcemaps upload --release <release> dist
   fly apps restart <app>
   ```
 
+  If `pg_restore` fails, GlitchTip still has its current database. Before you try again, run `fly ssh console --container postgres -C "dropdb -U glitchtip --if-exists restored" && fly ssh console --container postgres -C "rm -f /tmp/glitchtip.dump"`.
+
 - **Update GlitchTip:** back up first, because GlitchTip changes its database when it starts, and the old image doesn't undo that. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the [changelog](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/CHANGELOG) before a new major version.
 - **Update Postgres:** change its `image` line in `containers.json`, and stay on version 18. After a dashboard launch, the containers are in the `machine_config` line of `fly.toml`.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, change `GLITCHTIP_DOMAIN` in `fly.toml` and deploy. New DSNs then use the new address, and the old one keeps working.

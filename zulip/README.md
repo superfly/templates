@@ -27,6 +27,8 @@ fly ssh console -a <app> --container zulip -C "/sbin/entrypoint.sh app:managepy 
 2. Open the link, name your organization, and keep **Use `<app>.fly.dev`** checked. The account that you make is the owner. Nobody can make an organization without such a link.
 3. Connect a mail server, then invite people.
 
+**Coming from Slack?** See [Zulip's import steps](https://zulip.com/help/import-from-slack). Import first, on a new server, because an import makes its own organization.
+
 ## Email
 
 Zulip confirms each new person's address by email, also when they come with an invite link. Until you connect a mail server, nobody can join by themselves. Get the details from an email service, then run:

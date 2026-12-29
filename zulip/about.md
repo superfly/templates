@@ -19,7 +19,7 @@ Slack is the one everybody knows, with a huge app directory and calls built in. 
 
 ### Zulip vs Mattermost
 
-Mattermost looks and works much like Slack, on your own server, with playbooks for incidents. People feel at home in it on the first day. Zulip takes a day longer to learn, and pays that back each time somebody catches up. Pick Mattermost if you want Slack's layout. Pick Zulip if you want calmer reading. Fly.io has a template for each.
+Mattermost looks and works much like Slack, on your own server, with playbooks for incidents in its paid plans. People feel at home in it on the first day. Zulip takes a day longer to learn, and pays that back each time somebody catches up. Pick Mattermost if you want Slack's layout. Pick Zulip if you want calmer reading. Fly.io has a template for each.
 
 ### Zulip vs Microsoft Teams
 
@@ -45,7 +45,7 @@ Zulip is more than one program, and that is the part that makes people give up o
 - **The cache is closed.** Zulip's cache has to be kept private, because whoever can write to it can run code in Zulip. Here only Zulip itself can reach it.
 - **Nobody else can claim your server.** The first organization needs a one-time link that only you can print.
 - **Close to your team.** Pick one of many regions, and keep your conversations in the part of the world you choose.
-- **One price for the whole team.** The bill follows the server, not the number of people, so guests and part-timers cost nothing extra.
+- **A bill that doesn't count heads.** Fly.io charges for the server, not the number of people, so guests and part-timers add nothing to it.
 
 ## After you deploy
 
@@ -64,21 +64,21 @@ Yes. Zulip is open source under the Apache 2.0 license, and a self-hosted server
 
 ### How much does it cost to self-host Zulip?
 
-{cost} The price covers the Machine and the disk that holds messages and files. It doesn't change when you invite more people, until they need a larger Machine. You also need a mail service, and many have a free plan that is enough for a small team.
+{cost} The price covers the Machine and the disk that holds messages and files. It doesn't change when you invite more people, until they need a larger Machine. Two things are outside this price. One is a mail service, and many have a free plan that is enough for a small team. The other is phone notifications, which Zulip sells per person to companies with more than 10 users.
 
 ### Can I import my Slack history?
 
-Yes. Zulip has import tools for Slack, Mattermost, Microsoft Teams and Rocket.Chat, which bring over channels, people and messages. Zulip's [help center](https://zulip.com/help/import-from-slack) explains the steps for Slack.
+Yes. Zulip has import tools for Slack, Mattermost, Microsoft Teams and Rocket.Chat, which bring over channels, people and messages. Zulip's [help center](https://zulip.com/help/import-from-slack) explains the steps for Slack. Import first, on a new server, because an import makes its own organization.
 
 ### Does Zulip have apps for phones and computers?
 
-Yes. There are [apps](https://zulip.com/apps/) for iPhone, Android, Windows, macOS and Linux. Type your own server's address when the app asks for the organization. It works in the browser too.
+Yes. There are [apps](https://zulip.com/apps/) for iPhone, Android, Windows, macOS and Linux. Type your own server's address when the app asks for the organization. It works in the browser too. Phones get notifications after you register the server with Zulip, and the deploy notes have the commands.
 
 ### Can Zulip make video calls?
 
 It adds a button that starts a call in another tool, such as Jitsi, Zoom or BigBlueButton. The link appears in the topic, so the notes and the call stay together.
 
-### Who can read our messages?
+### Who can read the messages?
 
 The messages are in your own database on an encrypted disk, and only people with an account in your organization can open Zulip. Private channels and direct messages show only to the people in them. Whoever runs the server can reach the database, as with any self-hosted app.
 

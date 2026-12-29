@@ -72,6 +72,7 @@ why = "Schedules and webhooks need n8n to keep running."
 | `storage` | string | no | A private bucket. The one value is `"tigris"`. | `"tigris"` |
 | `ipv4` | string | no | The app's public IPv4 address: `"shared"` (the default, free) or `"dedicated"` ($2 a month). See [Addresses](#addresses). | `"dedicated"` |
 | `[secrets]` | table of strings | no | App secrets, set before the first deploy. Never written to a file. | `KEY = "${random:32}"` |
+| `[secret_files]` | table of strings | no | Secrets that `fly.toml` writes to a file. See [Secret files](#secret-files). | `TOKEN_FILE = '{"token":"${secrets.TOKEN}"}'` |
 | `[env]` | table of strings | no | Settings added to `[env]` in the app's `fly.toml` at launch, once their values are filled in. The user can see and change them. | `URL = "${app.url}"` |
 | `[inputs.NAME]` | table | no | A value the user types at launch. See [Inputs](#inputs). | |
 | `[[steps]]` | list of tables | no | What the user does when the launch ends, in order. See [Steps](#steps). | |
@@ -174,6 +175,9 @@ A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. 
 |---|---|---|
 | `${random:N}` | N random letters and digits | yes |
 | `${hex:N}` | N random bytes, as 2N hex characters | yes |
+| `${rsa_pem:2048}` | A new RSA private key, as PKCS#8 PEM text that starts with `-----BEGIN PRIVATE KEY-----`. Also `3072` and `4096` | yes |
+| `${rsa_jwks:2048}` | A new RSA private key for RS256, as a JWKS on one line: `{"keys":[{…}]}`. Also `3072` and `4096` | yes |
+| `${vapid.private_key}`, `${vapid.public_key}` | The two halves of a new Web Push key pair, called VAPID keys: P-256, in base64url with no padding | yes |
 | `${app.name}` | The app's name | no |
 | `${app.host}` | `<name>.fly.dev` | no |
 | `${app.url}` | `https://<name>.fly.dev` | no |
@@ -188,10 +192,33 @@ A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. 
 | `${inputs.NAME}` | The value of an input called NAME. In a step's `copy` or `text` only | yes |
 
 - **A secret value goes only in `[secrets]`.** A value marked "Secret: yes" is an error in `[env]`. `[env]` ends up in `fly.toml`, and the deployment's record keeps that text.
+- **A key is a secret's whole value.** The `rsa_*` and `vapid.*` placeholders go in `[secrets]` only, with no text around them. The launch makes them right before it sets the secrets, and no step can show one: a step's `copy` that names one gives the command that reads it. Many apps make their own keys on the volume at the first start, so check that before you add one.
+- **Use both VAPID halves.** They come from one pair, and the public half goes in `[secrets]` too.
 - **On a Sprite,** `${app.url}` and `${app.host}` give the Sprite's address, the same as `PUBLIC_URL`.
 - **Text around a placeholder is allowed.** Libredesk's admin password must hold an uppercase letter, a lowercase letter, a digit and a symbol, so it is `"Ld1-${random:24}"`.
 - **Postgres means the direct address,** never a connection pooler. Some apps hold a session lock or prepare their queries, which a pooler breaks.
 - **`${secrets.NAME}` shows a value once.** A Fly.io secret can't be read back, so a step is the only place where the user sees a generated value, once, when the launch ends. After that, a `copy` that is only the secret shows the command that reads it: `fly ssh console -a <app> -C "printenv NAME"`. Inside other text, the step shows `<NAME>` in its place. Name a secret that the user needs to sign in, and nothing else.
+
+### Secret files
+
+Some apps read a secret from a file. `[secret_files]` holds the file's text, and `[[files]]` in `fly.toml` says where the file goes. InfluxDB reads its first admin token from a JSON file:
+
+```toml
+[secrets]
+INFLUXDB3_AUTH_TOKEN = "apiv3_${random:64}"
+
+[secret_files]
+ADMIN_TOKEN_FILE = '{"token":"${secrets.INFLUXDB3_AUTH_TOKEN}","name":"_admin"}'
+```
+
+```toml
+# fly.toml
+[[files]]
+  guest_path = "/etc/influxdb3/admin-token.json"
+  secret_name = "ADMIN_TOKEN_FILE"
+```
+
+Each entry becomes an app secret that holds the text in Base64, because a Machine expects that when a file comes from a secret. The text can hold `${secrets.NAME}` and no other placeholder. NAME is a value in `[secrets]` made of text, `${random:N}` and `${hex:N}`, so an input or a key can't go in a file. A step can't name a secret file: name the secret inside it.
 
 ## Inputs
 

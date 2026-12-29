@@ -260,7 +260,7 @@ The setup script gets each input as an environment variable, and `PUBLIC_URL`, t
 
 The script pins the Node or Python version that the app needs, and doesn't use the Sprite's own. In December 2026, Sprites 2, which new customers get, comes with Node 26 and Python 3.14, and Sprites 1 with Node 24 and Python 3.13. For Python, use `uv`, such as `uv venv --python 3.13`. For Node, download the version from [nodejs.org](https://nodejs.org/dist/) into the app's folder.
 
-If the install is slow, the script can start the app from a prebuilt image and install it only when the image can't be used. See [An image for a Sprite](CONTRIBUTING.md#an-image-for-a-sprite).
+If the install is slow, the Sprite can be created from an image that already has the app, and the script installs it only when it isn't there. See [An image for a Sprite](CONTRIBUTING.md#an-image-for-a-sprite).
 
 ## Steps
 

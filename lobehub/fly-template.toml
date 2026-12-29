@@ -14,6 +14,7 @@ storage = "tigris"
 [secrets]
 KEY_VAULTS_SECRET = "${random:43}="
 AUTH_SECRET = "${random:48}"
+JWKS_KEY = "${rsa_jwks:2048}"
 DATABASE_URL = "${postgres.url}"
 REDIS_URL = "${redis.url}"
 S3_ACCESS_KEY_ID = "${storage.access_key_id}"
@@ -31,14 +32,6 @@ type = "text"
 required = true
 help = "Your email address, or several with commas. Nobody else can make an account."
 
-[inputs.JWKS_KEY]
-label = "Signing key"
-type = "password"
-max_bytes = 8192
-help = "Optional. Turns on knowledge bases and image generation. On LobeHub's page, find JWKS_KEY, choose Generate and paste the result."
-link = "https://lobehub.com/docs/self-hosting/environment-variables/auth"
-link_text = "Make a LobeHub signing key"
-
 [inputs.OPENAI_API_KEY]
 label = "OpenAI API key"
 type = "password"
@@ -52,11 +45,6 @@ title = "Create your account"
 text = "Use the email address you entered."
 link = "${app.url}/signup"
 link_text = "Create account"
-
-[[steps]]
-title = "Turn on knowledge bases and image generation"
-text = "Skip this if you added a signing key. Make one with the Generate button in LobeHub's docs, under JWKS_KEY, and put it between the quotes."
-copy = "fly secrets set JWKS_KEY='' -a ${app.name}"
 
 [targets]
 recommended = "machine"

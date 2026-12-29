@@ -33,7 +33,7 @@ Self-hosting gives you the chat, the agents and the knowledge bases, with your o
 
 ## Hosting LobeHub on Fly.io
 
-This template runs LobeHub on one VM that stays on, which Fly.io calls a Machine, with no disk of its own. Chats, agents and knowledge bases are in a Postgres database on Fly.io's Managed Postgres, with vector search turned on. Uploaded files go to a private storage bucket from Tigris, straight from the browser. The launch generates the key that encrypts saved API keys and the one that signs sessions, and asks for the email addresses that may sign up. You can add an OpenAI key at launch, or any provider's key later.
+This template runs LobeHub on one VM that stays on, which Fly.io calls a Machine, with no disk of its own. Chats, agents and knowledge bases are in a Postgres database on Fly.io's Managed Postgres, with vector search turned on. Uploaded files go to a private storage bucket from Tigris, straight from the browser. The launch generates the keys that encrypt saved API keys, sign sessions and turn on knowledge bases, and asks for the email addresses that may sign up. You can add an OpenAI key at launch, or any provider's key later.
 
 ## Why run LobeHub on Fly.io
 
@@ -47,8 +47,7 @@ This template runs LobeHub on one VM that stays on, which Fly.io calls a Machine
 
 1. Create your account with the email address you entered at launch.
 2. Say hello in a new chat, which answers right away if you gave an OpenAI key at launch. For another provider, open Settings, paste its API key and pick one of its models.
-3. To use knowledge bases and image generation, add a signing key as the second step shows. LobeHub's docs have a button that makes one.
-4. Make your first agent, and give it a file to read.
+3. Make your first agent, and give it a file to read.
 
 The deploy notes below cover updates, backups, adding people and your own domain.
 
@@ -80,7 +79,7 @@ Yes. Add their email addresses, or your company's whole domain, and each person 
 
 ### Is there a desktop or phone app?
 
-LobeHub has a desktop app that can connect to your own server once you add a signing key. There are apps for iPhone and Android too, but LobeHub's docs describe them only with its hosted version. On a phone, open your own site in the browser and add it to the home screen.
+LobeHub has a desktop app that can connect to your own server. There are apps for iPhone and Android too, but LobeHub's docs describe them only with its hosted version. On a phone, open your own site in the browser and add it to the home screen.
 
 ### Is my data safe?
 

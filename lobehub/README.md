@@ -8,9 +8,9 @@
 - **One Managed Postgres cluster** on the Developer plan, with the `vector` extension, for accounts, chats, agents and knowledge bases.
 - **One private Tigris bucket** for uploaded files.
 - **One Upstash Redis database** on the pay-as-you-go plan, for the sign-in to connected apps and for messages that wait while an agent works.
-- **Two generated secrets:** `KEY_VAULTS_SECRET`, which encrypts the provider keys that people save, and `AUTH_SECRET`, which signs sessions.
+- **Three generated secrets:** `KEY_VAULTS_SECRET`, which encrypts the provider keys that people save, `AUTH_SECRET`, which signs sessions, and `JWKS_KEY`, which signs the jobs that read files and make images. Keep `JWKS_KEY` private: anyone who has it can sign in as any user.
 
-It asks who can sign up, and takes an optional signing key and an optional OpenAI key.
+It asks who can sign up, and takes an optional OpenAI key.
 
 Destroying the app leaves Postgres, Redis and the bucket, which keep costing money until you destroy them too.
 
@@ -30,18 +30,9 @@ To let more people in, add their addresses, or a whole domain, separated by comm
 fly secrets set AUTH_ALLOWED_EMAILS=you@example.com,example.org -a <app>
 ```
 
-## Turn on knowledge bases and image generation
+## Knowledge bases
 
-LobeHub signs these jobs with an RSA key, `JWKS_KEY`. Chat and file uploads work without it. If you left the signing key empty at launch:
-
-1. Open [LobeHub's authentication settings](https://lobehub.com/docs/self-hosting/environment-variables/auth), find `JWKS_KEY` and choose Generate. Your browser makes the key.
-2. Set it, between single quotes:
-
-   ```
-   fly secrets set JWKS_KEY='{"keys":[...]}' -a <app>
-   ```
-
-Keep the key private: anyone who has it can sign in as any user. A knowledge base also needs an embedding model. LobeHub uses OpenAI's `text-embedding-3-small` unless you set another one in `DEFAULT_FILES_CONFIG`.
+A knowledge base needs an embedding model. LobeHub uses OpenAI's `text-embedding-3-small`, with the OpenAI key from the launch or from Settings, unless you set another one in `DEFAULT_FILES_CONFIG`.
 
 ## Known limits
 
@@ -69,7 +60,6 @@ Keep the key private: anyone who has it can sign in as any user. A knowledge bas
 
 ## Troubleshooting
 
-- **A file stays at "processing" in a knowledge base, and the logs say `JWKS_KEY environment variable is not set`.** Set the key as above, then start the file again.
 - **`EMAIL_NOT_ALLOWED` at sign-up.** The address isn't in `AUTH_ALLOWED_EMAILS`.
 - **`InvalidProviderAPIKey` in a chat.** The model's provider has no key, or a wrong one.
 - **Uploads fail in the browser.** `S3_ENABLE_PATH_STYLE = "1"` must stay in `[env]`.
@@ -78,9 +68,11 @@ Keep the key private: anyone who has it can sign in as any user. A knowledge bas
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 24, 2026 | v0.5.41 | `iad` | 1 min 33 s |
+| Dec 29, 2026 | v0.5.43 | `iad` | 1 min 37 s |
 
-The listed address made an account, and another address was refused. Without a signing key, a chat streamed its answer, and a file went straight to the bucket and downloaded unchanged. After the `JWKS_KEY` command, a knowledge base read the file and a search found it. With 2 GB, three 2 MB documents added at once finished in 46 seconds. The account, the files and the knowledge base survived a restart and redeploys. The AI provider was a stand-in for OpenAI's API.
+With the generated signing key, LobeHub read two files into searchable parts, and a search ranked the right one first. It refused a job signed with another key.
+
+Tested on Dec 24, 2026: the listed address made an account, and another address was refused. A chat streamed its answer, and a file went straight to the bucket and downloaded unchanged. With 2 GB, three 2 MB documents added at once finished in 46 seconds. The account, the files and the knowledge base survived a restart and redeploys. The AI provider was a stand-in for OpenAI's API in all these tests.
 
 The start model, Redis and `DATABASE_POOL_MAX` were added on Dec 25, 2026, after that test. On a new launch with them, healthy in 1 min 53 s, the first message got its answer with nothing chosen, and a file was read for a knowledge base. 31 clients at once read, wrote messages and added files with no errors. The chat and the files survived a restart (21 seconds) and a redeploy.
 

@@ -34,8 +34,18 @@ About $4.54 in Ashburn (`iad`): $4.39 for the Machine and $0.15 for the volume. 
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it. KitchenOwl changes its database when it starts, and the old image doesn't change it back.
-- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Check [KitchenOwl's own `wsgi.ini`](https://github.com/TomBursch/kitchenowl/commits/main/backend/wsgi.ini) for changes since 0.9.1, and make the same ones in this template's copy.
+- **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Check [KitchenOwl's own `wsgi.ini`](https://github.com/TomBursch/kitchenowl/commits/main/backend/wsgi.ini) for changes since 0.9.1, and make the same ones in this template's copy. After a dashboard launch, that copy is the `raw_value` under `[[files]]` in the saved `fly.toml`. Edit it there, or move its text into `wsgi.ini` and replace `raw_value` with `local_path = 'wsgi.ini'`.
 - **Keep a copy of your own.** Copy the database first, then the folder: `fly ssh console -C "python -c \"import sqlite3; sqlite3.connect('/data/database.db').backup(sqlite3.connect('/data/backup.db'))\""`, then `fly ssh sftp get -R /data kitchenowl`. `backup.db` is the safe copy of the database, and `upload` holds the photos.
+- **Restore that copy,** also into a new app from this template. It replaces everything in the app:
+
+```sh
+fly ssh sftp put kitchenowl/backup.db /data/restore.db
+fly ssh sftp put -R kitchenowl/upload /data/restore-upload
+fly ssh console -C "python -c \"import sqlite3; sqlite3.connect('/data/restore.db').backup(sqlite3.connect('/data/database.db'))\""
+fly ssh console -C "sh -c 'cp -r /data/restore-upload/. /data/upload/ && rm -r /data/restore-upload /data/restore.db'"
+fly apps restart <app>
+```
+
 - **Forgotten password:** run `fly ssh console -C "sh -c 'cd /usr/src/kitchenowl && gosu kitchenowl python manage.py'"`. Choose **Manage users**, **Update user**, type the username, and choose **Update password**.
 - **Your own domain:** run `fly certs add <domain>` and point its DNS at the app. Then type the new address in the phone apps.
 - **More space for photos:** `fly volumes extend <volume id> -s <GB>`.
@@ -51,6 +61,6 @@ About $4.54 in Ashburn (`iad`): $4.39 for the Machine and $0.15 for the volume. 
 |---|---|---|---|
 | Dec 28, 2026 | v0.5.41 | `iad` | 51 s |
 
-The launch ran in a development build of flyctl, and the rest in v0.5.41. The first visitor made the admin, and a second try was refused, as was a sign-in token made with the image's default key. A list, a recipe with a photo and an expense survived a redeploy and a restart. An item added in one session reached another in under a second. Another app in the organization couldn't connect to port 5000, also after the redeploy and the restart. 10 people at once for 35 seconds gave no errors, with about 250 MB free. The backup copy opened on a computer, and the management command started. Tested on Dec 25, before `wsgi.ini` was added: a browser, a recipe imported from a web page, and a password changed with the management command.
+The launch ran in a development build of flyctl, and the rest in v0.5.41. The first visitor made the admin, and a second try was refused, as was a sign-in token made with the image's default key. A list, a recipe with a photo and an expense survived a redeploy and a restart. An item added in one session reached another in under a second. Another app in the organization couldn't connect to port 5000, also after the redeploy and the restart. 10 people at once for 35 seconds gave no errors, with about 250 MB free. The backup copy opened on a computer, and the management command started. On Dec 29, a backup went into a second new app, and its user, list, recipe, photo and expense were all there. Tested on Dec 25, before `wsgi.ini` was added: a browser, a recipe imported from a web page, and a password changed with the management command.
 
 The logo is [`docs/docs/img/logo.png`](https://github.com/TomBursch/kitchenowl/blob/fce44b6e7200100d0258f46e1ac7ca2c2a059160/docs/docs/img/logo.png) from the KitchenOwl repo.

@@ -18,7 +18,7 @@ link_text = "Open KitchenOwl"
 
 [[steps]]
 title = "Get the phone app"
-text = "Install KitchenOwl from your app store, and type this address as the server."
+text = "Install KitchenOwl from your app store, and type ${app.url} as the server."
 link = "https://kitchenowl.org"
 link_text = "Find the apps"
 

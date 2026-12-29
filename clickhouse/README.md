@@ -64,16 +64,15 @@ GRANT SELECT ON app.* TO dashboard;
 
 ```sh
 fly ssh console -C "clickhouse-client -q \"BACKUP DATABASE app TO File('app.zip')\""
-fly ssh sftp get /var/lib/clickhouse/backups/app.zip
-fly ssh console -C "rm /var/lib/clickhouse/backups/app.zip"
+fly ssh sftp get /var/lib/clickhouse/backups/app.zip clickhouse-$(date +%F-%H%M).zip && fly ssh console -C "rm /var/lib/clickhouse/backups/app.zip"
 ```
 
   The file needs room on the volume until you remove it, and a second backup with the same name is refused. Users aren't in it. Fly.io's daily snapshots, kept 5 days, are a second copy.
-- **Restore on a new server:** put the file in place, remove the empty database, and restore.
+- **Restore on a new server:** put the file in place, remove the empty database, and restore. In the second line, put the name of your backup file:
 
 ```sh
 fly ssh console -C "mkdir -p /var/lib/clickhouse/backups"
-fly ssh sftp put app.zip /var/lib/clickhouse/backups/app.zip
+fly ssh sftp put clickhouse-<date>.zip /var/lib/clickhouse/backups/app.zip
 fly ssh console -C "clickhouse-client -q \"DROP DATABASE app SYNC\""
 fly ssh console -C "clickhouse-client -q \"RESTORE DATABASE app FROM File('app.zip')\""
 ```

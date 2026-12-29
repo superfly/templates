@@ -10,7 +10,7 @@
 
 The Sprite already has the `claude`, `codex` and `gemini` CLIs.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -43,9 +43,9 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your projects and paired browsers, but the server restarts, so a pairing link that you haven't used stops working.
-- **Back up:** push your branches to Git. Projects are in `~/work`, and Orca's own data is in `~/.orca-data`. To copy a folder to your computer, run `fly sprites file pull -s <sprite> -r work ./orca-work`.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your projects and paired browsers, but the server restarts, so a pairing link that you haven't used stops working.
+- **Back up:** push your branches to Git. Projects are in `~/work`, and Orca's own data is in `~/.orca-data`. To copy a folder to your computer, run `fly sprites file pull -o <org> -s <sprite> -r work ./orca-work`.
 
 ## Troubleshooting
 

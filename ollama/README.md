@@ -18,7 +18,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## First use
 
-1. Connect from your terminal, and leave it running: `fly sprites proxy -s <sprite> 11434`.
+1. Connect from your terminal, and leave it running: `fly sprites proxy -o <org> -s <sprite> 11434`.
 2. In a second terminal, ask the model a question:
 
    ```sh
@@ -27,7 +27,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 3. Point any Ollama client at `http://localhost:11434`, or any OpenAI client at `http://localhost:11434/v1`.
 
-To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -s <sprite>`).
+To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -o <org> -s <sprite>`).
 
 ## Known limits
 

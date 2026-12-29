@@ -177,6 +177,7 @@ A value in `[secrets]`, `[env]` or a step can hold text and these placeholders. 
 | `${app.name}` | The app's name | no |
 | `${app.host}` | `<name>.fly.dev` | no |
 | `${app.url}` | `https://<name>.fly.dev` | no |
+| `${org.slug}` | The slug of the organization that the template was deployed to. In a step only | no |
 | `${postgres.url}` | The full connection URL, with the password | yes |
 | `${postgres.host}`, `${postgres.port}`, `${postgres.user}`, `${postgres.database}` | One part of it | no |
 | `${postgres.password}` | The password | yes |
@@ -294,7 +295,7 @@ link_text = "Open Hermes Agent"
 | `link` | string | no | The URL that the step's button opens. |
 | `link_text` | string | with `link` | The button's text, such as `"Create account"`. |
 
-A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}` and `${app.url}`, and so can `text`. A `copy` and a `text` can also hold `${secrets.NAME}` and `${inputs.NAME}`, alone or inside other text. Write a `text` that is true with and without the values, because a later visit shows `<NAME>` in their place.
+A step has `copy` or `link`, not both. Both can hold `${app.name}`, `${app.host}`, `${app.url}` and `${org.slug}`, and so can `text`. A `copy` and a `text` can also hold `${secrets.NAME}` and `${inputs.NAME}`, alone or inside other text. Write a `text` that is true with and without the values, because a later visit shows `<NAME>` in their place.
 
 **A value inside a command on the Machine.** When a command on the Machine needs a secret or an input, write it as `$NAME` and let the Machine fill it in. HedgeDoc's step makes the first account with a generated password:
 

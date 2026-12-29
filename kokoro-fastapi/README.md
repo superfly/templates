@@ -18,7 +18,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## First use
 
-1. Connect from your terminal, and leave it running: `fly sprites proxy -s <sprite> 8880`.
+1. Connect from your terminal, and leave it running: `fly sprites proxy -o <org> -s <sprite> 8880`.
 2. Open `http://localhost:8880/web`, type some text, pick a voice and press **Generate**.
 
 Or call the API from a second terminal:
@@ -40,12 +40,12 @@ Anyone in your Fly.io organization can open it the same way.
 
 ## Update and back up
 
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It downloads the model again for the new version. The old version stays in `~/.local/lib/kokoro-fastapi-<old version>`: delete that folder when the new one works.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It downloads the model again for the new version. The old version stays in `~/.local/lib/kokoro-fastapi-<old version>`: delete that folder when the new one works.
 - **Back up:** the Sprite holds nothing of yours. Keep the audio files that you download.
 
 ## Troubleshooting
 
-- **`fly sprites proxy` says the port is in use.** Use another port, such as `fly sprites proxy -s <sprite> 18880:8880`, and open `http://localhost:18880/web`.
+- **`fly sprites proxy` says the port is in use.** Use another port, such as `fly sprites proxy -o <org> -s <sprite> 18880:8880`, and open `http://localhost:18880/web`.
 - **The setup script hangs at `uv venv`.** uv is asking the Sprite's own Python for 3.12. The script sets `UV_PYTHON_PREFERENCE=only-managed` so that uv uses its own Python; keep that line.
 
 ## Last tested

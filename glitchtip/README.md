@@ -105,7 +105,7 @@ sentry-cli sourcemaps upload --release <release> dist
 ## Troubleshooting
 
 - **`Only existing users may be invited`.** Sign-ups are closed. See "Add your team".
-- **You lost your password and have no mail server.** Set a new one: `fly ssh console -a <app> --container glitchtip -C "python /code/manage.py changepassword you@example.com"`. It asks for the password twice, and shows it as you type. If GlitchTip then says "Too many failed login attempts", wait 5 minutes.
+- **You lost your password and have no mail server.** Set a new one: `fly ssh console -a <app> --container glitchtip --pty -C "python /code/manage.py changepassword you@example.com"`. It asks for the password twice, and doesn't show it. If GlitchTip then says "Too many failed login attempts", wait 5 minutes.
 - **A stranger signed up before you.** Destroy the app and deploy the template again. It is still empty, so you lose nothing.
 - **Errors don't arrive.** Check that the DSN in your app has your app's address, and run `fly logs -a <app>`. The logs show warnings and errors only. For more, set `LOG_LEVEL = "INFO"` in `fly.toml` and deploy.
 - **`Timeout occurred while waiting for a slot to become available` in the logs.** Too many requests ran at once. Keep `GRANIAN_BACKPRESSURE` at 20. With the 8 background workers, that stays below the 30 database connections in `DATABASE_POOL_MAX_SIZE`.

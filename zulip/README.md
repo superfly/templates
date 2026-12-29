@@ -88,7 +88,7 @@ fly apps restart <app>
 - **The page doesn't open in the first minutes.** The first start builds the database, which takes 2 to 3 minutes. `fly checks list -a <app>` shows `passing` when it is ready.
 - **"Zulip needs to send email" at the top of the page.** No mail server is set. See Email.
 - **An invited person gets no email.** Run the test command in Email. It prints the mail server's answer, such as `Username and Password not accepted`.
-- **You lost the owner password and have no mail server.** Set a new one: `fly ssh console -a <app> --container zulip -C "sh -c 'yes \"<new password>\" | head -n 2 | /sbin/entrypoint.sh app:managepy change_password --realm= <email>'"`.
+- **You lost the owner password and have no mail server.** Set a new one: `fly ssh console -a <app> --container zulip --pty -C "/sbin/entrypoint.sh app:managepy change_password --realm= <email>"`. It asks for the password twice, and doesn't show it.
 
 ## Last tested
 

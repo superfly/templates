@@ -31,11 +31,11 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the documents, chats and settings, and builds the app again, so it takes a while.
-- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r anything-llm/server/storage ./storage` and `fly sprites file pull -s <sprite> anything-llm/server/.env .`. The first holds the documents and the database. The second holds the keys that read the saved data, so keep it private.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the documents, chats and settings, and builds the app again, so it takes a while.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -o <org> -s <sprite> -r anything-llm/server/storage ./storage` and `fly sprites file pull -o <org> -s <sprite> anything-llm/server/.env .`. The first holds the documents and the database. The second holds the keys that read the saved data, so keep it private.
 - **Change the password:** edit `AUTH_TOKEN` in `~/anything-llm/server/.env` on the Sprite, then run `sprite-env services restart http`.
-- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+- **Let your organization in:** run `fly sprites config update <sprite> -o <org> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

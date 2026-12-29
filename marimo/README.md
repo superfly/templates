@@ -27,11 +27,11 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle with 
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the notebooks and the password. It makes marimo's Python environment again, so install the packages that you added again.
-- **Back up:** keep `~/notebooks` in a Git repository, or copy it to your computer with `fly sprites file pull -s <sprite> -r notebooks ./notebooks`.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the notebooks and the password. It makes marimo's Python environment again, so install the packages that you added again.
+- **Back up:** keep `~/notebooks` in a Git repository, or copy it to your computer with `fly sprites file pull -o <org> -s <sprite> -r notebooks ./notebooks`.
 - **Change the password:** write the new one to `~/.config/marimo/password` on the Sprite, then run `sprite-env services restart http`.
-- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+- **Let your organization in:** run `fly sprites config update <sprite> -o <org> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

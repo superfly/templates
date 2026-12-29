@@ -39,10 +39,10 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 - **After a dashboard launch of a Machine,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot a Machine's volume before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Update a Machine:** change the date tag and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The `work` folder stays. Packages that you installed don't.
-- **Update a Sprite:** first run `fly sprites checkpoint create -s <sprite>`, which saves the whole disk. Then copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the notebooks and the token. It makes JupyterLab's Python environment again, so install the packages that you added again.
-- **Back up:** keep the `work` folder in Git, or download it. On a Machine, the volume's daily snapshots, kept 5 days, are a second copy. On a Sprite, `fly sprites file pull -s <sprite> -r jupyter ./jupyter` copies the notebooks to your computer.
+- **Update a Sprite:** first run `fly sprites checkpoint create -o <org> -s <sprite>`, which saves the whole disk. Then copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the notebooks and the token. It makes JupyterLab's Python environment again, so install the packages that you added again.
+- **Back up:** keep the `work` folder in Git, or download it. On a Machine, the volume's daily snapshots, kept 5 days, are a second copy. On a Sprite, `fly sprites file pull -o <org> -s <sprite> -r jupyter ./jupyter` copies the notebooks to your computer.
 - **Change the token:** on a Machine, run `fly secrets set JUPYTER_TOKEN=<new token> -a <app>`. On a Sprite, edit `~/.jupyter/settings.env`, then run `sprite-env services restart http`.
-- **Let your organization in, on a Sprite:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Everyone uses the same token.
+- **Let your organization in, on a Sprite:** run `fly sprites config update <sprite> -o <org> --url-auth sprite --private-access org_users`. Everyone uses the same token.
 
 ## Last tested
 

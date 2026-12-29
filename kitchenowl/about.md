@@ -80,9 +80,9 @@ Yes. Each household has its own lists, recipes and expenses, and one person can 
 
 For lists, recipes and meal plans, yes, and it is easier to live with. It doesn't track what is in the pantry or best-before dates, which is what Grocy is for.
 
-### Can I use my own domain?
+### What are the alternatives to KitchenOwl?
 
-Yes. Add it with `fly certs add <domain>`, point its DNS at the app, and type the new address in the phone apps.
+Bring! or AnyList, for a finished app with nothing to host. Mealie, if recipes come first. Grocy, if you want to track the pantry and best-before dates.
 
 ## Deploy KitchenOwl on Fly.io
 

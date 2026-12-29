@@ -1,0 +1,26 @@
+format = 1
+
+name = "Calibre-Web Automated"
+summary = "A self-hosted ebook library that imports, converts and syncs to your e-reader"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://calibre-web-automated.org"
+source = "https://github.com/crocodilestick/Calibre-Web-Automated"
+
+[[steps]]
+title = "Change the default password"
+text = "Do this now. Sign in as admin with the password admin123, and set your own under Password. Until you do, anyone who knows the default login can sign in."
+link = "${app.url}/settings"
+link_text = "Change the password"
+
+[[steps]]
+title = "Add your first books"
+text = "Drag in an EPUB, MOBI, PDF or comic. It shows up in the library within a minute."
+link = "${app.url}/upload"
+link_text = "Upload books"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so your e-reader can sync at any time and new books import on their own."

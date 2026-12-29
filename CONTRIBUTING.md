@@ -88,6 +88,7 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 | `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
 | `${hex:N}` | `openssl rand -hex N` |
 | `${app.url}`, `${app.host}`, `${app.name}` | `https://<app>.fly.dev`, `<app>.fly.dev`, `<app>` |
+| `${org.slug}` in a step | `<org>` |
 | `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. Use a placeholder API key unless the test needs a real answer. For a real one, use `fly secrets import` from a file only you can read, and revoke the key after. |
 | `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
 | `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |

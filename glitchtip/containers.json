@@ -1,0 +1,52 @@
+{
+  "containers": [
+    {
+      "name": "glitchtip",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "user": "root",
+      "secrets": [
+        { "env_var": "DATABASE_PASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "DEFAULT_FROM_EMAIL", "name": "DEFAULT_FROM_EMAIL" },
+        { "env_var": "EMAIL_ENABLED", "name": "EMAIL_ENABLED" },
+        { "env_var": "EMAIL_URL", "name": "EMAIL_URL" },
+        { "env_var": "ENABLE_USER_REGISTRATION", "name": "ENABLE_USER_REGISTRATION" },
+        { "env_var": "SECRET_KEY", "name": "SECRET_KEY" }
+      ],
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "10s"
+      }
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc",
+      "restart": { "policy": "always" },
+      "env": {
+        "POSTGRES_USER": "glitchtip",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --set listen_addresses=127.0.0.1 --set max_locks_per_transaction=512"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["pg_isready", "-h", "127.0.0.1", "-U", "glitchtip"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

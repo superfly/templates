@@ -1,0 +1,103 @@
+# GlitchTip
+
+[GlitchTip](https://glitchtip.com) collects errors, slow requests, logs and uptime checks from your apps. It receives them from the Sentry SDKs. This template runs the official image, version 7.0.3, with its own Postgres 18 database.
+
+## What it creates
+
+- **One Machine:** `shared-cpu-2x` with 1 GB and 512 MB of swap, always on. It runs two containers: `glitchtip` and `postgres`.
+- **One volume:** 3 GB at `/var/lib/postgresql`, for the database, older errors and logs, and source maps. It grows by 1 GB when it is 80% full, up to 20 GB. Fly.io takes a snapshot each day and keeps it for 5 days. Destroying the app deletes the volume and the data.
+- **Two generated secrets:** `SECRET_KEY`, which signs sessions and invitations, and `POSTGRES_PASSWORD`.
+- **Four settings kept as secrets,** so that one command changes them: `ENABLE_USER_REGISTRATION`, `EMAIL_ENABLED`, `EMAIL_URL` and `DEFAULT_FROM_EMAIL`. Sign-ups and email start turned off.
+
+GlitchTip runs as root in its container, because a new volume belongs to root. The internet reaches GlitchTip through HTTPS only, and nothing outside the Machine can reach Postgres.
+
+## Monthly cost
+
+About $7.84 in Ashburn (`iad`): $7.39 for the Machine and $0.45 for the volume. Each GB that the volume grows adds $0.15. Outbound data is extra.
+
+## First sign-in
+
+1. Open `https://<app>.fly.dev/register` and create your account. Do it right away: the first person to sign up gets in, and then sign-ups close.
+2. Make your organization and a project. GlitchTip shows the project's DSN, the address that your app reports to.
+3. Put the DSN in your app's Sentry SDK, and send a test error.
+
+## Add your team
+
+GlitchTip refuses to invite new people while sign-ups are closed.
+
+1. Open sign-ups: `fly secrets set ENABLE_USER_REGISTRATION=True -a <app>`.
+2. Invite each person from Members, and send them the invitation link. It works without email.
+3. When they have joined, close sign-ups again: `fly secrets set ENABLE_USER_REGISTRATION=False -a <app>`.
+
+While sign-ups are open, a stranger can make an account, but can't make an organization or see yours.
+
+## Send alerts by email
+
+Alerts go to Slack, Discord, Google Chat and other webhooks without any setup here. Email needs a mail server, and it also turns on password resets:
+
+```
+fly secrets set EMAIL_ENABLED=True EMAIL_URL='smtp+tls://user:password@smtp.example.com:587' DEFAULT_FROM_EMAIL=errors@example.com -a <app>
+```
+
+In the user name and the password, write `@` as `%40`, `/` as `%2F` and `:` as `%3A`.
+
+## Upload source maps
+
+Make a token under Profile, then Auth Tokens, and give `sentry-cli` your address:
+
+```
+export SENTRY_URL=https://<app>.fly.dev SENTRY_AUTH_TOKEN=<token> SENTRY_ORG=<organization> SENTRY_PROJECT=<project>
+sentry-cli sourcemaps inject dist
+sentry-cli sourcemaps upload --release <release> dist
+```
+
+## Known limits
+
+- **A long flood of errors slows GlitchTip down.** The CPU is shared: it runs fast for about a minute of full load, then drops to about 4 large errors a second until the flood ends. Reports wait their turn in that time. An SDK that gives up after a few seconds can lose some. Lower `sample_rate` in your SDK, or give the Machine more CPU under `[[vm]]` in `fly.toml`.
+- **Watch the volume if you send a lot.** GlitchTip's makers estimate 30 GB for a million events a month. To let the volume grow past 20 GB, raise `auto_extend_size_limit` in `fly.toml` and run `fly deploy`.
+- **Data is kept for 90 days.** Change it with `GLITCHTIP_RETENTION_DAYS` in `[env]`.
+- **After 7 days, errors and logs move from Postgres to files on the volume.** You can still open an older error by its address, but the list of events in an issue shows only the ones in Postgres. The two `HOT_DAYS` settings set the number of days. More days mean more tables in Postgres, and more memory.
+- **GlitchTip hides the last part of each visitor's IP address.** You can turn that off in the project's settings.
+- **`TRUSTED_PROXIES` holds Fly.io's shared addresses.** If you give the app a dedicated IPv4 address, add it there. Without it, every error shows that address in place of the visitor's.
+- **No session replay, profiling or cron monitoring** as in Sentry. A heartbeat monitor can watch a cron job.
+- **One Machine only.** The database has no second copy to take over, and a deploy or a restart stops GlitchTip for up to a minute.
+- Not tested: a real mail provider, Slack and other webhooks, sign-in through other services, the MCP server and a custom domain.
+
+## Update and back up
+
+- **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
+- **Back up the database:** write the dump on the Machine, then download it.
+
+  ```
+  fly ssh console --container postgres -C "pg_dump -U glitchtip -Fc -f /tmp/glitchtip.dump glitchtip"
+  fly ssh sftp get --container postgres /tmp/glitchtip.dump
+  ```
+
+- **Back up the files:** this copies errors and logs older than 7 days, and source maps.
+
+  ```
+  fly ssh console --container glitchtip -C "tar -cz -C /var/lib/postgresql glitchtip" > glitchtip-files.tar.gz
+  ```
+
+- **Update GlitchTip:** back up first, because GlitchTip changes its database when it starts, and the old image doesn't undo that. Change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the [changelog](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/CHANGELOG) before a new major version.
+- **Update Postgres:** change its `image` line in `containers.json`, and stay on version 18. After a dashboard launch, the containers are in the `machine_config` line of `fly.toml`.
+- **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, change `GLITCHTIP_DOMAIN` in `fly.toml` and deploy. New DSNs then use the new address, and the old one keeps working.
+
+## Troubleshooting
+
+- **`Only existing users may be invited`.** Sign-ups are closed. See "Add your team".
+- **Errors don't arrive.** Check that the DSN in your app has your app's address, and run `fly logs -a <app>`. The logs show warnings and errors only. For more, set `LOG_LEVEL = "INFO"` in `fly.toml` and deploy.
+- **`Timeout occurred while waiting for a slot to become available` in the logs.** Too many requests ran at once. Keep `GRANIAN_BACKPRESSURE` at 12.
+- **The page loads, but nothing opens.** `https://<app>.fly.dev/_health/full/` says if the database answers.
+
+## Last tested
+
+| Date | flyctl | Region | Time to healthy |
+|---|---|---|---|
+| Dec 29, 2026 | v0.5.41 | `iad` | 54 s |
+
+The first account was made in a browser, and the next sign-up was refused. An error and a log line from the Sentry SDK for Python, transactions, an uptime check and a source map of 29 MB all showed up. With sign-ups open, a teammate joined by invitation, and a stranger with an account saw nothing. Data survived a restart and a new deploy. Errors 12 and 15 days old opened from the files on the volume. The database dump was restored into an empty database with the same counts, and the file backup worked. From another Machine, the ports of GlitchTip and Postgres were closed.
+
+Load, with 15 days of tables: 50 senders without pauses for 75 seconds got 7,150 answers, half of them in 0.49 seconds. Then 100 senders for 25 seconds got 318, half in 14.9 seconds, because the CPU had used up its burst. Then 50 senders of 33 KB errors for 60 seconds got 255. No request failed in any of them, every accepted error was saved, and GlitchTip answered in about 0.25 seconds soon after. The lowest free memory was 103 MB. `shared-cpu-1x` with 1 GB was too small: 47 of 213 requests timed out with 100 senders.
+
+The logo is [`glitchtip-logo-collasped.svg`](https://gitlab.com/glitchtip/glitchtip-frontend/-/blob/8cd124b5baf56b75f6e559381be66edcdabc2b8a/src/assets/images/glitchtip-logo-collasped.svg) from the GlitchTip frontend repo.

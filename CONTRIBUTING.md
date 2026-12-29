@@ -87,7 +87,7 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 | `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | `${storage.bucket}` is `BUCKET_NAME`, `.endpoint` is `AWS_ENDPOINT_URL_S3`, `.region` is `AWS_REGION`, and the key is `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, as create printed them. Set them again under the names the template uses. A name that create already set needs nothing more. |
 | `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
 | `${hex:N}` | `openssl rand -hex N` |
-| `${rsa_pem:2048}` | `{ printf 'NAME="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048; echo '"""'; } \| fly secrets import --stage -a <app>` |
+| `${rsa_pem:2048}` | `{ printf 'NAME="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 && echo '"""'; } \| fly secrets import --stage -a <app>` |
 | `${rsa_jwks:2048}` | `node -e 'const c=require("crypto"),k=c.generateKeyPairSync("rsa",{modulusLength:2048}).privateKey.export({format:"jwk"});console.log("NAME="+JSON.stringify({keys:[{...k,use:"sig",alg:"RS256",kid:c.randomBytes(8).toString("hex")}]}))' \| fly secrets import --stage -a <app>` |
 | `${vapid.private_key}`, `${vapid.public_key}` | `node -e 'const k=require("crypto").generateKeyPairSync("ec",{namedCurve:"P-256"}).privateKey.export({format:"jwk"}),b=s=>Buffer.from(s,"base64url"),p=Buffer.concat([Buffer.from([4]),b(k.x),b(k.y)]).toString("base64url");console.log("PRIVATE_NAME="+k.d+"\nPUBLIC_NAME="+p)' \| fly secrets import --stage -a <app>` |
 | `[secret_files]` | Set each one to its text in Base64, with the values filled in: `printf 'NAME=%s\n' "$(printf '%s' '<text>' \| base64 \| tr -d '\n')" \| fly secrets import --stage -a <app>` |

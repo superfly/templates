@@ -30,3 +30,7 @@ To suggest an app, [open an issue](https://github.com/superfly/templates/issues)
 ## Get help
 
 Ask in the [Fly.io community forum](https://community.fly.io). If a template itself is broken, open an issue here.
+
+## License
+
+The templates are under the [Apache License 2.0](LICENSE). Each app, its name and its logo belong to the app's own project, under that project's license.

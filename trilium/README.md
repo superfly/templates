@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | Notes from any device, and sync with the desktop app | One person, in a browser |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth public` |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth public` |
 
 ## What it creates
 

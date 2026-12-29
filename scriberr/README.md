@@ -34,11 +34,11 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the account and the transcripts.
-- **Back up:** copy the database, the recordings and the transcripts to your computer: `fly sprites file pull -s <sprite> scriberr/data/scriberr.db .`, then the same command with `-r` for `scriberr/data/uploads` and `scriberr/data/transcripts`. The speech models in the same folder download again, so they don't need a copy.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the account and the transcripts.
+- **Back up:** copy the database, the recordings and the transcripts to your computer: `fly sprites file pull -o <org> -s <sprite> scriberr/data/scriberr.db .`, then the same command with `-r` for `scriberr/data/uploads` and `scriberr/data/transcripts`. The speech models in the same folder download again, so they don't need a copy.
 - **Speaker labels** need a free Hugging Face token. Accept the terms of the models that [Scriberr's diarization page](https://github.com/rishikanthc/Scriberr/blob/v1.2.0/web/project-site/src/docs/Diarization.mdx) lists, create a token with read access, and paste it under Diarization in a transcription profile.
-- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+- **Let your organization in:** run `fly sprites config update <sprite> -o <org> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Last tested
 

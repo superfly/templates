@@ -4,7 +4,7 @@
 
 ## Why only a Sprite
 
-bolt.diy has no sign-in: anyone who reaches it can use it, with the API key you add. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+bolt.diy has no sign-in: anyone who reaches it can use it, with the API key you add. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## What it creates
 
@@ -29,7 +29,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Update and back up
 
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the address.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps the address.
 - **Back up:** chats, projects and API keys are in your browser, not on the Sprite. Download a project as a ZIP or push it to Git. If you clear the browser's data, they are gone.
 
 ## Troubleshooting

@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | Writing from any device, sharing public memos | One person |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth public` |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth public` |
 
 ## What it creates
 
@@ -44,7 +44,7 @@
 - **Your own copy:** Settings > Export & Import gives a ZIP of one account's notes as Markdown, with the files. It isn't a full backup: the volume's snapshots are.
 - **Add people** under Settings > Member, also when sign-up is off.
 - **An admin can open every note,** private ones included. Tell the people you invite.
-- **The Sprite for your whole organization:** run `fly sprites config update <name> --url-auth sprite --private-access org_users`. The web clipper can't reach a Sprite.
+- **The Sprite for your whole organization:** run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`. The web clipper can't reach a Sprite.
 - **"Too many requests" at sign-in:** wait up to 15 minutes, or run `fly apps restart <app>` to clear the block.
 - **A lost admin password:** in `fly ssh console`, run `apk add sqlite apache2-utils`, then `H=$(htpasswd -nbB x '<new password>' | cut -d: -f2)`, then `sqlite3 /var/opt/memos/memos_prod.db "UPDATE user SET password_hash='$H' WHERE username='<username>'"`.
 - **Your own domain, on a Machine:** run `fly certs add <domain>`, point its DNS at the app, set `MEMOS_INSTANCE_URL` in `fly.toml` and deploy. Otherwise copied links keep the old address.

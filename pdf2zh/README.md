@@ -29,9 +29,9 @@ The launch sets OpenAI's `gpt-6-luna`, at OpenAI or through OpenRouter. The gear
 
 ## Update and back up
 
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It installs the new version beside the old one, in `~/pdf2zh/venv-<version>`. Delete the old folder when the new one works.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It installs the new version beside the old one, in `~/pdf2zh/venv-<version>`. Delete the old folder when the new one works.
 - **Back up:** download the PDFs that you want to keep. Nothing else on the Sprite needs a copy.
-- **Let your organization in:** run `fly sprites config update <sprite> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
+- **Let your organization in:** run `fly sprites config update <sprite> -o <org> --url-auth sprite --private-access org_users`. Before that, only the organization's admins can open the address.
 
 ## Troubleshooting
 

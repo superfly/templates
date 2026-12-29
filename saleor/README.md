@@ -81,7 +81,7 @@ Your storefront talks to `https://<app>.fly.dev/graphql/`. Saleor's [Next.js sto
 - **Replace the signing key** if someone else gets it. This makes a new one and restarts the shop, and everyone signs in again:
 
   ```sh
-  { printf 'RSA_PRIVATE_KEY="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048; echo '"""'; } | fly secrets import -a <app>
+  { printf 'RSA_PRIVATE_KEY="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 && echo '"""'; } | fly secrets import -a <app>
   ```
 
 - **Your own domain:** run `fly certs add <domain> -a <app>` and point its DNS at the app. Replace `<app>.fly.dev` with the domain under `[env]` in `fly.toml`, and run `fly deploy`.

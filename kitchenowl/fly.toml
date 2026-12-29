@@ -1,0 +1,32 @@
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/tombursch/kitchenowl:v0.9.1@sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1"
+
+# The image's own wsgi.ini opens port 5000 to the whole private network, with no password.
+[[files]]
+  guest_path = "/usr/src/kitchenowl/wsgi.ini"
+  local_path = "wsgi.ini"
+
+[[mounts]]
+  source = "kitchenowl_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health/8M4F88S8ooi4sMbLBfkkV7ctWwgibW6V"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "512mb"

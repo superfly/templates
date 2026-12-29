@@ -14,7 +14,7 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 
 ## First sign-in
 
-1. **Change the admin password and the stream key now.** Both start as `abc123`, which anyone can look up. Open `https://<app>.fly.dev/admin` and sign in as `admin` with `abc123`. Under **Configuration**, **Server Setup**, set a new admin password, then replace the default stream key.
+1. **Change the admin password and the stream key now.** Both start as `abc123`, so until you change them, anyone can sign in as admin or stream to your page. Open `https://<app>.fly.dev/admin` and sign in as `admin` with `abc123`. Under **Configuration**, **Server Setup**, set a new admin password. Then open the **Stream Keys** tab, add your own key, and delete the one called "Default stream key". While it is in the list, `abc123` still works.
 2. In OBS, choose **Settings**, **Stream**, **Custom**. Set the server to `rtmp://<app>.fly.dev/live` and the stream key to your new key.
 3. Start streaming, then open `https://<app>.fly.dev` to watch.
 
@@ -48,5 +48,7 @@ About $6.44 in Ashburn (`iad`): $3.69 for the Machine, $0.75 for the volume and 
 | Dec 18, 2026 | v0.5.38 | `iad` | 23 s |
 
 The admin signed in with `abc123` and changed the password and the stream key; afterwards `abc123` got 401. A stream with the old key was rejected. A 720p test stream with the new key went live, and the HLS segments played back. During the stream, 49 playlist requests a second for 30 seconds all answered 200, and the Machine kept 225 MB of 460 MB free. The password and stream key survived a restart and a redeploy.
+
+On Dec 24, in local Docker, a stream with `abc123` was accepted after a new key was added, and rejected after the default key was deleted.
 
 The logo is [`web/assets/images/logo.svg`](https://github.com/owncast/owncast/blob/4b09a1b11693977400fb6f6cb06a7b9891bdca6d/web/assets/images/logo.svg) from the Owncast repo. It is by Owncast, under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license. This template is not endorsed by or affiliated with Owncast.

@@ -20,6 +20,9 @@ machine_config = "containers.json"
   source = "postgrest_data"
   destination = "/var/lib/postgresql"
   initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "20gb"
 
 [http_service]
   internal_port = 3000

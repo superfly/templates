@@ -5,7 +5,7 @@
 ## What it creates
 
 - **One Machine:** `shared-cpu-1x` with 512 MB and 512 MB of swap, always on.
-- **One volume:** 3 GB at `/var/lib/postgresql`, for the database. Fly.io takes a snapshot each day and keeps it for 5 days. Destroying the app deletes the volume and the data.
+- **One volume:** 3 GB at `/var/lib/postgresql`, for the database. It grows by 1 GB when it is 80% full, up to 20 GB. Fly.io takes a snapshot each day and keeps it for 5 days. Destroying the app deletes the volume and the data.
 - **A database** named `app`, with an empty schema `api`. PostgREST serves what is in `api` and nothing else.
 - **Three database roles,** set up as in [PostgREST's tutorial](https://docs.postgrest.org/en/v18/tutorials/tut0.html):
 
@@ -17,11 +17,11 @@
 
 - **Three generated secrets:** `PGRST_JWT_SECRET`, which signs the tokens, and the passwords of `postgres` and `authenticator`.
 
-PostgREST sees a new or changed table at once. Functions start closed too: Postgres lets everyone run a new function, and this template turns that off, as PostgREST's docs advise.
+PostgREST sees a new or changed table at once. Functions start closed too: Postgres lets everyone run a new function, and this template turns that off for functions that `postgres` makes, as PostgREST's docs advise. If another role makes functions, run `alter default privileges for role <role> revoke execute on functions from public;`.
 
 ## Monthly cost
 
-About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. Outbound data is extra.
+About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. Each GB that the volume grows adds $0.15. Outbound data is extra.
 
 ## First table
 
@@ -56,7 +56,7 @@ const token = jwt.sign({ role: "web_user", user_id: 42 }, process.env.PGRST_JWT_
 
 With this grant, each signed-in user can change every row. To let people change only their own rows, add [row-level security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html) to the table, and compare a column with `current_setting('request.jwt.claims', true)::json->>'user_id'`.
 
-A view skips row-level security, because `postgres` owns it. Make the view with `create view api.<name> with (security_invoker = true) as …`, and give the role rights on the table under it.
+A view skips row-level security, because `postgres` owns it. Make the view with `create view api.<name> with (security_invoker = true) as …`, and give the role rights on the table under it. A `security definer` function skips it too.
 
 ## Connect a database tool
 
@@ -65,24 +65,38 @@ Run `fly proxy 15432:5432 -a <app>`, and leave it running. Then connect to `127.
 ## Known limits
 
 - **At most 1,000 rows in one answer.** It keeps one request from reading a whole table into memory. Clients read more with [`limit` and `offset`](https://docs.postgrest.org/en/v18/references/api/pagination_count.html). To change the number, edit `PGRST_DB_MAX_ROWS` in `fly.toml` and run `fly deploy`.
-- **No limit on how often a visitor asks.** PostgREST has none of its own.
+- **A request can run for 3 seconds without a token, and for 8 with one.** After that, Postgres stops it, so slow requests can't hold every connection. To change it, run `alter role web_anon set statement_timeout = '10s'; notify pgrst, 'reload config';`, or the same for `web_user`.
+- **No limit on how often a visitor asks, or on the size of a request.** PostgREST has none of its own. Several very large uploads at once can use up the memory, also without a token. PostgREST then stops and starts again.
 - **Web pages on any domain can call the API.** To allow only yours, set `PGRST_SERVER_CORS_ALLOWED_ORIGINS`.
 - **Other apps in your Fly.io organization can reach Postgres** on port 5432 over the private network, with the password. The internet can't reach it.
 - **One Machine only.** The database has no second copy to take over, and a deploy or a restart stops the API for some seconds.
-- **It doesn't connect to Managed Postgres.** PostgREST needs roles of its own, and a Managed Postgres user can't make any.
+- **It doesn't connect to Managed Postgres.** PostgREST needs roles of its own, and a Managed Postgres user can't make any. So there are no managed backups. The daily snapshot and your own dumps are the only copies, and Postgres updates are yours to do.
 - **The two database passwords are set once.** Postgres reads them on its first start only. To change one, run `\password postgres` or `\password authenticator` in psql, then set the secret to the same value.
+- Not tested: an upgrade, a custom domain, and tokens from a sign-in service.
 
 ## Update and back up
 
 - **After a dashboard launch,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID), and wait until `fly volumes snapshots list <volume id>` shows it.
 - **Update PostgREST:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. PostgREST keeps nothing in the database, so you can go back.
-- **Update Postgres:** stay on 18 for fixes. A new major version can't read the old files.
-- **Back up:** write a dump on the Machine, then download it:
+- **Update Postgres:** its `image` line is in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Stay on 18 for fixes. A new major version can't read the old files.
+- **Back up:** write the roles and the data on the Machine, then download both. Roles that you made yourself are only in the first file.
 
 ```sh
+fly ssh console --container postgres -C "pg_dumpall -U postgres --roles-only --no-role-passwords -f /tmp/roles.sql"
 fly ssh console --container postgres -C "pg_dump -U postgres -Fc -f /tmp/app.dump app"
+fly ssh sftp get --container postgres /tmp/roles.sql
 fly ssh sftp get --container postgres /tmp/app.dump
+```
+
+- **Restore,** also into a new app from this template. Put the roles in first, or the tables lose their grants. `already exists` for four roles is normal. The last command shows the restored tables to the API.
+
+```sh
+fly ssh sftp put --container postgres roles.sql /tmp/roles.sql
+fly ssh sftp put --container postgres app.dump /tmp/app.dump
+fly ssh console --container postgres -C "psql -U postgres app -f /tmp/roles.sql"
+fly ssh console --container postgres -C "pg_restore -U postgres --clean --if-exists -d app /tmp/app.dump"
+fly ssh console --container postgres -C "psql -U postgres app -c 'notify pgrst'"
 ```
 
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, set `PGRST_OPENAPI_SERVER_PROXY_URI` to the new address, and run `fly deploy`.
@@ -94,6 +108,8 @@ fly ssh sftp get --container postgres /tmp/app.dump
 - **`Could not find the table … in the schema cache`.** The table isn't in the schema `api`, or its name is different.
 - **`permission denied to set role`.** The token names a role that `authenticator` can't switch to. For a new role, run `grant <role> to authenticator;`, and `grant usage on schema api to <role>;`.
 - **`No suitable key or wrong key type`.** The token was signed with another key.
+- **`canceling statement due to statement timeout`.** The request ran for more than its 3 or 8 seconds. Add an index, or change the limit as in Known limits.
+- **The API never starts after the first launch.** Postgres was stopped in the middle of its first start. The database is still empty, so destroy the app and launch it again.
 
 ## Last tested
 
@@ -105,6 +121,6 @@ The launch ran in a development build of flyctl, and the rest in v0.5.41. A visi
 
 With a table of 1,000,000 rows, 20 visitors at once got no errors. At 256 MB there were no errors either, but large sorts took about 10 times as long.
 
-Not tested: a restore from the dump, an upgrade, a custom domain, and tokens from a sign-in service.
+Two more launches on Dec 29, 2026 tested the time limit and the restore. With 10 slow requests at once from visitors, a normal request still got its answer. Without the limit, it failed after 11 seconds. A backup went into the second app with its rows, its grants and a role of its own.
 
-The logo is [`static/postgrest.png`](https://github.com/PostgREST/postgrest/blob/3750f35e3fd6ed13cf5abab63124c179465ecdf5/static/postgrest.png) from the PostgREST repo.
+The logo is [`static/postgrest.png`](https://github.com/PostgREST/postgrest/blob/3750f35e3fd6ed13cf5abab63124c179465ecdf5/static/postgrest.png) from the PostgREST repo, cropped to the mark.

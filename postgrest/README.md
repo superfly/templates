@@ -7,7 +7,7 @@
 - **One Machine:** `shared-cpu-1x` with 512 MB and 512 MB of swap, always on.
 - **One volume:** 3 GB at `/var/lib/postgresql`, for the database. Fly.io takes a snapshot each day and keeps it for 5 days. Destroying the app deletes the volume and the data.
 - **A database** named `app`, with an empty schema `api`. PostgREST serves what is in `api` and nothing else.
-- **Three database roles,** with the names from [PostgREST's tutorial](https://docs.postgrest.org/en/v18/tutorials/tut0.html):
+- **Three database roles,** set up as in [PostgREST's tutorial](https://docs.postgrest.org/en/v18/tutorials/tut0.html):
 
 | Role | Who it is | What it may do at the start |
 |---|---|---|
@@ -55,6 +55,8 @@ const token = jwt.sign({ role: "web_user", user_id: 42 }, process.env.PGRST_JWT_
 4. Send it with each request: `curl https://<app>.fly.dev/todos -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"task": "Buy milk"}'`
 
 With this grant, each signed-in user can change every row. To let people change only their own rows, add [row-level security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html) to the table, and compare a column with `current_setting('request.jwt.claims', true)::json->>'user_id'`.
+
+A view skips row-level security, because `postgres` owns it. Make the view with `create view api.<name> with (security_invoker = true) as …`, and give the role rights on the table under it.
 
 ## Connect a database tool
 

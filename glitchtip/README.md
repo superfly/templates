@@ -58,6 +58,7 @@ sentry-cli sourcemaps upload --release <release> dist
 - **Watch the volume if you send a lot.** GlitchTip's makers estimate 30 GB for a million events a month. To let the volume grow past 20 GB, raise `auto_extend_size_limit` in `fly.toml` and run `fly deploy`.
 - **Data is kept for 90 days.** Change it with `GLITCHTIP_RETENTION_DAYS` in `[env]`.
 - **After 7 days, errors and logs move from Postgres to files on the volume.** You can still open an older error by its address, but the list of events in an issue shows only the ones in Postgres. The two `HOT_DAYS` settings set the number of days. More days mean more tables in Postgres, and more memory.
+- **Passwords and card numbers in errors are saved as your app sends them.** To remove them first, add `GLITCHTIP_PII_SCRUB_DEFAULT = '{"enabled": true}'` to `[env]` in `fly.toml` and run `fly deploy`. It covers every project, also the ones you already have. It doesn't change errors that are already saved.
 - **GlitchTip hides the last part of each visitor's IP address.** You can turn that off in the project's settings.
 - **`TRUSTED_PROXIES` holds Fly.io's shared addresses.** If you give the app a dedicated IPv4 address, add it there. Without it, every error shows that address in place of the visitor's.
 - **No session replay, profiling or cron monitoring** as in Sentry. A heartbeat monitor can watch a cron job.

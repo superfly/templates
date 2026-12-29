@@ -1,3 +1,5 @@
+swap_size_mb = 512
+
 [build]
   image = "docker.io/actualbudget/actual-server:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316"
 

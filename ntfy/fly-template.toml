@@ -7,8 +7,13 @@ logo = "logo.png"
 website = "https://ntfy.sh"
 source = "https://github.com/binwiederhier/ntfy"
 
+[secrets]
+NTFY_WEB_PUSH_PRIVATE_KEY = "${vapid.private_key}"
+NTFY_WEB_PUSH_PUBLIC_KEY = "${vapid.public_key}"
+
 [env]
 NTFY_BASE_URL = "${app.url}"
+NTFY_WEB_PUSH_EMAIL_ADDRESS = "${app.url}"
 
 [[steps]]
 title = "Open a shell on the Machine"

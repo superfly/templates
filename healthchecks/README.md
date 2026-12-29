@@ -17,7 +17,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## First sign-in
 
 1. Open a shell on the Machine: `fly ssh console -a <app>`.
-2. In that shell, run `/opt/healthchecks/manage.py createsuperuser`, and give your email and a password. Healthchecks has no setting that creates the admin, and sign-up is closed.
+2. In that shell, run `/opt/healthchecks/manage.py createsuperuser`, and give your email and a password. Healthchecks has no setting that creates the admin, and sign-up is closed. One command on your computer does steps 1 and 2 together: `fly ssh console -a <app> --pty -C "/opt/healthchecks/manage.py createsuperuser"`.
 3. Sign in at `https://<app>.fly.dev/accounts/login/` with that email and password.
 4. Select **Add Check**, and make your job call the check's ping URL when it ends, such as `curl -fsS -m 10 --retry 5 https://<app>.fly.dev/ping/<uuid>`.
 5. Under **Integrations**, add where alerts go, such as a webhook, Slack, Discord or ntfy. Your email address is there already. Remove it, or set up a mail server (see Known limits), because its alerts fail until then.
@@ -30,7 +30,6 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **Sign-up is closed.** `REGISTRATION_OPEN = "False"` in `fly.toml`. Invite people to a project from its **Settings**, which needs email, or create their accounts the same way as the admin.
 - **512 MB, with 512 MB of swap, is the size.** It took 10 jobs pinging at once for a minute (1,691 pings) with no errors, with 198 MB free and 59 MB of swap in use. Keep the swap: Healthchecks uses 100 MB for a moment each time it sets or checks a password, and without swap `createsuperuser` ran out of memory before it made the admin. At 256 MB without swap, the Machine never passed its health check.
 - **One Machine only.** The data is in SQLite on one volume.
-- **`fly ssh console --pty -C` gives no terminal,** so `createsuperuser` can't ask its questions that way. Open the shell first, as above.
 - Not tested: an upgrade, email, and the integrations other than a webhook.
 
 ## Update and back up
@@ -54,9 +53,9 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
-| Dec 29, 2026 | v0.5.43 | `iad` | 50 s |
+| Dec 29, 2026 | v0.5.43 | `iad` | 35 s |
 | Dec 24, 2026 | v0.5.38 | `iad` | 29 s |
 
-On Dec 29, with the swap, the launch ran in a development build of flyctl, and the rest in v0.5.43. `createsuperuser` made an admin 4 of 4 times with typed answers. Each one signed in, and a wrong password was refused. The rest ran on Dec 24, without the swap. A check and its ping survived a restart and a redeploy. When a check went down with no mail server set, the email integration showed its error and the webhook after it was called. That still worked after a restart and a redeploy. A mail host set with `fly secrets set` replaced the one in `fly.toml`.
+On Dec 29, with the swap, `createsuperuser` made an admin every time, in the shell and with `--pty`. Each one signed in, and a wrong password was refused. The admin still signed in after a restart and a redeploy. The rest ran on Dec 24, without the swap. A check and its ping survived a restart and a redeploy. When a check went down with no mail server set, the email integration showed its error and the webhook after it was called. That still worked after a restart and a redeploy. A mail host set with `fly secrets set` replaced the one in `fly.toml`.
 
 The logo is [`static/img/favicon.svg`](https://github.com/healthchecks/healthchecks/blob/484ecda4c6e0ff5779ee417811d58ccfb72c9803/static/img/favicon.svg) from the Healthchecks repo.

@@ -49,7 +49,7 @@ Books become EPUB unless you choose another format under **Settings > Import**. 
 
 - **"Please wait one minute before the next login".** Someone used up the tries for that name. Wait a minute. If it stays, the day's 40 tries are gone: run `fly apps restart <app>`.
 - **You forgot the admin password.** Run `fly ssh console -a <app> -C "python3 /app/calibre-web-automated/cps.py -p /config/app.db -s 'admin:<new password>'"`. The new one must meet the password rules above.
-- **A book doesn't show up.** Open **Tasks** in the sidebar. It lists each import and why it failed. The file is kept in `/config/processed_books/failed`.
+- **A book doesn't show up.** For an upload, open **Tasks** in the sidebar, which says why it failed. For a file you copied in, run `fly logs -a <app>`. The app keeps a failed file in `/config/processed_books/failed`.
 
 ## Last tested
 

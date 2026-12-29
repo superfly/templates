@@ -1,6 +1,6 @@
 Anything that changes over time leaves a trail: the heat in a greenhouse, the load on a server, the price of a stock, the battery of a van. [InfluxDB®](https://www.influxdata.com) is an open source time-series database made to catch that trail as it arrives and answer questions about it in SQL. People pick it because it takes in readings from thousands of sources without a table design up front, throws old ones away on a schedule you set, and plugs straight into Telegraf™ and Grafana.
 
-This template gives you InfluxDB 3 Core, the open source edition, on a server of your own on Fly.io. It starts on a private network with nothing open to the internet, and one command makes your admin token.
+This template gives you InfluxDB 3 Core, the open source edition, on a server of your own on Fly.io, with an HTTPS address and an admin token that is ready when the deploy ends.
 
 ## What you can do with InfluxDB
 
@@ -31,19 +31,19 @@ InfluxData gives away InfluxDB 3 Core under the MIT and Apache 2.0 licenses, and
 
 The hosted editions run the servers and updates for you, and the [pricing page](https://www.influxdata.com/influxdb-pricing/) explains what each one bills for. Enterprise adds fast queries over long history, copies on several servers, and tokens with limited rights. Core is one server, made for recent data, and InfluxData suggests it for edge, single-server and non-critical work. For a home, a workshop, a small fleet or a side project, that is often all you need, at one steady cost.
 
-There is one trap in setting up Core by hand. Until the first admin token exists, whoever reaches the server first can claim it. This template keeps the server off the internet until you have that token.
+There is one trap in setting up Core by hand. Until the first admin token exists, whoever reaches the server first can claim it. This template gives the server its token before it answers a single request.
 
 ## Hosting InfluxDB on Fly.io
 
 This template runs the official InfluxDB image on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the readings, the tokens and your Python plugins.
 
-There are three ways in, and you choose which ones to use. Your apps on Fly.io use a private address that exists only inside your organization. Your computer uses an encrypted tunnel that one command opens. Devices out in the world use an HTTPS address, which you add when you are ready, with a certificate that Fly.io makes and renews.
+There are two ways in, and every request needs a token. Devices and tools anywhere use an HTTPS address, with a certificate that Fly.io makes and renews. Your apps on Fly.io can use a private address that exists only inside your organization, and the deploy notes show how to turn the public one off.
 
 InfluxDB keeps fresh readings in memory before it writes them to files, and on a small server that can starve your queries. Here it writes them out sooner, so a query that asks for too much gets an error and the readings keep coming in.
 
 ## Why run InfluxDB on Fly.io
 
-- **Private from the first second.** Nothing on the internet can reach your database until you decide it should.
+- **Locked from the first second.** The admin token is in place before the server takes its first request, so no stranger can claim it.
 - **Close to your devices.** Choose a region near your sensors or your users, on any of several continents, and readings have a short way to travel.
 - **One price for any number of readings.** You pay for the server, its disk and the data it sends out, and not for each write or each query.
 - **Daily copies without a script.** Fly.io takes a snapshot of the Volume each day and keeps each one for 5 days, and the disk is encrypted at rest.
@@ -52,13 +52,12 @@ InfluxDB keeps fresh readings in memory before it writes them to files, and on a
 
 ## After you deploy
 
-1. Run the command that the deploy shows you to create the admin token, and save the token. It needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
-2. Open the tunnel, and write your first reading with one `curl` command.
+1. Copy the admin token that the deploy shows you, and keep it like a password. In Core, every token is an admin token that can read and delete everything.
+2. Write your first reading with one `curl` command.
 3. Point Telegraf, a script or an app at the database.
 4. Connect Grafana, and build a chart.
-5. If you have devices outside Fly.io, turn on HTTPS.
 
-The deploy notes below have every command to copy, and cover HTTPS, tokens for each device, backups and updates.
+The deploy notes below have every command to copy, and cover tokens for each device, backups and updates.
 
 ## Questions
 
@@ -96,7 +95,7 @@ Prometheus or VictoriaMetrics, for monitoring services. TimescaleDB, for reading
 
 ## Deploy InfluxDB on Fly.io
 
-Choose Deploy, pick a name and a region, and Fly.io starts your database on its private network. Create the token, send the first reading, and watch the line start to move.
+Choose Deploy, pick a name and a region, and Fly.io starts your database with its address and its token. Send the first reading, and watch the line start to move.
 
 ## Links
 

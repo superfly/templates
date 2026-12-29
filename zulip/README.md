@@ -65,15 +65,14 @@ fly ssh console -a <app> --container zulip -C "/sbin/entrypoint.sh app:managepy 
 ```sh
 fly ssh console --container postgres -C "pg_dump -U zulip -Fc -f /zulip-data/zulip.dump zulip"
 fly ssh console --container zulip -C "tar -cf /zulip-data/backup.tar -C /zulip-data zulip.dump uploads zulip-secrets.conf"
-fly ssh sftp get --container zulip /zulip-data/backup.tar
-fly ssh console --container zulip -C "rm /zulip-data/zulip.dump /zulip-data/backup.tar"
+fly ssh sftp get --container zulip /zulip-data/backup.tar zulip-$(date +%F-%H%M).tar && fly ssh console --container zulip -C "rm /zulip-data/zulip.dump /zulip-data/backup.tar"
 ```
 
   Zulip's own `app:backup` command doesn't work here. Its image has the tools of Postgres 14, which refuse to read Postgres 18, so its daily backup is off.
-- **Restore,** also into a new app from this template. It replaces everything in the app:
+- **Restore,** also into a new app from this template. It replaces the database and the keys, and puts the files back. In the first line, put the name of your backup file:
 
 ```sh
-fly ssh sftp put --container zulip backup.tar /zulip-data/backup.tar
+fly ssh sftp put --container zulip zulip-<date>.tar /zulip-data/backup.tar
 fly ssh console --container zulip -C "su zulip -c /home/zulip/deployments/current/scripts/stop-server"
 fly ssh console --container zulip -C "tar -xf /zulip-data/backup.tar -C /zulip-data"
 fly ssh console --container postgres -C "pg_restore -U zulip --clean --if-exists -d zulip /zulip-data/zulip.dump"

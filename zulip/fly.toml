@@ -18,6 +18,7 @@ kill_timeout = "60s"
   LOADBALANCER_IPS = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
   # The daily dump uses pg_dump 14, which refuses Postgres 18.
   AUTO_BACKUP_ENABLED = "False"
+  CONFIG_application_server__queue_workers_multiprocess = "false"
 
 [[mounts]]
   source = "zulip_data"

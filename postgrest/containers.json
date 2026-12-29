@@ -1,0 +1,47 @@
+{
+  "containers": [
+    {
+      "name": "postgrest",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "secrets": [
+        { "env_var": "PGPASSWORD", "name": "PGRST_DB_PASSWORD" },
+        { "env_var": "PGRST_JWT_SECRET", "name": "PGRST_JWT_SECRET" }
+      ],
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" }
+      ]
+    },
+    {
+      "name": "postgres",
+      "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "restart": { "policy": "always" },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "PGRST_DB_PASSWORD", "name": "PGRST_DB_PASSWORD" },
+        { "env_var": "PGRST_JWT_SECRET", "name": "PGRST_JWT_SECRET" }
+      ],
+      "files": [
+        {
+          "guest_path": "/docker-entrypoint-initdb.d/postgrest.sql",
+          "raw_value": "XGdldGVudiBwYXNzd29yZCBQR1JTVF9EQl9QQVNTV09SRApjcmVhdGUgcm9sZSBhdXRoZW50aWNhdG9yIG5vaW5oZXJpdCBsb2dpbiBwYXNzd29yZCA6J3Bhc3N3b3JkJzsKY3JlYXRlIHJvbGUgd2ViX2Fub24gbm9sb2dpbjsKY3JlYXRlIHJvbGUgd2ViX3VzZXIgbm9sb2dpbjsKZ3JhbnQgd2ViX2Fub24sIHdlYl91c2VyIHRvIGF1dGhlbnRpY2F0b3I7CgphbHRlciBkZWZhdWx0IHByaXZpbGVnZXMgcmV2b2tlIGV4ZWN1dGUgb24gZnVuY3Rpb25zIGZyb20gcHVibGljOwoKY3JlYXRlIHNjaGVtYSBhcGk7CmdyYW50IHVzYWdlIG9uIHNjaGVtYSBhcGkgdG8gd2ViX2Fub24sIHdlYl91c2VyOwoKY3JlYXRlIGZ1bmN0aW9uIHBncnN0X3dhdGNoKCkgcmV0dXJucyBldmVudF90cmlnZ2VyIGxhbmd1YWdlIHBscGdzcWwgYXMgJCQKYmVnaW4KICBub3RpZnkgcGdyc3QsICdyZWxvYWQgc2NoZW1hJzsKZW5kOwokJDsKY3JlYXRlIGV2ZW50IHRyaWdnZXIgcGdyc3Rfd2F0Y2ggb24gZGRsX2NvbW1hbmRfZW5kIGV4ZWN1dGUgZnVuY3Rpb24gcGdyc3Rfd2F0Y2goKTsKY3JlYXRlIGV2ZW50IHRyaWdnZXIgcGdyc3Rfd2F0Y2hfZHJvcCBvbiBzcWxfZHJvcCBleGVjdXRlIGZ1bmN0aW9uIHBncnN0X3dhdGNoKCk7Cg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGINT",
+        "timeout": "20s"
+      },
+      "healthchecks": [
+        {
+          "exec": {
+            "command": ["pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

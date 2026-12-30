@@ -1,4 +1,4 @@
-Tell one AI agent something once and the next one already knows it. [relate](https://relatedb.ai) is an open source graph database for AI agents, made by Neo4j. It keeps people, projects, decisions and services as facts that link to each other, and agents read and write them through MCP, the protocol that Anthropic's Claude Code, OpenAI's Codex and Cursor use for tools. People pick it because a graph can answer questions that a folder of notes can't: who decided this, what depends on it, and what breaks if it changes.
+Tell one AI agent something once and the next one already knows it. [relate](https://relatedb.ai) is an open source graph database for AI agents, made by Neo4j. It keeps people, projects, decisions and services as facts that link to each other, and agents read and write them through MCP, the protocol that Cursor, Anthropic's Claude Code and OpenAI's Codex use for tools. People pick it because a graph can answer questions that a folder of notes can't: who decided this, what depends on it, and what breaks if it changes.
 
 This template gives you a self-hosted MCP memory server on Fly.io: one relate graph at a private HTTPS address, shared by all your agents, on your laptop or anywhere else.
 
@@ -19,7 +19,7 @@ Both come from the same company and speak Cypher. What you learn in one carries 
 
 ### relate vs a vector memory store
 
-A vector store, such as Chroma or Qdrant, saves passages and finds the ones that sound like the question. It is the simpler choice for search over many documents. It doesn't know that the person in one note runs the project in another. relate stores that link for an agent to follow. Pick a vector store if finding similar text is the whole job. Pick relate if answers have to join facts, or if facts change and you need to know which one is current.
+A vector store, such as Chroma or Qdrant, which both have a Fly.io template, saves passages and finds the ones that sound like the question. It is the simpler choice for search over many documents. It doesn't know that the person in one note runs the project in another. relate stores that link for an agent to follow. Pick a vector store if finding similar text is the whole job. Pick relate if answers have to join facts, or if facts change and you need to know which one is current.
 
 ### relate vs the MCP memory server
 
@@ -27,9 +27,9 @@ The Model Context Protocol project has a small reference server, Knowledge Graph
 
 ## Hosting relate on Fly.io
 
-relate's own server has no HTTPS. To share it between computers you would need a server, a disk, an HTTPS certificate and a sign-in.
+relate's own server has a password and no HTTPS. To share it between computers you would need a machine to run it on, a disk and an HTTPS certificate.
 
-This template sets up all four. relate runs on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The setup checks the download before it installs it, turns relate's usage metrics off and starts the server. The address is private from the start. One command makes a token for it and connects Claude Code.
+This template sets up all three. relate runs on a Linux VM of its own that sleeps when nobody uses it and keeps its disk. Fly.io calls these Sprites. The setup checks the download before it installs it, turns relate's usage metrics off and starts the server. The address is private from the start. One command makes a token for it and connects Claude Code.
 
 ## Why run relate on Fly.io
 
@@ -37,11 +37,11 @@ This template sets up all four. relate runs on a Linux VM of its own that sleeps
 - **A memory that costs little between questions.** Agents ask in bursts. The Sprite sleeps after the last question and wakes on the next one. Asleep, it costs only its stored data.
 - **Each agent gets its own token.** It opens this one address and nothing else in your organization. The other agents keep working when you revoke it.
 - **A way back from a bad write.** An agent that can write can also delete. A checkpoint saves the whole disk. Restore it, and the graph is as it was.
-- **What agents know about you stays apart.** Names, plans and decisions sit on a hardware-isolated VM of their own, behind Fly.io's sign-in.
+- **What agents know about you stays apart.** Names, plans and decisions sit on a hardware-isolated VM of their own, behind an admin's sign-in or a token.
 
 ## After you deploy
 
-1. Copy the first step's command and run it on your computer. It connects Claude Code.
+1. Install [flyctl](https://docs.fly.io/flyctl/install), then copy the first step's command and run it on your computer. It connects Claude Code.
 2. Connect Codex or Cursor too, if you use them.
 3. Ask your agent to save two facts that belong together, and then to read them back.
 4. Add a line to your `CLAUDE.md` or `AGENTS.md` that says when to use relate. The agent then does it without being asked.
@@ -80,7 +80,7 @@ No. The agent writes the queries and looks at the graph's schema to get them rig
 
 ### Is my agents' memory private?
 
-The address refuses anyone without your organization's sign-in or a token you made. The graph stays on the Sprite's disk. When an agent looks something up, the answer goes to the model it uses, under that provider's terms.
+The address refuses anyone without the sign-in of an organization admin or a token that allows this Sprite. The graph stays on the Sprite's disk. When an agent looks something up, the answer goes to the model it uses, under that provider's terms.
 
 ## Deploy relate on Fly.io
 

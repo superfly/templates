@@ -9,13 +9,13 @@ source = "https://github.com/relatedb/relate"
 
 [[steps]]
 title = "Connect Claude Code"
-text = "Run this on your computer, with flyctl installed. It makes a token that opens only this Sprite's address, and adds relate to every project."
-copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name} --sprite ${app.name}=proxy) && claude mcp add --scope user --transport http relate ${app.url} --header \"Authorization: Bearer $TOKEN\""
+text = "Needs Sprites 2. Run this on your computer, with flyctl installed. It makes a token that opens only this Sprite's address, and adds relate to every project."
+copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name} --sprite ${app.name}=proxy) || { echo \"No token was made, and nothing was connected. relate needs Sprites 2. If the error above names Sprites 1, an admin can turn on Sprites 2 at https://fly.io/dashboard/${org.slug}/settings and then deploy relate again. Do not use an unrestricted token: it opens every Sprite in the organization.\" >&2; false; } && claude mcp add --scope user --transport http relate ${app.url} --header \"Authorization: Bearer $TOKEN\""
 
 [[steps]]
 title = "Or connect Codex"
-text = "Run this on your computer, with flyctl installed. It makes a token for Codex and adds relate to Codex's config file. The README has Cursor."
-copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name}-codex --sprite ${app.name}=proxy) && codex mcp remove relate && (umask 077; printf '\\n[mcp_servers.relate]\\nurl = \"%s\"\\nhttp_headers = { Authorization = \"Bearer %s\" }\\n' ${app.url} \"$TOKEN\" >> ~/.codex/config.toml)"
+text = "Needs Sprites 2. Run this on your computer, with flyctl installed. It makes a token for Codex and adds relate to Codex's config file. The README has Cursor."
+copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name}-codex --sprite ${app.name}=proxy) || { echo \"No token was made, and nothing was connected. relate needs Sprites 2. If the error above names Sprites 1, an admin can turn on Sprites 2 at https://fly.io/dashboard/${org.slug}/settings and then deploy relate again. Do not use an unrestricted token: it opens every Sprite in the organization.\" >&2; false; } && codex mcp remove relate && (umask 077; printf '\\n[mcp_servers.relate]\\nurl = \"%s\"\\nhttp_headers = { Authorization = \"Bearer %s\" }\\n' ${app.url} \"$TOKEN\" >> ~/.codex/config.toml)"
 
 [[steps]]
 title = "Save your first facts"
@@ -26,6 +26,6 @@ copy = "Save in relate that Ada works on the billing project and that billing de
 recommended = "sprite"
 
 [targets.sprite]
-why = "One person's agents share a private address, and the Sprite sleeps when none of them asks."
+why = "One person's agents share a private address, and the Sprite sleeps when none of them asks. Needs Sprites 2: if your organization already uses Sprites 1, turn on Sprites 2 in its settings before you deploy."
 setup = "sprite/setup.sh"
 auto_idle = true

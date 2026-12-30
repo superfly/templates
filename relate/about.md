@@ -2,6 +2,8 @@ Tell one AI agent something once and the next one already knows it. [relate](htt
 
 This template gives you a self-hosted MCP memory server on Fly.io: one relate graph at a private HTTPS address, shared by all your agents, on your laptop or anywhere else.
 
+It runs on a small Linux VM that Fly.io calls a Sprite, and connecting your agents needs Sprites 2, the current version. An organization that never made a Sprite has it already. If yours uses Sprites 1, an admin can [turn on Sprites 2](https://docs.fly.io/sprites/sprites-2/overview#turn-on-sprites-2-in-your-organization) or [make a separate Sprites 2 organization](https://docs.fly.io/sprites/sprites-2/overview#create-a-separate-sprites-2-organization) before you deploy.
+
 ## What you can do with relate
 
 - **Stop explaining your project again.** An agent saves that billing uses the ledger service and that Ada owns it. Tomorrow's session looks it up and doesn't ask you.
@@ -93,4 +95,5 @@ Choose Deploy and pick a name. Fly.io creates the Sprite, installs relate and gi
 - [How to model agent memory in relate](https://relatedb.ai/docs/guides/agents/model-agent-memory/)
 - [relate source on GitHub](https://github.com/relatedb/relate)
 - [Sprites](https://docs.fly.io/sprites)
+- [Turn on Sprites 2](https://docs.fly.io/sprites/sprites-2/overview#turn-on-sprites-2-in-your-organization)
 - [How Sprites sleep and wake](https://docs.fly.io/sprites/concepts/lifecycle)

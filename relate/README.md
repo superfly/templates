@@ -18,7 +18,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Connect your agents
 
-You need [flyctl](https://docs.fly.io/flyctl/install) on your computer, signed in as an admin of the organization. `fly sprites url <sprite> -o <org>` prints the address.
+You need an organization on Sprites 2 (see [Known limits](#known-limits)), and [flyctl](https://docs.fly.io/flyctl/install) on your computer, signed in as an admin of that organization. `fly sprites url <sprite> -o <org>` prints the address.
 
 **Claude Code.** This makes a token that opens only this Sprite's address, and adds relate to every project:
 
@@ -51,7 +51,7 @@ Agents get three tools: `write_cypher`, `read_cypher` and `get_schema`. To make 
 
 ## Known limits
 
-- **The token needs Sprites 2.** New organizations have it. If `fly tokens create` says that the organization issues Sprites 1 tokens, an admin can [turn on Sprites 2](https://docs.fly.io/sprites/sprites-2/overview#turn-on-sprites-2-in-your-organization) and deploy again. To stay on Sprites 1, leave `fly sprites proxy -o <org> -s <sprite> 8080` running and give your agent `http://localhost:8080` with no token.
+- **relate needs Sprites 2.** An organization that already used Sprites stays on Sprites 1 until an admin [turns on Sprites 2](https://docs.fly.io/sprites/sprites-2/overview#turn-on-sprites-2-in-your-organization) in its settings. An admin can also [make a separate Sprites 2 organization](https://docs.fly.io/sprites/sprites-2/overview#create-a-separate-sprites-2-organization), but not on the Free plan or from a child organization. Then deploy relate again, because a Sprite stays on the version it was made on. On Sprites 1, `fly tokens create` can't make a token for one Sprite. Don't use an unrestricted token in its place: it opens every Sprite in the organization. If the organization must stay on Sprites 1, because Sprites 2 isn't in Fly.io's SOC 2 report or EU data terms yet, leave `fly sprites proxy -o <org> -s <sprite> 8080` running and give your agent `http://localhost:8080` with no token.
 - **Keep the address private.** On a public address, anyone who finds it can read and change the graph. If you made it public, `fly sprites config update <sprite> -o <org> --url-auth sprite` makes it private again.
 - **The whole graph must fit in the Sprite's memory.** The disk keeps a safe copy, not extra room.
 - **One writer.** All your agents write through this one server. Nothing else can open the graph for writing while it runs. Reading it in the Sprite works.

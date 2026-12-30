@@ -52,7 +52,7 @@ The deploy notes below cover updates, backups, more tokens and read-only access.
 
 ### Is relate free?
 
-Yes. relate is open source under the Apache 2.0 license, with no paid edition and no account. Fly.io bills the Sprite. Your agent's model provider bills its own usage.
+Yes. relate is open source under the Apache 2.0 license, and it needs no account. Fly.io bills the Sprite. Your agent's model provider bills its own usage.
 
 ### How much does it cost to self-host relate?
 

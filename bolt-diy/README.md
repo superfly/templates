@@ -41,7 +41,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 2 s to create, then 60 s, most of it the build |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 62 s, 2 s of it to create and most of the rest the build |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | 1 min 14 s, most of it the build |
 
 On Sprites 2, the page opened, also for a request with the Sprite's host name. A second run took 14 s and started a new process. An update to 1.0.2 took 38 s and started a new process from the 1.0.2 folder, and the run back to 1.0.3 did the same.

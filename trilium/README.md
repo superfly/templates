@@ -57,8 +57,8 @@
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 9 s |
 | Machine | Dec 17, 2026 | v0.5.37 | `iad` | 22 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 11 s, 2 s of it to create |
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 1 s to create, then 20 s |
 
 On Sprites 2, the page and the health check answered. A second run took 5 s and started a new process. An update to 0.109.0, with its `SHA256`, started a new process from the 0.109.0 folder.

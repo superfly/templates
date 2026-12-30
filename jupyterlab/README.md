@@ -48,7 +48,7 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
-| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 15 s |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 17 s, 2 s of it to create |
 | Dec 17, 2026 | v0.5.37 | Machine | `iad` | 1 min 21 s |
 | Dec 17, 2026 | v0.5.37 | Sprite | | 17 s |
 

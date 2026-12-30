@@ -55,7 +55,7 @@ To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -o
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 3 s to create, then 29 s with the model download |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 32 s with the model download, 3 s of it to create |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 1 s to create, then 87 s with the model download |
 
 On Sprites 2, `gemma3:1b` answered a prompt. A second run took 8 s and started a new process, and the model stayed. An update to 0.40.25 and back to 0.40.23 each started a new process that reported the right version.

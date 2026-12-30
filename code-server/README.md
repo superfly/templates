@@ -56,7 +56,7 @@ It asks for one value: the password. Leave it empty to get a generated one.
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 8 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 10 s, 2 s of it to create |
 | Machine | Dec 18, 2026 | v0.5.38 | `iad` | 30 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | chosen by Sprites | 19 s |
 

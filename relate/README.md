@@ -81,8 +81,8 @@ Agents get three tools: `write_cypher`, `read_cypher` and `get_schema`. To make 
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 5 s to create, then 3 s |
-| Sprite (Sprites 1) | Dec 30, 2026 | v0.5.44 | 3 s to create, then 14 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 8 s, 5 s of it to create |
+| Sprite (Sprites 1) | Dec 30, 2026 | v0.5.44 | 17 s, 3 s of it to create |
 
 On Sprites 2, Claude Code and the MCP Inspector connected with a token for this Sprite only. No token, a wrong token and a revoked token were refused, and the token couldn't run a command in the Sprite. A Claude Code session that was open before the Sprite slept read its data back afterwards, in 1.2 s, with no reconnect. The graph survived a stop, a second run of the setup script, an update from v1.6.0 and a restore from sleep. The Codex step, run twice, left one working entry. On Sprites 1, Claude Code connected through `fly sprites proxy`, and a wrong SHA-256 stopped the setup before the install.
 

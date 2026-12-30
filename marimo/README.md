@@ -41,7 +41,7 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle with 
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
-| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 8 s |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 10 s, 2 s of it to create |
 | Dec 18, 2026 | v0.5.38 | Sprite | | 12 s |
 
 On Sprites 2, the sign-in page let in the right password and refused a wrong one. A second run of the setup script took 6 s and started a new process. An update to 0.26.0 and back to 0.26.1 each started a new process.

@@ -47,7 +47,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep.
 
 | Target | Date | flyctl | Region | Time to ready |
 |---|---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 27 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 29 s, 2 s of it to create |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | chosen by Sprites | 1 min 17 s |
 
 On Sprites 2, the home page sent the visitor to the installation page, which opened. A second run took 8 s and started a new web process and a new scheduler. An update from 2.4.8 to 2.4.9 started both again on 2.4.9. The installation steps were not run.

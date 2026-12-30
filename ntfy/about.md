@@ -29,7 +29,7 @@ Self-hosting is free. You decide who can send and read, how long messages stay a
 
 ## Hosting ntfy on Fly.io
 
-ntfy is one small Go program with two SQLite databases, one for users and tokens and one for recent messages and attachments. Android phones and browsers hold a connection open to it, so it has to keep running. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the databases and attachments. Nobody can send or read a message until you create a user, and the template has ntfy read each visitor's real address, so its rate limits slow down a noisy sender without blocking everyone else. The app gets an HTTPS address from the first deploy.
+ntfy is one small Go program with three SQLite databases: users and tokens, recent messages and attachments, and the browsers that get background notifications. Android phones and browsers hold a connection open to it, so it has to keep running. This template runs it on one VM that stays on, which Fly.io calls a Machine, with a disk of its own, a Volume, for the databases and attachments. Nobody can send or read a message until you create a user, and the template has ntfy read each visitor's real address, so its rate limits slow down a noisy sender without blocking everyone else. The app gets an HTTPS address from the first deploy.
 
 ## Why run ntfy on Fly.io
 

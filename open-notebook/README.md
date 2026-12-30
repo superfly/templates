@@ -67,7 +67,7 @@ Your AI provider bills its own usage.
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
-| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 96 s |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 98 s, 2 s of it to create |
 | Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 3 min 12 s |
 | Dec 24, 2026 | v0.5.34 | Machine | `iad` | 65 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 2 min 56 s |

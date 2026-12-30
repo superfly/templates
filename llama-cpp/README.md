@@ -57,8 +57,8 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 5 s to create, then 17 s with the Qwen3.5 0.8B download |
 | Machine | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 55 s, with the model download |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 22 s with the Qwen3.5 0.8B download, 5 s of it to create |
 | Sprite | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | chosen by Sprites | 24 s, with the model download |
 
 On Sprites 2, a request without the API key got 401 and a chat request with it got 200. A second run took 8 s and started a new process. An update to build b13842 and back to b13368 each started a new process that reported the right build.

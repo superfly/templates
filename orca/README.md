@@ -57,7 +57,7 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
-| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 4 s to create, then 66 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 70 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | chosen by Sprites | 152 s after the Sprite was created |
 
 On Sprites 2, the web page opened. An update to 1.4.328, run in the Sprite without `PUBLIC_URL` as below, took 30 s and started a new process on 1.4.328 with the same pairing address. A second run took 11 s and started a new process.

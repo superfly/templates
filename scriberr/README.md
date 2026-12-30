@@ -44,7 +44,7 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 
 | Date | flyctl | Target | Time to ready |
 |---|---|---|---|
-| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 2 s to create, then 3 min 22 s (first start) |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 3 min 24 s (first start), 2 s of it to create |
 | Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | 4 min 41 s for 1.1.0 (first start) |
 | Dec 24, 2026 | v0.5.41 | Sprite | 18 min 42 s (first start) |
 

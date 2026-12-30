@@ -15,13 +15,9 @@ SITE_ROOT = "${app.url}"
 ALLOWED_HOSTS = "${app.host}"
 
 [[steps]]
-title = "Open a shell on the Machine"
-copy = "fly ssh console -a ${app.name}"
-
-[[steps]]
 title = "Create your admin account"
-text = "In that shell. It asks for your email and a password. Sign-up is closed, so nobody else can make one."
-copy = "/opt/healthchecks/manage.py createsuperuser"
+text = "Run this on your computer. It asks for your email and a password. Sign-up is closed, so nobody else can make one."
+copy = "fly ssh console -a ${app.name} --pty -C \"/opt/healthchecks/manage.py createsuperuser\""
 
 [[steps]]
 title = "Sign in with that email and password"

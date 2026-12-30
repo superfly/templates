@@ -35,7 +35,7 @@ It asks for one value: the password. Leave it empty to get a generated one.
 - **512 MB is too small.** One editor with a terminal ran the Machine out of memory.
 - **Wrong passwords can block your sign-in.** code-server allows 2 wrong passwords a minute, plus 12 an hour, for the whole server, not for each visitor. A stranger's guesses use them up for you too.
 - **On a Machine, only `/home/coder` is kept.** Packages installed with `sudo apt` are gone after a deploy. Install tools in your home folder, or use the Sprite, which keeps its whole disk.
-- Not tested: an upgrade to a later version.
+- Not tested: an upgrade on a Machine.
 
 ## Update and back up
 
@@ -56,8 +56,11 @@ It asks for one value: the password. Leave it empty to get a generated one.
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 8 s |
 | Machine | Dec 18, 2026 | v0.5.38 | `iad` | 30 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | chosen by Sprites | 19 s |
+
+On Sprites 2, the password signed in. A second run took 5 s and started a new process. An update to 4.150.0 and back to 4.151.0 each started a new process from the right version.
 
 On both targets, the right password opened the editor and a terminal in a browser, and a wrong one was refused. A file and an installed extension stayed after a restart and a redeploy (on the Sprite, a second run of the setup script).
 

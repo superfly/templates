@@ -36,7 +36,6 @@ Anyone in your Fly.io organization can open it the same way.
 - **It uses about 3.7 GB of memory** under load, with 4.6 GB left free.
 - **Setup takes a few minutes** the first time: uv downloads Python 3.12 and PyTorch for the CPU. A second run of the script took 20 seconds.
 - **It may stay awake for a while.** In the test it was still awake 7 minutes after the last request, so a wake from sleep wasn't measured.
-- Not tested: an upgrade.
 
 ## Update and back up
 
@@ -52,7 +51,10 @@ Anyone in your Fly.io organization can open it the same way.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 4 s to create, then 2 min 18 s |
 | Dec 18, 2026 | v0.5.38 | Sprite | 2 min 18 s |
+
+On Sprites 2, the speech API returned an MP3 and the web player opened. A second run took 20 s and started a new process. An update to 0.11.1 took 29 s and started a new process from the 0.11.1 folder, and speech still worked.
 
 Through `fly sprites proxy`, the web player loaded, the API listed 72 voices and returned MP3 speech, and both still worked after a service restart and a second run of the setup script.
 

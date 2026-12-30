@@ -6,7 +6,7 @@ PORT=8080
 WORK="$HOME/work"
 DATA="$HOME/.orca-data"
 
-PUBLIC_URL="${PUBLIC_URL:-$(sprite-env services get http 2>/dev/null | jq -r '.args[] | select(startswith("wss://")) | sub("^wss:"; "https:")' 2>/dev/null || true)}"
+PUBLIC_URL="${PUBLIC_URL:-$(sprite-env services get http 2>/dev/null | jq -r '(.args // .service.process.argv)[] | select(startswith("wss://")) | sub("^wss:"; "https:")' 2>/dev/null || true)}"
 : "${PUBLIC_URL:?Pass PUBLIC_URL, the address from fly sprites url}"
 PUBLIC_URL="${PUBLIC_URL%/}"
 WSS="wss://${PUBLIC_URL#https://}"
@@ -49,19 +49,30 @@ exec /usr/bin/orca-ide "\$@"
 EOF
 chmod 755 "$HOME/.local/bin/orca-ide"
 
+STARTED="$(date +%s)"
 # --supervise keeps terminals alive across server restarts and keeps pairing links out of the log.
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$WORK" --cmd "$HOME/.local/bin/orca-ide" \
   --args "serve,--supervise,--port,$PORT,--bind,127.0.0.1,--pairing-address,$WSS" >/dev/null
 rm -f "$DATA/serve-supervisor-brake.json"
+sleep 2
 sprite-env services restart http >/dev/null
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 120); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/web-index.html"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/web-index.html"; then
     echo "Orca $VERSION is ready. To make a pairing link, run: orca-ide pair --address $WSS"
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Orca $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Orca did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

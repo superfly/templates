@@ -34,7 +34,7 @@
 - **On a Machine, limits are per visitor address:** 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. 10 wrong passwords for one username, from any address, also block that account for up to 15 minutes. `MEMOS_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Memos finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **Public memos are public.** Anyone can read a memo that you mark public. To hide them all, turn off **Allow public access** in the same settings.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: an upgrade, email, and sign-in through an identity provider.
+- Not tested: an upgrade on a Machine, email, and sign-in through an identity provider.
 
 ## Update and back up
 
@@ -61,8 +61,11 @@
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 6 s |
 | Machine | Dec 17, 2026 | v0.5.37 | `iad` | 23 s |
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 2 s to create, then 14 s |
+
+On Sprites 2, the page opened and the server reported 26.11.3. A second run took 5 s and started a new process. An update from 26.11.2 to 26.11.3 started a new process that reported 26.11.3.
 
 On both targets, the first visitor became the admin, and a memo survived a restart and a redeploy. On the Machine, a stranger's sign-up was refused once **Disallow user registration** was on.
 

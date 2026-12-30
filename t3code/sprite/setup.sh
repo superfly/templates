@@ -35,14 +35,21 @@ ln -sfn "$DEST/t3" "$HOME/.local/bin/t3"
 sudo env DEBIAN_FRONTEND=noninteractive "$DEST/t3" browser setup >/dev/null || echo "Skipped the browser setup: run sudo t3 browser setup." >&2
 
 # The data, paired browsers and threads stay in ~/.t3, the default, so `t3` in a console finds them.
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$WORK" --cmd "$DEST/t3" \
   --args "serve,--host,127.0.0.1,--port,$PORT,--no-browser,$WORK" >/dev/null
+sleep 2
 sprite-env services restart http >/dev/null
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 120); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/auth/session"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/auth/session"; then
     echo "T3 Code $VERSION is ready."
     if [ -n "${PUBLIC_URL:-}" ]; then
       echo "Open this link within an hour to pair your browser. It works once:"
@@ -52,5 +59,9 @@ for _ in $(seq 120); do
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "T3 Code $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "T3 Code did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

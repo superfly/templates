@@ -40,7 +40,7 @@ Your AI provider bills its own usage.
 - **A source that is being read when the Machine restarts stays on "Processing".** Delete it and add it again.
 - **One Machine only.** The database is on one volume.
 - **Never change `OPEN_NOTEBOOK_ENCRYPTION_KEY` or `SURREAL_PASSWORD`.** The saved API keys need the first, and SurrealDB reads the second on its first start only.
-- Not tested: a real answer from a model, podcasts, an upgrade, moving data between a Sprite and a Machine, and adding sources on a Sprite.
+- Not tested: a real answer from a model, podcasts, an upgrade on a Machine, moving data between a Sprite and a Machine, and adding sources on a Sprite.
 
 ## Update and back up
 
@@ -67,8 +67,14 @@ Your AI provider bills its own usage.
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 96 s |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 3 min 12 s |
 | Dec 24, 2026 | v0.5.34 | Machine | `iad` | 65 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 2 min 56 s |
+
+On Sprites 2, the page sent the visitor to the password page, the API refused a request without the password, and it reported 1.16.0. A second run took 22 s and started all four services again. An update from 1.15.1 to 1.16.0 started a new API process that reported 1.16.0.
+
+On Sprites 1, a second run took 78 s and started all four services again. A fresh run of 1.15.1 stops at `npm ci`, because the npm on Sprites 1 refuses a package address in that version's lockfile (`EALLOWREMOTE`), so an update from 1.15.1 was not tested there.
 
 On the Machine, the API refused a wrong password, and the page signed in with the right one. A notebook, five PDFs and a saved API key survived a restart and a redeploy.
 

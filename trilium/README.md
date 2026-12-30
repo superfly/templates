@@ -34,7 +34,7 @@
 - **512 MB is the size.** 10 note reads at a time for a minute held at 512 MB with 348 MB free, and at 256 MB with 97 MB free. 512 MB leaves room for imports, image text recognition and sync, which the test didn't load.
 - **One Machine only.** The data is in SQLite on one volume.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: sync with the desktop app, an import, and an upgrade.
+- Not tested: sync with the desktop app, an import, and an upgrade on a Machine.
 
 ## Update and back up
 
@@ -57,8 +57,11 @@
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 9 s |
 | Machine | Dec 17, 2026 | v0.5.37 | `iad` | 22 s |
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 1 s to create, then 20 s |
+
+On Sprites 2, the page and the health check answered. A second run took 5 s and started a new process. An update to 0.109.0, with its `SHA256`, started a new process from the 0.109.0 folder.
 
 On both targets, the first visitor set the password and signed in, and a note survived a restart and a redeploy.
 

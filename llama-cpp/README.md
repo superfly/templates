@@ -36,7 +36,7 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 - **Two chats run at once** (`LLAMA_ARG_N_PARALLEL`), with 8,192 tokens of context between them (`LLAMA_ARG_CTX_SIZE`). More requests wait their turn.
 - **The first request after the Machine stops waits** while it starts and loads the model, about 15 seconds.
 - **No GPU.** Models over a few billion parameters are slow on CPU.
-- Not tested: Qwen3.5 0.8B, image input, and an upgrade on a Machine.
+- Not tested: image input and an upgrade on a Machine.
 
 ## Update and back up
 
@@ -57,8 +57,11 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 5 s to create, then 17 s with the Qwen3.5 0.8B download |
 | Machine | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 55 s, with the model download |
 | Sprite | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | chosen by Sprites | 24 s, with the model download |
+
+On Sprites 2, a request without the API key got 401 and a chat request with it got 200. A second run took 8 s and started a new process. An update to build b13842 and back to b13368 each started a new process that reported the right build.
 
 On both targets, a request with no key got 401, and the generated key got an answer from Qwen3 1.7B. On the Machine, a wrong key got 401, and the key and the model stayed through a restart and a redeploy, with no second download. On the Sprite, a second run of `setup.sh` kept the key and the model.
 

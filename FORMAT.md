@@ -292,7 +292,7 @@ Which target fits:
 
 The setup script gets each input as an environment variable, and `PUBLIC_URL`, the Sprite's address. It makes its own generated values and keeps them in the Sprite. A second run with a new version upgrades the app in place. `open-webui/sprite/setup.sh` is the example.
 
-On Sprites 2, `sprite-env services create` with unchanged arguments leaves the old process running. Run `sleep 2` after it, then `sprite-env services restart <service>`. A restart during the create is refused with `sprite_operation_in_progress` and still exits 0. If the app reports its version, the ready check compares it with the version the script installed. `relate/sprite/setup.sh` does all of this.
+On Sprites 2, `sprite-env services create` with unchanged arguments leaves the old process running. Run `sleep 2` after it, then `sprite-env services restart <service>`. A restart during the create is refused with `sprite_operation_in_progress` and still exits 0. If the app reports its version, the ready check compares it with the version the script installed. `relate/sprite/setup.sh` does all of this. Otherwise, the ready check passes only when the process on the app's port started during this run, as `new_process` in `marimo/sprite/setup.sh` checks.
 
 The script pins the Node or Python version that the app needs, and doesn't use the Sprite's own. In December 2026, Sprites 2, which new customers get, comes with Node 26 and Python 3.14, and Sprites 1 with Node 24 and Python 3.13. For Python, use `uv`, such as `uv venv --python 3.13`. For Node, download the version from [nodejs.org](https://nodejs.org/dist/) into the app's folder.
 

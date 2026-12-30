@@ -32,7 +32,7 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 - **On a Machine, `pip install` lasts until the next deploy.** Packages live in the image. Put a `%pip install` cell at the top of the notebook, or use a Sprite, which keeps them.
 - **1 GB is the Machine's size.** A notebook that made a 2-million-row pandas table, wrote it as a 190 MB CSV and read it back ran at 1 GB and at 512 MB, with 10 clients listing files at the same time. At 512 MB, a larger dataset doesn't fit, because pandas keeps it in memory. Change `memory` in `fly.toml` for big data.
 - **The Machine image is about 3 GB,** so the first deploy takes about a minute and a half.
-- Not tested: an upgrade, extensions, and GPU work.
+- Not tested: an upgrade on a Machine, extensions, and GPU work.
 
 ## Update and back up
 
@@ -48,8 +48,11 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 15 s |
 | Dec 17, 2026 | v0.5.37 | Machine | `iad` | 1 min 21 s |
 | Dec 17, 2026 | v0.5.37 | Sprite | | 17 s |
+
+On Sprites 2, the API refused a request without the token and answered with it. A second run took 9 s and started a new process. An update to 4.6.7 and back to 4.7.0 each started a new process on the right version.
 
 Without the token and with a wrong one, the API answered 403. With it, a notebook ran pandas code and saved its file. The notebook survived a restart and a redeploy on both targets.
 

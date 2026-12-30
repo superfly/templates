@@ -53,7 +53,10 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 2 s to create, then 6 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 18 s |
+
+On Sprites 2, the API refused a request without the password and answered with it. A second run took 5 s and started a new process. An update to 2.7.0 and back to 2.6.3 each started a new process from the right version.
 
 The password opened the web app in Chrome, and the API refused a missing or wrong password with 401. A session stayed after a second run of the setup script.
 

@@ -74,22 +74,34 @@ if [ "$(git -C "$SEARX/src" rev-parse HEAD 2>/dev/null)" != "$SEARXNG_COMMIT" ];
 fi
 [ -f "$ROOT/searxng.secret" ] || (umask 077; openssl rand -hex 32 > "$ROOT/searxng.secret")
 
+STARTED="$(date +%s)"
 sprite-env services delete searxng >/dev/null 2>&1 || true
 sprite-env services create searxng --dir "$SEARX/src" --cmd /bin/bash \
   --args "-c,SEARXNG_SETTINGS_PATH='$SEARX/settings.yml' SEARXNG_SECRET=\$(cat '$ROOT/searxng.secret') FLASK_APP=searx/webapp.py exec '$SEARX/venv/bin/python' -m flask run --host=127.0.0.1 --port=$SEARXNG_PORT"
+sleep 2
 sprite-env services restart searxng
 
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$APP" --cmd /bin/bash \
   --args "-c,PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=$PLAYWRIGHT_HOST_PLATFORM_OVERRIDE SEARXNG_API_URL=http://127.0.0.1:$SEARXNG_PORT HOSTNAME=127.0.0.1 PORT=$PORT exec '$NODE/bin/node' server.js"
+sleep 2
 sprite-env services restart http
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 120); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/" && curl -fs -o /dev/null "http://127.0.0.1:$SEARXNG_PORT/"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/" && curl -fs -o /dev/null "http://127.0.0.1:$SEARXNG_PORT/"; then
     echo "Vane $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Vane $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Vane did not start. Read: /.sprite/logs/services/http.log and /.sprite/logs/services/searxng.log" >&2
 exit 1

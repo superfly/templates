@@ -41,7 +41,10 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 2 s to create, then 60 s, most of it the build |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | 1 min 14 s, most of it the build |
+
+On Sprites 2, the page opened, also for a request with the Sprite's host name. A second run took 14 s and started a new process. An update to 1.0.2 took 38 s and started a new process from the 1.0.2 folder, and the run back to 1.0.3 did the same.
 
 On Dec 18, in Chrome through the Sprite's address, the page loaded with cross-origin isolation on, which bolt.diy's in-browser runtime needs, and showed its first-run steps. On Dec 24, a second run of the setup script with no inputs took 16 s, reused the build and kept the address.
 

@@ -67,8 +67,11 @@ Your AI provider bills its own usage.
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 2 s to create, then 96 s |
 | Dec 24, 2026 | v0.5.34 | Machine | `iad` | 65 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 2 min 56 s |
+
+On Sprites 2, the page sent the visitor to the password page, the API refused a request without the password, and it reported 1.16.0. A second run took 22 s and started all four services again. An update from 1.15.1 to 1.16.0 started a new API process that reported 1.16.0.
 
 On the Machine, the API refused a wrong password, and the page signed in with the right one. A notebook, five PDFs and a saved API key survived a restart and a redeploy.
 

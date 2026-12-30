@@ -47,7 +47,10 @@ About 3 cents for each hour awake, and less than a cent a month asleep.
 
 | Target | Date | flyctl | Region | Time to ready |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 27 s |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | chosen by Sprites | 1 min 17 s |
+
+On Sprites 2, the home page sent the visitor to the installation page, which opened. A second run took 8 s and started a new web process and a new scheduler. An update from 2.4.8 to 2.4.9 started both again on 2.4.9. The installation steps were not run.
 
 The setup wizard ran through its API: SQLite, the account, the company and the preferences. The new account signed in, and the wizard's default account was refused. A customer and an invoice were created, and the invoice's PDF downloaded. A second run of the setup script took 20 s and kept the customer. Outside the organization, the address sent visitors to the Sprites sign-in page.
 

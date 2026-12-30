@@ -57,7 +57,10 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 4 s to create, then 66 s |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | chosen by Sprites | 152 s after the Sprite was created |
+
+On Sprites 2, the web page opened. An update to 1.4.328, run in the Sprite without `PUBLIC_URL` as below, took 30 s and started a new process on 1.4.328 with the same pairing address. A second run took 11 s and started a new process.
 
 With v0.5.41, a second run of the setup script with no inputs took 19 s and kept the address and `~/work`. The rest was tested with v0.5.38. On new Sprites, a visitor with no Fly.io sign-in was sent to the Sprites sign-in page, whose button drops the part of a link after `#`. With the URL public for a few minutes, a pairing link paired a browser, the same link was refused in a second browser, and a link made before a restart was refused after it. The paired browser reconnected after a restart and after a second run of the setup script, and `~/work` was kept. A second run repaired an install that stopped before its last step, and started a server that Orca had stopped after 6 failures. Only ports on 127.0.0.1 listened. The Sprite slept about 15 s after the last command and woke in 1 s. An earlier test on Dec 21, through the Fly.io MCP server, also added a project with `orca-ide repo add` and ran a command as `sprite` in a terminal that Orca started.
 

@@ -49,8 +49,11 @@
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 2 s to create, then 12 s |
 | Machine | Dec 17, 2026 | v0.5.37 | `iad` | 26 s |
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 23 s, then 19 s for a second run |
+
+On Sprites 2, the health check and the first-visit page answered, and the server reported 26.12.0. A second run took 10 s and started a new process. An update from 26.11.0 to 26.12.0 started a new process that reported 26.12.0.
 
 On both targets, the server password was set, a budget file was uploaded through the sync API, and it survived a restart and a redeploy (on the Sprite, a second run of the setup script). A second password setup and a wrong password were refused.
 

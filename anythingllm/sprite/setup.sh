@@ -61,16 +61,28 @@ rm -rf "$APP/server/public"
 cp -R "$APP/frontend/dist" "$APP/server/public"
 (cd "$APP/server" && npx prisma generate --schema=./prisma/schema.prisma >/dev/null && npx prisma migrate deploy --schema=./prisma/schema.prisma >/dev/null)
 
+STARTED="$(date +%s)"
 for svc in http collector; do sprite-env services delete "$svc" >/dev/null 2>&1 || true; done
 sprite-env services create collector --dir "$APP/collector" --env "NODE_ENV=production,STORAGE_DIR=$APP/server/storage" --cmd "$NODE/bin/node" --args index.js --no-stream >/dev/null
 sprite-env services create http --http-port "$PORT" --needs collector --dir "$APP/server" --env NODE_ENV=production --cmd "$NODE/bin/node" --args index.js --no-stream >/dev/null
+sleep 2
+for svc in collector http; do sprite-env services restart "$svc" >/dev/null; done
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 300); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/ping"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/ping"; then
     echo "AnythingLLM $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "AnythingLLM $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "AnythingLLM did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

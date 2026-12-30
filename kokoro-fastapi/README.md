@@ -52,7 +52,10 @@ Anyone in your Fly.io organization can open it the same way.
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 4 s to create, then 2 min 18 s |
 | Dec 18, 2026 | v0.5.38 | Sprite | 2 min 18 s |
+
+On Sprites 2, the speech API returned an MP3 and the web player opened. A second run took 20 s and started a new process. An update to 0.11.1 took 29 s and started a new process from the 0.11.1 folder, and speech still worked.
 
 Through `fly sprites proxy`, the web player loaded, the API listed 72 voices and returned MP3 speech, and both still worked after a service restart and a second run of the setup script.
 

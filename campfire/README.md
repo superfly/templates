@@ -6,7 +6,7 @@
 
 - **One Machine:** `shared-cpu-1x` with 512 MB, always on. The image runs the web app, its background jobs and a small Redis for live updates, all in the one Machine.
 - **One volume:** 1 GB at `/rails/storage`, for the SQLite database and the uploaded files. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **Three generated secrets:** `SECRET_KEY_BASE`, which signs sign-in sessions, and `VAPID_PRIVATE_KEY` with `VAPID_PUBLIC_KEY`, the key pair for push notifications. A new `SECRET_KEY_BASE` signs everyone out. After a new key pair, each browser has to turn on notifications again.
+- **Three generated secrets:** `SECRET_KEY_BASE`, which signs sign-in sessions, and `VAPID_PRIVATE_KEY` with `VAPID_PUBLIC_KEY`, the key pair for push notifications. A new `SECRET_KEY_BASE` signs everyone out. Changing the key pair stops push notifications in every browser that turned them on.
 - **One added file:** `fly_client_ip.rb`, copied into `/rails/config/initializers`. Fly Proxy adds the app's own address as the last hop of `X-Forwarded-For`, so without it Campfire sees one address for every visitor: the sign-in limit is shared, and banning one user bans everyone. The file makes Campfire use `Fly-Client-IP`, which Fly Proxy sets to the visitor's real address and overwrites when a visitor sends it.
 
 ## Monthly cost
@@ -24,7 +24,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **Email is off.** Without SMTP, people can't reset their own passwords. Set the `SMTP_` settings from Campfire's [configuration reference](https://github.com/basecamp/once-campfire/blob/v1.10.0/docs/configuration.md) to turn it on.
 - **512 MB is the smallest size.** At 256 MB the health check never passed. At 512 MB it served 10 signed-in users at once for a minute with no errors and 168 MB free.
 - **One Machine only.** The data is in SQLite on one volume, so a second Machine would be a separate Campfire.
-- Not tested: email, video uploads, bots, an upgrade, and a custom domain.
+- Not tested: email, video uploads, bots, an upgrade, a custom domain, the bell in a browser, and an iPhone.
 
 ## Update and back up
 

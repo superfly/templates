@@ -281,6 +281,7 @@ auto_idle = true
 | `sprite.why` | string | yes, with a Sprite | One line: why a Sprite fits. |
 | `sprite.setup` | string | yes, with a Sprite | A script in the folder that installs the app on a plain Sprite and starts it as a service. |
 | `sprite.auto_idle` | boolean | no | Default `true`: the Sprite sleeps when nobody uses it. |
+| `sprite.require_sprites_2` | boolean | no | Default `false`. `true` stops the deploy before it makes the Sprite unless the organization makes new Sprites on Sprites 2. Set it when the template can't work on Sprites 1. |
 
 Which target fits:
 

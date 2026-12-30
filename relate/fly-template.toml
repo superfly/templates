@@ -29,3 +29,4 @@ recommended = "sprite"
 why = "One person's agents share a private address, and the Sprite sleeps when none of them asks. Needs Sprites 2: if your organization already uses Sprites 1, turn on Sprites 2 in its settings before you deploy."
 setup = "sprite/setup.sh"
 auto_idle = true
+require_sprites_2 = true

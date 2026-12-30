@@ -34,7 +34,7 @@
 - **On a Machine, limits are per visitor address:** 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. 10 wrong passwords for one username, from any address, also block that account for up to 15 minutes. `MEMOS_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Memos finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **Public memos are public.** Anyone can read a memo that you mark public. To hide them all, turn off **Allow public access** in the same settings.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: an upgrade, email, and sign-in through an identity provider.
+- Not tested: an upgrade on a Machine, email, and sign-in through an identity provider.
 
 ## Update and back up
 

@@ -45,11 +45,14 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 6 min 20 s |
 | Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 2) | | 4 min 14 s |
 | Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 1) | | 9 min 18 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 14 min 38 s |
 
 On Dec 25, on both, the password signed in and a wrong one was refused. A single link to a page that adds its text with JavaScript came in with that text, and the Bulk Link Scraper read a site's pages. Both still worked on Sprites 2 after a second run of the setup script, which took 32 s. A text file uploaded into a workspace.
+
+On Sprites 1, a second run took 68 s and started a new web process and a new collector. An update from 1.20.0 to 1.21.0, run without `PUBLIC_URL`, took 2 min 8 s and did the same.
 
 On Dec 18, the password from the setup signed in, and a wrong password was refused. An AI provider and key saved through the app's settings API, and a workspace, were still there after the Sprite slept and woke, and after the setup script ran again without the password, which restarted both services. A second run took 51 s.
 

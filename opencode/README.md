@@ -30,7 +30,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The agent runs commands on the Sprite.** Anyone with the password can do the same, and spend your API key.
 - **The web page itself loads without the password.** It is the same app for everyone; every request for sessions, files and settings needs the password.
 - **The password and key are set on the first run only.** To change them, edit `~/.config/opencode-sprite/settings.env` in the Sprite and run the setup script again.
-- Not tested: a real answer from a model (the tests used a placeholder key), another provider's key, and an upgrade.
+- Not tested: a real answer from a model (the tests used a placeholder key), and another provider's key.
 
 ## Update and back up
 

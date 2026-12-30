@@ -25,7 +25,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **The Sprite's proxy reaches the app as `relay.sprites.dev`** on Sprites 1. The script adds that name and the Sprite's own to Vite's allowed hosts; without them, every page answers "Blocked request".
 - **The apps you build run in your browser,** not on the Sprite.
-- Not tested: a real answer from a model, a browser other than Chrome, and an upgrade.
+- Not tested: a real answer from a model and a browser other than Chrome.
 
 ## Update and back up
 

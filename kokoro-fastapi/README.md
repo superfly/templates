@@ -36,7 +36,6 @@ Anyone in your Fly.io organization can open it the same way.
 - **It uses about 3.7 GB of memory** under load, with 4.6 GB left free.
 - **Setup takes a few minutes** the first time: uv downloads Python 3.12 and PyTorch for the CPU. A second run of the script took 20 seconds.
 - **It may stay awake for a while.** In the test it was still awake 7 minutes after the last request, so a wake from sleep wasn't measured.
-- Not tested: an upgrade.
 
 ## Update and back up
 

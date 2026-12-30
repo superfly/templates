@@ -32,7 +32,7 @@ Both get one secret from the inputs: `JUPYTER_TOKEN`, the password for JupyterLa
 - **On a Machine, `pip install` lasts until the next deploy.** Packages live in the image. Put a `%pip install` cell at the top of the notebook, or use a Sprite, which keeps them.
 - **1 GB is the Machine's size.** A notebook that made a 2-million-row pandas table, wrote it as a 190 MB CSV and read it back ran at 1 GB and at 512 MB, with 10 clients listing files at the same time. At 512 MB, a larger dataset doesn't fit, because pandas keeps it in memory. Change `memory` in `fly.toml` for big data.
 - **The Machine image is about 3 GB,** so the first deploy takes about a minute and a half.
-- Not tested: an upgrade, extensions, and GPU work.
+- Not tested: an upgrade on a Machine, extensions, and GPU work.
 
 ## Update and back up
 

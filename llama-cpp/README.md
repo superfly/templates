@@ -36,7 +36,7 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 - **Two chats run at once** (`LLAMA_ARG_N_PARALLEL`), with 8,192 tokens of context between them (`LLAMA_ARG_CTX_SIZE`). More requests wait their turn.
 - **The first request after the Machine stops waits** while it starts and loads the model, about 15 seconds.
 - **No GPU.** Models over a few billion parameters are slow on CPU.
-- Not tested: Qwen3.5 0.8B, image input, and an upgrade on a Machine.
+- Not tested: image input and an upgrade on a Machine.
 
 ## Update and back up
 

@@ -23,7 +23,7 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle with 
 ## Known limits
 
 - **One password for everyone.** Anyone with it can run any code on the Sprite.
-- Not tested: an upgrade, a Sprite that slept and woke, and installing a package from a notebook.
+- Not tested: a Sprite that slept and woke, and installing a package from a notebook.
 
 ## Update and back up
 

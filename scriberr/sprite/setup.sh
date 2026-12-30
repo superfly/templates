@@ -37,7 +37,7 @@ new_process() {
   [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
 }
 
-echo "Scriberr installs its speech models before it opens. The first start takes about 19 minutes."
+echo "Scriberr installs its speech models before it opens. The first start takes 3 to 19 minutes."
 for _ in $(seq 1800); do
   sleep 1
   if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/health"; then

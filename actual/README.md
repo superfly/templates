@@ -27,7 +27,7 @@
 - **Keep the swap.** Actual uses 46 MB for a moment each time it sets or checks a password. Without swap, five sign-ins at the same moment ran the Machine out of memory, and all five failed.
 - **One Machine only.** The files are on one volume, so a second Machine would be a separate server.
 - **An upgrade changes the server's files.** Take a snapshot first: `fly volumes snapshots create <volume id>`. On a Sprite, run the setup script again with `VERSION` set to the new version.
-- Not tested: bank sync, end-to-end encryption, OpenID, an upgrade, and a custom domain.
+- Not tested: bank sync, end-to-end encryption, OpenID, an upgrade on a Machine, and a custom domain.
 
 ## Update and back up
 

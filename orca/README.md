@@ -39,7 +39,7 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 - **The Sprite sleeps when nobody is connected.** Agents and Orca's automations pause while it sleeps, and go on when it wakes. Keep the tab open while an agent works.
 - **The browser client has less than the desktop app:** no browser tabs, no plugins, no SSH targets, no file downloads. A desktop app paired to this server has them.
 - **A new link is needed for each browser.** A browser that pairs with a used link sees "Orca refused this browser".
-- Not tested: a real agent session (the test signed in to no agent), the desktop app and Orca Mobile against this server, the browser panes under Xvfb, `arm64`, an upgrade, a launch from the Fly.io dashboard, and a browser that signs in to Fly.io on the private URL.
+- Not tested: a real agent session (the test signed in to no agent), the desktop app and Orca Mobile against this server, the browser panes under Xvfb, `arm64`, a launch from the Fly.io dashboard, and a browser that signs in to Fly.io on the private URL.
 
 ## Update and back up
 

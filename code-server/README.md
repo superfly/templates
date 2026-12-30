@@ -35,7 +35,7 @@ It asks for one value: the password. Leave it empty to get a generated one.
 - **512 MB is too small.** One editor with a terminal ran the Machine out of memory.
 - **Wrong passwords can block your sign-in.** code-server allows 2 wrong passwords a minute, plus 12 an hour, for the whole server, not for each visitor. A stranger's guesses use them up for you too.
 - **On a Machine, only `/home/coder` is kept.** Packages installed with `sudo apt` are gone after a deploy. Install tools in your home folder, or use the Sprite, which keeps its whole disk.
-- Not tested: an upgrade to a later version.
+- Not tested: an upgrade on a Machine.
 
 ## Update and back up
 

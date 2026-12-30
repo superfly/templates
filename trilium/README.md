@@ -34,7 +34,7 @@
 - **512 MB is the size.** 10 note reads at a time for a minute held at 512 MB with 348 MB free, and at 256 MB with 97 MB free. 512 MB leaves room for imports, image text recognition and sync, which the test didn't load.
 - **One Machine only.** The data is in SQLite on one volume.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: sync with the desktop app, an import, and an upgrade.
+- Not tested: sync with the desktop app, an import, and an upgrade on a Machine.
 
 ## Update and back up
 

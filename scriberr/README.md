@@ -18,7 +18,7 @@ About 3 cents for each hour awake. The speech models take about 21 GB of the Spr
 
 ## First sign-in
 
-1. Wait for the setup to finish. **The first start takes about 19 minutes**, because Scriberr downloads and installs its speech models before it opens.
+1. Wait for the setup to finish. **The first start takes 3 to 19 minutes**, because Scriberr downloads and installs its speech models before it opens.
 2. Open the Sprite's URL and create your account. Scriberr lets only one account register: after the first one, the register page refuses everyone.
 3. Upload a recording, pick a model (start with Whisper `small` on the CPU) and start the transcription.
 
@@ -30,7 +30,7 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 - **CPU only.** Sprites have no GPU. A 9-second clip took 2 min 35 s with Whisper `tiny`, most of it the first model download.
 - **YouTube links don't work.** Scriberr needs `yt-dlp` for them, and the setup script doesn't install it. Upload the audio or video file.
 - **The NVIDIA Canary model download failed** in the test (5.9 GB, stopped at 51%). The other models installed, and Scriberr still opened.
-- Not tested: the web page through the Sprite's URL in a browser (the test used the API inside the Sprite), speaker labels, summaries, and an upgrade to a later release.
+- Not tested: the web page through the Sprite's URL in a browser (the test used the API inside the Sprite), speaker labels and summaries.
 
 ## Update and back up
 
@@ -45,9 +45,12 @@ The Sprite's URL is private, so only people you let into the Sprite can open it.
 | Date | flyctl | Target | Time to ready |
 |---|---|---|---|
 | Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 2 s to create, then 3 min 22 s (first start) |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | 4 min 41 s for 1.1.0 (first start) |
 | Dec 24, 2026 | v0.5.41 | Sprite | 18 min 42 s (first start) |
 
 On Sprites 2, the first start took 3 min 22 s and the sign-up page opened. A second run took 19 s and started a new process. An update from 1.1.0 to 1.2.0, run in the Sprite without `PUBLIC_URL` as below, took 1 min 45 s and started a new process on 1.2.0.
+
+On Sprites 1, an update from 1.1.0 to 1.2.0, run in the Sprite without `PUBLIC_URL`, took 7 min 57 s and started a new process on 1.2.0.
 
 On Dec 18, the first account registered and signed in. A second registration got "Registration is not allowed. Admin user already exists", a wrong password got "Invalid credentials", and the API refused requests without a token (401). A 9-second spoken clip uploaded and transcribed with Whisper `tiny`: "Hello from Fly! This is a short test of script or transcription…". A second setup run kept the account and the transcript. On Dec 24, a second run with no inputs took 2 min 9 s and kept the account and the address. A visitor who wasn't signed in to Sprites was sent to the Sprites sign-in page.
 

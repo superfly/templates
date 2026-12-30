@@ -30,7 +30,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep.
 - **Send the PDF as an attachment.** By default, the email has a **View Invoice** button that opens the Sprite's address, and customers can't open a private address. In **Settings > Customization**, turn on **Send invoices as attachments** under Invoices, and the same setting under Estimates and Payments.
 - **PHP 8.5, not 8.4.** The official image runs PHP 8.4, which Ubuntu on the Sprite doesn't ship. InvoiceShelf 2.4.9 worked on 8.5 in the test below.
 - **To share it,** run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users` so your organization's members can open it too.
-- Not tested: email, payments, the customer portal, and an upgrade to a later version.
+- Not tested: email, payments and the customer portal.
 
 ## Update and back up
 

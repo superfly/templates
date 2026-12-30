@@ -34,7 +34,6 @@ To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -o
 - **CPU only, so small models.** `gemma3:1b` wrote about 43 tokens a second. Larger models are slower, and a model must fit in the Sprite's 8 GB of memory.
 - **One answer at a time.** Four questions sent at once were answered one after the other, in 4 to 16 seconds.
 - **Use `fly sprites proxy` for API clients, not the Sprite's URL.** The URL asks for a Fly.io sign-in in a browser, and a token from `fly tokens create org` got 401. On Sprites 2, a token from `fly tokens create sprites -o <org> --sprite <name>=proxy` opens only this Sprite's address, but Ollama answers 403 to a request for any host name but its own, so API clients still need `fly sprites proxy`. On Sprites 1, use `fly sprites proxy` only, because a Sprites token there can run commands in every Sprite and delete it.
-- Not tested: an upgrade to a later version.
 
 ## Update and back up
 

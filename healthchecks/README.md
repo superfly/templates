@@ -16,11 +16,10 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 ## First sign-in
 
-1. Open a shell on the Machine: `fly ssh console -a <app>`.
-2. In that shell, run `/opt/healthchecks/manage.py createsuperuser`, and give your email and a password. Healthchecks has no setting that creates the admin, and sign-up is closed. One command on your computer does steps 1 and 2 together: `fly ssh console -a <app> --pty -C "/opt/healthchecks/manage.py createsuperuser"`.
-3. Sign in at `https://<app>.fly.dev/accounts/login/` with that email and password.
-4. Select **Add Check**, and make your job call the check's ping URL when it ends, such as `curl -fsS -m 10 --retry 5 https://<app>.fly.dev/ping/<uuid>`.
-5. Under **Integrations**, add where alerts go, such as a webhook, Slack, Discord or ntfy. Your email address is there already. Remove it, or set up a mail server (see Known limits), because its alerts fail until then.
+1. On your computer, run `fly ssh console -a <app> --pty -C "/opt/healthchecks/manage.py createsuperuser"`, and give your email and a password. Healthchecks has no setting that creates the admin, and sign-up is closed.
+2. Sign in at `https://<app>.fly.dev/accounts/login/` with that email and password.
+3. Select **Add Check**, and make your job call the check's ping URL when it ends, such as `curl -fsS -m 10 --retry 5 https://<app>.fly.dev/ping/<uuid>`.
+4. Under **Integrations**, add where alerts go, such as a webhook, Slack, Discord or ntfy. Your email address is there already. Remove it, or set up a mail server (see Known limits), because its alerts fail until then.
 
 ## Known limits
 
@@ -44,7 +43,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 
 ## Troubleshooting
 
-- **`createsuperuser` says "Missing or invalid required argument: --email".** It ran without a terminal. Open the shell with `fly ssh console -a <app>`, then run it there.
+- **`createsuperuser` says "Missing or invalid required argument: --email".** It ran without a terminal. Add `--pty` to the command, as in First sign-in.
 - **Every page gives "Bad Request (400)".** `ALLOWED_HOSTS` doesn't hold the address in the browser. To add your own domain, add it after a comma in `[env]` in `fly.toml`, and deploy.
 - **A webhook or chat alert never came, and the log says "No SMTP configuration".** The app was made from an older version of this template. With no mail host, Healthchecks stops at your email integration and never tries the ones after it. Remove your email address under **Integrations**, or add `EMAIL_HOST = "127.0.0.1"` under `[env]` in `fly.toml` and deploy.
 - **Ping URLs point to `localhost`.** `SITE_ROOT` is missing from `[env]`. Set it to the app's URL.

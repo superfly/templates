@@ -45,8 +45,8 @@ A few cents for each hour awake, and less than a cent a month asleep. Idle, Anyt
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
-| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 6 min 20 s |
 | Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 2) | | 4 min 14 s |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 6 min 20 s |
 | Dec 25, 2026 | `fly launch --template`, development build | Sprite (Sprites 1) | | 9 min 18 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 14 min 38 s |
 

@@ -68,4 +68,4 @@ Then open **Admin Settings > General Settings** and choose **Send Test**. For an
 
 The setup made the admin and then closed. An asset with a photo, checked out to a person, survived a restart and a redeploy. The activity report showed the visitor's own address, 1,000 assets came in from a CSV file, the mail settings reached Snipe-IT after `fly secrets set`, and a backup copied off the volume. MariaDB refused connections without the password. A restore in the browser brought back the data and a deleted picture, also from a 5 MB file that was downloaded and uploaded again. A 12-megapixel photo saved, and the cleanup removed only the oldest backup above 2 GB.
 
-The logo is the [icon](https://snipeitapp.com/img/icons/apple-touch-icon.png) of the Snipe-IT website.
+The logo is [`assets/icon.png`](https://github.com/grokability/snipe-it-mobile/blob/016f920ddc2e6bc44f30ec86c5b5e62119532157/assets/icon.png) from the Snipe-IT mobile app repo, with its empty margin cut off.

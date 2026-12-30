@@ -1,0 +1,31 @@
+format = 1
+
+name = "relate"
+summary = "A graph memory for AI agents, served over MCP to Claude Code, Codex and Cursor"
+category = "data"
+logo = "logo.png"
+website = "https://relatedb.ai"
+source = "https://github.com/relatedb/relate"
+
+[[steps]]
+title = "Connect Claude Code"
+text = "Run this on your computer, with flyctl installed. It makes a token that opens only this Sprite's address, and adds relate to every project."
+copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name} --sprite ${app.name}=proxy) && claude mcp add --scope user --transport http relate ${app.url} --header \"Authorization: Bearer $TOKEN\""
+
+[[steps]]
+title = "Or connect Codex"
+text = "Run this on your computer, with flyctl installed. It makes a token for Codex and adds relate to Codex's config file. The README has Cursor."
+copy = "TOKEN=$(fly tokens create sprites -o ${org.slug} --name ${app.name}-codex --sprite ${app.name}=proxy) && codex mcp remove relate && (umask 077; printf '\\n[mcp_servers.relate]\\nurl = \"%s\"\\nhttp_headers = { Authorization = \"Bearer %s\" }\\n' ${app.url} \"$TOKEN\" >> ~/.codex/config.toml)"
+
+[[steps]]
+title = "Save your first facts"
+text = "Start your agent and ask it this."
+copy = "Save in relate that Ada works on the billing project and that billing depends on the ledger service. Then read back everything Ada's work depends on."
+
+[targets]
+recommended = "sprite"
+
+[targets.sprite]
+why = "One person's agents share a private address, and the Sprite sleeps when none of them asks."
+setup = "sprite/setup.sh"
+auto_idle = true

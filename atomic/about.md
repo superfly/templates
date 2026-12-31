@@ -59,7 +59,7 @@ Yes. Atomic is open source under the MIT license. Self-hosting it is free. You p
 
 ### How much does it cost to self-host Atomic?
 
-{cost} While the Machine is suspended, you pay only for stored data. If you close the tab after each visit, it costs less than that. The AI provider bills separately. With Atomic's default models on OpenRouter, embedding and tagging a note costs a fraction of a cent.
+{cost} While the Machine is suspended, you pay only for stored data. An open Atomic tab keeps it awake. The AI provider bills separately. With Atomic's default models on OpenRouter, embedding and tagging a note costs a fraction of a cent.
 
 ### Do I need an AI API key?
 

@@ -10,7 +10,7 @@
 
 ## What it creates
 
-- **One Machine:** `shared-cpu-1x` with 512 MB, always on.
+- **One Machine:** `shared-cpu-1x` with 512 MB and 512 MB of swap, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite database and the uploaded files. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One generated secret:** `SECRET`, which signs the sign-in tokens.
 
@@ -31,6 +31,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **The admin email and password from the launch count on the first start only.** After that, change them in Directus.
 - **Keep `SECRET`.** With a new one, everyone is signed out.
 - **Uploads go in `/data` next to the database.** Directus doesn't create an uploads folder of its own, so the files go in the volume's root. Extend the volume with `fly volumes extend` for many files.
+- **Keep the swap.** Directus uses 64 MB for a moment each time it checks a password. Without swap, four sign-ins at the same moment ran the Machine out of memory, and all four failed.
 - **One Machine only.** The data is in SQLite on one volume.
 - **No email.** Password resets and invites need SMTP settings (`EMAIL_TRANSPORT` and others) as secrets.
 - **No geometry fields.** The image has no Spatialite, so map fields are limited.
@@ -56,5 +57,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 | Dec 24, 2026 | v0.5.38 | `iad` | 1 min |
 
 The admin signed in with the password from the launch, and a wrong password got 401. With no key, the server reported no license, and the Core tier worked. A collection, an item and an uploaded file survived a restart, a redeploy and an upgrade from 12.7.0. 10 readers at once on the API for a minute gave no errors, with about 210 MB free.
+
+The swap was added on Dec 29. With it, ten sign-ins at the same moment all worked, and so did the lost-password command.
 
 The logo is [`app/src/assets/logo-dark.svg`](https://github.com/directus/directus/blob/3e3bdddd20bc5f80200452d2b1aad4e3029c95e4/app/src/assets/logo-dark.svg) from the Directus repo, at v12.7.0.

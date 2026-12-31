@@ -14,7 +14,7 @@ Paperclip's official image is too large for a Machine. The launch stops with "No
 
 **Paperclip needs one model key or subscription.** Its setup stops at **Connect a model** until you sign in with a subscription, such as Claude or ChatGPT, or paste an API key. The launch also asks for an Anthropic and an OpenAI key, for your agents. You can leave those empty, because the setup asks again either way.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -44,7 +44,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **Update to a version this template doesn't have yet:** add `-e VERSION=<version>` before the `--` in that command. It installs that version from npm, so it takes a few minutes. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
 - **Go back after an update:** `fly sprites checkpoint list -o <org> -s <name>` shows the ID of the [checkpoint](https://docs.fly.io/sprites/concepts/checkpoints) `Before Paperclip <version>`, and `fly sprites restore -o <org> -s <name> <checkpoint ID>` returns the whole Sprite to it. What you did after the update is lost.
 - **Back up:** a checkpoint saves the whole disk. Everything Paperclip keeps is in `~/.paperclip`, and its hourly database backups are in `~/.paperclip/instances/default/data/backups`. The key in `secrets/master.key` there decrypts the saved secrets, so keep a copy of it.
-- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
+- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> -o <org> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
 - **Close sign-up:** when everyone has an account, add the line `PAPERCLIP_AUTH_DISABLE_SIGN_UP=true` to `settings.env` and restart the service.
 - **Use a Claude or ChatGPT subscription:** sign in at **Connect a model** in the first setup, or in the **Connect** step when you add an agent.
@@ -61,6 +61,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 |---|---|---|---|
 | Sprite (Sprites 2) | Dec 25, 2026 | v0.5.42 | 26 s to 32 s (six runs) |
 | Sprite (Sprites 1) | Dec 25, 2026 | v0.5.42 | 41 s to 65 s, and 90 s on a slow disk (six runs) |
+| Sprite (Sprites 2), installed without the image | Dec 30, 2026 | v0.5.44 | 93 s, 4 s of it to create |
 | Sprite (Sprites 2), installed without the image | Dec 25, 2026 | v0.5.42 | 99 s to 127 s (six runs) |
 | Sprite (Sprites 1), installed without the image | Dec 25, 2026 | v0.5.42 | 152 s to 190 s (three runs) |
 
@@ -70,4 +71,6 @@ With a placeholder key and no other change, the first run of a new Claude agent 
 
 An update from 2026.1214.0 took under 30 s and kept the account, the company and the task. An update whose health check failed went back to 2026.1214.0 by itself, with its data. Going back to a checkpoint worked too, on Sprites 1 and Sprites 2.
 
-The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.
+After these tests, the setup script changed: it now restarts the service after it creates it, and is ready only when a new process answers. That change has not run on a Sprite yet.
+
+The logo is [`ui/public/android-chrome-512x512.png`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/android-chrome-512x512.png) from the Paperclip repo.

@@ -1,0 +1,35 @@
+format = 1
+
+name = "InfluxDB"
+summary = "A time-series database for metrics, sensors and events, with SQL"
+category = "data"
+logo = "logo.png"
+website = "https://www.influxdata.com"
+source = "https://github.com/influxdata/influxdb"
+
+[secrets]
+INFLUXDB3_AUTH_TOKEN = "apiv3_${random:64}"
+
+[secret_files]
+ADMIN_TOKEN_FILE = '{"token":"${secrets.INFLUXDB3_AUTH_TOKEN}","name":"_admin"}'
+
+[[steps]]
+title = "Copy your admin token"
+text = "Every request needs it, as a Bearer token. Anyone with it can read and delete everything."
+copy = "${secrets.INFLUXDB3_AUTH_TOKEN}"
+
+[[steps]]
+title = "Connect your devices and tools"
+text = "Use this address and the token in Telegraf, Grafana, curl or the influxdb3 command."
+copy = "${app.url}"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "This address works only inside your organization."
+copy = "http://${app.name}.internal:8181"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on to take in data, with its files on one volume."

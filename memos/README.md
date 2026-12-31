@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | Writing from any device, sharing public memos | One person |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth public` |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth public` |
 
 ## What it creates
 
@@ -34,7 +34,7 @@
 - **On a Machine, limits are per visitor address:** 30 failed sign-ins in 15 minutes, 10 sign-ups an hour, and 300 requests a minute from people who aren't signed in. 10 wrong passwords for one username, from any address, also block that account for up to 15 minutes. `MEMOS_TRUSTED_PROXIES` in `fly.toml` lists Fly.io's addresses, so that Memos finds the visitor's. If you add a dedicated IPv4 address, add it to the list, or visitors on IPv4 share one limit.
 - **Public memos are public.** Anyone can read a memo that you mark public. To hide them all, turn off **Allow public access** in the same settings.
 - **An upgrade changes the database and can't be undone.** Take a snapshot first: `fly volumes snapshots create <volume id>`.
-- Not tested: an upgrade, email, and sign-in through an identity provider.
+- Not tested: an upgrade on a Machine, email, and sign-in through an identity provider.
 
 ## Update and back up
 
@@ -44,7 +44,7 @@
 - **Your own copy:** Settings > Export & Import gives a ZIP of one account's notes as Markdown, with the files. It isn't a full backup: the volume's snapshots are.
 - **Add people** under Settings > Member, also when sign-up is off.
 - **An admin can open every note,** private ones included. Tell the people you invite.
-- **The Sprite for your whole organization:** run `fly sprites config update <name> --url-auth sprite --private-access org_users`. The web clipper can't reach a Sprite.
+- **The Sprite for your whole organization:** run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`. The web clipper can't reach a Sprite.
 - **"Too many requests" at sign-in:** wait up to 15 minutes, or run `fly apps restart <app>` to clear the block.
 - **A lost admin password:** in `fly ssh console`, run `apk add sqlite apache2-utils`, then `H=$(htpasswd -nbB x '<new password>' | cut -d: -f2)`, then `sqlite3 /var/opt/memos/memos_prod.db "UPDATE user SET password_hash='$H' WHERE username='<username>'"`.
 - **Your own domain, on a Machine:** run `fly certs add <domain>`, point its DNS at the app, set `MEMOS_INSTANCE_URL` in `fly.toml` and deploy. Otherwise copied links keep the old address.
@@ -52,7 +52,7 @@
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you turn on **Disallow user registration**. Turn it on, then delete their accounts in **Settings**, **Member**.
-- **Sign-in fails with the right password.** In the last 15 minutes there were 30 wrong passwords from your address, or 10 for your account from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`. If everyone gets it, the app was made from an older version of this template: add the `MEMOS_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
+- **Sign-in fails with the right password.** In the last 15 minutes there were 30 wrong passwords from your address, or 10 for your account from anyone. Wait 15 minutes, or restart the Machine to clear the count: `fly apps restart <app>`. If everyone gets it, the app was made from an older version of this template: add the `MEMOS_TRUSTED_PROXIES` line from this template's `fly.toml` and deploy.
 - **The switch doesn't stick.** Select **Save** at the bottom of the section after you change it.
 - **The memos are gone after a deploy.** The volume isn't mounted at `/var/opt/memos`. Check `[[mounts]]` and `fly volumes list`.
 - **The Sprite's page doesn't load.** Read the log in the Sprite: `/.sprite/logs/services/http.log`.
@@ -62,7 +62,10 @@
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
 | Machine | Dec 17, 2026 | v0.5.37 | `iad` | 23 s |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 8 s, 2 s of it to create |
 | Sprite | Dec 17, 2026 | v0.5.37 | chosen by Sprites | 2 s to create, then 14 s |
+
+On Sprites 2, the page opened and the server reported 26.11.3. A second run took 5 s and started a new process. An update from 26.11.2 to 26.11.3 started a new process that reported 26.11.3.
 
 On both targets, the first visitor became the admin, and a memo survived a restart and a redeploy. On the Machine, a stranger's sign-up was refused once **Disallow user registration** was on.
 

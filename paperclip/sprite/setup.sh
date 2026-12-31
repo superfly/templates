@@ -116,6 +116,11 @@ install_without_image() {
   install_app
 }
 
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
+
 start() {
   local run="'$BUNDLE/current/app/node_modules/.bin/paperclipai'"
   [ ! -f "$BUNDLE/versions/$1/app.sqfs" ] || run="'$BUNDLE/current/app/node/bin/node' $run"
@@ -123,13 +128,16 @@ start() {
   mkdir -p "$(dirname "$OPENCODE")"
   [[ "$(readlink "$OPENCODE")" != "$HOME/.local/lib/paperclip-"* ]] || rm "$OPENCODE"
   command -v opencode >/dev/null || ln -s "$BUNDLE/current/app/node_modules/.bin/opencode" "$OPENCODE" 2>/dev/null || true
+  STARTED="$(date +%s)"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh' '$BUNDLE/current'; set -a; . '$SETTINGS'; set +a; exec $run onboard --yes --bind lan"
+  sleep 2
+  sprite-env services restart http
   echo "Waiting for Paperclip to start. This can take up to 5 minutes. Don't stop this command."
   local end=$((SECONDS + 300))
   while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
+    if new_process && curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
   done
   return 1
 }
@@ -217,6 +225,10 @@ fi
 stop
 [ -d "$INSTANCE/db" ] || [ ! -d "$BUNDLE/before/db" ] || restore_data
 if ! "$next"; then
+  if [ -n "$PID" ] && ! new_process; then
+    echo "Paperclip $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+    exit 1
+  fi
   echo "Paperclip $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
   exit 1
 fi

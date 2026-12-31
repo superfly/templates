@@ -10,7 +10,7 @@ source = "https://github.com/remsky/Kokoro-FastAPI"
 [[steps]]
 title = "Connect from your terminal"
 text = "Leave this running. The web player has no sign-in, so it stays private to your organization."
-copy = "fly sprites proxy -s ${app.name} 8880"
+copy = "fly sprites proxy -o ${org.slug} -s ${app.name} 8880"
 
 [[steps]]
 title = "Hear it speak"

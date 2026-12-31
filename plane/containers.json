@@ -3,6 +3,7 @@
     {
       "name": "plane",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [
         { "name": "rabbitmq", "condition": "started" },
         { "name": "valkey", "condition": "started" }
@@ -19,6 +20,7 @@
     {
       "name": "rabbitmq",
       "image": "docker.io/library/rabbitmq:4.2.9-alpine@sha256:260a1a45e055e8481ca5665bc4468e94b094200f6a58f11e3be0839adf702011",
+      "restart": { "policy": "always" },
       "env": {
         "RABBITMQ_NODENAME": "rabbit@localhost",
         "RABBITMQ_NODE_IP_ADDRESS": "127.0.0.1",
@@ -34,6 +36,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1" }
     }
   ]

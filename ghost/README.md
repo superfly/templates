@@ -1,6 +1,6 @@
 # Ghost
 
-[Ghost](https://ghost.org) is a publishing platform for blogs, newsletters and paid memberships. This template runs Ghost 6.84.0 and its own MySQL 8.4 database, as two containers in one Machine. Both are official images.
+[Ghost®](https://ghost.org) is a publishing platform for blogs, newsletters and paid memberships. This template runs Ghost 6.84.0 and its own MySQL 8.4 database, as two containers in one Machine. Both are official images.
 
 ## What it creates
 
@@ -56,4 +56,4 @@ About $4.14 in Ashburn (`iad`): $3.69 for the Machine and $0.45 for the volume. 
 
 A post and a photo survived a restart and a redeploy.
 
-The logo is [`ghost-orb.svg`](https://github.com/TryGhost/Ghost/blob/cebf02eee815a83e4a8ce93d28122a56e029f14b/clients/shade/src/assets/images/ghost-orb.svg) from the Ghost repo.
+The logo is [`ghost-orb.svg`](https://github.com/TryGhost/Ghost/blob/cebf02eee815a83e4a8ce93d28122a56e029f14b/clients/shade/src/assets/images/ghost-orb.svg) from the Ghost repo. Ghost is a trademark of Ghost Foundation - <https://ghost.org>

@@ -1,4 +1,4 @@
-Type two words, make a typo in one of them, and still get the right result first. [OpenSearch](https://opensearch.org) is the open source engine behind that kind of search box, and behind a lot of log screens too. It takes in documents, products or log lines, and answers questions about millions of them while you wait. It began as a fork of Elasticsearch, is free under the Apache 2.0 license, and belongs to a foundation instead of one company.
+Type two words, make a typo in one of them, and still get the right result first. [OpenSearch®](https://opensearch.org) is the open source engine behind that kind of search box, and behind a lot of log screens too. It takes in documents, products or log lines, and answers questions about millions of them while you wait. It began as a fork of Elasticsearch, is free under the Apache 2.0 license, and belongs to a foundation instead of one company.
 
 This template gives you an OpenSearch server and OpenSearch Dashboards, its web interface, on Fly.io. Dashboards gets a web address with HTTPS and a sign-in. The search API stays on your private network, where your apps can reach it and strangers can't.
 
@@ -62,7 +62,7 @@ The deploy notes below have examples for indexing, users for your apps, updates 
 
 ### Is OpenSearch free?
 
-Yes. OpenSearch and Dashboards are open source under the Apache 2.0 license, also for commercial products. There is no paid edition with more features.
+Yes. OpenSearch and Dashboards are open source under the Apache 2.0 license, also for commercial products. There is no paid edition with more features. OpenSearch is a registered trademark of LF Projects, LLC.
 
 ### How much does it cost to self-host OpenSearch?
 

@@ -13,7 +13,7 @@ OpenHands runs its agent straight on the computer it is installed on, or starts 
 
 It asks for the password (leave it empty to get a generated one) and an Anthropic API key. The key is optional. With one, OpenHands starts with Claude Opus 5.5 as its model, and you can change that in its settings.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -42,7 +42,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **Back up:** a checkpoint saves the whole disk. If you copy `~/.openhands` elsewhere, copy `~/.config/openhands-sprite/settings.env` too: its `OH_SECRET_KEY` decrypts the saved keys.
 - **Change the password:** edit `LOCAL_BACKEND_API_KEY` in `~/.config/openhands-sprite/settings.env` in the Sprite, then run `sprite-env services restart http`.
 - **Change the model or its key:** in OpenHands, open Settings, then LLM.
-- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so scheduled automations run too. You then pay for every hour. Sprites 1 doesn't have this setting.
+- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> -o <org> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so scheduled automations run too. You then pay for every hour. Sprites 1 doesn't have this setting.
 
 ## Troubleshooting
 
@@ -54,6 +54,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 89 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 25, 2026 | v0.5.38 | about 2 min 20 s, then 32 s for a restart |
 | Sprite | Dec 25, 2026 | v0.5.42 | 1 min 45 s |
 

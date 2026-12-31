@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | One person | A group, and long imports |
 | When nobody uses it | Sleeps | Stays on |
-| Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` | Public, behind the password page |
+| Address | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users` | Public, behind the password page |
 
 ## What it creates
 
@@ -40,15 +40,15 @@ Your AI provider bills its own usage.
 - **A source that is being read when the Machine restarts stays on "Processing".** Delete it and add it again.
 - **One Machine only.** The database is on one volume.
 - **Never change `OPEN_NOTEBOOK_ENCRYPTION_KEY` or `SURREAL_PASSWORD`.** The saved API keys need the first, and SurrealDB reads the second on its first start only.
-- Not tested: a real answer from a model, podcasts, an upgrade, moving data between a Sprite and a Machine, and adding sources on a Sprite.
+- Not tested: a real answer from a model, podcasts, an upgrade on a Machine, moving data between a Sprite and a Machine, and adding sources on a Sprite.
 
 ## Update and back up
 
 **On a Sprite**
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It checks out that release in place and keeps the data and settings.
-- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -s <sprite> -r open-notebook/data ./data` and `fly sprites file pull -s <sprite> open-notebook/.env .`. The first holds the database and your files. The second holds `OPEN_NOTEBOOK_ENCRYPTION_KEY`: without it, the API keys that you saved can't be read.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It checks out that release in place and keeps the data and settings.
+- **Back up:** copy both parts to your computer while nobody uses the app: `fly sprites file pull -o <org> -s <sprite> -r open-notebook/data ./data` and `fly sprites file pull -o <org> -s <sprite> open-notebook/.env .`. The first holds the database and your files. The second holds `OPEN_NOTEBOOK_ENCRYPTION_KEY`: without it, the API keys that you saved can't be read.
 - **Change the password:** edit `OPEN_NOTEBOOK_PASSWORD` in `~/open-notebook/.env` on the Sprite, then run `sprite-env services restart api`.
 
 **On a Machine**
@@ -67,8 +67,14 @@ Your AI provider bills its own usage.
 
 | Date | flyctl | Target | Region | Time to healthy |
 |---|---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | chosen by Sprites | 98 s, 2 s of it to create |
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 1) | chosen by Sprites | 3 min 12 s |
 | Dec 24, 2026 | v0.5.34 | Machine | `iad` | 65 s |
 | Dec 18, 2026 | v0.5.37 | Sprite | | 2 min 56 s |
+
+On Sprites 2, the page sent the visitor to the password page, the API refused a request without the password, and it reported 1.16.0. A second run took 22 s and started all four services again. An update from 1.15.1 to 1.16.0 started a new API process that reported 1.16.0.
+
+On Sprites 1, a second run took 78 s and started all four services again. A fresh run of 1.15.1 stops at `npm ci`, because the npm on Sprites 1 refuses a package address in that version's lockfile (`EALLOWREMOTE`), so an update from 1.15.1 was not tested there.
 
 On the Machine, the API refused a wrong password, and the page signed in with the right one. A notebook, five PDFs and a saved API key survived a restart and a redeploy.
 

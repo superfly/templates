@@ -17,7 +17,7 @@
     timeout = "5s"
     grace_period = "120s"
 
-[mounts]
+[[mounts]]
   source = "data"
   destination = "/config"
   initial_size = "10gb"

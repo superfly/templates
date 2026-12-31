@@ -53,7 +53,7 @@ Keep the tab open while a long cell runs, because the server sleeps when nobody 
 
 ### Is JupyterLab free?
 
-Yes. JupyterLab is open source under the BSD license, and it's developed by the Jupyter community. There is no paid edition.
+Yes. JupyterLab is open source under the BSD license, and it's developed by the Jupyter community. There is no paid edition. Jupyter® and the Jupyter logos are trademarks or registered trademarks of LF Charities.
 
 ### How much does it cost to self-host JupyterLab?
 

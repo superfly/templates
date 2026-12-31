@@ -1,4 +1,4 @@
-See all your metrics, logs and databases on one dashboard, and get an alert before your users notice a problem. [Grafana](https://grafana.com/oss/grafana/) is the open source dashboard and alerting tool that teams use for monitoring and observability, and a self-hosted alternative to Datadog dashboards and Kibana. It reads from Prometheus, Loki, Postgres, MySQL, Elasticsearch and many other data sources, charts them side by side, and sends alerts to Slack, Discord, PagerDuty or email when a number crosses a limit you set.
+See all your metrics, logs and databases on one dashboard, and get an alert before your users notice a problem. [Grafana®](https://grafana.com/oss/grafana/) is the open source dashboard and alerting tool that teams use for monitoring and observability, and a self-hosted alternative to Datadog dashboards and Kibana. It reads from Prometheus, Loki, Postgres, MySQL, Elasticsearch and many other data sources, charts them side by side, and sends alerts to Slack, Discord, PagerDuty or email when a number crosses a limit you set.
 
 This template runs Grafana on Fly.io with a disk for its dashboards, an HTTPS address and your admin password, ready to connect your first data source a few minutes after you choose Deploy.
 
@@ -54,7 +54,7 @@ The deploy notes below cover people, alerts, backups, updates, a lost password a
 
 ### Is Grafana free?
 
-Yes. Grafana is open source under the AGPL, and this template runs that edition. On Fly.io you pay only for the Machine and its Volume.
+Yes. Grafana is open source under the AGPL, and this template runs that edition. On Fly.io you pay only for the Machine and its Volume. Grafana is a trademark of Grafana Labs. This template is not affiliated with, endorsed or sponsored by Grafana Labs or its affiliates.
 
 ### How much does it cost to self-host Grafana?
 

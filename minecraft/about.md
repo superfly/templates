@@ -2,6 +2,8 @@ Give your friends a world that is there when they want to play, not only when yo
 
 This template runs the server on Fly.io with an address of its own and a disk for the world, so you can be punching trees a few minutes after you choose Deploy.
 
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
 ## What you can do with a Minecraft server
 
 - **Keep one world for the group.** Family and friends build in the same survival world, and it is still up when you log off.

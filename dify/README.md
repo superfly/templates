@@ -89,4 +89,4 @@ It uses port 465. For port 587, add `SMTP_PORT=587 SMTP_OPPORTUNISTIC_TLS=true`.
 
 The setup page refused a wrong password and took the generated one. Python, JavaScript, template and HTTP Request steps ran, and code could not reach the other containers, the database, the private network or the internet. A Marketplace plugin, a document in the search index and a published API worked, with a mock server as the model, and they were still there after a redeploy. With the command under Email, a password reset and an invitation reached a test mail server on ports 465 and 587. Ten callers at once for 20 seconds got no errors and left 1.5 GB of memory free.
 
-The logo is [`favicon.svg`](https://github.com/langgenius/dify/blob/1.21.1/packages/dify-ui-docs/public/favicon.svg) from Dify's repo.
+The logo is [`favicon.svg`](https://github.com/langgenius/dify/blob/1.21.1/packages/dify-ui-docs/public/favicon.svg) from Dify's repo. Dify is a trademark of LangGenius, Inc. This template is not affiliated with or endorsed by Dify.

@@ -13,7 +13,7 @@ Destroying the app deletes the volume and every paste.
 
 ## Monthly cost
 
-At most $2.34 in Ashburn (`iad`): $2.19 for the Machine if it never stops, and $0.15 for the volume. A stopped Machine costs nothing, so light use costs about $0.15. Outbound data is extra.
+At most $2.34 in Ashburn (`iad`): $2.19 for the Machine if it never stops, and $0.15 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.18 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)), and light use adds a few cents. Outbound data is extra.
 
 ## First sign-in
 
@@ -49,4 +49,4 @@ PrivateBin has no accounts. Open `https://<app>.fly.dev`, write a paste, pick wh
 
 A paste was stored and read back, and it survived a restart, a redeploy and a stop and start. With `conf.php` (the first row), pastes from two addresses within 10 seconds were both stored, and a second paste from one address was refused.
 
-The logo is [`img/icon.svg`](https://github.com/PrivateBin/PrivateBin/blob/802b834509628a94a376112ea6561914741d649e/img/icon.svg) from the PrivateBin repo.
+The logo is [`img/icon.svg`](https://github.com/PrivateBin/PrivateBin/blob/802b834509628a94a376112ea6561914741d649e/img/icon.svg) from the PrivateBin repo. It is by [rugk](https://github.com/rugk), under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

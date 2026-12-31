@@ -24,17 +24,28 @@ if [ ! -f "$DATA/settings.env" ]; then
   } > "$DATA/settings.env")
 fi
 
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$DATA" --cmd /bin/bash \
   --args "-c,set -a; . '$DATA/settings.env'; exec '$HOME/.local/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
+sleep 2
 sprite-env services restart http
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 300); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/ready"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/ready"; then
     echo "Open WebUI $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Open WebUI $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Open WebUI did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

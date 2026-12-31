@@ -18,7 +18,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## First use
 
-1. Connect from your terminal, and leave it running: `fly sprites proxy -s <sprite> 8880`.
+1. Connect from your terminal, and leave it running: `fly sprites proxy -o <org> -s <sprite> 8880`.
 2. Open `http://localhost:8880/web`, type some text, pick a voice and press **Generate**.
 
 Or call the API from a second terminal:
@@ -36,23 +36,25 @@ Anyone in your Fly.io organization can open it the same way.
 - **It uses about 3.7 GB of memory** under load, with 4.6 GB left free.
 - **Setup takes a few minutes** the first time: uv downloads Python 3.12 and PyTorch for the CPU. A second run of the script took 20 seconds.
 - **It may stay awake for a while.** In the test it was still awake 7 minutes after the last request, so a wake from sleep wasn't measured.
-- Not tested: an upgrade.
 
 ## Update and back up
 
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It downloads the model again for the new version. The old version stays in `~/.local/lib/kokoro-fastapi-<old version>`: delete that folder when the new one works.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It downloads the model again for the new version. The old version stays in `~/.local/lib/kokoro-fastapi-<old version>`: delete that folder when the new one works.
 - **Back up:** the Sprite holds nothing of yours. Keep the audio files that you download.
 
 ## Troubleshooting
 
-- **`fly sprites proxy` says the port is in use.** Use another port, such as `fly sprites proxy -s <sprite> 18880:8880`, and open `http://localhost:18880/web`.
+- **`fly sprites proxy` says the port is in use.** Use another port, such as `fly sprites proxy -o <org> -s <sprite> 18880:8880`, and open `http://localhost:18880/web`.
 - **The setup script hangs at `uv venv`.** uv is asking the Sprite's own Python for 3.12. The script sets `UV_PYTHON_PREFERENCE=only-managed` so that uv uses its own Python; keep that line.
 
 ## Last tested
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 30, 2026 | v0.5.44 | Sprite (Sprites 2) | 2 min 22 s, 4 s of it to create |
 | Dec 18, 2026 | v0.5.38 | Sprite | 2 min 18 s |
+
+On Sprites 2, the speech API returned an MP3 and the web player opened. A second run took 20 s and started a new process. An update to 0.11.1 took 29 s and started a new process from the 0.11.1 folder, and speech still worked.
 
 Through `fly sprites proxy`, the web player loaded, the API listed 72 voices and returned MP3 speech, and both still worked after a service restart and a second run of the setup script.
 

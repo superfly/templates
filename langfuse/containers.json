@@ -3,6 +3,7 @@
     {
       "name": "web",
       "image": ".",
+      "restart": { "policy": "always" },
       "env": {
         "HOSTNAME": "0.0.0.0"
       },
@@ -46,6 +47,7 @@
     {
       "name": "worker",
       "image": "docker.io/langfuse/langfuse-worker:4.105.0@sha256:7f25047285bf1dc7f3e76bcf58cf96f8875543499595a4440819983f0d09823a",
+      "restart": { "policy": "always" },
       "secrets": [
         { "env_var": "SMTP_CONNECTION_URL", "name": "SMTP_CONNECTION_URL" },
         { "env_var": "EMAIL_FROM_ADDRESS", "name": "EMAIL_FROM_ADDRESS" },
@@ -67,6 +69,7 @@
     {
       "name": "clickhouse",
       "image": "docker.io/clickhouse/clickhouse-server:26.3.85.2@sha256:60aadc8d1d0a0ca166512d0d89e1f80d253101c423586405d99118bb5576e5c4",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/clickhouse-server/config.d/docker_related_config.xml",
@@ -91,6 +94,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "user": "101",
       "depends_on": [
         { "name": "clickhouse", "condition": "healthy" }

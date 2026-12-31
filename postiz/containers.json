@@ -3,6 +3,7 @@
     {
       "name": "postiz",
       "image": ".",
+      "restart": { "policy": "always" },
       "files": [
         {
           "guest_path": "/etc/nginx/nginx.conf",
@@ -54,6 +55,7 @@
     {
       "name": "temporal",
       "image": "docker.io/temporalio/auto-setup:1.29.7@sha256:f14912b699cf73015ad5c4fc18d522d4b014db90e794039214dfb7c022c2644f",
+      "restart": { "policy": "always" },
       "env": {
         "BIND_ON_IP": "127.0.0.1",
         "DB": "postgres12",
@@ -93,6 +95,7 @@
     {
       "name": "postgres",
       "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "restart": { "policy": "always" },
       "env": {
         "POSTGRES_USER": "postiz",
         "POSTGRES_DB": "postiz",
@@ -128,6 +131,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": {
         "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /var/lib/postgresql/18/docker --appendonly yes --appenddirname valkey --save \"\""
       },

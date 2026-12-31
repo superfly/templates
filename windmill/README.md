@@ -47,8 +47,7 @@ Nobody can sign up. Add people under Instance settings > Users, then add them to
 - **Update Postgres:** stay on 18. A new major version can't read the old files: see Windmill's [guide](https://www.windmill.dev/docs/advanced/self_host#upgrade-postgresql-to-18).
 - **Back up the database:** snapshots last 5 days, so keep a copy of your own.
   1. Run `fly ssh console --container postgres -C "pg_dumpall -U postgres -f /var/lib/postgresql/windmill.sql"`. Use `pg_dumpall`, not `pg_dump`, because Windmill also needs its database roles.
-  2. Copy it off with `fly ssh sftp get --container postgres /var/lib/postgresql/windmill.sql`.
-  3. Delete it from the volume with `fly ssh console --container postgres -C "rm /var/lib/postgresql/windmill.sql"`. The file holds your secrets and the key that opens them, so store it safely.
+  2. Copy it off, and delete it from the volume after a good download: `fly ssh sftp get --container postgres /var/lib/postgresql/windmill.sql windmill-$(date +%F-%H%M).sql && fly ssh console --container postgres -C "rm /var/lib/postgresql/windmill.sql"`. The file holds your secrets and the key that opens them, so store it safely.
 - **Run two jobs at once:** copy the whole `windmill` container in `containers.json`, or in `machine_config` in `fly.toml` after a dashboard launch. Name the copy `worker`, add `"env": { "MODE": "worker" }` to it, and run `fly deploy`. Windmill advises one worker for each CPU, with 1 to 2 GB of memory each.
 - **Your own domain:** run `fly certs add <domain>`, point its DNS at the app, and change Base url under Instance settings > Core.
 

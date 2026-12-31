@@ -43,7 +43,7 @@ Campfire comes as one container that holds the web app, its background jobs and 
 3. Copy the join link and send it to your team.
 4. Create a room or two, such as one for work and one for lunch plans, and say hello.
 
-The deploy notes below cover push notifications, email, updates and backups.
+The deploy notes below cover email, updates and backups.
 
 ## Questions
 
@@ -69,7 +69,7 @@ Anyone with the join link, and members can see that link. If it gets out, an adm
 
 ### Is there a Campfire phone app?
 
-It works in the phone's browser, and you can install it as a web app from there. Push notifications need a pair of keys on the server first, and the deploy notes show how to add them.
+It works in the phone's browser, and you can install it as a web app from there. Push notifications work from the first launch. On an iPhone, add Campfire to the Home Screen first.
 
 ### Can I use my own domain?
 

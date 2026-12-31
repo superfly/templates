@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-At most $2.19 in Ashburn (`iad`), if the Machine never stops. A stopped Machine costs nothing. Outbound data is extra. Direct transfers don't use it, and a transfer that a browser without WebRTC sends through the server does.
+At most $2.19 in Ashburn (`iad`), if the Machine never stops. While it is stopped, you pay only for the Machine's own disk, about $0.02 a month ([Fly.io prices](https://docs.fly.io/about/pricing)). Outbound data is extra. Direct transfers don't use it, and a transfer that a browser without WebRTC sends through the server does.
 
 ## First sign-in
 

@@ -1,0 +1,44 @@
+format = 1
+
+name = "Zulip"
+summary = "Team chat with a topic for every conversation, a self-hosted Slack alternative"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://zulip.com"
+source = "https://github.com/zulip/zulip"
+
+[inputs.SETTING_ZULIP_ADMINISTRATOR]
+label = "Your email"
+type = "email"
+required = true
+help = "Zulip shows it on error pages, as the person to ask for help."
+
+[secrets]
+POSTGRES_PASSWORD = "${random:32}"
+RABBITMQ_DEFAULT_PASS = "${random:32}"
+# The images set these two. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+DATA_DIR = "/zulip-data"
+PGDATA = "/zulip-data/postgres"
+SETTING_EMAIL_HOST = ""
+SETTING_EMAIL_HOST_USER = ""
+SECRETS_email_password = ""
+SETTING_NOREPLY_EMAIL_ADDRESS = ""
+
+[env]
+SETTING_EXTERNAL_HOST = "${app.host}"
+
+[[steps]]
+title = "Create your organization"
+text = "This prints a link that works once. Open it to name your organization and make your owner account. The command needs flyctl on your computer."
+copy = "fly ssh console -a ${app.name} --container zulip -C \"/sbin/entrypoint.sh app:managepy generate_realm_creation_link\""
+
+[[steps]]
+title = "Connect a mail server before you invite people"
+text = "Zulip confirms each new person's address by email. Put in the details from your email service."
+copy = "fly secrets set -a ${app.name} SETTING_EMAIL_HOST=<server> SETTING_EMAIL_HOST_USER=<user> SECRETS_email_password=<password> SETTING_NOREPLY_EMAIL_ADDRESS=<sender>"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Messages and notifications reach your team at any hour."

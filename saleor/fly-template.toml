@@ -1,0 +1,52 @@
+format = 1
+
+name = "Saleor"
+summary = "Online store backend with a GraphQL API and a dashboard for staff"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://saleor.io"
+source = "https://github.com/saleor/saleor"
+
+[inputs.DJANGO_SUPERUSER_EMAIL]
+label = "Your email address"
+type = "email"
+required = true
+help = "You sign in to the dashboard with it."
+
+[secrets]
+DJANGO_SUPERUSER_PASSWORD = "${random:24}"
+SECRET_KEY = "${random:50}"
+RSA_PRIVATE_KEY = "${rsa_pem:2048}"
+DB_PASSWORD = "${random:32}"
+# The Postgres image sets PGDATA. On a Machine with containers, a secret replaces an image's value and [env] doesn't.
+PGDATA = "/app/media/postgres"
+EMAIL_URL = "dummy://"
+
+[env]
+PUBLIC_URL = "${app.url}"
+DASHBOARD_URL = "${app.url}/dashboard/"
+API_URL = "${app.url}/graphql/"
+ALLOWED_HOSTS = "${app.host}"
+ALLOWED_CLIENT_HOSTS = "${app.host}"
+
+[[steps]]
+title = "Set up the shop"
+text = "Saleor gives errors until you run this in a terminal, with flyctl. In about 5 minutes it makes the tables and your staff account, then restarts."
+copy = "fly ssh console -a ${app.name} --container api -C \"sh -c 'python /app/manage.py migrate && python /app/manage.py createsuperuser --noinput'\" && fly apps restart ${app.name}"
+
+[[steps]]
+title = "Copy your password"
+text = "Change it in the dashboard after you sign in."
+copy = "${secrets.DJANGO_SUPERUSER_PASSWORD}"
+
+[[steps]]
+title = "Open the dashboard"
+text = "Sign in with your email address and that password."
+link = "${app.url}/dashboard/"
+link_text = "Open the dashboard"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Shoppers use the API at any hour, and the worker sends webhooks and updates prices all the time, so it stays on."

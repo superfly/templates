@@ -18,7 +18,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## First use
 
-1. Connect from your terminal, and leave it running: `fly sprites proxy -s <sprite> 11434`.
+1. Connect from your terminal, and leave it running: `fly sprites proxy -o <org> -s <sprite> 11434`.
 2. In a second terminal, ask the model a question:
 
    ```sh
@@ -27,14 +27,13 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 3. Point any Ollama client at `http://localhost:11434`, or any OpenAI client at `http://localhost:11434/v1`.
 
-To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -s <sprite>`).
+To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -o <org> -s <sprite>`).
 
 ## Known limits
 
 - **CPU only, so small models.** `gemma3:1b` wrote about 43 tokens a second. Larger models are slower, and a model must fit in the Sprite's 8 GB of memory.
 - **One answer at a time.** Four questions sent at once were answered one after the other, in 4 to 16 seconds.
-- **Use `fly sprites proxy` for API clients, not the Sprite's URL.** The URL asks for a Fly.io sign-in in a browser, and a token from `fly tokens create org` got 401. Fly.io's docs say that a [Sprites token](https://docs.fly.io/sprites/concepts/services) works there. That wasn't tested.
-- Not tested: an upgrade to a later version.
+- **Use `fly sprites proxy` for API clients, not the Sprite's URL.** The URL asks for a Fly.io sign-in in a browser, and a token from `fly tokens create org` got 401. On Sprites 2, a token from `fly tokens create sprites -o <org> --sprite <name>=proxy` opens only this Sprite's address, but Ollama answers 403 to a request for any host name but its own, so API clients still need `fly sprites proxy`. On Sprites 1, use `fly sprites proxy` only, because a Sprites token there can run commands in every Sprite and delete it.
 
 ## Update and back up
 
@@ -56,7 +55,10 @@ To add a model, run `ollama pull <model>` in the Sprite (`fly sprites console -s
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 32 s with the model download, 3 s of it to create |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 1 s to create, then 87 s with the model download |
+
+On Sprites 2, `gemma3:1b` answered a prompt. A second run took 8 s and started a new process, and the model stayed. An update to 0.40.25 and back to 0.40.23 each started a new process that reported the right version.
 
 Through `fly sprites proxy`, the model answered on `/api/generate` and on `/v1/chat/completions`. Without a Fly.io sign-in, the Sprite's URL answered 302. A second run of the setup script took 13 s and kept the model.
 

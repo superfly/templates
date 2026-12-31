@@ -98,3 +98,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Forgejo and Gitea compared](https://forgejo.org/compare-to-gitea/)
 - [Fly.io's Free plan](https://docs.fly.io/about/free-plan)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)
+
+The [Forgejo logo](https://codeberg.org/forgejo/meta/src/branch/readme/branding) is by [Caesar Schinas](https://caesarschinas.com/), under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.

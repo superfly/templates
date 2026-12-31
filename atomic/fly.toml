@@ -6,6 +6,10 @@
   destination = "/data"
   initial_size = "1gb"
 
+[[files]]
+  guest_path = "/etc/nginx/conf.d/body-size.conf"
+  raw_value = "client_max_body_size 2m;"
+
 [http_service]
   internal_port = 8081
   force_https = true

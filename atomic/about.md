@@ -4,7 +4,7 @@ This template runs Atomic on Fly.io with its storage and a one-time setup token 
 
 ## What you can do with Atomic
 
-- **Find notes by meaning.** Search for an idea in your own words and find the notes that put it differently. The search box also matches exact words.
+- **Find notes by meaning.** Type `>` and an idea in your own words in the search box. Atomic finds the notes that put it differently. Without the `>`, the search box matches exact words.
 - **Get a wiki you didn't have to write.** Atomic turns the notes under a tag into an article with inline citations.
 - **Ask your notes a question.** The chat searches your knowledge base while it answers. Answers come from what you wrote, not only from the model.
 - **See how ideas connect.** The canvas places similar notes near each other. Clusters and gaps show at a glance.
@@ -38,7 +38,7 @@ It runs Atomic's official all-in-one image on a VM that Fly.io calls a Machine. 
 ## Why run Atomic on Fly.io
 
 - **It sleeps between visits.** The Machine suspends when nobody uses it and wakes in about a second on the next request. Everything in memory is as it was.
-- **Your notes stay on your disk.** The databases sit on a Volume with daily snapshots. Nothing else holds a copy.
+- **Your notes stay on your disk.** The databases sit on a Volume with daily snapshots.
 - **A real HTTPS address from the start.** The browser extension, the iOS app and MCP clients need one. Atomic finds it by itself.
 - **Room to grow.** A bigger knowledge base needs only a bigger Volume or more memory. Each is one command.
 
@@ -47,7 +47,7 @@ It runs Atomic's official all-in-one image on a VM that Fly.io calls a Machine. 
 1. Copy the setup token from the launch page, open Atomic and paste it to claim your instance.
 2. Save the API token that Atomic shows. It signs you in on other devices and connects the browser extension and MCP clients.
 3. Connect an AI provider: sign in with OpenRouter, or give the address of your own Ollama or OpenAI-compatible server.
-4. Write a few notes, then search for an idea in other words and watch the related notes appear.
+4. Write a few notes. Then type `>` and an idea in other words in the search box to see the related notes.
 
 The deploy notes below cover updates, backups, a lost API token and your own domain.
 
@@ -89,9 +89,9 @@ Choose Deploy, pick a name, and Fly.io starts Atomic with its Volume and a fresh
 
 - [Atomic website](https://atomicapp.ai)
 - [Atomic source on GitHub](https://github.com/kenforthewin/atomic)
-- [Atomic docs](https://docs.atomicapp.ai/)
+- [Atomic docs](https://atomicapp.ai/getting-started/)
 - [Atomic Cloud](https://atomicapp.ai/cloud)
-- [Atomic's MCP server guide](https://docs.atomicapp.ai/guides/mcp-server/)
+- [Atomic's MCP server guide](https://atomicapp.ai/guides/mcp-server/)
 - [Fly Volumes](https://docs.fly.io/volumes/overview)
 - [Suspend and resume on Fly.io](https://docs.fly.io/reference/suspend-resume/)
 - [Custom domains on Fly.io](https://docs.fly.io/networking/custom-domain/)

@@ -7,9 +7,27 @@ logo = "logo.svg"
 website = "https://pdf2zh-next.com"
 source = "https://github.com/PDFMathTranslate/PDFMathTranslate-next"
 
+[inputs.OPENAI_API_BASE_URL]
+label = "AI provider"
+type = "select"
+options = [
+  { label = "OpenAI", value = "https://api.openai.com/v1" },
+  { label = "OpenRouter", value = "https://openrouter.ai/api/v1" },
+]
+default = "https://api.openai.com/v1"
+
+[inputs.OPENAI_API_KEY]
+label = "API key"
+type = "password"
+required = true
+max_bytes = 512
+help = "From the provider above. It translates the text of your PDFs. You can add DeepL, Gemini and others later, in the app."
+link = "https://platform.openai.com/api-keys"
+link_text = "Get an OpenAI key"
+
 [[steps]]
 title = "Translate a PDF"
-text = "Upload a PDF, choose the languages and a translation service, and paste its API key if it needs one."
+text = "Upload a PDF, choose the languages and select Translate. Your AI provider is already set."
 link = "${app.url}"
 link_text = "Open PDFMathTranslate"
 

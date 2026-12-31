@@ -1,4 +1,4 @@
-Stop answering the same question twice. Apache Answer is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow for Teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
+Stop answering the same question twice. [Apache Answer](https://answer.apache.org) is a free, open source question and answer site that you host yourself, and a self-hosted alternative to Stack Overflow for Teams. People ask, others answer and vote, and the asker marks the answer that worked. The next person finds it with a search instead of asking in chat. Use it as a public help site for your product, or as a private knowledge base for your company, with no charge per user.
 
 This template runs Apache Answer on Fly.io with a disk for its data and an HTTPS address. You type your email and a password when you deploy, and the site is ready to use.
 
@@ -49,7 +49,7 @@ The deploy notes below cover updates, backups and a lost password.
 
 ### Is Apache Answer free?
 
-Yes. It's an Apache Software Foundation project under the Apache License 2.0, with no paid edition and no limit on users. On Fly.io you pay only for the server and its disk.
+Yes. It's an Apache Software Foundation project under the Apache License 2.0, with no paid edition and no limit on users. On Fly.io you pay only for the server and its disk. Apache, Apache Answer and the Apache Answer logo are either registered trademarks or trademarks of the [Apache Software Foundation](https://www.apache.org) in the United States and/or other countries.
 
 ### How much does it cost to self-host Apache Answer?
 

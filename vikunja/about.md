@@ -1,4 +1,4 @@
-Keep every list, plan and project in one place that belongs to you. Vikunja is a free, open source to-do app that you host yourself, and a self-hosted alternative to Todoist, Trello and Microsoft To Do. Use it for tonight's shopping, a kitchen renovation or your team's next release. See the same tasks as a list, a kanban board, a table or a Gantt chart. There's no limit on projects, tasks or people.
+Keep every list, plan and project in one place that belongs to you. [Vikunja](https://vikunja.io) is a free, open source to-do app that you host yourself, and a self-hosted alternative to Todoist, Trello and Microsoft To Do. Use it for tonight's shopping, a kitchen renovation or your team's next release. See the same tasks as a list, a kanban board, a table or a Gantt chart. There's no limit on projects, tasks or people.
 
 This template runs Vikunja on Fly.io with a disk for its data and an HTTPS address, ready for your first task a few minutes after you choose Deploy.
 
@@ -48,10 +48,10 @@ Vikunja is one program with a SQLite database and a folder for attachments. It n
 
 ## After you deploy
 
-1. Create your account with the command that the deploy shows. Put in your own email and a password.
+1. Create your account with the command that the deploy shows. Your email and a generated password are already in it.
 2. Open the app and sign in.
 3. Make a project, type your first task with a date in it, and switch to the board view.
-4. Run the same command for each person you want to add, then share the project with them.
+4. Run the same command with another name, email and password for each person you want to add, then share the project with them.
 
 The deploy notes below cover email, updates, backups and lost passwords.
 

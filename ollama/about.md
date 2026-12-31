@@ -1,4 +1,4 @@
-Run open AI models on a server of your own, and stop counting tokens. Ollama downloads models such as Google's Gemma or Alibaba's Qwen with one command and answers on an API, so your code can use a private model in place of OpenAI's or Anthropic's. Developers pick it because it is free, works with almost every AI tool, and sends no prompt to a model company.
+Run open AI models on a server of your own, and stop counting tokens. [Ollama](https://ollama.com) downloads models such as Google's Gemma or Alibaba's Qwen with one command and answers on an API, so your code can use a private model in place of OpenAI's or Anthropic's. Developers pick it because it is free, works with almost every AI tool, and sends no prompt to a model company.
 
 This template gives you Ollama on a computer in the cloud that isn't your laptop: installed, running, private to you, and with a first small model ready to answer.
 

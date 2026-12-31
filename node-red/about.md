@@ -1,4 +1,4 @@
-Connect things that were never made to talk to each other, by drawing a line between them. Node-RED is a free, open source automation tool with a visual editor in the browser: drag in a webhook, a timer or an MQTT sensor, wire it to whatever should happen next, and choose Deploy. It is a self-hosted alternative to Zapier that is just as happy with devices as with web services. There is no charge per flow, per run or per user, and JavaScript is there when you want it.
+Connect things that were never made to talk to each other, by drawing a line between them. [Node-RED®](https://nodered.org) is a free, open source automation tool with a visual editor in the browser: drag in a webhook, a timer or an MQTT sensor, wire it to whatever should happen next, and choose Deploy. It is a self-hosted alternative to Zapier that is just as happy with devices as with web services. There is no charge per flow, per run or per user, and JavaScript is there when you want it.
 
 This template runs Node-RED on Fly.io with a password on the editor and a public HTTPS address for your webhooks, ready for your first flow a few minutes after you choose Deploy.
 
@@ -54,7 +54,7 @@ The deploy notes below cover updates, backups, time zones and passwords for publ
 
 ### Is Node-RED free?
 
-Yes. It is open source under the Apache 2.0 license and belongs to the OpenJS Foundation, with no paid edition and no charge per flow or run. On Fly.io you pay only for the Machine and its Volume.
+Yes. It is open source under the Apache 2.0 license and belongs to the OpenJS Foundation, with no paid edition and no charge per flow or run. On Fly.io you pay only for the Machine and its Volume. Node-RED and the Node-RED logo are trademarks of the OpenJS Foundation.
 
 ### How much does it cost to self-host Node-RED?
 

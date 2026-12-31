@@ -1,4 +1,4 @@
-Ask a hard question and come back to a report with its sources. Local Deep Research is a free, open source alternative to deep research in OpenAI's ChatGPT and Perplexity, one that you host yourself. It plans the searches, reads the web and academic sources such as arXiv and PubMed, and writes an answer with a citation for each point. You choose the model and the search engines, and the results collect in a library that only you can open.
+Ask a hard question and come back to a report with its sources. [Local Deep Research](https://github.com/LearningCircuit/local-deep-research) is a free, open source alternative to deep research in OpenAI's ChatGPT and Perplexity, one that you host yourself. It plans the searches, reads the web and academic sources such as arXiv and PubMed, and writes an answer with a citation for each point. You choose the model and the search engines, and the results collect in a library that only you can open.
 
 This template runs Local Deep Research on Fly.io, always on, with an HTTPS address and a disk for your encrypted library, so a long report keeps going after you close the tab.
 

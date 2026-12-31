@@ -1,0 +1,31 @@
+[build]
+  image = "docker.io/mattermost/mattermost-team-edition:12.2.1@sha256:a622768eb335d90f323f1be9358f62eaa642b0483daf25012bf9a9c1e0c7d956"
+
+[env]
+  MM_FILESETTINGS_DRIVERNAME = "amazons3"
+  # Mattermost wants the host alone, without https://.
+  MM_FILESETTINGS_AMAZONS3ENDPOINT = "fly.storage.tigris.dev"
+  MM_LOGSETTINGS_ENABLEFILE = "false"
+  # Otherwise each start installs Calls, which needs an open UDP port, and Playbooks, which needs a paid license.
+  MM_PLUGINSETTINGS_AUTOMATICPREPACKAGEDPLUGINS = "false"
+  # The default is 100, and the Developer plan allows 20 connections.
+  MM_SQLSETTINGS_MAXOPENCONNS = "15"
+  MM_SQLSETTINGS_MAXIDLECONNS = "10"
+  MM_SERVICESETTINGS_TRUSTEDPROXYIPHEADER = "Fly-Client-IP"
+
+[http_service]
+  internal_port = 8065
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/v4/system/ping"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

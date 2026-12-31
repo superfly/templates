@@ -60,4 +60,6 @@ About $27.40 in Ashburn (`iad`): $6.70 for each Machine, $4 for Postgres and $10
 
 An incoming message with an image ran 14 jobs on the worker, and none failed. The admin's sign-in, the message and the image survived a restart of both Machines.
 
+Changed after these tests: `release_command_timeout` is now 10 minutes.
+
 The logo is [`public/brand-assets/logo_thumbnail.svg`](https://github.com/chatwoot/chatwoot/blob/098a6263a9702337dd344823908f41842f82aa8c/public/brand-assets/logo_thumbnail.svg) from the Chatwoot repo.

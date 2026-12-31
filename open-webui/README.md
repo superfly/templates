@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | A group, or scheduled automations | One person |
 | When nobody uses it | Stays on | Sleeps, and wakes in about 3 seconds |
-| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` |
+| Address | Public, behind the sign-in page | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users` |
 
 ## What it creates
 

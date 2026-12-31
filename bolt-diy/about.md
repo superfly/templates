@@ -1,4 +1,4 @@
-Describe the web app you want and watch it appear, using the AI model you choose. bolt.diy is the free, open source version of Bolt.new, and a self-hosted alternative to Lovable and v0. You type what you need, it writes the code, and a live preview runs next to the chat in your browser. It works with more than 20 AI providers, so you pay your provider for what you use instead of buying credits from an app builder.
+Describe the web app you want and watch it appear, using the AI model you choose. [bolt.diy](https://stackblitz-labs.github.io/bolt.diy/) is the free, open source version of Bolt.new, and a self-hosted alternative to Lovable and v0. You type what you need, it writes the code, and a live preview runs next to the chat in your browser. It works with more than 20 AI providers, so you pay your provider for what you use instead of buying credits from an app builder.
 
 This template runs bolt.diy on Fly.io at a private address. Add an API key and start with your first prompt a few minutes after you choose Deploy.
 

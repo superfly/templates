@@ -1,0 +1,37 @@
+format = 1
+
+name = "Twenty"
+summary = "An open source CRM for your contacts, deals, email and sales workflows"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://twenty.com"
+source = "https://github.com/twentyhq/twenty"
+
+postgres = "dev-256"
+redis = "fixed-250mb"
+storage = "tigris"
+
+[secrets]
+ENCRYPTION_KEY = "${random:43}"
+PG_DATABASE_URL = "${postgres.url}"
+# Without "family=0", the app's Redis client looks up only IPv4 addresses. This Redis has an IPv6 one.
+REDIS_URL = "${redis.url}?family=0"
+STORAGE_S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+STORAGE_S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+SERVER_URL = "${app.url}"
+STORAGE_S3_NAME = "${storage.bucket}"
+STORAGE_S3_ENDPOINT = "${storage.endpoint}"
+
+[[steps]]
+title = "Create your workspace"
+text = "Do this now. The first visitor becomes the admin."
+link = "${app.url}"
+link_text = "Open Twenty"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Email sync and workflows run in the background, so Twenty has to stay on."

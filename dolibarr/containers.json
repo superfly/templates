@@ -1,0 +1,175 @@
+{
+  "containers": [
+    {
+      "name": "dolibarr",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/apache2/conf-enabled/fly.conf",
+          "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLCBhbmQgRG9saWJhcnIgcmVhZHMgaXQgZmlyc3QuCkxvYWRNb2R1bGUgcmVtb3RlaXBfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfcmVtb3RlaXAuc28KUmVtb3RlSVBIZWFkZXIgRmx5LUNsaWVudC1JUApSZW1vdGVJUEludGVybmFsUHJveHkgMTcyLjE2LjAuMC8xMgpMb2FkTW9kdWxlIGhlYWRlcnNfbW9kdWxlIC91c3IvbGliL2FwYWNoZTIvbW9kdWxlcy9tb2RfaGVhZGVycy5zbwpSZXF1ZXN0SGVhZGVyIHVuc2V0IFgtRm9yd2FyZGVkLUZvcgpSZXF1ZXN0SGVhZGVyIHVuc2V0IENsaWVudC1JUApTZXRFbnZJZiBYLUZvcndhcmRlZC1Qcm90byAiXmh0dHBzJCIgSFRUUFM9b24KTWF4UmVxdWVzdFdvcmtlcnMgMjAK"
+        },
+        {
+          "guest_path": "/var/www/scripts/docker-init.d/first-install.php",
+          "raw_value": "PD9waHAKcmVxdWlyZV9vbmNlICcvdmFyL3d3dy9odGRvY3MvbWFzdGVyLmluYy5waHAnOwpyZXF1aXJlX29uY2UgRE9MX0RPQ1VNRU5UX1JPT1QuJy9jb3JlL2xpYi9hZG1pbi5saWIucGhwJzsKcmVxdWlyZV9vbmNlIERPTF9ET0NVTUVOVF9ST09ULicvdXNlci9jbGFzcy91c2VyLmNsYXNzLnBocCc7CiRjdXJyZW5jaWVzID0gWydBVScgPT4gJ0FVRCcsICdDQScgPT4gJ0NBRCcsICdDSCcgPT4gJ0NIRicsICdHQicgPT4gJ0dCUCcsICdVUycgPT4gJ1VTRCddOwpkb2xpYmFycl9zZXRfY29uc3QoJGRiLCAnTUFJTl9NT05OQUlFJywgJGN1cnJlbmNpZXNbZ2V0ZW52KCdET0xJX0NPTVBBTllfQ09VTlRSWUNPREUnKV0gPz8gJ0VVUicsICdjaGFpbmUnLCAwLCAnJywgJGNvbmYtPmVudGl0eSk7CmRvbGliYXJyX3NldF9jb25zdCgkZGIsICdNQUlOX1NFQ1VSSVRZX0hBU0hfQUxHTycsICdwYXNzd29yZF9oYXNoJywgJ2NoYWluZScsIDAsICcnLCAwKTsKJGFkbWluID0gbmV3IFVzZXIoJGRiKTsKJGFkbWluLT5mZXRjaCgwLCBnZXRlbnYoJ0RPTElfQURNSU5fTE9HSU4nKSk7CiRyZXN1bHQgPSAkYWRtaW4tPnNldFBhc3N3b3JkKCRhZG1pbiwgZ2V0ZW52KCdET0xJX0FETUlOX1BBU1NXT1JEJykpOwplY2hvIGlzX2ludCgkcmVzdWx0KSAmJiAkcmVzdWx0IDwgMCA/ICdQYXNzd29yZCBoYXNoIG5vdCBjaGFuZ2VkOiAnLiRhZG1pbi0+ZXJyb3IuIlxuIiA6ICJQYXNzd29yZCBoYXNoIGNoYW5nZWRcbiI7Cg=="
+        },
+        {
+          "guest_path": "/var/www/scripts/before-starting.d/custom-modules.sh",
+          "raw_value": "bW9kdWxlcz0vdmFyL3d3dy9kb2N1bWVudHMvLmN1c3RvbQpta2RpciAtcCAiJG1vZHVsZXMiCmNob3duIHd3dy1kYXRhOnd3dy1kYXRhICIkbW9kdWxlcyIKbW91bnRwb2ludCAtcSAvdmFyL3d3dy9odG1sL2N1c3RvbSB8fCBtb3VudCAtLWJpbmQgIiRtb2R1bGVzIiAvdmFyL3d3dy9odG1sL2N1c3RvbQo="
+        },
+        {
+          "guest_path": "/var/www/scripts/before-starting.d/upgrade.sh",
+          "raw_value": "WyAteiAiJERPTElfVVBHUkFERSIgXSB8fCBleGl0IDAKCmRiX3ZlcnNpb249JChteXNxbCAtTiAtdSAiJHtET0xJX0RCX1VTRVI6LWRvbGlkYnVzZXJ9IiAtcCIkRE9MSV9EQl9QQVNTV09SRCIgLWggIiRET0xJX0RCX0hPU1QiIC1QICIkRE9MSV9EQl9IT1NUX1BPUlQiICIkRE9MSV9EQl9OQU1FIiBcCiAgLWUgIlNFTEVDVCB2YWx1ZSBGUk9NIGxseF9jb25zdCBXSEVSRSBuYW1lIElOICgnTUFJTl9WRVJTSU9OX0xBU1RfSU5TVEFMTCcsICdNQUlOX1ZFUlNJT05fTEFTVF9VUEdSQURFJykgQU5EIGVudGl0eSA9IDAiIHwgc29ydCAtViB8IHRhaWwgLTEpCm9sZGVzdD0kKHByaW50ZiAnJXNcbicgIiRkYl92ZXJzaW9uIiAiJERPTElfVkVSU0lPTiIgfCBzb3J0IC1WIHwgaGVhZCAtMSkKCmlmIFsgLW4gIiRkYl92ZXJzaW9uIiBdICYmIFsgIiRkYl92ZXJzaW9uIiAhPSAiJERPTElfVkVSU0lPTiIgXSAmJiBbICIkZGJfdmVyc2lvbiIgPSAiJG9sZGVzdCIgXTsgdGhlbgogIGVjaG8gIlVwZGF0aW5nIHRoZSBkYXRhYmFzZSBmcm9tICRkYl92ZXJzaW9uIHRvICRET0xJX1ZFUlNJT04iCiAgcm0gLWYgL3Zhci93d3cvZG9jdW1lbnRzL2luc3RhbGwubG9jawogIERPTElfVVBHUkFERT0xIGRvY2tlci1ydW4uc2ggdHJ1ZQpmaQo="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DOLI_ADMIN_LOGIN",
+          "name": "DOLI_ADMIN_LOGIN"
+        },
+        {
+          "env_var": "DOLI_ADMIN_PASSWORD",
+          "name": "DOLI_ADMIN_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_COMPANY_COUNTRYCODE",
+          "name": "DOLI_COMPANY_COUNTRYCODE"
+        },
+        {
+          "env_var": "DOLI_COMPANY_NAME",
+          "name": "DOLI_COMPANY_NAME"
+        },
+        {
+          "env_var": "DOLI_CRON_KEY",
+          "name": "DOLI_CRON_KEY"
+        },
+        {
+          "env_var": "DOLI_DB_HOST",
+          "name": "DOLI_DB_HOST"
+        },
+        {
+          "env_var": "DOLI_DB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_INSTANCE_UNIQUE_ID",
+          "name": "DOLI_INSTANCE_UNIQUE_ID"
+        },
+        {
+          "env_var": "DOLI_URL_ROOT",
+          "name": "DOLI_URL_ROOT"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC90bXAvbXlzcWxkLnNvY2sKClttYXJpYWRiZF0KZGF0YWRpciA9IC92YXIvd3d3L2RvY3VtZW50cy8ubXlzcWwKcGlkLWZpbGUgPSAvdG1wL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "MARIADB_ROOT_PASSWORD"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/var/www/documents/.mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ],
+      "user": "33:33",
+      "depends_on": [
+        {
+          "name": "cron",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "cron",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/var/www/scripts/before-starting.d/custom-modules.sh",
+          "raw_value": "bW9kdWxlcz0vdmFyL3d3dy9kb2N1bWVudHMvLmN1c3RvbQpta2RpciAtcCAiJG1vZHVsZXMiCmNob3duIHd3dy1kYXRhOnd3dy1kYXRhICIkbW9kdWxlcyIKbW91bnRwb2ludCAtcSAvdmFyL3d3dy9odG1sL2N1c3RvbSB8fCBtb3VudCAtLWJpbmQgIiRtb2R1bGVzIiAvdmFyL3d3dy9odG1sL2N1c3RvbQo="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "DOLI_CRON",
+          "name": "DOLI_CRON"
+        },
+        {
+          "env_var": "DOLI_CRON_KEY",
+          "name": "DOLI_CRON_KEY"
+        },
+        {
+          "env_var": "DOLI_DB_HOST",
+          "name": "DOLI_DB_HOST"
+        },
+        {
+          "env_var": "DOLI_DB_PASSWORD",
+          "name": "DOLI_DB_PASSWORD"
+        },
+        {
+          "env_var": "DOLI_INSTANCE_UNIQUE_ID",
+          "name": "DOLI_INSTANCE_UNIQUE_ID"
+        },
+        {
+          "env_var": "DOLI_URL_ROOT",
+          "name": "DOLI_URL_ROOT"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "test",
+              "-s",
+              "/etc/cron.d/dolibarr"
+            ]
+          },
+          "interval": 2,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 30
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "5s"
+      }
+    }
+  ]
+}

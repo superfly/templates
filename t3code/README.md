@@ -12,7 +12,7 @@ This template is unofficial: it is not affiliated with, endorsed by or maintaine
 
 The Sprite already has the `claude` and `codex` CLIs, so the template doesn't install them. You sign in to them from T3 Code.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -25,7 +25,7 @@ T3 Code has no password. A one-time pairing link signs in one browser.
 1. Make a link. On your computer:
 
    ```sh
-   fly sprites exec -s <sprite> -- t3 auth pairing create --ttl 1h --base-url <sprite url>
+   fly sprites exec -o <org> -s <sprite> -- t3 auth pairing create --ttl 1h --base-url <sprite url>
    ```
 
    `setup.sh` also prints a link at the end of each run. Each link works once, within an hour.
@@ -45,9 +45,9 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your threads, projects and paired browsers.
-- **Back up:** push your branches to Git. Projects are in `~/work`, and threads are in `~/.t3`. To copy a folder to your computer, run `fly sprites file pull -s <sprite> -r work ./t3-work`.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your threads, projects and paired browsers.
+- **Back up:** push your branches to Git. Projects are in `~/work`, and threads are in `~/.t3`. To copy a folder to your computer, run `fly sprites file pull -o <org> -s <sprite> -r work ./t3-work`.
 
 ## Troubleshooting
 
@@ -59,6 +59,7 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 29 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | chosen by Sprites | 71 s, of which `setup.sh` took 60 s |
 
 The link from the first step signed in once and was refused a second time. Without a Fly.io sign-in, the Sprite's URL sent every request to the sign-in page. The session and a file in `work` stayed after a service restart and after a second run of `setup.sh`, which took 21 s. The `--url-auth sprite --private-access org_users` command changed the access, and the same command with `admins` set it back.

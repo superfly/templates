@@ -1,0 +1,36 @@
+format = 1
+
+name = "Ghostfolio"
+summary = "Track your stocks, ETFs and crypto in one private portfolio"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://ghostfol.io"
+source = "https://github.com/ghostfolio/ghostfolio"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_URL = "${postgres.url}"
+ACCESS_TOKEN_SALT = "${random:32}"
+JWT_SECRET_KEY = "${random:32}"
+
+[env]
+ROOT_URL = "${app.url}"
+
+[[steps]]
+title = "Create your admin account"
+text = "Do this now. The first account becomes the admin, and until you make it, anyone who opens the URL can. Save the security token it shows: it is your only way to sign in."
+link = "${app.url}/en/register"
+link_text = "Create account"
+
+[[steps]]
+title = "Turn off sign-up"
+text = "Until you do, anyone who opens the URL can make an account of their own. In Admin Control, turn off User Signup."
+link = "${app.url}/en/admin"
+link_text = "Open Admin Control"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Stays on, so prices update in the background and your portfolio is current when you look."

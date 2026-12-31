@@ -1,6 +1,8 @@
-Give your friends a world that is there when they want to play, not only when you're online. This is a private Minecraft: Java Edition server of your own, open to the players you add and closed to everyone else. It is an alternative to Minecraft Realms that also takes mods and plugins, with no charge per player and the world files in your hands. It runs itzg/minecraft-server, a popular open source image that downloads the game's official server. It is a community project, not made by Mojang or Microsoft.
+Give your friends a world that is there when they want to play, not only when you're online. This is a private Minecraft: Java Edition server of your own, open to the players you add and closed to everyone else. It is an alternative to Minecraft Realms that also takes mods and plugins, with no charge per player and the world files in your hands. It runs [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io), a popular open source image that downloads the game's official server. It is a community project, not made by Mojang or Microsoft.
 
 This template runs the server on Fly.io with an address of its own and a disk for the world, so you can be punching trees a few minutes after you choose Deploy.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ## What you can do with a Minecraft server
 

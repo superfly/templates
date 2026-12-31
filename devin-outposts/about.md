@@ -1,4 +1,4 @@
-Give Devin a machine of its own for every task, inside your own Fly.io account. Devin Outposts let Devin, the AI software engineer from Cognition, run its commands, edits and Git work on infrastructure that you control. This template makes that infrastructure for you. Each session gets a separate Linux VM that keeps its disk, sleeps when Devin pauses and is there when the work goes on. Fly.io calls these VMs Sprites.
+Give Devin a machine of its own for every task, inside your own Fly.io account. [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) let Devin, the AI software engineer from Cognition, run its commands, edits and Git work on infrastructure that you control. This template makes that infrastructure for you. Each session gets a separate Linux VM that keeps its disk, sleeps when Devin pauses and is there when the work goes on. Fly.io calls these VMs Sprites.
 
 This template runs the dispatcher that connects your outpost to Sprites, so your team can start a session and pick your own machines from Devin's menu.
 
@@ -59,7 +59,7 @@ An outpost is a named queue of Devin sessions that run on your own machines inst
 
 ### Is Devin Outposts free?
 
-Outposts are part of Devin's Pro, Max and Teams plans, and the dispatcher in this template is open source under the Apache 2.0 license. Fly.io bills for the small Machine and for the Sprites while they work.
+Outposts are part of Devin's Pro, Max and Teams plans, and the dispatcher in this template is open source under the Apache 2.0 license. Fly.io bills for the small Machine and for the Sprites while they work. The Devin name and logo belong to Cognition. This template is not made or endorsed by Cognition.
 
 ### How much does it cost to self-host Devin's machines?
 

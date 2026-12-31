@@ -1,0 +1,45 @@
+format = 1
+
+name = "Huginn"
+summary = "Agents that watch the web and act for you, a self-hosted IFTTT and Zapier"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://github.com/huginn/huginn"
+source = "https://github.com/huginn/huginn"
+
+postgres = "dev-256"
+
+[secrets]
+DATABASE_PASSWORD = "${postgres.password}"
+APP_SECRET_TOKEN = "${hex:64}"
+SEED_PASSWORD = "${random:24}"
+INVITATION_CODE = "${random:24}"
+
+[env]
+DOMAIN = "${app.host}"
+DATABASE_HOST = "${postgres.host}"
+DATABASE_PORT = "${postgres.port}"
+DATABASE_NAME = "${postgres.database}"
+DATABASE_USERNAME = "${postgres.user}"
+
+[inputs.SEED_EMAIL]
+label = "Admin email"
+type = "email"
+required = true
+help = "Your account's address. Nothing is sent to it until you add mail settings."
+
+[[steps]]
+title = "Save your password"
+text = "Your username is admin."
+copy = "${secrets.SEED_PASSWORD}"
+
+[[steps]]
+title = "Sign in and open your agents"
+link = "${app.url}/users/sign_in"
+link_text = "Open Huginn"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Agents run on schedules and wait for webhooks, so Huginn stays on."

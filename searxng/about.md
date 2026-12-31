@@ -1,4 +1,4 @@
-Search the web without the web keeping a file on you. SearXNG is a free, open source search engine that you run yourself. It asks Google, DuckDuckGo and many others for you, puts their answers on one page, and passes along none of your cookies and not your address. There are no ads, no accounts and no profile. It is a self-hosted alternative to Google and Kagi, and a favorite way to give AI apps web search without paying for a search API.
+Search the web without the web keeping a file on you. [SearXNG](https://docs.searxng.org) is a free, open source search engine that you run yourself. It asks Google, DuckDuckGo and many others for you, puts their answers on one page, and passes along none of your cookies and not your address. There are no ads, no accounts and no profile. It is a self-hosted alternative to Google and Kagi, and a favorite way to give AI apps web search without paying for a search API.
 
 This template runs SearXNG on Fly.io on a private network, so it is yours alone from the first minute, with nothing to configure before you choose Deploy.
 

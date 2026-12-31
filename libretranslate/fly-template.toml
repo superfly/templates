@@ -3,7 +3,7 @@ format = 1
 name = "LibreTranslate"
 summary = "Your own translation API and web page, with no outside service"
 category = "ai"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://libretranslate.com"
 source = "https://github.com/LibreTranslate/LibreTranslate"
 

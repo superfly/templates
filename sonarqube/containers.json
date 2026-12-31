@@ -1,0 +1,11 @@
+{
+  "containers": [
+    {
+      "name": "sonarqube",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "50s" },
+      "secrets": [{ "env_var": "SONAR_JDBC_PASSWORD" }]
+    }
+  ]
+}

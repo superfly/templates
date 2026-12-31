@@ -1,4 +1,4 @@
-Send a link, and everyone in the meeting is writing in the same document. Etherpad is a free, open source editor for writing together in real time: a self-hosted alternative to Google Docs with no accounts, no ads and no company reading along. Each person's text has a color of its own, and a slider replays the whole document from the first letter. Schools, newsrooms and communities such as Wikimedia have used it for years, because it opens at once and needs no explaining.
+Send a link, and everyone in the meeting is writing in the same document. [Etherpad](https://etherpad.org) is a free, open source editor for writing together in real time: a self-hosted alternative to Google Docs with no accounts, no ads and no company reading along. Each person's text has a color of its own, and a slider replays the whole document from the first letter. Schools, newsrooms and communities such as Wikimedia have used it for years, because it opens at once and needs no explaining.
 
 This template gives you an Etherpad of your own with HTTPS, a private admin page and every pad saved.
 

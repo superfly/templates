@@ -1,0 +1,42 @@
+{
+  "containers": [
+    {
+      "name": "web",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "25s" },
+      "secrets": [
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "PG_DATABASE_URL", "name": "PG_DATABASE_URL" },
+        { "env_var": "REDIS_URL", "name": "REDIS_URL" },
+        { "env_var": "STORAGE_S3_ACCESS_KEY_ID", "name": "STORAGE_S3_ACCESS_KEY_ID" },
+        { "env_var": "STORAGE_S3_SECRET_ACCESS_KEY", "name": "STORAGE_S3_SECRET_ACCESS_KEY" }
+      ],
+      "healthchecks": [
+        {
+          "exec": { "command": ["curl", "-fsS", "http://127.0.0.1:3000/client-config"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 600,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "cmd": ["yarn", "worker:prod"],
+      "env": { "DISABLE_DB_MIGRATIONS": "true", "DISABLE_CRON_JOBS_REGISTRATION": "true" },
+      "stop": { "signal": "SIGTERM", "timeout": "25s" },
+      "secrets": [
+        { "env_var": "ENCRYPTION_KEY", "name": "ENCRYPTION_KEY" },
+        { "env_var": "PG_DATABASE_URL", "name": "PG_DATABASE_URL" },
+        { "env_var": "REDIS_URL", "name": "REDIS_URL" },
+        { "env_var": "STORAGE_S3_ACCESS_KEY_ID", "name": "STORAGE_S3_ACCESS_KEY_ID" },
+        { "env_var": "STORAGE_S3_SECRET_ACCESS_KEY", "name": "STORAGE_S3_SECRET_ACCESS_KEY" }
+      ],
+      "depends_on": [{ "name": "web", "condition": "healthy" }]
+    }
+  ]
+}

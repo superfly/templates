@@ -1,0 +1,40 @@
+[build]
+  image = "docker.io/wallabag/wallabag:2.6.19@sha256:957dd984804462367132482c37d7bd1512cabe8a9503ec22e06efddc2872942b"
+
+# Wallabag's own file, plus the last line: the key for site logins goes in data/db, the only data folder it can write to.
+[[files]]
+  guest_path = "/var/www/wallabag/app/config/parameters_addons.yml"
+  raw_value = '''
+parameters:
+    addons_url:
+        firefox: https://addons.mozilla.org/firefox/addon/wallabagger/
+        chrome: https://chrome.google.com/webstore/detail/wallabagger/gbmgphmejlcoihgedabhgjdkcahacjlj
+        opera: https://addons.opera.com/en/extensions/details/wallabagger/?display=en
+        f_droid: https://f-droid.org/app/fr.gaulupeau.apps.InThePoche
+        google_play: https://play.google.com/store/apps/details?id=fr.gaulupeau.apps.InThePoche
+        ios: https://itunes.apple.com/app/wallabag-2/id1170800946?mt=8
+        windows: https://www.microsoft.com/store/apps/wallabag/9nblggh11646
+    wallabag_core.site_credentials.encryption_key_path: "%kernel.project_dir%/data/db/site-credentials-secret-key.txt"
+'''
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/info"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[mounts]]
+  source = "data"
+  destination = "/var/www/wallabag/data"
+  initial_size = "1gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

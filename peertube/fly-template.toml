@@ -1,0 +1,48 @@
+format = 1
+
+name = "PeerTube"
+summary = "Your own video site, linked with other PeerTube sites"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://joinpeertube.org"
+source = "https://github.com/Chocobozzz/PeerTube"
+
+[secrets]
+PT_INITIAL_ROOT_PASSWORD = "${random:24}"
+PEERTUBE_SECRET = "${hex:32}"
+POSTGRES_PASSWORD = "${random:32}"
+PGDATA = "/data/postgres"
+PEERTUBE_LOCAL_CONFIG = "/data"
+NODE_CONFIG_DIR = "/app/config:/app/support/docker/production/config:/data"
+PEERTUBE_SMTP_HOSTNAME = ""
+PEERTUBE_SMTP_PORT = "465"
+PEERTUBE_SMTP_TLS = "true"
+PEERTUBE_SMTP_USERNAME = ""
+PEERTUBE_SMTP_PASSWORD = ""
+PEERTUBE_SMTP_FROM = ""
+
+[env]
+PEERTUBE_WEBSERVER_HOSTNAME = "${app.host}"
+
+[inputs.PEERTUBE_ADMIN_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "For the admin account, root."
+
+[[steps]]
+title = "Save the admin password"
+text = "The user name is root."
+copy = "${secrets.PT_INITIAL_ROOT_PASSWORD}"
+
+[[steps]]
+title = "Sign in"
+text = "PeerTube asks a few questions about your site, then you can publish a video."
+link = "${app.url}/login"
+link_text = "Open PeerTube"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "PeerTube converts videos in the background and answers other sites at any hour."

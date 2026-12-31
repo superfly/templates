@@ -1,4 +1,4 @@
-Find out the night your backup doesn't run, not the day you need it. Healthchecks is a free, open source monitor for cron jobs and scheduled tasks, and the self-hosted version of Healthchecks.io, a popular alternative to Cronitor. Each job calls its own ping URL when it runs, and Healthchecks alerts you on Slack, Microsoft Teams, PagerDuty, ntfy or a webhook when a call doesn't come on time. People use it for backups, reports, certificate renewals and anything else that fails silently.
+Find out the night your backup doesn't run, not the day you need it. [Healthchecks](https://healthchecks.io) is a free, open source monitor for cron jobs and scheduled tasks, and the self-hosted version of Healthchecks.io, a popular alternative to Cronitor. Each job calls its own ping URL when it runs, and Healthchecks alerts you on Slack, Microsoft Teams, PagerDuty, ntfy or a webhook when a call doesn't come on time. People use it for backups, reports, certificate renewals and anything else that fails silently.
 
 This template runs Healthchecks on Fly.io with a disk for its database and an HTTPS address, ready for your first check a few minutes after you choose Deploy.
 

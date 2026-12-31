@@ -3,7 +3,7 @@ format = 1
 name = "Apache Answer"
 summary = "A Q&A site for your community or team, like a small Stack Overflow"
 category = "self-hosted"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://answer.apache.org"
 source = "https://github.com/apache/answer"
 

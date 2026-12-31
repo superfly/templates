@@ -1,6 +1,8 @@
 # Minecraft server
 
-A Minecraft: Java Edition server for you and the friends you add. This template runs [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server), version 2026.12.0, the most used Minecraft server image. It is not made by Mojang. It downloads the newest Minecraft release when it starts.
+A Minecraft: Java Edition server for you and the friends you add. This template runs [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server), version 2026.12.0, the most used Minecraft server image. It downloads the newest Minecraft release when it starts.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ## What it creates
 

@@ -1,0 +1,28 @@
+[build]
+  image = "lobehub/lobehub:2.3.11@sha256:77e574894fa72ae986d232d172556b36961da627987ef54a64d07ab635cf2d24"
+
+[env]
+  DATABASE_POOL_MAX = "3"
+  DEFAULT_AGENT_CONFIG = "provider=openai;model=gpt-6.1-terra"
+  FTS_SEARCH_PROVIDER = "pg_like"
+  INTERNAL_APP_URL = "http://localhost:3210"
+  # Browsers upload straight to Tigris, which sends the CORS headers only when the bucket name is in the path.
+  S3_ENABLE_PATH_STYLE = "1"
+  SYSTEM_AGENT = "default=openai/gpt-5.6-luna"
+
+[http_service]
+  internal_port = 3210
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/version"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

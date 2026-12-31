@@ -1,0 +1,56 @@
+container = "wger"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/wger/server:2.7.0@sha256:1c5789b93bfe5eed0b7287255782d9177027b255de2b22b59f511a693a48db04"
+
+[env]
+  ALLOW_GUEST_USERS = "False"
+  ALLOW_REGISTRATION = "False"
+  AXES_HANDLER = "axes.handlers.database.AxesDatabaseHandler"
+  AXES_IPWARE_META_PRECEDENCE_ORDER = "HTTP_X_REAL_IP,REMOTE_ADDR"
+  DJANGO_CACHE_BACKEND = "django.core.cache.backends.filebased.FileBasedCache"
+  DJANGO_CACHE_LOCATION = "/tmp/wger-cache"
+  DJANGO_CACHE_TIMEOUT = "1296000"
+  DJANGO_CLEAR_STATIC_FIRST = "False"
+  DJANGO_DB_DATABASE = "wger"
+  DJANGO_DB_ENGINE = "django.db.backends.postgresql"
+  DJANGO_DB_HOST = "127.0.0.1"
+  DJANGO_DB_USER = "wger"
+  DJANGO_DEBUG = "False"
+  DJANGO_MEDIA_ROOT = "/var/lib/postgresql/wger/media"
+  DJANGO_PERFORM_MIGRATIONS = "True"
+  DJANGO_STATIC_ROOT = "/var/lib/postgresql/wger/static"
+  GUNICORN_CMD_ARGS = "--config /home/wger/gunicorn.conf.py --workers 3 --threads 2 --worker-class gthread --timeout 240"
+  PYTHONUSERBASE = "/home/wger/.local"
+  TIME_ZONE = "UTC"
+  WGER_SHOW_APP_STORE_LINKS = "False"
+  WGER_USE_GUNICORN = "True"
+  X_FORWARDED_PROTO_HEADER_SET = "True"
+
+[[mounts]]
+  source = "wger_data"
+  destination = "/var/lib/postgresql"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "20gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/v2/version/"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "1m"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

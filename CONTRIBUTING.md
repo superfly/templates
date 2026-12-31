@@ -87,7 +87,12 @@ Until CI exists, you or your coding agent do each launch step with flyctl. Test 
 | `${storage.bucket}`, `.endpoint`, `.region`, `.access_key_id`, `.secret_access_key` | `${storage.bucket}` is `BUCKET_NAME`, `.endpoint` is `AWS_ENDPOINT_URL_S3`, `.region` is `AWS_REGION`, and the key is `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, as create printed them. Set them again under the names the template uses. A name that create already set needs nothing more. |
 | `${random:N}` | `openssl rand -base64 64 \| tr -dc A-Za-z0-9 \| head -c N` |
 | `${hex:N}` | `openssl rand -hex N` |
+| `${rsa_pem:2048}` | `{ printf 'NAME="""'; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 && echo '"""'; } \| fly secrets import --stage -a <app>` |
+| `${rsa_jwks:2048}` | `node -e 'const c=require("crypto"),k=c.generateKeyPairSync("rsa",{modulusLength:2048}).privateKey.export({format:"jwk"});console.log("NAME="+JSON.stringify({keys:[{...k,use:"sig",alg:"RS256",kid:c.randomBytes(8).toString("hex")}]}))' \| fly secrets import --stage -a <app>` |
+| `${vapid.private_key}`, `${vapid.public_key}` | `node -e 'const k=require("crypto").generateKeyPairSync("ec",{namedCurve:"P-256"}).privateKey.export({format:"jwk"}),b=s=>Buffer.from(s,"base64url"),p=Buffer.concat([Buffer.from([4]),b(k.x),b(k.y)]).toString("base64url");console.log("PRIVATE_NAME="+k.d+"\nPUBLIC_NAME="+p)' \| fly secrets import --stage -a <app>` |
+| `[secret_files]` | Set each one to its text in Base64, with the values filled in: `printf 'NAME=%s\n' "$(printf '%s' '<text>' \| base64 \| tr -d '\n')" \| fly secrets import --stage -a <app>` |
 | `${app.url}`, `${app.host}`, `${app.name}` | `https://<app>.fly.dev`, `<app>.fly.dev`, `<app>` |
+| `${org.slug}` in a step | `<org>` |
 | `[secrets]` and `[inputs]` | `fly secrets set --stage -a <app> NAME=value …`, or one `NAME=value` per line into `fly secrets import --stage -a <app>`. Give each input the value a user would type. Use a placeholder API key unless the test needs a real answer. For a real one, use `fly secrets import` from a file only you can read, and revoke the key after. |
 | `[env]` | Add each line, with its value filled in, to `[env]` in the copy of `fly.toml`. |
 | `ha = false`, the default | `fly deploy -a <app> --ha=false`. With `ha = true`, `--ha=true`. |
@@ -101,7 +106,7 @@ Run the steps in the table's order, all in one region, and time them from the fi
 
 1. **Healthy:** `fly checks list -a <app>` shows every check passing.
 2. **First sign-in works,** by the template's steps.
-3. **A restart keeps the data:** make something in the app, run `fly machine restart <machine id> -a <app>`, and check that it is still there.
+3. **A restart keeps the data:** make something in the app, run `fly apps restart <app>`, and check that it is still there.
 4. **A redeploy keeps the data:** run `fly deploy` again and check the same.
 5. **Time to healthy,** from the first command to the first passing check. With no health check, time it to the first answer, through `fly proxy` when the app has no public address.
 6. **The smallest size that holds:** put a load on a page or webhook that does the app's real work, such as `ab -c 10 -t 60 https://<app>.fly.dev/<path>`. For a monitor or a bot, add its real work, such as 30 monitors. Try the next smaller size with `fly scale memory <MB> -a <app>`; the next `fly deploy` sets the size from `fly.toml` again. A size passes when no request fails with a 5xx or a timeout (an app's own 429 is fine) and every check stays passing. Read the free memory with `fly ssh console -a <app> -C "grep MemAvailable /proc/meminfo"`. A size that fails makes `fly scale memory` wait about 5 minutes and end with an error, and that error is the result. Use the smallest one that passes with room to spare.
@@ -109,9 +114,13 @@ Run the steps in the table's order, all in one region, and time them from the fi
 8. **Everything is destroyed:** `fly apps destroy <app> --yes`, `fly mpg destroy <cluster id> --yes`, `fly redis destroy <app>-redis --yes`, `fly storage destroy <app>-files --yes` and `fly sprites destroy <name> -o <org> --yes`. Then check that `fly apps list`, `fly mpg list --org <org>`, `fly redis list`, `fly storage list` and `fly sprites list -o <org>` show none of them. Destroying the app alone leaves the services on your bill.
 9. **Every file `fly.toml` names is in the folder:** each `[[files]]` `local_path` and the `machine_config` file is a bare name of a file next to `fly.toml`, and `[build]` holds only `image`. The dashboard sends those files' contents with the config, so a path outside the folder fails its deploy ([rule 10](FORMAT.md#rules-for-a-template)).
 
+`fly deploy` stops a `release_command` after 5 minutes. If it can take more than 3 minutes on a first launch, set a longer `release_command_timeout`, such as `"20m"`, in `[deploy]` in `fly.toml`.
+
 For an app with limits per visitor address, fail a sign-in and read the address it logs. Behind Fly.io's proxy, `X-Forwarded-For` is `<visitor>, <Fly.io edge>` and `Fly-Client-IP` is the visitor; if the app logs another address, the README says that visitors share its limits.
 
-On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default.
+Test a Sprite target on Sprites 2, which new customers get. Test it on Sprites 1 too if the script must work there. An organization creates one kind, so name the kind you tested in the README's "Last tested" table. `fly tokens create sprites` with `--sprite` fails on a Sprites 1 organization and says so. The two come with different versions of Node and Python, so the script [pins the one it needs](FORMAT.md#targets).
+
+On a Sprite, healthy is the setup script's ready line; the address is private, so check the app from inside with `fly sprites exec -o <org> -s <name> -- curl -s http://127.0.0.1:<port>/`; a restart is `fly sprites exec -o <org> -s <name> -- sprite-env services restart <service>`; a redeploy is a second run of the setup script; and the size is the default. On Sprites 2, `fly tokens create sprites -o <org> --sprite <name>=proxy` prints a token that opens only that address. Send it as `Authorization: Bearer <token>`.
 
 ### A new version of a template
 
@@ -139,7 +148,7 @@ Send those guide fixes as their own pull request.
 
 ## The pull request
 
-Add the folder, and a line for it in the table in [README.md](README.md). In the description, give a short test report:
+Add the folder. In the description, give a short test report:
 
 - the date, `fly version`, and the region
 - the time to healthy and the monthly cost

@@ -1,0 +1,63 @@
+container = "backend"
+kill_timeout = "15s"
+machine_config = "containers.json"
+
+[build]
+  image = "ghcr.io/convex/convex-backend:26984c6a3edad03fda0d181642f0eb25b1107ed2@sha256:3556a7d15dfd037b0c82c2dba3f4d7103eb800a1d11de4112a5460f336f8a06b"
+
+[env]
+  APPLICATION_MAX_CONCURRENT_MUTATIONS = "16"
+  APPLICATION_MAX_CONCURRENT_NODE_ACTIONS = "16"
+  APPLICATION_MAX_CONCURRENT_QUERIES = "16"
+  APPLICATION_MAX_CONCURRENT_V8_ACTIONS = "16"
+  DISABLE_METRICS_ENDPOINT = "true"
+  DOCUMENT_RETENTION_DELAY = "172800"
+  RUST_LOG = "info"
+
+[[mounts]]
+  source = "convex_data"
+  destination = "/convex/data"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "3gb"
+  auto_extend_size_limit = "30gb"
+
+[http_service]
+  internal_port = 3210
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/version"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3211
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 8443
+    handlers = ["tls", "http"]
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 6791
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 6791
+    handlers = ["tls", "http"]
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

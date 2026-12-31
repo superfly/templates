@@ -1,0 +1,53 @@
+format = 1
+
+name = "LobeHub"
+summary = "Chat with any AI model, build agents and keep your files in one place"
+category = "ai"
+logo = "logo.png"
+website = "https://lobehub.com"
+source = "https://github.com/lobehub/lobehub"
+
+postgres = { plan = "dev-256", extensions = ["vector"] }
+redis = "pay-as-you-go"
+storage = "tigris"
+
+[secrets]
+KEY_VAULTS_SECRET = "${random:43}="
+AUTH_SECRET = "${random:48}"
+JWKS_KEY = "${rsa_jwks:2048}"
+DATABASE_URL = "${postgres.url}"
+REDIS_URL = "${redis.url}"
+S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+APP_URL = "${app.url}"
+S3_ENDPOINT = "${storage.endpoint}"
+S3_REGION = "${storage.region}"
+S3_BUCKET = "${storage.bucket}"
+
+[inputs.AUTH_ALLOWED_EMAILS]
+label = "Who can sign up"
+type = "text"
+required = true
+help = "Your email address, or several with commas. Nobody else can make an account."
+
+[inputs.OPENAI_API_KEY]
+label = "OpenAI API key"
+type = "password"
+max_bytes = 1024
+help = "Optional. You can add this or another provider's key in LobeHub later."
+link = "https://platform.openai.com/api-keys"
+link_text = "Get an OpenAI key"
+
+[[steps]]
+title = "Create your account"
+text = "Use the email address you entered."
+link = "${app.url}/signup"
+link_text = "Create account"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Your chats, agents and files are on one address that is always up."

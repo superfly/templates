@@ -1,0 +1,47 @@
+format = 1
+
+name = "Kan"
+summary = "Kanban boards for teams, an open source alternative to Trello"
+category = "self-hosted"
+logo = "logo.png"
+website = "https://kan.bn"
+source = "https://github.com/kanbn/kan"
+
+postgres = "dev-256"
+storage = "tigris"
+
+[secrets]
+POSTGRES_URL = "${postgres.url}"
+BETTER_AUTH_SECRET = "${random:32}"
+S3_ACCESS_KEY_ID = "${storage.access_key_id}"
+S3_SECRET_ACCESS_KEY = "${storage.secret_access_key}"
+
+[env]
+NEXT_PUBLIC_BASE_URL = "${app.url}"
+S3_ENDPOINT = "${storage.endpoint}"
+S3_REGION = "${storage.region}"
+NEXT_PUBLIC_AVATAR_BUCKET_NAME = "${storage.bucket}"
+NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME = "${storage.bucket}"
+
+[[steps]]
+title = "Create your account"
+text = "Choose a name, an email address and a password, then name your workspace."
+link = "${app.url}/signup"
+link_text = "Create account"
+
+[[steps]]
+title = "Invite your team"
+text = "Choose Invite, then Create invite link, and send the link to them. It needs no email service."
+link = "${app.url}/members"
+link_text = "Open Members"
+
+[[steps]]
+title = "Close sign-up when your team is in"
+text = "Until you do, anyone with the address can make an account. They can't see your boards. New people can't join while it is closed."
+copy = "fly secrets set NEXT_PUBLIC_DISABLE_SIGN_UP=true -a ${app.name}"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Boards update live while people work on them, so Kan stays on."

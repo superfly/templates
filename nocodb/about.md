@@ -1,4 +1,4 @@
-Give your team the tables they like without the limits they keep running into. NocoDB is a self-hosted Airtable alternative, a real database that people use like a spreadsheet. Build a tracker, a contact list or an intake form in the browser, look at it as a grid, a kanban board, a gallery or a calendar, and share it with a link. The free Community Edition has no charge per user and no cap on rows per table, and every table is also an API for your developers.
+Give your team the tables they like without the limits they keep running into. [NocoDB](https://nocodb.com/) is a self-hosted Airtable alternative, a real database that people use like a spreadsheet. Build a tracker, a contact list or an intake form in the browser, look at it as a grid, a kanban board, a gallery or a calendar, and share it with a link. The free Community Edition has no charge per user and no cap on rows per table, and every table is also an API for your developers.
 
 This template runs NocoDB on Fly.io, always on, with an admin account, a disk for your data and an HTTPS address.
 
@@ -59,7 +59,7 @@ The deploy notes below cover updates, backups, email and connections to outside 
 
 ### Is NocoDB free?
 
-The Community Edition is free to host, with no charge per user, for your own business or for personal use. Its Sustainable Use License doesn't let you sell NocoDB as a service. Single sign-on, audit logs and table permissions are in the paid editions.
+The Community Edition is free to host, with no charge per user, for your own business or for personal use. Its Sustainable Use License doesn't let you sell NocoDB as a service. Single sign-on, audit logs and table permissions are in the paid editions. NocoDB and the NocoDB trademark are trademarks of NocoDB Inc doing business as NocoDB.
 
 ### How much does it cost to self-host NocoDB?
 

@@ -1,0 +1,114 @@
+{
+  "containers": [
+    {
+      "name": "prestashop",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "env": { "TMPDIR": "/var/tmp" },
+      "files": [
+        {
+          "guest_path": "/etc/apache2/conf-enabled/fly.conf",
+          "raw_value": "IyBUaGUgdmlzaXRvcidzIGFkZHJlc3MsIGZyb20gRmx5IFByb3h5LiBBIHZpc2l0b3IgY2FuIGZha2UgWC1Gb3J3YXJkZWQtRm9yLgpMb2FkTW9kdWxlIHJlbW90ZWlwX21vZHVsZSAvdXNyL2xpYi9hcGFjaGUyL21vZHVsZXMvbW9kX3JlbW90ZWlwLnNvClJlbW90ZUlQSGVhZGVyIEZseS1DbGllbnQtSVAKUmVtb3RlSVBJbnRlcm5hbFByb3h5IDE3Mi4xNi4wLjAvMTIKU2V0RW52SWYgWC1Gb3J3YXJkZWQtUHJvdG8gIl5odHRwcyQiIEhUVFBTPW9uCk1heFJlcXVlc3RXb3JrZXJzIDIwCg=="
+        },
+        {
+          "guest_path": "/tmp/pre-install-scripts/fly.sh",
+          "mode": 493,
+          "raw_value": "IyEvYmluL3NoCiMgVGhlIGltYWdlIHJ1bnMgdGhpcyBvbmNlLCBiZWZvcmUgaXQgaW5zdGFsbHMgdGhlIHN0b3JlLgpzZXQgLWUKY2QgL3Zhci93d3cvaHRtbAoKIyBUaGUgaW5zdGFsbGVyIHN0b3BzIGlmIHRoZSBhZG1pbiBmb2xkZXIgaGFzIGFueSBvdGhlciBuYW1lOiBodHRwczovL2dpdGh1Yi5jb20vUHJlc3RhU2hvcC9QcmVzdGFTaG9wL2lzc3Vlcy80MDM0OApzZWQgLWkgInN8J2FkbWluLWRldid8JyRQU19GT0xERVJfQURNSU4nfCIgc3JjL1ByZXN0YVNob3BCdW5kbGUvSW5zdGFsbC9JbnN0YWxsLnBocAoKIyBUaGUgaW1hZ2UgZ2l2ZXMgdGhlIGluc3RhbGxlciBubyB0aW1lIHpvbmUuCnNlZCAtaSAic3xFdXJvcGUvUGFyaXN8JFBTX1RJTUVaT05FfCIgaW5zdGFsbC9jbGFzc2VzL2RhdGFzLnBocAoKIyBUaGUgc2FtcGxlIGNhcnJpZXIgbGVhdmVzIG91dCB0aGUgem9uZXMgb2YgdGhlIFVuaXRlZCBLaW5nZG9tIGFuZCBBdXN0cmFsaWEsIHNvIHRoZWlyIGJ1eWVycyBjYW4ndCBmaW5pc2ggYW4gb3JkZXIuCnNlZCAtaSAtRSAnLyJNeV9jYXJyaWVyIi4qaWRfem9uZT0iRXVyb3BlIi97cDtzLyBpZD0iKFteIl0qKSIvIGlkPSJcMV91ayIvO3MvIkV1cm9wZSIvIkV1cm9wZV9vdXRfRV9VIi9wO3MvX3VrIi9fYXUiLztzLyJFdXJvcGVfb3V0X0VfVSIvIk9jZWFuaWEiL30nIFwKICBpbnN0YWxsL2ZpeHR1cmVzL2Zhc2hpb24vZGF0YS9jYXJyaWVyX3pvbmUueG1sIGluc3RhbGwvZml4dHVyZXMvZmFzaGlvbi9kYXRhL2RlbGl2ZXJ5LnhtbAo="
+        }
+      ],
+      "secrets": [
+        {
+          "env_var": "ADMIN_MAIL",
+          "name": "ADMIN_MAIL"
+        },
+        {
+          "env_var": "ADMIN_PASSWD",
+          "name": "ADMIN_PASSWD"
+        },
+        {
+          "env_var": "DB_PASSWD",
+          "name": "DB_PASSWD"
+        },
+        {
+          "env_var": "DB_SERVER",
+          "name": "DB_SERVER"
+        },
+        {
+          "env_var": "DB_USER",
+          "name": "DB_USER"
+        },
+        {
+          "env_var": "PS_COUNTRY",
+          "name": "PS_COUNTRY"
+        },
+        {
+          "env_var": "PS_DOMAIN",
+          "name": "PS_DOMAIN"
+        },
+        {
+          "env_var": "PS_ENABLE_SSL",
+          "name": "PS_ENABLE_SSL"
+        },
+        {
+          "env_var": "PS_FOLDER_ADMIN",
+          "name": "PS_FOLDER_ADMIN"
+        },
+        {
+          "env_var": "PS_INSTALL_AUTO",
+          "name": "PS_INSTALL_AUTO"
+        },
+        {
+          "env_var": "PS_TIMEZONE",
+          "name": "PS_TIMEZONE"
+        }
+      ],
+      "depends_on": [
+        {
+          "name": "mariadb",
+          "condition": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
+      "files": [
+        {
+          "guest_path": "/etc/mysql/conf.d/fly.cnf",
+          "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC92YXIvd3d3L215c3FsL215c3FsZC5zb2NrCgpbbWFyaWFkYmRdCmRhdGFkaXIgPSAvdmFyL3d3dy9teXNxbApwaWQtZmlsZSA9IC92YXIvd3d3L215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg=="
+        }
+      ],
+      "stop": {
+        "signal": "SIGTERM",
+        "timeout": "20s"
+      },
+      "secrets": [
+        {
+          "env_var": "MARIADB_PASSWORD",
+          "name": "DB_PASSWD"
+        },
+        {
+          "env_var": "MARIADB_ROOT_PASSWORD",
+          "name": "MARIADB_ROOT_PASSWORD"
+        }
+      ],
+      "healthchecks": [
+        {
+          "exec": {
+            "command": [
+              "healthcheck.sh",
+              "--datadir=/var/www/mysql",
+              "--connect",
+              "--innodb_initialized"
+            ]
+          },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-See where your coding time goes, and keep the record to yourself. Wakapi is a free, open source coding time tracker that you host yourself, and a self-hosted alternative to WakaTime. It works with WakaTime's own editor plugins, so it tracks you in VS Code, JetBrains IDEs, Vim and dozens of other editors without a timer to start. You get charts by project, language, editor and computer, and your full history, for as long as you code.
+See where your coding time goes, and keep the record to yourself. [Wakapi](https://wakapi.dev) is a free, open source coding time tracker that you host yourself, and a self-hosted alternative to WakaTime. It works with WakaTime's own editor plugins, so it tracks you in VS Code, JetBrains IDEs, Vim and dozens of other editors without a timer to start. You get charts by project, language, editor and computer, and your full history, for as long as you code.
 
 This template runs Wakapi on Fly.io with a disk for its data and an HTTPS address. A few minutes after you choose Deploy, your editor sends its first minutes.
 

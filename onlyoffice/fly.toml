@@ -1,0 +1,38 @@
+kill_timeout = "300s"
+
+[build]
+  image = "docker.io/onlyoffice/documentserver:10.0.0.1@sha256:ca17889f10b11141cc6441836aebdd2835cf3e1b49681b2fd6e155c94b7850b3"
+
+[deploy]
+  wait_timeout = "15m"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "HEAD"
+    path = "/sdkjs/common/AllFonts.js.gz"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "5s"
+
+[checks.editors]
+  type = "http"
+  port = 80
+  path = "/healthcheck"
+  interval = "15s"
+  timeout = "5s"
+  grace_period = "180s"
+
+[[mounts]]
+  source = "data"
+  destination = "/var/lib/onlyoffice"
+  initial_size = "3gb"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "2gb"

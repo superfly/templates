@@ -1,0 +1,77 @@
+{
+  "containers": [
+    {
+      "name": "zulip",
+      "image": ".",
+      "restart": { "policy": "always" },
+      "depends_on": [
+        { "name": "postgres", "condition": "healthy" },
+        { "name": "rabbitmq", "condition": "started" },
+        { "name": "valkey", "condition": "started" },
+        { "name": "memcached", "condition": "started" }
+      ],
+      "secrets": [
+        { "env_var": "DATA_DIR", "name": "DATA_DIR" },
+        { "env_var": "SECRETS_postgres_password", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "SECRETS_rabbitmq_password", "name": "RABBITMQ_DEFAULT_PASS" },
+        { "env_var": "SETTING_ZULIP_ADMINISTRATOR", "name": "SETTING_ZULIP_ADMINISTRATOR" },
+        { "env_var": "SETTING_EMAIL_HOST", "name": "SETTING_EMAIL_HOST" },
+        { "env_var": "SETTING_EMAIL_HOST_USER", "name": "SETTING_EMAIL_HOST_USER" },
+        { "env_var": "SECRETS_email_password", "name": "SECRETS_email_password" },
+        { "env_var": "SETTING_NOREPLY_EMAIL_ADDRESS", "name": "SETTING_NOREPLY_EMAIL_ADDRESS" }
+      ],
+      "stop": { "signal": "SIGTERM", "timeout": "30s" }
+    },
+    {
+      "name": "postgres",
+      "image": "ghcr.io/zulip/zulip-postgresql:18@sha256:3491ddf40f3cf931783993239289d2cc7638006dbfa7dfa52108382428fcfeba",
+      "restart": { "policy": "always" },
+      "env": {
+        "POSTGRES_USER": "zulip",
+        "POSTGRES_DB": "zulip",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
+      },
+      "secrets": [
+        { "env_var": "POSTGRES_PASSWORD", "name": "POSTGRES_PASSWORD" },
+        { "env_var": "PGDATA", "name": "PGDATA" }
+      ],
+      "stop": { "signal": "SIGINT", "timeout": "50s" },
+      "healthchecks": [
+        {
+          "exec": { "command": ["pg_isready", "-h", "127.0.0.1", "-U", "zulip", "-d", "zulip"] },
+          "interval": 5,
+          "timeout": 5,
+          "grace_period": 60,
+          "failure_threshold": 12
+        }
+      ]
+    },
+    {
+      "name": "rabbitmq",
+      "image": "docker.io/library/rabbitmq:4.2.9-alpine@sha256:260a1a45e055e8481ca5665bc4468e94b094200f6a58f11e3be0839adf702011",
+      "restart": { "policy": "always" },
+      "env": {
+        "RABBITMQ_NODENAME": "rabbit@localhost",
+        "RABBITMQ_NODE_IP_ADDRESS": "127.0.0.1",
+        "RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS": "-kernel inet_dist_use_interface {127,0,0,1}",
+        "RABBITMQ_ENABLED_PLUGINS": "",
+        "ERL_EPMD_ADDRESS": "127.0.0.1",
+        "RABBITMQ_DEFAULT_USER": "zulip"
+      },
+      "secrets": [{ "env_var": "RABBITMQ_DEFAULT_PASS", "name": "RABBITMQ_DEFAULT_PASS" }],
+      "stop": { "signal": "SIGTERM", "timeout": "20s" }
+    },
+    {
+      "name": "valkey",
+      "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
+      "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --save \"\"" }
+    },
+    {
+      "name": "memcached",
+      "image": "docker.io/library/memcached:1.6.47-alpine@sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32",
+      "cmd": ["-l", "127.0.0.1"],
+      "restart": { "policy": "always" }
+    }
+  ]
+}

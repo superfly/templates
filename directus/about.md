@@ -1,4 +1,4 @@
-Give editors a clean admin app and developers a ready API, from one database. Directus is a self-hosted headless CMS and back office, and an alternative to Contentful and Strapi. You describe your content in the browser, such as posts, products or events, and Directus makes the forms for the people who write it and a REST and GraphQL API for the sites and apps that show it. Your content stays in ordinary database tables, not in a format that locks you in.
+Give editors a clean admin app and developers a ready API, from one database. [Directus](https://directus.com/) is a self-hosted headless CMS and back office, and an alternative to Contentful and Strapi. You describe your content in the browser, such as posts, products or events, and Directus makes the forms for the people who write it and a REST and GraphQL API for the sites and apps that show it. Your content stays in ordinary database tables, not in a format that locks you in.
 
 This template runs Directus on Fly.io, always on, with an admin account, a disk for content and uploads, and an HTTPS address.
 

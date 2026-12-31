@@ -6,6 +6,7 @@ machine_config = "containers.json"
   image = "docker.io/fireflyiii/core:version-6.7.23@sha256:7dcdf25e2cbed5370c4e42ddd641835f04e30fd11818befc88a3831b08214613"
 
 [env]
+  COOKIE_SECURE = "true"
   DB_CONNECTION = "sqlite"
   # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.
   TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"

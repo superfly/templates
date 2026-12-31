@@ -1,7 +1,10 @@
+swap_size_mb = 512
+
 [build]
   image = "ghcr.io/muety/wakapi:2.19.1@sha256:4f2a2d0a3cc299e73a9ec2298f43e2beb7a3ff99892c04983d505a98cb6ae7df"
 
 [env]
+  GOMEMLIMIT = "350MiB"
   # The image turns on insecure cookies for plain HTTP; Fly.io serves HTTPS.
   WAKAPI_INSECURE_COOKIES = "false"
   # Fly Proxy, and the public addresses of apps, which Fly.io adds after the visitor in X-Forwarded-For.

@@ -1,0 +1,40 @@
+container = "plane"
+machine_config = "containers.json"
+kill_timeout = "30s"
+
+[build]
+  image = "makeplane/plane-aio-community:v1.5.3@sha256:3015f9df8f746862fb1695acc449f4ccae243ba5ce47f3c6ab9278df9e1b616f"
+
+[deploy]
+  wait_timeout = "15m"
+
+[env]
+  APP_PROTOCOL = "https"
+  REDIS_URL = "redis://127.0.0.1:6379"
+  # Plane reads this on its first start only. After it, the switch is in /god-mode/.
+  ENABLE_SIGNUP = "0"
+  FILE_SIZE_LIMIT = "26214400"
+  # Fly.io adds the visitor and then the app's own address to X-Forwarded-For, and Plane's proxy adds one more.
+  NUM_PROXIES = "3"
+
+[[mounts]]
+  source = "rabbitmq_data"
+  destination = "/var/lib/rabbitmq"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    path = "/api/instances/"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "2gb"

@@ -1,4 +1,4 @@
-Give your team one place where the answer is written down, and where people can find it. Outline is a fast, good-looking wiki that you can host yourself: an alternative to Notion and Atlassian's Confluence for handbooks, specs and support answers. People write together in real time, sort documents into collections, and search the lot in a second. Teams pick it because it does one job well, and because the self-hosted edition has no charge per person.
+Give your team one place where the answer is written down, and where people can find it. [Outline](https://www.getoutline.com) is a fast, good-looking wiki that you can host yourself: an alternative to Notion and Atlassian's Confluence for handbooks, specs and support answers. People write together in real time, sort documents into collections, and search the lot in a second. Teams pick it because it does one job well, and because the self-hosted edition has no charge per person.
 
 This template gives you Outline with its database, its Redis and its file storage already created and connected.
 

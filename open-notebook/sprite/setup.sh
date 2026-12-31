@@ -41,6 +41,7 @@ cp -R "$APP/frontend/.next/static" "$APP/frontend/.next/standalone/.next/static"
 cp -R "$APP/frontend/public" "$APP/frontend/.next/standalone/public"
 
 run() { echo "set -a; . '$APP/.env'; set +a; exec $1"; }
+STARTED="$(date +%s)"
 for svc in http worker api surrealdb; do sprite-env services delete "$svc" >/dev/null 2>&1 || true; done
 sprite-env services create surrealdb --dir "$APP" --cmd /bin/bash --no-stream \
   --args "-c,$(run "'$SURREAL' start --log info --bind 127.0.0.1:8000 --user root --pass \"\$SURREAL_PASSWORD\" rocksdb:'$APP/data/surrealdb'")" >/dev/null
@@ -50,13 +51,24 @@ sprite-env services create worker --needs surrealdb --dir "$APP" --cmd /bin/bash
   --args "-c,$(run "'$APP/.venv/bin/surreal-commands-worker' --import-modules commands --max-tasks 5")" >/dev/null
 sprite-env services create http --http-port "$PORT" --needs api --dir "$APP/frontend/.next/standalone" --cmd /bin/bash --no-stream \
   --args "-c,PORT=$PORT HOSTNAME=127.0.0.1 exec node server.js" >/dev/null
+sleep 2
+for svc in surrealdb api worker http; do sprite-env services restart "$svc" >/dev/null; done
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 300); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/"; then
     echo "Open Notebook $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Open Notebook $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Open Notebook did not start on port $PORT. Read the logs in /.sprite/logs/services/" >&2
 exit 1

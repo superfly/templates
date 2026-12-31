@@ -12,6 +12,13 @@ postgres = "dev-256"
 [secrets]
 N8N_ENCRYPTION_KEY = "${random:32}"
 DB_POSTGRESDB_PASSWORD = "${postgres.password}"
+N8N_RUNNERS_AUTH_TOKEN = "${random:32}"
+N8N_SMTP_HOST = ""
+N8N_SMTP_PORT = ""
+N8N_SMTP_SSL = "true"
+N8N_SMTP_USER = ""
+N8N_SMTP_PASS = ""
+N8N_SMTP_SENDER = ""
 
 [env]
 DB_POSTGRESDB_HOST = "${postgres.host}"

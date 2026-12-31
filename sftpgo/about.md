@@ -1,4 +1,4 @@
-Give a client, a bank or a backup script a place to drop files, without giving them a login to your server. SFTPGo is a self-hosted SFTP server with a web page to run it. Create a user in the browser, choose a folder, a quota and a password or key, and they can connect a minute later. People who have never heard of SFTP open the same files in their browser. It is an open source alternative to AWS Transfer Family and hosted SFTP services.
+Give a client, a bank or a backup script a place to drop files, without giving them a login to your server. [SFTPGo](https://sftpgo.com) is a self-hosted SFTP server with a web page to run it. Create a user in the browser, choose a folder, a quota and a password or key, and they can connect a minute later. People who have never heard of SFTP open the same files in their browser. It is an open source alternative to AWS Transfer Family and hosted SFTP services.
 
 This template runs SFTPGo on Fly.io with SFTP on its usual port, an admin account and a disk for the files.
 

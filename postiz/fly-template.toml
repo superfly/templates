@@ -1,0 +1,57 @@
+format = 1
+
+name = "Postiz"
+summary = "Schedule posts to many social networks from one calendar"
+category = "self-hosted"
+logo = "logo.svg"
+website = "https://postiz.com"
+source = "https://github.com/gitroomhq/postiz-app"
+
+[secrets]
+JWT_SECRET = "${random:64}"
+ENCRYPTION_KEY = "${random:43}"
+POSTGRES_PASSWORD = "${hex:24}"
+X_API_KEY = ""
+X_API_SECRET = ""
+LINKEDIN_CLIENT_ID = ""
+LINKEDIN_CLIENT_SECRET = ""
+FACEBOOK_APP_ID = ""
+FACEBOOK_APP_SECRET = ""
+THREADS_APP_ID = ""
+THREADS_APP_SECRET = ""
+YOUTUBE_CLIENT_ID = ""
+YOUTUBE_CLIENT_SECRET = ""
+TIKTOK_CLIENT_ID = ""
+TIKTOK_CLIENT_SECRET = ""
+PINTEREST_CLIENT_ID = ""
+PINTEREST_CLIENT_SECRET = ""
+REDDIT_CLIENT_ID = ""
+REDDIT_CLIENT_SECRET = ""
+DISCORD_CLIENT_ID = ""
+DISCORD_CLIENT_SECRET = ""
+DISCORD_BOT_TOKEN_ID = ""
+SLACK_ID = ""
+SLACK_SECRET = ""
+MASTODON_CLIENT_ID = ""
+MASTODON_CLIENT_SECRET = ""
+TELEGRAM_TOKEN = ""
+TELEGRAM_BOT_NAME = ""
+OPENAI_API_KEY = ""
+RESEND_API_KEY = ""
+
+[env]
+MAIN_URL = "${app.url}"
+FRONTEND_URL = "${app.url}"
+NEXT_PUBLIC_BACKEND_URL = "${app.url}/api"
+
+[[steps]]
+title = "Create your account now"
+text = "The first person who signs up owns this Postiz. After that, sign-up is closed."
+link = "${app.url}/auth"
+link_text = "Open Postiz"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Posts go out at their time only if Postiz keeps running, and its services run next to it."

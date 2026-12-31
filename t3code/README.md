@@ -59,6 +59,7 @@ Pair each new browser or device the same way. A browser that you don't use for 3
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 29 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | chosen by Sprites | 71 s, of which `setup.sh` took 60 s |
 
 The link from the first step signed in once and was refused a second time. Without a Fly.io sign-in, the Sprite's URL sent every request to the sign-in page. The session and a file in `work` stayed after a service restart and after a second run of `setup.sh`, which took 21 s. The `--url-auth sprite --private-access org_users` command changed the access, and the same command with `admins` set it back.

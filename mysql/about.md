@@ -58,7 +58,7 @@ The deploy notes below cover each command, extra databases, backups and updates.
 
 ### Is MySQL free?
 
-Yes. MySQL Community Server is open source under the GPL, and this template runs that edition. Oracle also sells an Enterprise edition with extra backup, audit and security tools, and most apps never need it. Fly.io bills you for the server.
+Yes. MySQL Community Server is open source under the GPL, and this template runs that edition. Oracle also sells an Enterprise edition with extra backup, audit and security tools, and most apps never need it. Fly.io bills you for the server. Oracle and MySQL are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.
 
 ### How much does it cost to host a MySQL database?
 

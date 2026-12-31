@@ -96,15 +96,23 @@ install_without_image() {
   as_root install_app && touch "$NEW/ready"
 }
 
+new_process() {
+  PID="$(sudo ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
+
 start() {
   echo "$1" > "$BUNDLE/current"
+  STARTED="$(date +%s)"
   sprite-env services create http --http-port "$PORT" --duration 1s --cmd /bin/bash \
     --args "-c,exec sudo env 'PATH=$PATH' bash '$BUNDLE/start.sh' '$1'" >/dev/null
+  sleep 2
+  sprite-env services restart http >/dev/null
   echo "Waiting for Agent Zero to start. This can take up to 5 minutes. Don't stop this command."
   local end=$((SECONDS + 300))
   while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
+    if new_process && curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health"; then return; fi
   done
   return 1
 }
@@ -246,6 +254,10 @@ if launch; then
   done
   echo "Agent Zero $VERSION is ready. It installs its desktop and browser in the background."
   exit 0
+fi
+if [ -n "$PID" ] && ! new_process; then
+  echo "Agent Zero $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
 fi
 echo "Agent Zero $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 if [ -n "$old" ] && [ "$old" != "$VERSION" ]; then

@@ -79,15 +79,23 @@ stop() {
   sprite-env services delete http >/dev/null 2>&1 || true
 }
 
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
+
 start() {
   ln -sfn "versions/$1" "$BUNDLE/current"
+  STARTED="$(date +%s)"
   sprite-env services create http --http-port "$PORT" --dir "$DATA" --duration 1s --cmd /bin/bash \
     --args "-c,bash '$BUNDLE/mount.sh'; set -a; . '$DATA/settings.env'; STATIC_DIR='$BUNDLE/static'; PYTHONPATH='$BUNDLE/current/packages'; exec '$BUNDLE/current/app/bin/open-webui' serve --host 127.0.0.1 --port $PORT"
+  sleep 2
+  sprite-env services restart http
   echo "Waiting for Open WebUI to start. This can take up to 5 minutes. Don't stop this command."
   local end=$((SECONDS + 300))
   while [ "$SECONDS" -lt "$end" ]; do
     sleep 1
-    if curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/ready"; then return; fi
+    if new_process && curl -fs -m 2 -o /dev/null "http://127.0.0.1:$PORT/ready"; then return; fi
   done
   return 1
 }
@@ -172,6 +180,10 @@ stop
 [ -f "$DATA/webui.db" ] || [ ! -f "$BUNDLE/before/webui.db" ] || restore_data
 if [ -z "$old" ] || [ "$old" = "$VERSION" ]; then next=launch; else next=update; fi
 if ! "$next"; then
+  if [ -n "$PID" ] && ! new_process; then
+    echo "Open WebUI $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+    exit 1
+  fi
   echo "Open WebUI $VERSION did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
   exit 1
 fi

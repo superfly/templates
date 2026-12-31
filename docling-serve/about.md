@@ -1,4 +1,4 @@
-Convert PDF to Markdown that an AI can read, tables included, a whole folder at a time. [Docling Serve](https://www.docling.ai) is the API for Docling, the free, open source document converter that began at IBM: a self-hosted alternative to LlamaParse and Unstructured. Send it a PDF, a Microsoft Office file or a scan, and it returns Markdown, JSON or HTML with the headings, tables and reading order kept. Teams pick it because there is no charge per page, and because confidential documents stay on their own server.
+Convert PDF to Markdown that an AI can read, tables included, a whole folder at a time. [Docling™ Serve](https://www.docling.ai) is the API for Docling, the free, open source document converter that began at IBM: a self-hosted alternative to LlamaParse and Unstructured. Send it a PDF, a Microsoft Office file or a scan, and it returns Markdown, JSON or HTML with the headings, tables and reading order kept. Teams pick it because there is no charge per page, and because confidential documents stay on their own server.
 
 This template gives you Docling Serve with its models already inside, a web page to try files on, and an API key that protects it.
 
@@ -60,7 +60,7 @@ The deploy notes below cover the API, long documents, file limits and updates.
 
 ### Is Docling Serve free?
 
-Yes. Docling and Docling Serve are open source under the MIT license, with no charge per page. Fly.io bills the server. No AI provider is involved, because the models run on your Machine.
+Yes. Docling and Docling Serve are open source under the MIT license, with no charge per page. Fly.io bills the server. No AI provider is involved, because the models run on your Machine. Docling is a trademark of LF Projects, LLC.
 
 ### How much does it cost to self-host Docling Serve?
 

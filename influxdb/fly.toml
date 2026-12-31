@@ -1,0 +1,48 @@
+kill_signal = "SIGTERM"
+kill_timeout = "60s"
+swap_size_mb = 512
+
+[build]
+  image = "docker.io/library/influxdb:3.12.4-core@sha256:99894fb21b9e988f24194a33801e375d94cd1c2fd9611ec248e76493eaed028f"
+
+[env]
+  INFLUXDB3_NODE_ID = "node0"
+  INFLUXDB3_OBJECT_STORE = "file"
+  INFLUXDB3_DATA_DIR = "/var/lib/influxdb3/data"
+  INFLUXDB3_PLUGIN_DIR = "/var/lib/influxdb3/plugins"
+  INFLUXDB3_HTTP_BIND_ADDR = "[::]:8181"
+  INFLUXDB3_DISABLE_AUTHZ = "health"
+  INFLUXDB3_ADMIN_TOKEN_FILE = "/etc/influxdb3/admin-token.json"
+  INFLUXDB3_FORCE_SNAPSHOT_MEM_SIZE = "100mb"
+  INFLUXDB3_FILE_CACHE_SIZE = "10%"
+
+[[files]]
+  guest_path = "/etc/influxdb3/admin-token.json"
+  secret_name = "ADMIN_TOKEN_FILE"
+
+[http_service]
+  internal_port = 8181
+  force_https = true
+  auto_stop_machines = "off"
+  min_machines_running = 1
+
+  [http_service.http_options]
+    h2_backend = true
+
+[[mounts]]
+  source = "influxdb_data"
+  destination = "/var/lib/influxdb3"
+  initial_size = "10gb"
+
+[checks.influxdb]
+  type = "http"
+  port = 8181
+  method = "GET"
+  path = "/health"
+  grace_period = "30s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

@@ -3,6 +3,7 @@
     {
       "name": "passbolt",
       "image": ".",
+      "restart": { "policy": "always" },
       "user": "33:0",
       "files": [
         {
@@ -34,6 +35,7 @@
     {
       "name": "mariadb",
       "image": "docker.io/library/mariadb:10.11.20-jammy@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71",
+      "restart": { "policy": "always" },
       "user": "999",
       "files": [
         {

@@ -10,7 +10,7 @@ source = "https://github.com/ollama/ollama"
 [[steps]]
 title = "Connect from your terminal"
 text = "Leave this running. Ollama has no sign-in, so only your organization's admins can reach it."
-copy = "fly sprites proxy -s ${app.name} 11434"
+copy = "fly sprites proxy -o ${org.slug} -s ${app.name} 11434"
 
 [[steps]]
 title = "Ask the model a question"

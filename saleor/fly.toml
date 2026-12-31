@@ -1,0 +1,45 @@
+container = "api"
+kill_timeout = "30s"
+machine_config = "containers.json"
+swap_size_mb = 1024
+
+[build]
+  image = "ghcr.io/saleor/saleor:3.23.56@sha256:17896fcbc27764150c6a881a67ec9d657ac332a6d319a5f7e6a7924a5d0a5056"
+
+[env]
+  DEBUG = "False"
+  SEND_USAGE_TELEMETRY = "False"
+  DATABASE_URL = "postgres://saleor@127.0.0.1:5432/saleor"
+  CACHE_URL = "redis://127.0.0.1:6379/0"
+  CELERY_BROKER_URL = "redis://127.0.0.1:6379/1"
+
+[[mounts]]
+  source = "saleor_data"
+  destination = "/app/media"
+  initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 10
+    soft_limit = 8
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health/"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "2gb"

@@ -56,7 +56,7 @@ The deploy notes below cover updates, saving to cloud drives, embedding and your
 
 ### Is draw.io free?
 
-Yes, to try and to use in the browser, and its source code is open under the Apache 2.0 license. The makers offer this self-hosted edition for evaluation, and sell a version for companies that want to run it in production. Fly.io bills the server.
+Yes, to try and to use in the browser, and its source code is open under the Apache 2.0 license. The makers offer this self-hosted edition for evaluation, and sell a version for companies that want to run it in production. Fly.io bills the server. This template is not made or endorsed by draw.io Ltd. draw.io is a registered trademark of draw.io Ltd.
 
 ### How much does it cost to self-host draw.io?
 

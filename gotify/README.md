@@ -43,4 +43,4 @@ About $2.34 in Ashburn (`iad`) when it runs all the time: $2.19 for the Machine 
 
 `admin` with the password `admin` was refused, and the launch password signed in. A message sent with an app token reached a client on the WebSocket stream. The message and the app token survived a restart and a redeploy. Idle, the Machine had 152 MB of memory free.
 
-The logo is [`gotify-logo-small.svg`](https://github.com/gotify/logo/blob/25c1d2c08894fcb0ed39c36a2816316a161c0e57/gotify-logo-small.svg) from the Gotify logo repo, under CC BY 4.0.
+The logo is [`gotify-logo-small.svg`](https://github.com/gotify/logo/blob/25c1d2c08894fcb0ed39c36a2816316a161c0e57/gotify-logo-small.svg) from the Gotify logo repo, under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. The original Go gopher was designed by [Renee French](http://reneefrench.blogspot.com/).

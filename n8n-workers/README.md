@@ -1,6 +1,6 @@
 # n8n with workers
 
-[n8n](https://n8n.io) is a workflow automation tool: it connects your apps, and runs on schedules and webhooks. This template runs the official image, version 3.7.6, in queue mode: one process has the editor and the webhooks, and a separate worker runs the workflows. For the simpler setup, with one process, use [n8n](../n8n).
+[n8n](https://n8n.io) is a workflow automation tool: it connects your apps, and runs on schedules and webhooks. This template runs the official image, version 3.7.6, in queue mode: one process has the editor and the webhooks, and a separate worker runs the workflows. For the simpler setup, with one process, use [n8n](https://fly.io/templates/n8n).
 
 ## What it creates
 

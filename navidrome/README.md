@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, and $1.50 for the 10 GB volume. A stopped Machine costs nothing. Each extra GB of music is $0.15. Streaming is outbound data, which is extra.
+At most $3.69 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, and $1.50 for the 10 GB volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $1.54 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)). Each extra GB of music is $0.15. Streaming is outbound data, which is extra.
 
 ## First sign-in
 

@@ -30,7 +30,7 @@ parameters:
     timeout = "5s"
     grace_period = "60s"
 
-[mounts]
+[[mounts]]
   source = "data"
   destination = "/var/www/wallabag/data"
   initial_size = "1gb"

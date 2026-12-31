@@ -2,6 +2,8 @@
 
 [Passbolt](https://www.passbolt.com) is an open source password manager for teams. Each person has their own key, and each password is encrypted for the people who may see it. This template runs Passbolt Community Edition 5.19.0 and its own MariaDB 10.11 database, as two containers in one Machine.
 
+Passbolt and the Passbolt logo are registered trademarks of Passbolt S.A. This template is not affiliated with Passbolt S.A.
+
 ## What it creates
 
 - **One Machine:** `shared-cpu-2x` with 1 GB and 512 MB of swap, always on.
@@ -62,7 +64,7 @@ An invitation that waits in the queue goes out after you save the email settings
   fly ssh sftp get /etc/passbolt/jwt/serverkey_private.asc -a <app>
   ```
 
-- **Restore:** remove the old key files from `/etc/passbolt/jwt`, and put the three files there with `fly ssh sftp put`. Load the database, then restart with `fly machine restart <machine id> -a <app>` (`fly machine list -a <app>` shows the ID). Keep the same address, because each browser extension knows its server by it.
+- **Restore:** remove the old key files from `/etc/passbolt/jwt`, and put the three files there with `fly ssh sftp put`. Load the database, then restart with `fly apps restart <app>`. Keep the same address, because each browser extension knows its server by it.
 
   ```
   fly ssh console -a <app> --container mariadb -C "sh -c 'mariadb -u passbolt -p\"\$MARIADB_PASSWORD\" passbolt < /etc/passbolt/jwt/passbolt.sql'"

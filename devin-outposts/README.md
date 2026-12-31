@@ -79,4 +79,4 @@ December 21, 2026: validated the dashboard inputs and Machine configuration with
 
 ## Logo
 
-[Devin's website icon](https://devin.ai/favicon.svg), [copy captured December 21, 2026](https://github.com/superfly/templates/blob/bb55032273813be2d34651c10a5759ca4569c6e7/devin-outposts/logo.svg).
+[Devin's website icon](https://devin.ai/favicon.svg), [copy captured December 21, 2026](https://github.com/superfly/templates/blob/bb55032273813be2d34651c10a5759ca4569c6e7/devin-outposts/logo.svg). The Devin name and logo belong to Cognition. This template is not made or endorsed by Cognition.

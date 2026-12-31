@@ -1,6 +1,6 @@
 # NATS
 
-[NATS](https://nats.io) is a messaging server. One app publishes a message on a subject, such as `orders.new`, and every app that listens to that subject gets it. Its storage part, JetStream, also keeps messages on disk until your apps have read them. This template runs the Docker official image, version 2.15.4, with a private address for your apps.
+[NATS™](https://nats.io) is a messaging server. One app publishes a message on a subject, such as `orders.new`, and every app that listens to that subject gets it. Its storage part, JetStream, also keeps messages on disk until your apps have read them. This template runs the Docker official image, version 2.15.4, with a private address for your apps.
 
 ## What it creates
 
@@ -76,7 +76,7 @@ Then run `fly secrets set --stage SHOP_PASSWORD=<new password> -a <app>` and `fl
 - **Stay on the newest release line.** From January 15, 2027, public fixes go only to it, with 30 days for the change after each new line ([NATS's note](https://nats.io/blog/nats-server-release-process-changes)).
 - **Back up streams, buckets and files:** with the tunnel open and the connection saved, `nats backup account ./nats-backup`. To put them back on a server that doesn't have them, `nats backup restore account ./nats-backup`. The restore stops at the first stream that already exists.
 - **Snapshot before an update:** `fly volumes snapshots create <volume id>` (`fly volumes list` shows the ID).
-- **Restart:** `fly machine restart <machine id>`.
+- **Restart:** `fly apps restart <app>`.
 - **Change the password:** `fly secrets set NATS_PASSWORD=<new password> -a <app>`. NATS restarts with it. Use letters and digits, and start with a letter: NATS reads a value such as `12345678` or `5k` as a number, and doesn't start.
 - **Grow the volume:** `fly volumes extend <volume id> -s <GB>`, then restart the Machine. NATS works out its limit at the start.
 
@@ -98,4 +98,4 @@ From another app in the organization, port 4222 answered and 8222 and 6222 were 
 
 An update from 2.14.11 to 2.15.4 kept 5,000 stored messages, the place of their reader, a key-value entry and a 3 MB file. After a hard stop, all 275 confirmed messages were there. With the store full, new messages were refused, and accepted again after a purge. The backup brought back a stream, a bucket and a file. The user `shop` was refused outside its subjects.
 
-The logo is [`nats-icon-color.svg`](https://github.com/cncf/artwork/blob/d8ed92555f9aae960ebd04788b788b8e8d65b9f6/projects/nats/icon/color/nats-icon-color.svg) from the CNCF artwork repository.
+The logo is [`nats-icon-color.svg`](https://github.com/cncf/artwork/blob/d8ed92555f9aae960ebd04788b788b8e8d65b9f6/projects/nats/icon/color/nats-icon-color.svg) from the CNCF artwork repository. NATS is a trademark of The Linux Foundation.

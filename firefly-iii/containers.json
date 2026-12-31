@@ -1,6 +1,7 @@
 {
   "containers": [{
     "name": "firefly",
+    "restart": { "policy": "always" },
     "secrets": [
       { "env_var": "APP_KEY" }
     ]

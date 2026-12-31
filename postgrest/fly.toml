@@ -1,0 +1,45 @@
+container = "postgrest"
+swap_size_mb = 512
+kill_timeout = "30s"
+machine_config = "containers.json"
+
+[build]
+  image = "docker.io/postgrest/postgrest:v18.0@sha256:69ce4e101755c94fd8381ba9a1fc69793a1853fb53dc3482a0771da98205dcaa"
+
+[env]
+  POSTGRES_DB = "app"
+  # The Postgres image trusts 127.0.0.1 without a password unless this is set.
+  POSTGRES_INITDB_ARGS = "--auth-host=scram-sha-256"
+  PGRST_DB_URI = "postgresql://authenticator@127.0.0.1:5432/app"
+  PGRST_DB_SCHEMAS = "api"
+  PGRST_DB_ANON_ROLE = "web_anon"
+  PGRST_DB_MAX_ROWS = "1000"
+  PGRST_ADMIN_SERVER_PORT = "3001"
+
+[[mounts]]
+  source = "postgrest_data"
+  destination = "/var/lib/postgresql"
+  initial_size = "3gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1gb"
+  auto_extend_size_limit = "20gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[checks.postgrest]
+  type = "http"
+  port = 3001
+  method = "GET"
+  path = "/ready"
+  grace_period = "60s"
+  interval = "15s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

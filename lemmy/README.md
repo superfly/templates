@@ -108,4 +108,4 @@ For a server on port 465, `tls_type` is `"tls"`. A mistake in this text stops Le
 
 Tested with two Lemmy servers: a person on one subscribed to a community on the other, and a post with a picture, a comment, votes and a delete each went across in 30 seconds or less. A new person's application waited for the admin. After a restart and a deploy, the posts and a picture were the same, and Postgres had shut down cleanly. When one Postgres process was killed, Lemmy went on without a failed request. A copy of the database was restored on a computer. After the one email command, a password reset link arrived through a mail server that asks for a password, on port 465 with TLS and on port 587 without it, and the link worked.
 
-The logo is [`favicon.svg`](https://github.com/LemmyNet/lemmy-ui/blob/0.19.22/src/assets/icons/favicon.svg) from the lemmy-ui repository.
+The logo is [`favicon.svg`](https://github.com/LemmyNet/lemmy-ui/blob/0.19.22/src/assets/icons/favicon.svg) from the lemmy-ui repository. It is by Andy Cuccaro, under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.

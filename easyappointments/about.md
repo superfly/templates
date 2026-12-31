@@ -96,3 +96,5 @@ Add your mail server if you have one, and deploy. In about a minute your booking
 - [Easy!Appointments on GitHub](https://github.com/alextselegidis/easyappointments)
 - [WordPress plugin](https://wordpress.org/plugins/easyappointments/)
 - [Volume snapshots on Fly.io](https://docs.fly.io/volumes/snapshots)
+
+The [Easy!Appointments logo](https://github.com/alextselegidis/easyappointments#license) is by Alex Tselegidis, under the [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) license.

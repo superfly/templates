@@ -13,7 +13,7 @@ Paperclip's official image is too large for a Machine. The launch stops with "No
 
 **Paperclip needs one model key or subscription.** Its setup stops at **Connect a model** until you sign in with a subscription, such as Claude or ChatGPT, or paste an API key. The launch also asks for an Anthropic and an OpenAI key, for your agents. You can leave those empty, because the setup asks again either way.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -41,7 +41,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 - **Update:** take a [Sprite checkpoint](https://docs.fly.io/sprites/concepts/checkpoints), copy the setup script from this page into the Sprite as `setup.sh`, then run `VERSION=<version> bash setup.sh` in the Sprite. Your companies and settings stay. Versions are on the [releases page](https://github.com/paperclipai/paperclip/releases).
 - **Back up:** a checkpoint saves the whole disk. Everything Paperclip keeps is in `~/.paperclip`, and its hourly database backups are in `~/.paperclip/instances/default/data/backups`. The key in `secrets/master.key` there decrypts the saved secrets, so keep a copy of it.
-- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
+- **Stay awake all day:** on Sprites 2, `fly sprites config update <name> -o <org> --no-auto-idle` turns [auto-sleep](https://docs.fly.io/sprites/keeping-sprites-running) off, so schedules fire too. You then pay for every hour. Sprites 1 doesn't have this setting.
 - **Add teammates:** give them access to the address with the command above, then invite them in Paperclip.
 - **Close sign-up:** when everyone has an account, add the line `PAPERCLIP_AUTH_DISABLE_SIGN_UP=true` to `settings.env` and restart the service.
 - **Use a Claude or ChatGPT subscription:** sign in at **Connect a model** in the first setup, or in the **Connect** step when you add an agent.
@@ -56,10 +56,11 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 93 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.38 | about 4 min, then 26 s for a restart |
 
 A visitor with no account was refused. The first account claimed the instance, signed out and signed in again, and a wrong password was refused. A second account got neither the claim nor the first one's company. A company, an agent, a project and a task stayed after a restart and after a second run of the setup script.
 
 On Dec 25 the setup ran again on new Sprites: healthy in 100 s on Sprites 2 and in 158 s on Sprites 1. The sign-up, the claim and the sign-in worked. With a placeholder key and no other change, the first run of a new Claude agent reached Anthropic, and that of a new Codex agent reached OpenAI. Paperclip's check of an OpenCode agent started OpenCode and stopped only at the sign-in.
 
-The logo is [`ui/public/favicon.svg`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/favicon.svg) from the Paperclip repo, with its dark color fixed so that it shows on white.
+The logo is [`ui/public/android-chrome-512x512.png`](https://github.com/paperclipai/paperclip/blob/f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7/ui/public/android-chrome-512x512.png) from the Paperclip repo.

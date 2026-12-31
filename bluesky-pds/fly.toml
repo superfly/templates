@@ -16,7 +16,7 @@
   PDS_TRUSTED_PROXIES = "172.16.0.0/12,66.241.124.0/23,2a09:8280:1::/48"
   LOG_ENABLED = "true"
 
-[mounts]
+[[mounts]]
   source = "pds_data"
   destination = "/pds"
   initial_size = "10gb"

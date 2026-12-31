@@ -10,7 +10,7 @@ source = "https://github.com/stablyai/orca"
 [[steps]]
 title = "Make a pairing link"
 text = "Orca has no password: a link pairs your browser. It works once. Treat it as a password."
-copy = "fly sprites exec -s ${app.name} -- orca-ide pair --address wss://${app.host}"
+copy = "fly sprites exec -o ${org.slug} -s ${app.name} -- orca-ide pair --address wss://${app.host}"
 
 [[steps]]
 title = "Open the browser link"

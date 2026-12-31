@@ -1,6 +1,6 @@
 # RStudio Server
 
-[RStudio Server](https://posit.co/products/open-source/rstudio/) is the RStudio editor for R, in a browser. This template runs the Rocker Project's image, `rocker/geospatial`, with R 4.6.2 and RStudio 2026.12.1. The tidyverse, `sf`, `terra` and other map packages, the database packages, Pandoc and Quarto are in it.
+[RStudio® Server](https://posit.co/products/open-source/rstudio/) is the RStudio editor for R, in a browser. This template runs the Rocker Project's image, `rocker/geospatial`, with R 4.6.2 and RStudio 2026.12.1. The tidyverse, `sf`, `terra` and other map packages, the database packages, Pandoc and Quarto are in it.
 
 ## What it creates
 
@@ -20,7 +20,7 @@ About $15.23 in Ashburn (`iad`) if it runs all month: $14.78 for the Machine and
 
 1. Copy the password from the deploy's steps. You can read it later with `fly ssh console -a <app> -C "printenv PASSWORD"`. The command needs [flyctl](https://docs.fly.io/flyctl/install) on your computer.
 2. Open `https://<app>.fly.dev` and sign in as `rstudio`.
-3. Load a package in the console, for example `library(tidyverse)`. Install others with `install.packages()`. They come ready-built from Posit's package manager, so most need no compiling.
+3. Load a package in the console, for example `library(tidyverse)`. Install others with `install.packages()`. They come ready-built from the Posit™ package manager, so most need no compiling.
 
 ## Known limits
 
@@ -59,4 +59,4 @@ About $15.23 in Ashburn (`iad`) if it runs all month: $14.78 for the Machine and
 
 Tested with R 4.6.2: sign-in in a browser, an R Markdown report as a web page, a Word file and a PDF, a Quarto page, and a Shiny app opened from RStudio. `sf`, `ragg`, `RPostgres` and the tidyverse loaded with nothing to install. Packages, files and variables came back after a restart, a deploy and an idle stop. A session with 640 MB of data came back whole after a deploy with the tab open, which took 37 s in all. An idle tab kept the Machine running. Without a sign-in, files, sessions, uploads and the Shiny app all refused. After six wrong passwords in a row, the right one still worked at once.
 
-The logo is [`Posit-Product_rst-server-favicon.svg`](https://github.com/rstudio/rstudio/blob/830deacc29ca1135d4465fa796ac046bf4f63092/src/gwt/www/images/Posit-Product_rst-server-favicon.svg) from the RStudio repository.
+The logo is [`Posit-Product_rst-server-favicon.svg`](https://github.com/rstudio/rstudio/blob/830deacc29ca1135d4465fa796ac046bf4f63092/src/gwt/www/images/Posit-Product_rst-server-favicon.svg) from the RStudio repository. Posit and RStudio are trademarks of Posit Software, PBC, all rights reserved, and may be registered in the United States Patent and Trademark Office and in other countries.

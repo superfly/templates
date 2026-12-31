@@ -9,14 +9,21 @@ source = "https://github.com/go-vikunja/vikunja"
 
 [secrets]
 VIKUNJA_SERVICE_SECRET = "${random:64}"
+FIRST_PASSWORD = "${random:24}"
 
 [env]
 VIKUNJA_SERVICE_PUBLICURL = "${app.url}"
 
+[inputs.FIRST_EMAIL]
+label = "Your email"
+type = "email"
+required = true
+help = "For your account, which you make with one command after the launch."
+
 [[steps]]
 title = "Create your account from your terminal"
-text = "Sign-up is closed, so accounts are made with this command. Put in your own email and a password of at least 8 characters."
-copy = "fly machine exec '/app/vikunja/vikunja user create -u admin -e you@example.com -p <password>' -a ${app.name}"
+text = "Sign-up is closed, so accounts are made with this command. Save the password after -p. It needs at least 8 characters."
+copy = "fly machine exec '/app/vikunja/vikunja user create -u admin -e ${inputs.FIRST_EMAIL} -p ${secrets.FIRST_PASSWORD}' -a ${app.name}"
 
 [[steps]]
 title = "Sign in as admin with that password"

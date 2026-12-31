@@ -49,7 +49,7 @@ The deploy notes below cover updates, backups and a lost password.
 
 ### Is Apache Answer free?
 
-Yes. It's an Apache Software Foundation project under the Apache License 2.0, with no paid edition and no limit on users. On Fly.io you pay only for the server and its disk.
+Yes. It's an Apache Software Foundation project under the Apache License 2.0, with no paid edition and no limit on users. On Fly.io you pay only for the server and its disk. Apache, Apache Answer and the Apache Answer logo are either registered trademarks or trademarks of the [Apache Software Foundation](https://www.apache.org) in the United States and/or other countries.
 
 ### How much does it cost to self-host Apache Answer?
 

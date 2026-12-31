@@ -1,3 +1,5 @@
+swap_size_mb = 512
+
 [build]
   image = "docker.io/directus/directus:12.8.0@sha256:6bb943bdbcbce928bde9e58c7c66c93e939f2178b4731eba3e6ca2d1aeae5365"
 

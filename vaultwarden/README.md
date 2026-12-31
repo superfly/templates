@@ -1,6 +1,6 @@
 # Vaultwarden
 
-[Vaultwarden](https://github.com/dani-garcia/vaultwarden) is a password manager server that works with the official Bitwarden apps and browser extensions. It is written in Rust and uses little memory. This template runs the official image, version 1.38.0.
+[Vaultwarden](https://github.com/dani-garcia/vaultwarden) is a password manager server that works with the official Bitwarden® apps and browser extensions. It is written in Rust and uses little memory. This template runs the official image, version 1.38.0.
 
 ## What it creates
 
@@ -47,4 +47,4 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 The admin page opened with the token and refused a wrong one. An invited email could start registration, and a stranger's email got "Registration not allowed". The invited user signed in from the Bitwarden CLI 2026.11.2, and a saved login with an attachment survived a restart and a redeploy. An app on 1.37.5 upgraded to 1.38.0 with one deploy, and kept its account, saved login and attachment.
 
-The logo is [`resources/vaultwarden-icon.svg`](https://github.com/dani-garcia/vaultwarden/blob/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/resources/vaultwarden-icon.svg) from the Vaultwarden repo, at 1.37.5.
+The logo is [`resources/vaultwarden-icon.svg`](https://github.com/dani-garcia/vaultwarden/blob/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/resources/vaultwarden-icon.svg) from the Vaultwarden repo, at 1.37.5. Vaultwarden is not associated with Bitwarden or Bitwarden, Inc.

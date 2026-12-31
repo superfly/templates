@@ -6,7 +6,9 @@
 
 - **One Machine:** `shared-cpu-1x` with 256 MB, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite database and attachments. Fly.io takes a snapshot each day and keeps it for 5 days.
-- **One generated secret:** `VIKUNJA_SERVICE_SECRET`, which signs sign-ins, so people stay signed in after a deploy.
+- **Two generated secrets:** `VIKUNJA_SERVICE_SECRET`, which signs sign-ins, so people stay signed in after a deploy, and `FIRST_PASSWORD`, the password in the command that makes your account.
+
+It asks for your email, for that same command.
 
 ## Monthly cost
 
@@ -16,10 +18,10 @@ About $2.34 in Ashburn (`iad`): $2.19 for the Machine and $0.15 for the volume. 
 
 Sign-up is closed, so accounts are made from your terminal.
 
-1. Create your account: `fly machine exec '/app/vikunja/vikunja user create -u admin -e you@example.com -p <password>' -a <app>`. If flyctl shows a list of Machines, choose the only one.
+1. Create your account with the command that the deploy shows. It has your email and a generated password in it, so save the password. To write it yourself: `fly machine exec '/app/vikunja/vikunja user create -u admin -e you@example.com -p <password>' -a <app>`, with a password of at least 8 characters. If flyctl shows a list of Machines, choose the only one.
 2. Open `https://<app>.fly.dev` and sign in as `admin`.
 
-Run the same command with another name and email for each person who needs an account. To open sign-up instead, set `VIKUNJA_SERVICE_ENABLEREGISTRATION = "true"` in `fly.toml` and deploy.
+Run the same command with another name, email and password for each person who needs an account. To open sign-up instead, set `VIKUNJA_SERVICE_ENABLEREGISTRATION = "true"` in `fly.toml` and deploy.
 
 ## Known limits
 
@@ -54,9 +56,12 @@ Run the same command with another name and email for each person who needs an ac
 
 | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|
+| Dec 24, 2026 | v0.5.38 | `iad` | 23 s |
 | Dec 24, 2026 | v0.5.38 | `iad` | 20 s |
 
 The command made the first account, which signed in, also after a restart. A stranger's sign-up got a 404. After 10 wrong passwords the right one was refused, until the unlock command. A task survived a restart and a redeploy. An app on 2.8.0 upgraded to 2.9.1 with one deploy, and kept its account, task, attachment and share link.
+
+The deploy's command, with the email and the generated password in it, made an account that signed in with that password.
 
 On Dec 24, one address entered wrong passwords until it was refused. The right password still worked from another address, and a faked address header didn't get around the limit.
 

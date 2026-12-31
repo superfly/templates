@@ -4,7 +4,7 @@
 
 ## Why only a Sprite
 
-Vane has no sign-in: anyone who reaches it can use it and spend your API key. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+Vane has no sign-in: anyone who reaches it can use it and spend your API key. A Sprite's address is private, so only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## What it creates
 
@@ -31,9 +31,9 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It builds the new version and keeps the providers, the search history and the uploads. The old version stays in `~/vane/app-<old version>`: delete it when the new one works.
-- **Back up:** copy both folders to your computer: `fly sprites file pull -s <sprite> -r vane/data ./data` and `fly sprites file pull -s <sprite> -r vane/uploads ./uploads`. `data` holds the search history and your API keys, so keep the copy private.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It builds the new version and keeps the providers, the search history and the uploads. The old version stays in `~/vane/app-<old version>`: delete it when the new one works.
+- **Back up:** copy both folders to your computer: `fly sprites file pull -o <org> -s <sprite> -r vane/data ./data` and `fly sprites file pull -o <org> -s <sprite> -r vane/uploads ./uploads`. `data` holds the search history and your API keys, so keep the copy private.
 
 ## Troubleshooting
 

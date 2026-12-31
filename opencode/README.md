@@ -12,7 +12,7 @@ The agent works in the folder the server starts in, and OpenCode has no setting 
 
 It asks for the password (leave it empty to get a generated one) and an Anthropic API key. The key is optional: without one, the agent uses OpenCode's free models.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -30,7 +30,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 - **The agent runs commands on the Sprite.** Anyone with the password can do the same, and spend your API key.
 - **The web page itself loads without the password.** It is the same app for everyone; every request for sessions, files and settings needs the password.
 - **The password and key are set on the first run only.** To change them, edit `~/.config/opencode-sprite/settings.env` in the Sprite and run the setup script again.
-- Not tested: a real answer from a model (the tests used a placeholder key), another provider's key, and an upgrade.
+- Not tested: a real answer from a model (the tests used a placeholder key), and another provider's key.
 
 ## Update and back up
 
@@ -53,8 +53,11 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 8 s, 2 s of it to create |
 | Sprite (Sprites 1) | Dec 18, 2026 | v0.5.38 | 18 s |
+
+On Sprites 2, the API refused a request without the password and answered with it. A second run took 5 s and started a new process. An update to 2.7.0 and back to 2.6.3 each started a new process from the right version.
 
 The password opened the web app in Chrome, and the API refused a missing or wrong password with 401. A session stayed after a second run of the setup script.
 
-The logo is [`packages/ui/src/assets/favicon/favicon-v3.svg`](https://github.com/anomalyco/opencode/blob/af61279cc079a90a911258eea4d20790a4ad2ac7/packages/ui/src/assets/favicon/favicon-v3.svg) from the OpenCode repo.
+The logo is [`packages/ui/src/assets/favicon/favicon-v3.svg`](https://github.com/anomalyco/opencode/blob/af61279cc079a90a911258eea4d20790a4ad2ac7/packages/ui/src/assets/favicon/favicon-v3.svg) from the OpenCode repo. This template is not built by the OpenCode team and is not affiliated with it in any way. OpenCode and the OpenCode logo are trademarks of Anomaly.

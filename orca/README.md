@@ -10,7 +10,7 @@
 
 The Sprite already has the `claude`, `codex` and `gemini` CLIs.
 
-The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users`.
+The Sprite's address is private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users`.
 
 ## Monthly cost
 
@@ -39,13 +39,13 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 - **The Sprite sleeps when nobody is connected.** Agents and Orca's automations pause while it sleeps, and go on when it wakes. Keep the tab open while an agent works.
 - **The browser client has less than the desktop app:** no browser tabs, no plugins, no SSH targets, no file downloads. A desktop app paired to this server has them.
 - **A new link is needed for each browser.** A browser that pairs with a used link sees "Orca refused this browser".
-- Not tested: a real agent session (the test signed in to no agent), the desktop app and Orca Mobile against this server, the browser panes under Xvfb, `arm64`, an upgrade, a launch from the Fly.io dashboard, and a browser that signs in to Fly.io on the private URL.
+- Not tested: a real agent session (the test signed in to no agent), the desktop app and Orca Mobile against this server, the browser panes under Xvfb, `arm64`, a launch from the Fly.io dashboard, and a browser that signs in to Fly.io on the private URL.
 
 ## Update and back up
 
-- **Before an update,** run `fly sprites checkpoint create -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -s <sprite>` shows its ID, and `fly sprites restore -s <sprite> <id>` goes back to it.
-- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your projects and paired browsers, but the server restarts, so a pairing link that you haven't used stops working.
-- **Back up:** push your branches to Git. Projects are in `~/work`, and Orca's own data is in `~/.orca-data`. To copy a folder to your computer, run `fly sprites file pull -s <sprite> -r work ./orca-work`.
+- **Before an update,** run `fly sprites checkpoint create -o <org> -s <sprite>`. It saves the whole disk. `fly sprites checkpoint list -o <org> -s <sprite>` shows its ID, and `fly sprites restore -o <org> -s <sprite> <id>` goes back to it.
+- **Update:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<version> bash setup.sh`. Without `VERSION`, it installs the version in the script. It keeps your projects and paired browsers, but the server restarts, so a pairing link that you haven't used stops working.
+- **Back up:** push your branches to Git. Projects are in `~/work`, and Orca's own data is in `~/.orca-data`. To copy a folder to your computer, run `fly sprites file pull -o <org> -s <sprite> -r work ./orca-work`.
 
 ## Troubleshooting
 
@@ -57,7 +57,10 @@ A link works once, and stays valid until it is used, Orca restarts, or you run `
 
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 70 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 24, 2026 | v0.5.41 | chosen by Sprites | 152 s after the Sprite was created |
+
+On Sprites 2, the web page opened. An update to 1.4.328, run in the Sprite without `PUBLIC_URL` as below, took 30 s and started a new process on 1.4.328 with the same pairing address. A second run took 11 s and started a new process.
 
 With v0.5.41, a second run of the setup script with no inputs took 19 s and kept the address and `~/work`. The rest was tested with v0.5.38. On new Sprites, a visitor with no Fly.io sign-in was sent to the Sprites sign-in page, whose button drops the part of a link after `#`. With the URL public for a few minutes, a pairing link paired a browser, the same link was refused in a second browser, and a link made before a restart was refused after it. The paired browser reconnected after a restart and after a second run of the setup script, and `~/work` was kept. A second run repaired an install that stopped before its last step, and started a server that Orca had stopped after 6 failures. Only ports on 127.0.0.1 listened. The Sprite slept about 15 s after the last command and woke in 1 s. An earlier test on Dec 21, through the Fly.io MCP server, also added a project with `orca-ide repo add` and ran a command as `sprite` in a terminal that Orca started.
 

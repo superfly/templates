@@ -10,7 +10,7 @@
 
 ## Monthly cost
 
-At most $2.64 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, and $0.45 for the volume. A stopped Machine costs nothing, so light use costs well under that. Each extra GB of files is $0.15. Outbound data is extra.
+At most $2.64 in Ashburn (`iad`): $2.19 for the Machine if it runs all month, and $0.45 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $0.48 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)), so light use costs well under the full price. Each extra GB of files is $0.15. Outbound data is extra.
 
 ## First sign-in
 

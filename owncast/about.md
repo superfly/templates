@@ -42,7 +42,7 @@ A live server has two doors. OBS sends video over RTMP, which isn't a web protoc
 
 ## After you deploy
 
-1. Open the admin page right away and change the admin password and the stream key. Both start with a default that anyone can look up.
+1. Open the admin page right away and change the admin password and the stream key. Both start with a default that anyone can look up, so until you change them, anyone can sign in or stream to your page.
 2. Put the server address and your new key into OBS.
 3. Add your name, logo and links.
 4. Start a test stream and open your page on a phone.
@@ -94,3 +94,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Owncast docs](https://owncast.online/docs/)
 - [Object storage for Owncast](https://owncast.online/docs/storage/)
 - [Dedicated IPv4 and services on Fly.io](https://docs.fly.io/networking/services)
+
+This template is not endorsed by or affiliated with Owncast. The logo is by [Owncast](https://owncast.online), under the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license.

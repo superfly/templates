@@ -27,14 +27,21 @@ if [ ! -f "$SETTINGS" ]; then
   } > "$SETTINGS")
 fi
 
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$WORK" --cmd /bin/bash \
   --args "-c,set -a; . '$SETTINGS'; exec '$DEST/bin/agent-canvas' --public --port $PORT"
+sleep 2
 sprite-env services restart http
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 300); do
   sleep 1
-  curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/automation/health" || continue
+  new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/automation/health" || continue
   if [ -n "$FIRST_RUN" ] && [ -n "${ANTHROPIC_API_KEY:-}" ]; then
     export ANTHROPIC_API_KEY MODEL
     PROFILE="http://127.0.0.1:$PORT/api/profiles/default"
@@ -45,5 +52,9 @@ for _ in $(seq 300); do
   echo "OpenHands $VERSION is ready."
   exit 0
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "OpenHands $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "OpenHands did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

@@ -39,7 +39,7 @@ There is no sign-up page. The admin adds people under **Settings > Users**.
 
 ## Troubleshooting
 
-- **Nobody can sign in.** Run `fly ssh console -a <app>`, then `miniflux -reset-password` in the shell that opens. It asks for the username and a new password. It doesn't work as a one-line `-C` command.
+- **Nobody can sign in.** Run `fly ssh console -a <app> --pty -C "miniflux -reset-password"`. It asks for the username and a new password.
 - **A feed stopped updating.** The **Feeds** page shows the error for that feed. Miniflux stops checking a feed after 3 errors in a row. Open the feed and refresh it by hand to start again.
 
 ## Last tested
@@ -48,6 +48,6 @@ There is no sign-up page. The admin adds people under **Settings > Users**.
 |---|---|---|---|
 | Dec 24, 2026 | v0.5.38 | `iad` | 56 s |
 
-`admin` signed in with the password from the launch, and a wrong password was refused. Three feeds, their articles and a star survived a restart and a redeploy. 10 callers at once on the article list for 45 seconds gave no errors, with about 135 MB free. On Dec 25, a new launch marked its session cookie Secure, and sign-in worked after a restart and a redeploy.
+`admin` signed in with the password from the launch, and a wrong password was refused. Three feeds, their articles and a star survived a restart and a redeploy. 10 callers at once on the article list for 45 seconds gave no errors, with about 135 MB free. On Dec 25, a new launch marked its session cookie Secure, and sign-in worked after a restart and a redeploy. On Dec 29, the one-line `--pty` reset set a new admin password, and the old one was refused.
 
 The logo is [`internal/ui/static/bin/icon.svg`](https://github.com/miniflux/v2/blob/61f750bf457f20be6b70cf63183a68f6ebbf97b7/internal/ui/static/bin/icon.svg) from the Miniflux repo.

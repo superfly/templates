@@ -2,6 +2,8 @@ Stop sending passwords in chat. [Passbolt](https://www.passbolt.com) is an open 
 
 This template runs your own Passbolt on Fly.io, with its database beside it. You create your admin account, add the browser extension and save your first password. There is no price per person, so you can give it to the whole company.
 
+Passbolt and the Passbolt logo are registered trademarks of Passbolt S.A. This template is not affiliated with Passbolt S.A.
+
 ## What you can do with Passbolt
 
 - **Share one password, not a whole vault.** Give the staging login to two developers, and let only one of them change it.

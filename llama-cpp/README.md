@@ -8,7 +8,7 @@
 |---|---|---|
 | Good for | Apps that call the API | One person chatting |
 | When nobody uses it | Stops, and starts on the next request | Sleeps, and keeps the model on its disk |
-| Address | Public, every request needs the API key | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> --url-auth sprite --private-access org_users` |
+| Address | Public, every request needs the API key | Private: only the organization's admins can open it, unless you run `fly sprites config update <name> -o <org> --url-auth sprite --private-access org_users` |
 
 ## What it creates
 
@@ -18,7 +18,7 @@
 
 ## Monthly cost
 
-- **Machine:** at most $28.29 in Ashburn (`iad`): $26.79 for the Machine if it runs all month, and $1.50 for the volume. A stopped Machine costs only the volume.
+- **Machine:** at most $28.29 in Ashburn (`iad`): $26.79 for the Machine if it runs all month, and $1.50 for the volume. While it is stopped, you pay only for the volume and for the Machine's own disk, about $1.64 a month together ([Fly.io prices](https://docs.fly.io/about/pricing)).
 - **Sprite:** billed for the CPU and memory it uses while awake. Answering uses all its CPUs, so a busy hour costs more than an idle one. Asleep, it pays only for the disk.
 
 ## First sign-in
@@ -36,13 +36,13 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 - **Two chats run at once** (`LLAMA_ARG_N_PARALLEL`), with 8,192 tokens of context between them (`LLAMA_ARG_CTX_SIZE`). More requests wait their turn.
 - **The first request after the Machine stops waits** while it starts and loads the model, about 15 seconds.
 - **No GPU.** Models over a few billion parameters are slow on CPU.
-- Not tested: Qwen3.5 0.8B, image input, and an upgrade on a Machine.
+- Not tested: image input and an upgrade on a Machine.
 
 ## Update and back up
 
 - **After a dashboard launch of a Machine,** run `fly config save -a <app>` in an empty folder first. It writes the app's `fly.toml`, and the commands below read it.
 - **Update a Machine:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. The model stays on the volume.
-- **Update a Sprite:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -s <sprite>` opens a shell), then run `VERSION=<build> bash setup.sh`, with a build such as `b13368`. Without `VERSION`, it installs the build in the script. It keeps the model and the API key.
+- **Update a Sprite:** copy the setup script from this page into the Sprite as `setup.sh` (`fly sprites console -o <org> -s <sprite>` opens a shell), then run `VERSION=<build> bash setup.sh`, with a build such as `b13368`. Without `VERSION`, it installs the build in the script. It keeps the model and the API key.
 - **Back up:** nothing to copy but the API key. The model downloads again from Hugging Face, and the chat page keeps its chats in your browser.
 - **Change the model or the API key:** on a Machine, run `fly secrets set LLAMA_ARG_HF_REPO=<repo>:<quant> -a <app>`, or set `LLAMA_API_KEY` the same way. On a Sprite, edit `~/llama-data/settings.env`, then run `sprite-env services restart http`.
 
@@ -58,7 +58,10 @@ To change the model on a Machine, set another Hugging Face GGUF repo and deploy:
 | Target | Date | flyctl | Region | Time to healthy |
 |---|---|---|---|---|
 | Machine | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | `iad` | 55 s, with the model download |
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | chosen by Sprites | 22 s with the Qwen3.5 0.8B download, 5 s of it to create |
 | Sprite | Dec 17, 2026 | v0.5.37, with `fly launch --template` from a development build | chosen by Sprites | 24 s, with the model download |
+
+On Sprites 2, a request without the API key got 401 and a chat request with it got 200. A second run took 8 s and started a new process. An update to build b13842 and back to b13368 each started a new process that reported the right build.
 
 On both targets, a request with no key got 401, and the generated key got an answer from Qwen3 1.7B. On the Machine, a wrong key got 401, and the key and the model stayed through a restart and a redeploy, with no second download. On the Sprite, a second run of `setup.sh` kept the key and the model.
 

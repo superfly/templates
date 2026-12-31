@@ -74,4 +74,6 @@ The AI provider bills its own usage.
 
 On both targets, the admin signed in with the email and password from the launch, and a wrong password and a stranger's sign-up were refused. A chat survived a restart, a redeploy and an upgrade from v0.14.0. On the Machine, an uploaded file did too, and 10 readers at once for a minute gave no errors, with about 170 MB free. On the Sprite, the first page after sleep took 0.35 s. An update from v0.13.5 kept the notes, the document search and the sign-in, with Open WebUI down for 17 to 26 s. An update to a version that couldn't start went back to v0.14.3 by itself, with its data.
 
+After these tests, the setup script changed: it now restarts the service after it creates it, and is ready only when a new process answers. That change has not run on a Sprite yet.
+
 The logo is [`static/static/logo.png`](https://github.com/open-webui/open-webui/blob/b659b534d4ea8aa473ff28afa1ff2a4ce6c22ddf/static/static/logo.png) from the Open WebUI repo.

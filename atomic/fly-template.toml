@@ -1,0 +1,32 @@
+format = 1
+
+name = "Atomic"
+summary = "A personal knowledge base that links notes by meaning, with AI chat and wikis"
+category = "ai"
+logo = "logo.svg"
+website = "https://atomicapp.ai"
+source = "https://github.com/kenforthewin/atomic"
+
+[secrets]
+ATOMIC_SETUP_TOKEN = "${random:32}"
+
+[[steps]]
+title = "Copy your setup token"
+text = "Atomic asks for it once, to make you its owner."
+copy = "${secrets.ATOMIC_SETUP_TOKEN}"
+
+[[steps]]
+title = "Claim your instance"
+text = "Paste the setup token, then save the API token that Atomic shows. It is your sign-in. Atomic shows it only once."
+link = "${app.url}"
+link_text = "Open Atomic"
+
+[[steps]]
+title = "Connect an AI provider"
+text = "Atomic's setup asks for one. Sign in with OpenRouter, or give your own Ollama or OpenAI-compatible server."
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "Keeps your notes on a volume, and suspends when nobody uses it."

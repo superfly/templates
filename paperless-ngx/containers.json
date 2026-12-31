@@ -2,6 +2,7 @@
   "containers": [{
     "name": "paperless",
     "image": ".",
+    "restart": { "policy": "always" },
     "stop": { "signal": "SIGTERM", "timeout": "25s" },
     "secrets": [
       { "env_var": "PAPERLESS_REDIS", "name": "PAPERLESS_REDIS" },

@@ -3,7 +3,7 @@ format = 1
 name = "Etherpad"
 summary = "A real-time collaborative text editor with author colors, chat and history"
 category = "self-hosted"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://etherpad.org"
 source = "https://github.com/ether/etherpad"
 

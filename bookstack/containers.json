@@ -3,6 +3,7 @@
     {
       "name": "bookstack",
       "image": ".",
+      "restart": { "policy": "always" },
       "secrets": [
         { "env_var": "APP_KEY", "name": "APP_KEY" },
         { "env_var": "DB_PASSWORD", "name": "DB_PASSWORD" },
@@ -17,6 +18,7 @@
     {
       "name": "mariadb",
       "image": "lscr.io/linuxserver/mariadb:11.8.10@sha256:47ccee764b4749c5071013575333f5a24c50b0aba678179b3fd30637cbcce7ee",
+      "restart": { "policy": "always" },
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "secrets": [
         { "env_var": "MYSQL_PASSWORD", "name": "DB_PASSWORD" },

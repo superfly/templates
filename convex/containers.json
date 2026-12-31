@@ -3,6 +3,7 @@
     {
       "name": "backend",
       "image": ".",
+      "restart": { "policy": "always" },
       "stop": {
         "signal": "SIGINT",
         "timeout": "10s"
@@ -17,6 +18,7 @@
     {
       "name": "dashboard",
       "image": "ghcr.io/convex/convex-dashboard:26984c6a3edad03fda0d181642f0eb25b1107ed2@sha256:71803d854ab31f8a349e4fa3d3245dfb83434cb2bd40eda3f15161b51bb7db93",
+      "restart": { "policy": "always" },
       "stop": {
         "signal": "SIGINT",
         "timeout": "10s"

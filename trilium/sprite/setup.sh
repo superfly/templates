@@ -26,17 +26,28 @@ fi
 
 mkdir -p "$DATA"
 chmod 700 "$DATA"
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$APP" --cmd /usr/bin/env \
   --args "TRILIUM_DATA_DIR=$DATA,TRILIUM_NETWORK_HOST=127.0.0.1,TRILIUM_NETWORK_PORT=$PORT,$APP/node/bin/node,$APP/main.mjs"
+sleep 2
 sprite-env services restart http
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 120); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health-check"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health-check"; then
     echo "Trilium $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Trilium $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Trilium did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

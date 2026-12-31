@@ -48,10 +48,10 @@ Vikunja is one program with a SQLite database and a folder for attachments. It n
 
 ## After you deploy
 
-1. Create your account with the command that the deploy shows. Put in your own email and a password.
+1. Create your account with the command that the deploy shows. Your email and a generated password are already in it.
 2. Open the app and sign in.
 3. Make a project, type your first task with a date in it, and switch to the board view.
-4. Run the same command for each person you want to add, then share the project with them.
+4. Run the same command with another name, email and password for each person you want to add, then share the project with them.
 
 The deploy notes below cover email, updates, backups and lost passwords.
 

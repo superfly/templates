@@ -1,6 +1,6 @@
 # Mattermost
 
-[Mattermost](https://mattermost.com) is a team chat server with channels, threads, file sharing, and apps for desktop and phone. This template runs the official image of Team Edition, version 12.2.1. Team Edition is the free, open source build, with no paid features inside.
+[Mattermost®](https://mattermost.com) is a team chat server with channels, threads, file sharing, and apps for desktop and phone. This template runs the official image of Team Edition, version 12.2.1. Team Edition is the free, open source build, with no paid features inside.
 
 ## What it creates
 
@@ -54,4 +54,4 @@ About $7.69 in Ashburn (`iad`): $3.69 for the Machine and $4 for Postgres. Tigri
 
 The first account became the admin, a stranger's sign-up was refused, and a second person joined with the invite link. A post, a 3 MB file in the bucket and a System Console setting survived a restart and a redeploy. With 60 live connections open, a new message reached all of them. Twenty people reading and posting every 3 seconds for two minutes gave no errors, with about 170 MB free. Most answers took under 0.2 seconds, and the slowest, near the end, took 10.
 
-The logo is [`docs/site/static/img/brand/icon-denim.svg`](https://github.com/mattermost/mattermost/blob/1d3bbc638b140e19541cdc4acb73d5dafa22c6ac/docs/site/static/img/brand/icon-denim.svg) from the Mattermost repo.
+The logo is [`docs/site/static/img/brand/icon-denim.svg`](https://github.com/mattermost/mattermost/blob/1d3bbc638b140e19541cdc4acb73d5dafa22c6ac/docs/site/static/img/brand/icon-denim.svg) from the Mattermost repo. Mattermost is a trademark of Mattermost, Inc.

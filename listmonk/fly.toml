@@ -12,7 +12,7 @@
   LISTMONK_db__max_open = "15"
   LISTMONK_db__max_idle = "5"
 
-[mounts]
+[[mounts]]
   source = "listmonk_uploads"
   destination = "/listmonk/uploads"
   initial_size = "1gb"

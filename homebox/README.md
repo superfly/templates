@@ -4,7 +4,7 @@
 
 ## What it creates
 
-- **One Machine:** `shared-cpu-1x` with 512 MB, always on.
+- **One Machine:** `shared-cpu-1x` with 512 MB and 512 MB of swap, always on.
 - **One volume:** 1 GB at `/data`, for the SQLite database and attachments. Fly.io takes a snapshot each day and keeps it for 5 days.
 - **One generated secret:** `HBOX_AUTH_API_KEY_PEPPER`, which Homebox needs to start. Changing it later makes every API key you issued stop working.
 
@@ -22,6 +22,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 - **512 MB, not 256 MB.** Each sign-in and sign-up hashes the password with 64 MB of memory. At 256 MB, a few failed sign-ins in a row used all the memory and the Machine stopped answering until a restart. At 512 MB, under 10 searches at a time for a minute, 380 MB stayed free with no failures.
 - **Visitors share one address.** Homebox sees Fly.io's proxy in place of each visitor, so all visitors share its sign-in limit: after 5 failed sign-ins in a minute from anyone, sign-in fails for everyone for 10 seconds to 5 minutes. Homebox's `trust_proxy` setting would read `X-Real-IP` or the first address in `X-Forwarded-For`, which a visitor can write, so it stays off.
 - **No email.** Password resets and notices by email need SMTP settings (`HBOX_MAILER_*`).
+- **Keep the swap and `GOMEMLIMIT`.** `GOMEMLIMIT` makes Homebox free the memory of each sign-in sooner. Without both, ten sign-ins at the same moment ran the Machine out of memory. With both, six at once worked every time. Ten at once need 640 MB, more than the Machine's 512 MB of memory, so they use the swap and are slow. Homebox drops an answer that takes more than 10 seconds, so some or most of them can fail. The Machine stayed up in all six rounds of ten. For more people at once, set `memory` to `1gb` and `GOMEMLIMIT` to `800MiB`.
 - **One Machine only.** The data is in SQLite on one volume.
 - Not tested: email, sign-in through an identity provider, label printing, and an upgrade.
 
@@ -41,7 +42,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 ## Troubleshooting
 
 - **Strangers have accounts.** Sign-up is open until you set `HBOX_OPTIONS_ALLOW_REGISTRATION=false`. Each stranger gets their own empty inventory and can't see yours.
-- **Sign-in fails with "too many authentication attempts".** Someone entered wrong passwords in the last few minutes. Wait up to 5 minutes, or restart the Machine to clear the count: `fly machine restart <machine id> -a <app>`.
+- **Sign-in fails with "too many authentication attempts".** Someone entered wrong passwords in the last few minutes. Wait up to 5 minutes, or restart the Machine to clear the count: `fly apps restart <app>`.
 - **The app stops answering.** The Machine is out of memory. Restart it, and keep it at 512 MB or more.
 - **The items are gone after a deploy.** The volume isn't mounted at `/data`. Check `[[mounts]]` and `fly volumes list`.
 
@@ -52,5 +53,7 @@ About $3.84 in Ashburn (`iad`): $3.69 for the Machine and $0.15 for the volume. 
 | Dec 18, 2026 | v0.5.38 | `iad` | 25 s |
 
 The first account signed up, and an item with an attachment survived a restart and a redeploy. A stranger's sign-up worked before `HBOX_OPTIONS_ALLOW_REGISTRATION=false` and got a 403 after it.
+
+The swap and `GOMEMLIMIT` were added on Dec 29. With them, six sign-ins at the same moment worked every time. In six rounds of ten at once, 1, 5, 9, 10 and 10 worked in five of them, and in the other none got an answer in 25 seconds. With 1 GB and `800MiB`, three rounds of ten all worked.
 
 The logo is [`frontend/public/favicon.svg`](https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/frontend/public/favicon.svg) from the Homebox repo.

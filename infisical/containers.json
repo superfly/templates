@@ -3,6 +3,7 @@
     {
       "name": "infisical",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [
         { "name": "postgres", "condition": "healthy" },
         { "name": "valkey", "condition": "healthy" }
@@ -24,6 +25,7 @@
     {
       "name": "postgres",
       "image": "docker.io/library/postgres:16.16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+      "restart": { "policy": "always" },
       "depends_on": [
         { "name": "valkey", "condition": "healthy" }
       ],
@@ -49,6 +51,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --appendonly yes --appenddirname valkey --save \"\"" },
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "healthchecks": [

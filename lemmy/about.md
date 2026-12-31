@@ -107,3 +107,5 @@ Choose Deploy, pick the region nearest your people and a name you'd like to see 
 - [Lemmy documentation](https://join-lemmy.org/docs/)
 - [Apps for Lemmy](https://join-lemmy.org/apps)
 - [Custom domains on Fly.io](https://fly.io/docs/networking/custom-domain/)
+
+The [Lemmy logo](https://github.com/LemmyNet/lemmy#credits) is by Andy Cuccaro, under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.

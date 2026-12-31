@@ -27,17 +27,28 @@ WRANGLER_SEND_METRICS=false
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=$HOST,relay.sprites.dev
 ENV
 
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 sprite-env services create http --http-port "$PORT" --dir "$APP" --cmd /bin/bash \
   --args "-c,set -a; . '$ROOT/settings.env'; exec npx --yes pnpm@9.15.9 exec vite preview --host 127.0.0.1 --port $PORT --strictPort"
+sleep 2
 sprite-env services restart http
+
+new_process() {
+  PID="$(ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 120); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/"; then
     echo "bolt.diy $VERSION is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "bolt.diy $VERSION is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "bolt.diy did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

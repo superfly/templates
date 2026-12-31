@@ -72,4 +72,4 @@ The search above returned the nearest row, and the table survived a restart and 
 
 Based on Pinecone's guide for Fly.io in [superfly/docs#2660](https://github.com/superfly/docs/pull/2660).
 
-The logo is the mark from [`docs/_static/pinecone-logo.svg`](https://github.com/pinecone-io/pinecone-python-client/blob/93ff32211b2720011531d4dcd2e7d35a0c1f4b0f/docs/_static/pinecone-logo.svg) in Pinecone's Python client repo, without the word "Pinecone".
+The logo is [`pinecone-logomark-black.svg`](https://www.pinecone.io/images/brand/pinecone-logomark-black.svg) from [Pinecone's brand page](https://www.pinecone.io/brand/).

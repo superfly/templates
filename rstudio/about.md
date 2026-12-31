@@ -1,4 +1,4 @@
-Open RStudio in any browser and find your data, your packages and even your variables where you left them. [RStudio Server](https://posit.co/products/open-source/rstudio/) is the editor that most R users already know, running on a server in place of your laptop: script, console, plots and data side by side. It's free and open source, and it works the same from an office PC, a Chromebook or an iPad.
+Open RStudio in any browser and find your data, your packages and even your variables where you left them. [RStudio® Server](https://posit.co/products/open-source/rstudio/) is the editor that most R users already know, running on a server in place of your laptop: script, console, plots and data side by side. It's free and open source, and it works the same from an office PC, a Chromebook or an iPad.
 
 This template runs RStudio Server on Fly.io from the Rocker Project's image, the standard one in data science, with an HTTPS address and a strong password made for you. Quarto and Pandoc are included, so your first report is a few minutes away.
 
@@ -19,7 +19,7 @@ It's the same editor, with the same panes, shortcuts and projects. Desktop runs 
 
 ### RStudio Server vs Posit Cloud
 
-Posit Cloud is the hosted service from the makers of RStudio. It opens at once, and it is very good for classes, because a teacher can hand out projects. Its free plan has 25 compute hours a month and up to 1 GB of memory, and a run goes on for up to an hour after you close the tab. Your own server has no monthly limit, and you choose its memory and its region. Keep the tab open during a long run, or tell the server to stay on. Pick Posit Cloud to try R or to teach a class. Pick your own server for a project that you open every day.
+Posit™ Cloud is the hosted service from the makers of RStudio. It opens at once, and it is very good for classes, because a teacher can hand out projects. Its free plan has 25 compute hours a month and up to 1 GB of memory, and a run goes on for up to an hour after you close the tab. Your own server has no monthly limit, and you choose its memory and its region. Keep the tab open during a long run, or tell the server to stay on. Pick Posit Cloud to try R or to teach a class. Pick your own server for a project that you open every day.
 
 ### RStudio Server vs JupyterLab
 
@@ -60,7 +60,7 @@ Keep the tab open during a long run, because the server stops when nobody is con
 
 ### Is RStudio Server free?
 
-Yes. RStudio Server is open source under the AGPL license, and R itself is free too. Posit, the company behind it, earns its money with Posit Workbench and Posit Cloud.
+Yes. RStudio Server is open source under the AGPL license, and R itself is free too. Posit, the company behind it, earns its money with Posit Workbench and Posit Cloud. Posit and RStudio are trademarks of Posit Software, PBC, all rights reserved, and may be registered in the United States Patent and Trademark Office and in other countries.
 
 ### How much does it cost to self-host RStudio Server?
 

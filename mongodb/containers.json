@@ -1,0 +1,17 @@
+{
+  "containers": [
+    {
+      "name": "mongodb",
+      "image": ".",
+      "cmd": ["mongod", "--ipv6", "--bind_ip_all"],
+      "files": [{ "guest_path": "/docker-entrypoint-initdb.d/app.js", "raw_value": "ZGIuZ2V0U2libGluZ0RCKCdhcHAnKS5jcmVhdGVVc2VyKHsKICB1c2VyOiAnYXBwJywKICBwd2Q6IHByb2Nlc3MuZW52Lk1PTkdPX0FQUF9QQVNTV09SRCwKICByb2xlczogW3sgcm9sZTogJ3JlYWRXcml0ZScsIGRiOiAnYXBwJyB9XSwKfSk7Cg==" }],
+      "restart": { "policy": "always" },
+      "stop": { "signal": "SIGTERM", "timeout": "55s" },
+      "secrets": [
+        { "env_var": "GLIBC_TUNABLES", "name": "GLIBC_TUNABLES" },
+        { "env_var": "MONGO_APP_PASSWORD", "name": "MONGO_APP_PASSWORD" },
+        { "env_var": "MONGO_INITDB_ROOT_PASSWORD", "name": "MONGO_INITDB_ROOT_PASSWORD" }
+      ]
+    }
+  ]
+}

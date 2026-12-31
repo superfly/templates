@@ -102,4 +102,4 @@ fly ssh console -a <app> --container backend -C "python3 /opt/penpot/backend/man
 
 A person signed up, made a file, drew a board and a rectangle, and added an image that loads from the private bucket. PNG, SVG and PDF exports worked in the browser, and PNG and PDF exports worked on the server, three times each. A second person joined the team with a copied invitation link while sign-up was closed, and a new account with no link was refused. The two account commands made an account and changed its password. With a test client ID and secret, the Google button opened Google's sign-in. An image update of each container worked, and a new setting reached all of them. The file and the image survived a restart and a redeploy.
 
-The logo is [`favicon.svg`](https://github.com/penpot/penpot/blob/2.20.0/frontend/resources/images/favicon.svg) from Penpot's repo, on a white square.
+The logo is [`favicon.svg`](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/frontend/resources/images/favicon.svg) from Penpot's repo.

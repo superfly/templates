@@ -1,6 +1,6 @@
 # OpenSearch
 
-[OpenSearch](https://opensearch.org) is a search engine and a store for logs, with vectors and a REST API. OpenSearch Dashboards is its web interface. This template runs both official images.
+[OpenSearch®](https://opensearch.org) is a search engine and a store for logs, with vectors and a REST API. OpenSearch Dashboards is its web interface. This template runs both official images.
 
 ## What it creates
 
@@ -89,4 +89,4 @@ Use an [OpenSearch client](https://docs.opensearch.org/latest/clients/). New Ela
 
 The setup went as the steps say. The server took in 1.6 million log lines in 50 seconds, and answered every one of 33,000 searches at the same time. Searches that asked for too much memory got an error, and the server stayed up. A vector search found the right neighbor among 6,000. The seven sample users and passwords that the image is known for were refused, on the API and in Dashboards. Data, users and dashboards survived a restart, a redeploy and an update from 3.9.0.
 
-The logo is [`opensearch_mark_default.svg`](https://github.com/opensearch-project/project-website/blob/d54242c1fabc7c13151fb04c1f60752d774a3acc/assets/brand/SVG/Mark/opensearch_mark_default.svg) from the OpenSearch website's repository.
+The logo is [`opensearch_mark_default.svg`](https://github.com/opensearch-project/project-website/blob/d54242c1fabc7c13151fb04c1f60752d774a3acc/assets/brand/SVG/Mark/opensearch_mark_default.svg) from the OpenSearch website's repository. OpenSearch is a registered trademark of LF Projects, LLC.

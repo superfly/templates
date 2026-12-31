@@ -86,3 +86,5 @@ Choose Deploy, pick a name and a region, and Fly.io creates the Machine, the Vol
 - [Gotify for Android](https://github.com/gotify/android)
 - [MCP endpoint](https://gotify.net/docs/mcp)
 - [Autostop and autostart on Fly.io](https://docs.fly.io/launch/autostop-autostart)
+
+The [Gotify logo](https://github.com/gotify/logo) is by the Gotify project, under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. The original Go gopher was designed by [Renee French](http://reneefrench.blogspot.com/).

@@ -1,7 +1,7 @@
 [build]
   image = "jvmilazz0/kavita:0.9.2@sha256:699638256eaf484bb634deb9a68dbf93b9aeb77562bfe2f90c9b57dbdfff2571"
 
-[mounts]
+[[mounts]]
   source = "kavita_data"
   destination = "/kavita/config"
   initial_size = "10gb"

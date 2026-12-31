@@ -1,0 +1,45 @@
+format = 1
+
+name = "MongoDB"
+summary = "A NoSQL document database for your apps, on a private network"
+category = "data"
+logo = "logo.svg"
+website = "https://www.mongodb.com"
+source = "https://github.com/mongodb/mongo"
+
+[secrets]
+MONGO_INITDB_ROOT_PASSWORD = "${random:32}"
+MONGO_APP_PASSWORD = "${random:32}"
+# The same value as the MongoDB image's, which loses the text after its second "=" in a container.
+GLIBC_TUNABLES = "glibc.pthread.rseq=0"
+
+[[steps]]
+title = "Save the password for your app"
+text = "It belongs to the user app, who can read and write the database app."
+copy = "${secrets.MONGO_APP_PASSWORD}"
+
+[[steps]]
+title = "Save the root password"
+text = "For admin work only, such as adding databases and users."
+copy = "${secrets.MONGO_INITDB_ROOT_PASSWORD}"
+
+[[steps]]
+title = "Connect an app on Fly.io"
+text = "Put the password of the user app in place of PASSWORD. The address works only inside your organization."
+copy = "mongodb://app:PASSWORD@${app.name}.internal:27017/app?authSource=app"
+
+[[steps]]
+title = "Open a tunnel from your computer"
+text = "Leave this running. If port 27017 is in use, run fly proxy 27018:27017 and use port 27018."
+copy = "fly proxy 27017 -a ${app.name}"
+
+[[steps]]
+title = "Open the database"
+text = "In a second terminal. Paste the password of the user app when it asks."
+copy = "mongosh mongodb://app@127.0.0.1:27017/app"
+
+[targets]
+recommended = "machine"
+
+[targets.machine]
+why = "A database must stay on for the apps that use it, with its data on one volume."

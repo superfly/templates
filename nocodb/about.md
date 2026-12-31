@@ -59,7 +59,7 @@ The deploy notes below cover updates, backups, email and connections to outside 
 
 ### Is NocoDB free?
 
-The Community Edition is free to host, with no charge per user, for your own business or for personal use. Its Sustainable Use License doesn't let you sell NocoDB as a service. Single sign-on, audit logs and table permissions are in the paid editions.
+The Community Edition is free to host, with no charge per user, for your own business or for personal use. Its Sustainable Use License doesn't let you sell NocoDB as a service. Single sign-on, audit logs and table permissions are in the paid editions. NocoDB and the NocoDB trademark are trademarks of NocoDB Inc doing business as NocoDB.
 
 ### How much does it cost to self-host NocoDB?
 

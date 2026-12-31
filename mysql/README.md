@@ -44,7 +44,7 @@ GRANT ALL PRIVILEGES ON shop.* TO 'shop'@'%';
 - **The passwords are set once.** MySQL reads both secrets only on its first start. To change one, run `ALTER USER 'app'@'%' IDENTIFIED BY '<new>';` as `root`, then set the secret to the same value.
 - **Everyone in your Fly.io organization can reach the ports,** so the passwords matter. They are 3306, and 33060 for MySQL's newer X Protocol, which asks for the same sign-in. `root` can sign in over the network too.
 - **MySQL keeps a log of every change for 3 days,** and it can fill the volume on a busy database. MySQL's own default is 30 days. To keep 1 day, run `SET PERSIST binlog_expire_logs_seconds = 86400;` as `root`.
-- **1 GB is the size.** Twenty clients that sent 6,000 reads and writes left 300 MB free, with no errors. At 512 MB MySQL started, but with only 45 MB free and part of it in swap before any load. To free about 250 MB, turn off MySQL's own statistics as `root` with `SET PERSIST_ONLY performance_schema = OFF;`, then run `fly machine restart <machine id>`.
+- **1 GB is the size.** Twenty clients that sent 6,000 reads and writes left 300 MB free, with no errors. At 512 MB MySQL started, but with only 45 MB free and part of it in swap before any load. To free about 250 MB, turn off MySQL's own statistics as `root` with `SET PERSIST_ONLY performance_schema = OFF;`, then run `fly apps restart <app>`.
 - Not tested: an upgrade, restoring a dump, and a real app on top.
 
 ## Update and back up
@@ -81,4 +81,4 @@ The user `app` signed in through the tunnel, and a wrong password was refused. A
 
 On Dec 25, 2026, MySQL moved into a container with its own stop signal, restart policy and 3-day change log. A new launch was healthy in 50 seconds, and `fly machine restart` took 9 seconds. The table survived that restart, a redeploy and a shutdown from inside MySQL, which came back by itself.
 
-The logo is [`mysql-logo.svg`](https://labs.mysql.com/common/logos/mysql-logo.svg) from MySQL's website.
+The logo is [`mysql-logo.svg`](https://labs.mysql.com/common/logos/mysql-logo.svg) from MySQL's website. Oracle and MySQL are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.

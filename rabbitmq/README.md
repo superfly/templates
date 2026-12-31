@@ -1,6 +1,6 @@
 # RabbitMQ
 
-[RabbitMQ](https://www.rabbitmq.com) is a message broker. One app puts a job or an event in a queue, and another takes it out when it's ready. This template runs the Docker official image, version 4.4.2, with a private address for your apps and a management page behind a password.
+[RabbitMQ®](https://www.rabbitmq.com) is a message broker. One app puts a job or an event in a queue, and another takes it out when it's ready. This template runs the Docker official image, version 4.4.2, with a private address for your apps and a management page behind a password.
 
 ## What it creates
 
@@ -67,7 +67,7 @@ Declare the queue as durable, send messages as persistent, and turn on publisher
 - **Update:** change the version and its `@sha256` digest on the `image` line in `fly.toml`, then run `fly deploy`. A new tag with the old digest deploys the old version. Read the release notes before a new minor version, such as 4.5.
 - **After each update,** run `fly ssh console -a <app> -C "rabbitmqctl enable_feature_flag all"`. A later version can refuse to start without it. RabbitMQ has no setting that does this. By itself, it turns new features on only on its first start.
 - **Back up users, queues and rights:** `fly ssh console -a <app> -C "rabbitmqctl export_definitions /tmp/definitions.json"`, then `fly ssh sftp get /tmp/definitions.json -a <app>`. The file has password hashes, so keep it private. It doesn't hold messages. Fly.io's daily snapshots do.
-- **Restart:** `fly machine restart <machine id>`. RabbitMQ stops cleanly first, so no saved message is lost.
+- **Restart:** `fly apps restart <app>`. RabbitMQ stops cleanly first, so no saved message is lost.
 - **Change the password:** `fly ssh console -a <app> -C "rabbitmqctl change_password admin <new password>"`. RabbitMQ reads the secret only on its first start, so set `RABBITMQ_DEFAULT_PASS` to the same value to keep them equal.
 - **Grow the volume:** `fly volumes extend <volume id> -s <GB>`.
 
@@ -88,4 +88,4 @@ The admin signed in on the page and through the tunnel. A wrong password and the
 
 With the disk full, publishers waited, and went on when a consumer emptied the queue: all 12,732 confirmed messages arrived once. The same held for low memory, with 10,367. A quorum queue with 175,803 messages came back after a redeploy and after a hard stop. A normal `fly machine restart` stopped RabbitMQ cleanly and kept 13,022 messages. An update from 4.3.9 to 4.4.2 kept 6,000 messages in a classic queue, a quorum queue and a stream. With 500 connections open, 170 MB of memory was free.
 
-The logo is [`rabbitmq-logo.svg`](https://github.com/rabbitmq/rabbitmq-website/blob/a426647fcea21f1aabe16e6cff6b608989036750/static/img/rabbitmq-logo.svg) from RabbitMQ's website repository.
+The logo is [`rabbitmq-logo.svg`](https://github.com/rabbitmq/rabbitmq-website/blob/a426647fcea21f1aabe16e6cff6b608989036750/static/img/rabbitmq-logo.svg) from RabbitMQ's website repository. RabbitMQ is a trademark of Broadcom, Inc. in the U.S. and other countries.

@@ -1,4 +1,4 @@
-Give your team one place to talk, and keep every word of it. [Mattermost](https://mattermost.com) is open source team chat that you host yourself, a self-hosted alternative to Slack and Microsoft Teams. It has the channels, threads, reactions and file sharing you already know, with apps for desktop and phone. Teams switch because old messages never disappear behind an upgrade, because nobody charges for each new person, and because the conversations sit in a database that belongs to them.
+Give your team one place to talk, and keep every word of it. [Mattermost®](https://mattermost.com) is open source team chat that you host yourself, a self-hosted alternative to Slack and Microsoft Teams. It has the channels, threads, reactions and file sharing you already know, with apps for desktop and phone. Teams switch because old messages never disappear behind an upgrade, because nobody charges for each new person, and because the conversations sit in a database that belongs to them.
 
 This template gives you Mattermost on Fly.io with its database, its file storage and an HTTPS address. A few minutes after you choose Deploy, you're the admin of your own chat server, ready to send the first invite.
 
@@ -63,7 +63,7 @@ The deploy notes below cover email, phone notifications, updates, backups and a 
 
 ### Is Mattermost free?
 
-Team Edition is free and open source, at work too, with no charge for each person and no limit on message history. The company's other free option, Entry, adds single sign-on but has a limit on message history, and this template doesn't use it. On Fly.io you pay for the server, the database and any large amount of file storage.
+Team Edition is free and open source, at work too, with no charge for each person and no limit on message history. The company's other free option, Entry, adds single sign-on but has a limit on message history, and this template doesn't use it. On Fly.io you pay for the server, the database and any large amount of file storage. Mattermost is a trademark of Mattermost, Inc.
 
 ### How much does it cost to self-host Mattermost?
 

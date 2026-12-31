@@ -3,6 +3,7 @@
     {
       "name": "openproject",
       "image": ".",
+      "restart": { "policy": "always" },
       "depends_on": [
         { "name": "postgres", "condition": "healthy" },
         { "name": "valkey", "condition": "started" }
@@ -20,6 +21,7 @@
     {
       "name": "postgres",
       "image": "docker.io/openproject/postgres:18@sha256:ba29a9c3e5bc62654dfdab1a2dac1e312d41e6dcfc620eae58445f226ef38873",
+      "restart": { "policy": "always" },
       "env": {
         "POSTGRES_DB": "openproject",
         "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
@@ -42,6 +44,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --save \"\" --maxmemory 128mb --maxmemory-policy allkeys-lru" }
     }
   ]

@@ -3,6 +3,7 @@
     {
       "name": "invoice-ninja",
       "image": ".",
+      "restart": { "policy": "always" },
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "secrets": [
         { "env_var": "APP_KEY", "name": "APP_KEY" },
@@ -68,6 +69,7 @@
     {
       "name": "gotenberg",
       "image": "docker.io/gotenberg/gotenberg:9.16.0-chromium@sha256:c514328e9be03c088236aca1c09827fe546306a9d8989db4c94411278ab887b5",
+      "restart": { "policy": "always" },
       "env": {
         "API_BIND_IP": "127.0.0.1",
         "CHROMIUM_AUTO_START": "true",
@@ -87,6 +89,7 @@
     {
       "name": "mariadb",
       "image": "docker.io/library/mariadb:11.8.10-noble@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+      "restart": { "policy": "always" },
       "files": [
         { "guest_path": "/etc/mysql/conf.d/fly.cnf", "raw_value": "W2NsaWVudC1zZXJ2ZXJdCnNvY2tldCA9IC9hcHAvc3RvcmFnZS9teXNxbGQuc29jawoKW21hcmlhZGJkXQpkYXRhZGlyID0gL2FwcC9zdG9yYWdlL215c3FsCnBpZC1maWxlID0gL2FwcC9zdG9yYWdlL215c3FsL215c3FsZC5waWQKYmluZC1hZGRyZXNzID0gMTI3LjAuMC4xCg==" },
         { "guest_path": "/docker-entrypoint-initdb.d/lost-found.sh", "raw_value": "IyBJbnZvaWNlIE5pbmphJ3MgaGVhbHRoIGNoZWNrIGZhaWxzIG9uIGEgZm9sZGVyIHRoYXQgaXQgY2FuJ3Qgb3Blbi4Kcm1kaXIgL2FwcC9zdG9yYWdlL2xvc3QrZm91bmQgfHwgdHJ1ZQo=" }
@@ -109,6 +112,7 @@
     {
       "name": "valkey",
       "image": "docker.io/valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
+      "restart": { "policy": "always" },
       "env": { "VALKEY_EXTRA_FLAGS": "--bind 127.0.0.1 --dir /app/storage --appendonly yes --appenddirname valkey --save \"\"" },
       "stop": { "signal": "SIGTERM", "timeout": "20s" },
       "depends_on": [{ "name": "mariadb", "condition": "healthy" }]

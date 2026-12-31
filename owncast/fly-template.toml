@@ -10,7 +10,7 @@ ipv4 = "dedicated"
 
 [[steps]]
 title = "Change the admin password and stream key now"
-text = "Both start as abc123, which anyone can look up. Sign in as admin with abc123, then change both under Configuration, Server Setup."
+text = "Until you change them, anyone can sign in as admin with abc123, or stream with it. Under Configuration, Server Setup, set a password, add your own stream key and delete the default one."
 link = "${app.url}/admin"
 link_text = "Open the admin"
 

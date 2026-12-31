@@ -3,7 +3,7 @@ format = 1
 name = "Infisical"
 summary = "Secrets management for your team, apps and CI: API keys, passwords, .env files"
 category = "self-hosted"
-logo = "logo.svg"
+logo = "logo.png"
 website = "https://infisical.com"
 source = "https://github.com/Infisical/infisical"
 

@@ -1,0 +1,36 @@
+kill_timeout = "30s"
+
+[build]
+  image = "docker.io/crocodilestick/calibre-web-automated:v5.0.0@sha256:96b653d693a644ef3d6daae5705b363df7db859ba0cc9c486467ee0c96262dec"
+
+[env]
+  # 5.0.0's default start-up stops when /config/library is missing. The bash one makes it, from the ingest path.
+  CWA_INIT_SCRIPTS = "bash"
+  CWA_INGEST_DIR = "/config/library/../ingest"
+  CWA_LIBRARY_DIR = "/config/library"
+
+[[mounts]]
+  source = "cwa_data"
+  destination = "/config"
+  initial_size = "10gb"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "5gb"
+  auto_extend_size_limit = "50gb"
+
+[http_service]
+  internal_port = 8083
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "60s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

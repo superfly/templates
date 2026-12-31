@@ -98,3 +98,5 @@ Choose Deploy, pick a region and a name, and finish the setup guide when the app
 - [Source code on GitHub](https://github.com/jellyfin/jellyfin)
 - [Apps for every device](https://jellyfin.org/downloads/clients)
 - [Name your films](https://jellyfin.org/docs/general/server/media/movies)
+
+The [Jellyfin logo](https://github.com/jellyfin/jellyfin-ux) is by the Jellyfin project, under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.

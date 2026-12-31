@@ -1,6 +1,7 @@
 {
   "containers": [{
     "name": "hermes",
+    "restart": { "policy": "always" },
     "cmd": ["gateway", "run"],
     "secrets": [
       { "env_var": "OPENROUTER_API_KEY" },

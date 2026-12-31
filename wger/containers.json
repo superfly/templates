@@ -3,6 +3,7 @@
     {
       "name": "wger",
       "image": ".",
+      "restart": { "policy": "always" },
       "user": "root",
       "files": [
         {
@@ -67,6 +68,7 @@
     {
       "name": "postgres",
       "image": "docker.io/library/postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+      "restart": { "policy": "always" },
       "env": {
         "POSTGRES_USER": "wger",
         "POSTGRES_DB": "wger",
@@ -105,6 +107,7 @@
     {
       "name": "nginx",
       "image": "docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+      "restart": { "policy": "always" },
       "depends_on": [
         {
           "name": "wger",

@@ -25,6 +25,7 @@ if [ ! -f "$SETTINGS" ]; then
     (umask 077; echo "A0_PERSISTENT_RUNTIME_ID=$(openssl rand -hex 16)" > "$DATA/.env")
 fi
 
+STARTED="$(date +%s)"
 sprite-env services delete http >/dev/null 2>&1 || true
 if [ -d /run/systemd/system ]; then
   sudo systemctl enable --quiet --now docker
@@ -41,13 +42,24 @@ sudo docker create --name agent-zero --env-file "$SETTINGS" \
 
 sprite-env services create http --no-stream --http-port "$PORT" --cmd /bin/bash \
   --args "-c,until sudo docker info >/dev/null 2>&1; do sleep 1; done; exec sudo docker start --attach agent-zero"
+sleep 2
+sprite-env services restart http
+
+new_process() {
+  PID="$(sudo ss -Hltnp "sport = :$PORT" | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -n 1)"
+  [ -n "$PID" ] && [ "$(ps -o etimes= -p "$PID")" -le $(( $(date +%s) - STARTED )) ]
+}
 
 for _ in $(seq 300); do
   sleep 1
-  if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then
+  if new_process && curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/health"; then
     echo "Agent Zero ${VERSION%@*} is ready."
     exit 0
   fi
 done
+if [ -n "$PID" ] && ! new_process; then
+  echo "Agent Zero ${VERSION%@*} is installed, but the process from before still answers. Run: sprite-env services restart http" >&2
+  exit 1
+fi
 echo "Agent Zero did not start on port $PORT. Read: /.sprite/logs/services/http.log" >&2
 exit 1

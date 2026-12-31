@@ -59,4 +59,6 @@ The page and the API sent a visitor with no sign-in to the login page, a wrong p
 
 On Dec 25 the setup also ran on Sprites 2: healthy in 153 s, 35 s for a second run, and the first sign-in worked.
 
+After these tests, the setup script changed: it now restarts the service after it creates it, and is ready only when a new process answers. That change has not run on a Sprite yet.
+
 The logo is [`webui/public/icon.svg`](https://github.com/agent0ai/agent-zero/blob/2b0b3a416d80638379dc575798a4174ab4d3e1d9/webui/public/icon.svg) from the Agent Zero repo, without its DOCTYPE line.

@@ -54,6 +54,7 @@ About 3 cents for each hour awake, and less than a cent a month asleep. It sleep
 
 | Target | Date | flyctl | Time to healthy |
 |---|---|---|---|
+| Sprite (Sprites 2) | Dec 30, 2026 | v0.5.44 | 89 s, 4 s of it to create |
 | Sprite (Sprites 1) | Dec 25, 2026 | v0.5.38 | about 2 min 20 s, then 32 s for a restart |
 | Sprite | Dec 25, 2026 | v0.5.42 | 1 min 45 s |
 

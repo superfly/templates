@@ -1,0 +1,59 @@
+{
+  "packages": {
+    "@github/copilot-linux-x64": { "SEE LICENSE IN LICENSE.md": "GitHub Copilot CLI License" },
+    "@img/sharp-libvips-linux-x64": { "LGPL-3.0-or-later": "LGPL-3.0-or-later" }
+  },
+  "parts": {
+    "Node.js 24.24.0": {
+      "license": "MIT, and the licenses in its license text",
+      "source": "https://github.com/nodejs/node/tree/v24.24.0",
+      "file": "node/LICENSE"
+    },
+    "Codex 0.177.4, in @openai/codex": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/openai/codex/tree/rust-v0.177.4",
+      "text": ["https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/NOTICE"]
+    },
+    "bubblewrap (bwrap), in @openai/codex-linux-x64": {
+      "license": "LGPL-2.0-or-later",
+      "source": "https://github.com/openai/codex/tree/rust-v0.177.4/codex-rs/vendor/bubblewrap",
+      "text": ["https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/vendor/bubblewrap/COPYING"]
+    },
+    "GStreamer, GLib and the libraries with them, in @openai/codex-linux-x64": {
+      "license": "LGPL-2.1-or-later, and the licenses in node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/licenses",
+      "source": "the links in node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/sources.json",
+      "file": "node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources/voice/NOTICE.md"
+    },
+    "libvips and the libraries in it, in @img/sharp-libvips-linux-x64": {
+      "license": "LGPL-3.0-or-later, and the licenses in its README.md",
+      "source": "https://github.com/lovell/sharp-libvips/tree/v1.3.5",
+      "text": ["https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/GPL-3.0-or-later.txt"]
+    },
+    "PostgreSQL 18.1, in @embedded-postgres/linux-x64": {
+      "license": "PostgreSQL",
+      "source": "https://github.com/postgres/postgres/tree/REL_18_1",
+      "text": ["https://raw.githubusercontent.com/postgres/postgres/REL_18_1/COPYRIGHT"]
+    },
+    "OpenSSL 1.1.1, in @embedded-postgres/linux-x64": {
+      "license": "OpenSSL",
+      "source": "https://github.com/openssl/openssl/tree/OpenSSL_1_1_1",
+      "text": ["https://raw.githubusercontent.com/openssl/openssl/OpenSSL_1_1_1/LICENSE"]
+    },
+    "ICU 60.2, in @embedded-postgres/linux-x64": {
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/icu/tree/release-60-2",
+      "text": ["https://raw.githubusercontent.com/unicode-org/icu/release-60-2/icu4c/LICENSE"]
+    },
+    "libxml2 2.9.4, libxslt 1.1.29, OSSP uuid 1.6.2, zlib 1.2.11 and liblzma 5.2.2, in @embedded-postgres/linux-x64": {
+      "license": "MIT, MIT, OSSP uuid's own license, Zlib, public domain",
+      "source": "https://github.com/zonkyio/embedded-postgres-binaries",
+      "text": [
+        "https://raw.githubusercontent.com/GNOME/libxml2/v2.9.4/Copyright",
+        "https://raw.githubusercontent.com/GNOME/libxslt/v1.1.29/Copyright",
+        "https://raw.githubusercontent.com/sean-/ossp-uuid/master/README",
+        "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/Zlib.txt",
+        "https://raw.githubusercontent.com/tukaani-project/xz/v5.2.2/COPYING"
+      ]
+    }
+  }
+}

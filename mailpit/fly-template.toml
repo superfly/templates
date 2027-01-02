@@ -17,8 +17,13 @@ text = "The user name is before the colon, the password after it."
 copy = "${secrets.MP_UI_AUTH}"
 
 [[steps]]
+title = "Point your apps at Mailpit"
+text = "Port 465, with TLS (SMTPS)."
+copy = "${app.host}"
+
+[[steps]]
 title = "Save the SMTP sign-in for your apps"
-text = "Send to ${app.host}, port 465, with TLS (SMTPS). The user name is before the colon."
+text = "The user name is before the colon, the password after it."
 copy = "${secrets.MP_SMTP_AUTH}"
 
 [[steps]]

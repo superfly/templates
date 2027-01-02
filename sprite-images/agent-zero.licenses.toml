@@ -1,0 +1,115 @@
+["Agent Zero"]
+license = "MIT"
+source = "https://github.com/agent0ai/agent-zero/tree/v2.16"
+text = ["https://raw.githubusercontent.com/agent0ai/agent-zero/v2.16/LICENSE"]
+
+[chardet]
+license = "LGPL-2.1-or-later"
+
+[crontab]
+license = "LGPL-2.1-or-later"
+
+[email-validator]
+license = "Unlicense"
+
+[feedfinder2]
+text = ["https://raw.githubusercontent.com/dfm/feedfinder2/main/LICENSE"]
+
+[flatbuffers]
+text = ["https://raw.githubusercontent.com/google/flatbuffers/v25.12.19/LICENSE"]
+
+[httpx-socks]
+license = "Apache-2.0"
+
+[inputimeout]
+text = ["https://raw.githubusercontent.com/johejo/inputimeout/master/LICENSE"]
+
+[jieba3k]
+license = "MIT"
+text = ["https://raw.githubusercontent.com/fxsjy/jieba/master/LICENSE"]
+
+[langchain-community]
+text = ["https://raw.githubusercontent.com/langchain-ai/langchain/langchain-community==0.3.19/LICENSE"]
+
+[langchain-core]
+text = ["https://raw.githubusercontent.com/langchain-ai/langchain/langchain-core==0.3.49/LICENSE"]
+
+[langchain-text-splitters]
+text = ["https://raw.githubusercontent.com/langchain-ai/langchain/langchain-core==0.3.49/LICENSE"]
+
+[langsmith]
+text = ["https://raw.githubusercontent.com/langchain-ai/langsmith-sdk/v0.3.45/LICENSE"]
+
+[liteparse]
+text = ["https://raw.githubusercontent.com/run-llama/liteparse/main/LICENSE"]
+
+[newspaper3k]
+text = [
+  "https://raw.githubusercontent.com/codelucas/newspaper/master/LICENSE",
+  "https://raw.githubusercontent.com/codelucas/newspaper/master/GOOSE-LICENSE.txt",
+]
+
+[num2words]
+license = "LGPL-2.1-or-later"
+
+[paramiko]
+license = "LGPL-2.1-or-later"
+
+[protobuf]
+license = "BSD-3-Clause"
+
+[pycocotools]
+license = "BSD-2-Clause"
+text = ["https://raw.githubusercontent.com/ppwwyyxx/cocoapi/master/license.txt"]
+
+[pypdfium2]
+license = "BSD-3-Clause, Apache-2.0"
+text = [
+  "https://raw.githubusercontent.com/pypdfium2-team/pypdfium2/5.15.2/LICENSES/BSD-3-Clause.txt",
+  "https://raw.githubusercontent.com/pypdfium2-team/pypdfium2/5.15.2/LICENSES/Apache-2.0.txt",
+]
+
+[pyreqwest_impersonate]
+text = ["https://raw.githubusercontent.com/deedy5/pyreqwest_impersonate/main/LICENSE"]
+
+[supervisor]
+license = "BSD-derived (Repoze)"
+
+[tokenizers]
+text = ["https://raw.githubusercontent.com/huggingface/tokenizers/v0.22.2/LICENSE"]
+
+[torchvision]
+license = "BSD-3-Clause"
+
+[unstructured_inference]
+text = ["https://raw.githubusercontent.com/Unstructured-IO/unstructured-inference/1.1.1/LICENSE"]
+
+[uritemplate]
+license = "BSD-3-Clause, Apache-2.0"
+
+["all-MiniLM-L6-v2, the embedding model"]
+license = "Apache-2.0"
+source = "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+text = ["https://www.apache.org/licenses/LICENSE-2.0.txt"]
+
+["Python and the libraries built into it"]
+license = "PSF-2.0, and the licenses below"
+source = "https://github.com/astral-sh/python-build-standalone/releases/tag/20261003"
+text = [
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.bdb.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.bzip2.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.expat.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libX11.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libXau.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libedit.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libffi.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.liblzma.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libuuid.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.libxcb.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.mpdecimal.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.ncurses.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.openssl-3.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.sqlite.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.tcl.txt",
+  "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261003/LICENSE.zlib.txt",
+]
